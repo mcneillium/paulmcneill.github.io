@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#15131c" />
+    <title>Leonida Life | ELPABLOAWAKENS STUDIOS</title>
+    <meta
+      name="description"
+      content="Plan a route through Leonida, save the map on your phone and track your next guide step. An independent GTA companion from ELPABLOAWAKENS STUDIOS."
+    />
+    <meta property="og:title" content="Leonida Life · ELPABLOAWAKENS STUDIOS" />
+    <meta
+      property="og:description"
+      content="Plan a route from Key Lento to Ocean Beach and download the map before you go offline."
+    />
+    <meta property="og:image" content="./life/assets/vice-dusk.webp" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./life/assets/app-192.png" />
+    <link rel="apple-touch-icon" href="./life/assets/app-180.png" />
+    <link rel="stylesheet" href="./showcase/site.css" />
+    <script defer src="./showcase/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#project">Skip to project</a>
+    <header class="mast">
+      <a class="signature" href="./" aria-label="ELPABLOAWAKENS STUDIOS project home"
+        ><img src="life/assets/app-192.png" width="38" height="38" alt="" /><span
+          >ELPABLOAWAKENS <b>STUDIOS</b></span
+        ></a
+      ><a href="#inside">Inside the app</a>
+    </header>
+    <main id="project">
+      <section class="hero" aria-labelledby="name">
+        <picture
+          ><source media="(max-width: 650px)" srcset="life/assets/vice-dusk-small.webp" />
+          <img
+            class="skyline"
+            src="life/assets/vice-dusk.webp"
+            alt="Vice City’s illuminated waterfront at dusk"
+            fetchpriority="high"
+        /></picture>
+        <div class="hero-inner">
+          <p class="eyebrow">Independent GTA VI companion</p>
+          <h1 id="name">Leonida <em>Life</em></h1>
+          <p class="intro">
+            Mark the places you want to visit in GTA VI. Save the route on your phone and pick up a guide where you left off.
+          </p>
+          <div class="actions">
+            <a class="primary" href="./play.html">Open web app</a
+            ><button class="secondary" id="install" type="button">Install app</button>
+          </div>
+        </div>
+        <p class="location">Vice City <span>/</span> Dusk</p>
+      </section>
+      <section id="inside" class="inside" aria-labelledby="inside-title">
+        <div class="section-head">
+          <h2 id="inside-title">Inside the app</h2>
+          <nav aria-label="Project previews" class="switches">
+            <a href="#atlas" aria-current="true">Atlas</a><a href="#routes">Route book</a
+            ><a href="#legacy">GTA legacy</a>
+          </nav>
+        </div>
+        <article class="exhibit" id="atlas">
+          <a class="preview" href="./play.html#atlas" aria-label="Open the atlas"
+            ><img
+              width="1104"
+              height="690"
+              src="showcase/atlas.webp"
+              alt="Leonida Keys atlas with Key Lento selected on the map"
+          /></a>
+          <div class="story">
+            <p class="eyebrow">Leonida Keys</p>
+            <h3>Find Key Lento</h3>
+            <p>
+              Pick the Keys postcard and zoom into Key Lento. Open the guide, tick a step and return to the
+              same spot on the map.
+            </p>
+            <a class="text-link" href="./play.html#welcome">Choose a postcard</a>
+          </div>
+        </article>
+        <article class="exhibit" id="routes">
+          <a class="preview" href="./play.html#routes" aria-label="Open the route book"
+            ><img
+              loading="lazy"
+              width="1104"
+              height="690"
+              src="showcase/routes.webp"
+              alt="Saved Keys after dusk route with a postcard and ordered stops"
+          /></a>
+          <div class="story">
+            <p class="eyebrow">Route book</p>
+            <h3>Save the Keys to Ocean Beach route</h3>
+            <p>
+              Put your stops in order and download the map for the trip. Send the route postcard to a friend and they can open the same stops on their phone.
+            </p>
+            <a class="text-link" href="./play.html#routes">Plan a route</a>
+          </div>
+        </article>
+        <article class="exhibit" id="legacy">
+          <a class="preview" href="./play.html#legacy" aria-label="Open the GTA legacy"
+            ><img
+              loading="lazy"
+              width="1104"
+              height="690"
+              src="showcase/legacy.webp"
+              alt="The Vice City exhibit with illustrated skyline and a stamped passport"
+          /></a>
+          <div class="story">
+            <p class="eyebrow">Series archive</p>
+            <h3>Revisit Vice City</h3>
+            <p>
+              See how Vice City has changed across the series. Stamp your passport at each stop or ask Dispatch about a game. Its optional AI model downloads about 105 MB on first use.
+            </p>
+            <a class="text-link" href="./play.html#legacy">Explore the GTA legacy</a>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Created by <strong>ELPABLOAWAKENS STUDIOS</strong><br />Independent fan project. Grand Theft Auto and
+        game imagery belong to their respective owners.
+      </p>
+      <div><a href="./play.html#credits">Credits</a><a href="./life/privacy.html">Privacy</a></div>
+    </footer>
+    <dialog id="install-help" aria-labelledby="install-title">
+      <div>
+        <img width="60" height="60" src="life/assets/app-192.png" alt="" />
+        <h2 id="install-title">Install Leonida Life</h2>
+        <p id="install-steps"></p>
+        <p id="offline-note">
+          Your installed app opens directly into the companion. Use the Route book to download the regions you
+          want offline.
+        </p>
+        <div class="actions">
+          <button class="primary" id="native-install" hidden>Install app</button>
+          <form method="dialog"><button class="secondary">Close</button></form>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,838 @@
+const main = document.querySelector('#main');
+const detailDialog = document.querySelector('#detail-dialog');
+const utilityDialog = document.querySelector('#utility-dialog');
+const toast = document.querySelector('#toast');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const esc = (value) =>
+  String(value ?? '').replace(
+    /[&<>"']/g,
+    (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
+  );
+const icon = (name) =>
+  '<span class="icon icon-' + name + '" aria-hidden="true">' + (glyphs[name] || '') + '</span>';
+const action = (name, label, cls = '', id = '', symbol = '') =>
+  '<button type="button" class="button ' +
+  cls +
+  '" data-action="' +
+  name +
+  '" data-id="' +
+  esc(id) +
+  '">' +
+  (symbol ? icon(symbol) : '') +
+  esc(label) +
+  '</button>';
+const sourceLink = (url, label) =>
+  '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + ' ↗</a>';
+const picture = (src, alt = '', cls = '', lazy = true) =>
+  '<img class="' +
+  cls +
+  '" src="' +
+  esc(src) +
+  '" alt="' +
+  esc(alt) +
+  '" ' +
+  (lazy ? 'loading="lazy" ' : '') +
+  'decoding="async">';
+const kicker = (label) => '<p class="kicker">' + esc(label) + '</p>';
+const primaryViews = {
+  atlas: ['Atlas', 'atlas'],
+  routes: ['Routes', 'waypoint'],
+  guides: ['Guides', 'guide'],
+  session: ['My Session', 'session'],
+  radio: ['Broadcasts', 'radio'],
+};
+const entryViews = new Set(['welcome', ...Object.keys(primaryViews), 'gallery', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant']);
+let route = null;
+const detailInvokers = new Map();
+let dismissedItem = null;
+let utilityInvoker = null;
+let utilityKind = '';
+let toastTimer = 0;
+let oldScroll = {};
+let atlasIndexScroll = 0;
+let transition = null;
+
+function pathFor(view, detail, region = state.map.region) {
+  return (
+    '#' + view + (view === 'atlas' && region ? '/' + region : '') + (detail ? '/' + itemKey(detail) : '')
+  );
+}
+function readRoute() {
+  const [raw, ...parts] = location.hash.slice(1).split('/');
+  const aliases = { home: 'welcome', missions: 'guides', media: 'gallery' };
+  const rawView = aliases[raw] || raw;
+  const explicit = entryViews.has(rawView);
+  const view = explicit ? rawView : state.intro ? state.lastView : 'welcome';
+  const region =
+    view === 'atlas' ? (findItem('region', parts[0]) ? parts.shift() : explicit ? '' : state.map.region) : '';
+  const [type, id] = parts;
+  const detail = byKey(type + '/' + id) || (view === 'guides' && type ? findItem('guide', type) : null);
+  return { view, region, detail };
+}
+function navigate(hash, replace = false, meta = {}) {
+  if (location.hash === hash && !replace) return;
+  const method = replace ? 'replaceState' : 'pushState';
+  history[method]({ life: true, ...meta }, '', hash);
+  applyRoute();
+}
+function nav(view, replace = false) {
+  if (view !== 'welcome') state.intro = true;
+  const retained = view === 'atlas' ? findItem('place', state.map.selected) : null;
+  navigate(pathFor(view, retained), replace);
+}
+function showDetail(item, invoker = document.activeElement, options = {}) {
+  cancelCamera();
+  save();
+  detailInvokers.set(itemKey(item), invoker);
+  cue('open');
+  const returnMap = item.type === 'place' && atlas ? { ...state.map } : null;
+  navigate(pathFor(route.view, item), false, { detail: true, resume: Boolean(options.resume), returnMap });
+}
+function closeDetail() {
+  if (!route.detail) return;
+  cue('back');
+  if (history.state?.detail) history.back();
+  else navigate(pathFor(route.view), true);
+}
+function leaveWelcome(id, invoker) {
+  state.intro = true;
+  if (id) selectRegion(id, invoker);
+  else nav('atlas');
+}
+function applyRoute() {
+  const next = readRoute();
+  const previous = route;
+  if (previous?.view !== next.view) {
+    if(previous?.view==='assistant')stopDispatch();
+    if (previous) {
+      oldScroll[previous.view] = scrollY;
+      if (atlas) atlasIndexScroll = atlas.index.scrollTop;
+    }
+    cancelTransition();
+    unmountAtlas();
+  }
+  const regionChanged = next.view === 'atlas' && next.region !== state.map.region;
+  const resetRegion = Boolean(history.state?.regionReset);
+  const animate = Boolean(history.state?.animate);
+  const returnMap = previous?.returnMap;
+  next.returnMap = history.state?.returnMap;
+  if (resetRegion || animate)
+    history.replaceState({ ...history.state, regionReset: false, animate: false }, '');
+  if (regionChanged || resetRegion) {
+    state.map.region = next.region;
+    state.map.selected = '';
+    state.map.category = 'All places';
+    state.map.query = '';
+    state.map.sheet = 'peek';
+  }
+  route = next;
+  if (next.view !== 'welcome') state.intro = true;
+  if (next.view !== 'welcome' && entryViews.has(next.view)) state.lastView = next.view;
+  if (previous?.view !== next.view) {
+    renderHeader();
+    renderView();
+    if (atlas) atlas.index.scrollTop = atlasIndexScroll;
+    scrollTo(0, oldScroll[next.view] || 0);
+  }
+  if (next.view === 'atlas' && (regionChanged || resetRegion)) {
+    renderAtlasPanels();
+    regionCamera(mapChoice(), animate && !next.detail);
+  }
+  if (next.detail?.type === 'place' && atlas) {
+    const isNewSelection = state.map.selected !== next.detail.id;
+    state.map.selected = next.detail.id;
+    if (isNewSelection || previous?.view !== 'atlas') {
+      renderAtlasPanels();
+      paintMap();
+      if (previous) fitSelection(next.detail);
+      if (!detailDialog.open)
+        atlas.sheet
+          .querySelector('[data-action="guide"], .sheet-actions button')
+          ?.focus({ preventScroll: true });
+    }
+  } else if (atlas && previous?.detail?.type === 'place' && !next.detail) {
+    if (returnMap && returnMap.region === next.region) state.map = returnMap;
+    else state.map.selected = '';
+    renderAtlasPanels();
+    paintMap();
+    focusAtlasInvoker(previous.detail);
+  }
+  const atlasLink = document.querySelector('.primary-nav a[data-id="atlas"]');
+  if (atlasLink) atlasLink.href = pathFor('atlas', findItem('place', state.map.selected));
+  const asSheet = atlas && next.detail?.type === 'place';
+  if (next.detail && !asSheet) renderDetail(next.detail, Boolean(history.state?.resume));
+  else if (detailDialog.open) {
+    dismissedItem = previous?.detail;
+    detailDialog.close();
+    restoreDetailFocus();
+    if (atlas) renderAtlasCaption();
+  }
+  if (previous && previous.view !== next.view && !next.detail) main.focus({ preventScroll: true });
+  save();
+}
+function renderHeader() {
+  const bar = document.querySelector('#topbar');
+  const view = route.view;
+  bar.innerHTML =
+    '<a class="brand" href="#atlas" data-action="nav" data-id="atlas" aria-label="Leonida Life Atlas">' +
+    '<span class="brand-emblem">' +
+    icon('atlas') +
+    '</span><span>LEONIDA LIFE<small>GTA VI COMPANION</small></span></a>' +
+    '<nav class="primary-nav" aria-label="Main navigation">' +
+    Object.entries(primaryViews)
+      .map(
+        ([id, [label, glyph]]) =>
+          '<a href="' +
+          pathFor(id) +
+          '" data-action="nav" data-id="' +
+          id +
+          '" ' +
+          (view === id ? 'aria-current="page"' : '') +
+          '>' +
+          icon(glyph) +
+          esc(label) +
+          '</a>',
+      )
+      .join('') +
+    '</nav><div class="header-actions">' +
+    action('search', 'Search', 'header-button', '', 'search') +
+    '<button class="header-button menu-button" data-action="menu" aria-haspopup="dialog" aria-label="Studio menu"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></button></div>';
+  document.body.dataset.view = view;
+}
+function renderView() {
+  switch (route.view) {
+    case 'routes': renderRouteBook(); break;
+    case 'legacy': renderLegacy(); break;
+    case 'assistant': renderDispatch(); break;
+    case 'profiles': renderProfiles(); break;
+    case 'wardrobe': renderWardrobe(); break;
+    case 'field': renderField(); break;
+    case 'tonight': renderTonight(); break;
+    case 'welcome':
+      renderIntro();
+      break;
+    case 'atlas':
+      mountAtlas();
+      break;
+    case 'guides':
+      renderGuides();
+      break;
+    case 'session':
+      renderSession();
+      break;
+    case 'radio':
+      renderRadio();
+      break;
+    case 'gallery':
+      renderGallery();
+      break;
+    case 'credits':
+      renderCredits();
+      break;
+    case 'style':
+      renderStyleGuide();
+      break;
+  }
+}
+function renderIntro() {
+  main.innerHTML =
+    '<section class="opening" aria-label="Welcome to Leonida Life">' +
+    '<picture class="opening-photo"><source media="(max-width: 820px)" srcset="' +
+    ASSETS +
+    'vice-dusk-small.webp">' +
+    picture(ASSETS + 'vice-dusk.webp', 'Vice City skyline at dusk', '', false) +
+    '</picture><div class="opening-scrim"></div>' +
+    '<div class="opening-inner"><div class="opening-meta"><span>' +
+    icon('waypoint') +
+    ' VICE CITY AT DUSK</span>' +
+    action('skip', 'Skip intro', 'ghost') +
+    '</div><div class="hero-copy">' +
+    '<img class="studio-signature" src="' +
+    KIT +
+    'studio/studio-lockup.svg" alt="ELPABLOAWAKENS STUDIOS">' +
+    '<h1>Leonida Life<span class="hero-period">.</span></h1>' +
+    '<p class="hero-deck">The field atlas for Grand Theft Auto&nbsp;VI.</p>' +
+    '<div class="hero-actions">' +
+    action('skip', 'Open the atlas', 'primary', '', 'atlas') +
+    action('nav', 'Plan a route', 'ghost', 'routes') + installAction('ghost') +
+    '</div>' +
+    '<p class="hero-credit">Created by ELPABLOAWAKENS STUDIOS</p></div>' +
+    '<img class="game-mark" src="' +
+    KIT +
+    'artwork/game-logo.webp" alt="Grand Theft Auto VI">' +
+    '</div></section><div class="archive-doors">'+namedView('legacy','Explore the GTA legacy')+namedView('assistant','Ask Dispatch')+'</div><section class="postcard-section" aria-labelledby="postcards-title"><div class="section-line"><div>' +
+    '<h2 id="postcards-title">Pick a postcard</h2></div><span class="kicker">SIX REGIONS</span></div>' +
+    '<div class="postcard-grid">' +
+    regions.map((region) => regionCard(region)).join('') +
+    '</div></section>';
+}
+function regionCard(region) {
+  return (
+    '<button type="button" class="postcard" style="--region-accent:' +
+    region.accent +
+    '" data-action="explore" data-id="' +
+    region.id +
+    '">' +
+    '<span class="postcard-art"><img src="' +
+    region.thumb +
+    '" srcset="' +
+    region.thumb +
+    ' 400w, ' +
+    region.image +
+    ' 780w" sizes="(max-width: 820px) 46vw, 32vw" alt="" loading="lazy" decoding="async"></span>' +
+    '<span class="postcard-copy"><span><strong>' +
+    esc(region.title) +
+    '</strong><small>' +
+    esc(region.district) +
+    '</small></span><span class="arrow" aria-hidden="true">↗</span></span></button>'
+  );
+}
+function selectRegion(id, invoker) {
+  const region = findItem('region', id);
+  if (!region) return;
+  const image = invoker?.querySelector('img');
+  const from = image?.getBoundingClientRect();
+  cancelCamera();
+  cue('open');
+  if (route.view === 'welcome') state.intro = true;
+  navigate(pathFor('atlas', null, id), false, { animate: true, regionReset: true });
+  if (from && atlas && !reduced.matches) playPostcard(region, from);
+}
+function cancelTransition() {
+  if (!transition) return;
+  transition.cancel();
+  transition = null;
+}
+function playPostcard(region, from) {
+  cancelTransition();
+  const box = atlas.viewport.getBoundingClientRect();
+  const node = document.createElement('img');
+  node.src = region.image;
+  node.alt = '';
+  node.className = 'postcard-flight';
+  node.style.cssText =
+    'top:' + from.top + 'px;left:' + from.left + 'px;width:' + from.width + 'px;height:' + from.height + 'px';
+  document.body.append(node);
+  const scale = Math.min(3.4, Math.max(1, box.width / from.width));
+  const x = box.left + box.width / 2 - from.left - from.width / 2;
+  const y = box.top + box.height * 0.4 - from.top - from.height / 2;
+  const animation = node.animate(
+    [
+      { transform: 'translate(0,0) scale(1)', opacity: 0.98, borderRadius: '8px' },
+      {
+        transform: 'translate(' + x * 0.85 + 'px,' + y * 0.85 + 'px) scale(' + scale * 0.87 + ')',
+        opacity: 0.79,
+        offset: 0.45,
+      },
+      {
+        transform: 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')',
+        opacity: 0,
+        borderRadius: '28px',
+      },
+    ],
+    { duration: 620, easing: 'cubic-bezier(.2,.75,.2,1)' },
+  );
+  animation.onfinish = animation.oncancel = () => {
+    node.remove();
+    if (transition === animation) transition = null;
+  };
+  transition = animation;
+}
+function explorePlaces() {
+  navigate(pathFor('atlas', null, ''), false, { animate: true, regionReset: true });
+}
+function renderAtlasPanels() {
+  const region = mapChoice();
+  const title = region?.title || 'Explore Leonida';
+  const scroll = atlas.index.scrollTop;
+  atlas.frame.style.setProperty('--region-accent', region?.accent || '#ffbc88');
+  atlas.index.innerHTML =
+    '<div class="index-heading">' +
+    kicker('THE FIELD ATLAS') +
+    '<h1>' +
+    esc(title) +
+    '</h1>' +
+    '<p>' +
+    esc(region?.summary || 'Browse the six regions and find named places on Rockstar’s print map.') +
+    '</p></div>' +
+    (region
+      ? '<button class="index-postcard" data-action="regions" aria-label="Change region">' +
+        picture(region.thumb, '', '', false) +
+        '<span>Change region <span aria-hidden="true">↗</span></span></button>'
+      : '<div class="mini-regions">' + regions.map(regionCard).join('') + '</div>') +
+    '<div class="index-places"><div class="index-subhead"><h2>Place index</h2><span>' +
+    visiblePlaces().length +
+    '</span></div>' +
+    '<label class="search-box atlas-search">' +
+    icon('search') +
+    '<input type="search" id="map-query" aria-label="Find a map place" placeholder="Find a place…" value="' +
+    esc(state.map.query) +
+    '"></label>' +
+    '<div class="map-filter">' +
+    filterPicker() +
+    '</div><div class="place-list">' +
+    placeList() +
+    '</div></div>' +
+    (region
+      ? '<details class="index-region-details"><summary>Region guides and notes</summary><div class="region-resources">' +
+        regionResources(region) +
+        '</div></details>'
+      : '');
+  atlas.index.scrollTop = scroll;
+  renderAtlasCaption();
+  renderAtlasSheet();
+}
+function renderAtlasCaption() {
+  const region = mapChoice();
+  const resume = !state.map.selected && resumeItem();
+  atlas.caption.innerHTML =
+    '<button type="button" class="map-region-chip" data-action="regions" aria-label="Choose region">' +
+    '<i></i><span>' +
+    esc(region?.title || 'All Leonida') +
+    '</span><span aria-hidden="true">⌄</span></button>' +
+    (resume ? action('resume', 'Resume guide', 'map-resume', resume.id, 'guide') : '');
+}
+function filterPicker() {
+  return (
+    '<label class="filter-control">' +
+    icon('filter') +
+    '<span class="sr-only">Map category</span><select data-field="category">' +
+    POI_CATEGORIES.map(
+      (category) =>
+        '<option' + (category === state.map.category ? ' selected' : '') + '>' + esc(category) + '</option>',
+    ).join('') +
+    '</select></label>'
+  );
+}
+function placeList() {
+  const list = visiblePlaces();
+  return list.length
+    ? list
+        .map(
+          (place) =>
+            '<button class="place-row" data-action="place" data-id="' +
+            place.id +
+            '" ' +
+            (place.id === state.map.selected ? 'aria-current="location"' : '') +
+            '>' +
+            '<span class="row-icon">' +
+            icon(state.active === itemKey(place) ? 'waypoint' : 'place') +
+            '</span><span><strong>' +
+            esc(place.title) +
+            '</strong><small>' +
+            esc(place.category) +
+            ' · ' +
+            place.grid +
+            '</small></span><span aria-hidden="true">›</span></button>',
+        )
+        .join('')
+    : '<p class="fine empty-inline">No places match these filters.</p>';
+}
+function renderAtlasSheet() {
+  const place = findItem('place', state.map.selected);
+  const region = mapChoice();
+  const expanded = state.map.sheet === 'expanded';
+  atlas.sheet.dataset.sheet = state.map.sheet;
+  atlas.sheet.dataset.hasPlace = String(Boolean(place));
+  const sheetBar =
+    '<div class="sheet-mobile-head"><button class="sheet-grip" type="button" data-action="sheet" aria-label="' +
+    (expanded ? 'Collapse' : 'Expand') +
+    ' map sheet" aria-expanded="' +
+    expanded +
+    '"><span></span></button></div>';
+  const dismiss =
+    '<button type="button" class="icon-button close-sheet" data-action="close-detail" aria-label="Close place detail">×</button>';
+  if (!place) {
+    atlas.sheet.innerHTML =
+      sheetBar +
+      '<div class="sheet-body region-sheet"><div class="sheet-summary"><div>' +
+      kicker(region ? region.district : 'OFFICIAL PRINT MAP') +
+      '<h2>' +
+      esc(region?.title || 'Explore Leonida') +
+      '</h2></div>' +
+      '<button class="icon-button" data-action="regions" aria-label="Choose a postcard">' +
+      icon('atlas') +
+      '</button></div>' +
+      '<p>' +
+      esc(region?.summary || 'Choose a region or browse the official map.') +
+      '</p>' +
+      '<button class="button compact sheet-places" type="button" data-action="sheet" aria-expanded="' +
+      expanded +
+      '">' +
+      (expanded ? 'Collapse' : 'Browse ' + visiblePlaces().length + ' places') +
+      '</button>' +
+      '<div class="region-extra"><label class="search-box sheet-search">' +
+      icon('search') +
+      '<input type="search" id="sheet-query" aria-label="Find a map place" placeholder="Find a place…" value="' +
+      esc(state.map.query) +
+      '"></label>' +
+      '<div class="map-filter">' +
+      filterPicker() +
+      '</div><div class="place-list">' +
+      placeList() +
+      '</div>' +
+      (region ? '<div class="sheet-meta">' + regionResources(region) + '</div>' : '') +
+      '</div></div>';
+    return;
+  }
+  const guide = findItem('guide', place.guide);
+  const canRead = allowed(guide, state);
+  const art =
+    place.id === shop.id ? ASSETS+'deluge-entrance.svg' : place.id === 'key-lento' ? ASSETS + 'keys-flight.webp' : findItem('region', place.region)?.thumb;
+  const active = state.active === itemKey(place);
+  atlas.sheet.innerHTML =
+    sheetBar +
+    '<div class="sheet-art">' +
+    picture(art, '', '', false) +
+    dismiss +
+    '</div>' +
+    '<div class="sheet-body"><div class="sheet-summary"><div>' +
+    kicker('MAP PLACE · GRID ' + place.grid) +
+    '<h2>' +
+    esc(place.title) +
+    '</h2></div>' +
+    '<span class="place-seal" title="'+(place.precision?'Source-aligned storefront block':'Labelled on the official map')+'">' +
+    icon('place') +
+    '</span></div>' +
+    '<p class="place-summary">' +
+    esc(place.summary) +
+    '</p>' +
+    '<div class="sheet-actions">' +
+    (canRead
+      ? action('guide', 'Open guide', 'primary', guide.id, 'guide')
+      : guide
+        ? action('guide', 'View locked guide', 'primary', guide.id, 'spoiler-lock')
+        : action('add', 'Add to session', 'primary', itemKey(place), 'session')) +
+    action(
+      'waypoint',
+      active ? 'Waypoint set' : 'Set waypoint',
+      active ? 'active-waypoint' : '',
+      place.id,
+      'waypoint',
+    ) +
+    '</div>' +
+    routeSheetActions(place) + pilotActions(place) + '<div class="sheet-meta"><p class="fine">' +
+    esc(place.caption || 'Named on Rockstar’s print map') +
+    '</p>' +
+    (canRead
+      ? '<button class="inline-button" data-action="add" data-id="' +
+        itemKey(place) +
+        '">Add place to session</button>'
+      : '') +
+    '<label class="note-field"><span>' +
+    icon('note') +
+    ' Personal note</span><textarea data-field="place-note" maxlength="600" data-id="' +
+    itemKey(place) +
+    '" placeholder="Add a reminder for this stop…">' +
+    esc(state.notes[itemKey(place)] || '') +
+    '</textarea></label>' +
+    '<p class="fine mono">' +
+    place.point.join(' / ') +
+    ' · ' +
+    place.revision +
+    '</p>' +
+    sourceLink(place.source, place.precision ? 'Storefront reference' : 'Official map source') +
+    '</div></div>';
+}
+function regionResources(region) {
+  const guideRows = companionGuides.filter((guide) => guide.region === region.id && allowed(guide, state));
+  return (
+    '<h3>Regional guides</h3>' +
+    regionalExtras(region) +
+    (guideRows.length
+      ? guideRows.map((guide) => action('guide', guide.title, 'quiet', guide.id, 'guide')).join('')
+      : '<p class="fine">There are no chapter-eligible local guides for this region.</p>') +
+    '<label class="note-field"><span>' +
+    icon('note') +
+    ' Region note</span><textarea maxlength="600" data-field="place-note" data-id="' +
+    itemKey(region) +
+    '" placeholder="Add a note for this region…">' +
+    esc(state.notes[itemKey(region)] || '') +
+    '</textarea></label>' +
+    sourceLink(region.source, 'Postcard source')
+  );
+}
+function setMapFilter() {
+  for (const list of atlas.frame.querySelectorAll('.place-list')) list.innerHTML = placeList();
+  const count = atlas.index.querySelector('.index-subhead span');
+  if (count) count.textContent = visiblePlaces().length;
+  const toggle = atlas.sheet.querySelector('.sheet-places');
+  if (toggle && state.map.sheet === 'peek')
+    toggle.textContent = 'Browse ' + visiblePlaces().length + ' places';
+  paintMap();
+  save();
+}
+function selectPlace(id, invoker) {
+  const place = findItem('place', id);
+  if (!place) return;
+  if (!atlas) return navigate(pathFor('atlas', place, place.region));
+  if (route.detail === place) return fitSelection(place);
+  showDetail(place, invoker);
+}
+function readProgress(guide) {
+  const done = recordFor(guide).steps.length;
+  return {
+    done,
+    total: guide.steps.length,
+    first: guide.steps.find((step) => !recordFor(guide).steps.includes(step.id)),
+  };
+}
+function renderDetail(item, resume = false) {
+  const focusAfter = !detailDialog.open;
+  const restoreToast = toast.parentElement === detailDialog;
+  if (!allowed(item, state)) {
+    detailDialog.innerHTML =
+      '<div class="dialog-top">' +
+      kicker('SPOILER HIDDEN') +
+      closeButton('close-detail') +
+      '</div>' +
+      '<div class="locked-detail">' +
+      icon('spoiler-lock') +
+      '<h2 id="detail-title">Chapter locked</h2>' +
+      '<p>This entry is beyond the chapter selected in your spoiler settings.</p>' +
+      action('reveal', 'Reveal this entry', 'primary', itemKey(item), 'spoiler-lock') +
+      '</div>';
+  } else if (item.type === 'entry') {
+    detailDialog.innerHTML = entryDetail(item);
+  } else if (item.type === 'guide') {
+    const { done, total } = readProgress(item);
+    const source = new URL(item.source).hostname.replace(/^www\./, '');
+    const sourceLabel = item.sourceLabel || 'Read on ' + (source === 'powerpyx.com' ? 'PowerPyx' : source);
+    const primarySource = sourceLink(item.source, sourceLabel);
+    const guideSources = item.references?.length
+      ? '<ul><li>' +
+        primarySource +
+        '</li>' +
+        item.references.map(([label, url]) => '<li>' + sourceLink(url, label) + '</li>').join('') +
+        '</ul>'
+      : primarySource;
+    detailDialog.innerHTML =
+      '<div class="dialog-top">' +
+      kicker('FIELD GUIDE · ' + chapterName(item.chapter)) +
+      closeButton('close-detail') +
+      '</div>' +
+      (item.id === 'gone-fishing'
+        ? '<div class="guide-art">' + picture(ASSETS + 'keys-flight.webp', '', '', false) + '</div>'
+        : '') +
+      '<div class="guide-body"><div class="guide-heading"><h2 id="detail-title">' +
+      esc(item.title) +
+      '</h2>' +
+      (item.summary ? '<p>' + esc(item.summary) + '</p>' : '') +
+      '</div>' +
+      '<div class="guide-actions">' +
+      action(
+        'add',
+        sessionStop(item) ? 'In My Session' : 'Add to session',
+        'primary',
+        itemKey(item),
+        'session',
+      ) +
+      action('close-detail', atlas ? 'Back to map' : 'Back', '', '', 'atlas') +
+      '</div>' +
+      (item.prerequisite
+        ? '<p class="prerequisite"><strong>Before you start</strong> ' + esc(item.prerequisite) + '</p>'
+        : '') +
+      (item.repeatable
+        ? '<p class="fine">Earlier runs: ' +
+          (recordFor(item).runs?.length || 0) +
+          '</p>' +
+          (done === total ? action('restart-activity', 'Start another run', '', item.id) : '')
+        : '') +
+      '<div class="checklist-heading"><h3>Objectives</h3><span id="step-status" aria-live="polite">' +
+      progressLabel(done, total) +
+      '</span></div>' +
+      '<progress id="guide-progress" aria-label="Objective progress" value="' +
+      done +
+      '" max="' +
+      total +
+      '"></progress>' +
+      '<ol class="steps">' +
+      item.steps
+        .map(
+          (step, index) =>
+            '<li><label><input type="checkbox" data-field="step" data-id="' +
+            step.id +
+            '" ' +
+            (recordFor(item).steps.includes(step.id) ? 'checked' : '') +
+            '>' +
+            '<span><span class="step-title">' +
+            (step.title ? esc(step.title) : 'Step ' + (index + 1)) +
+            '</span><span>' +
+            esc(step.body) +
+            '</span></span></label></li>',
+        )
+        .join('') +
+      '</ol>' +
+      (item.optional
+        ? '<details class="optional"><summary>Optional objective · before leaving camp</summary><p>' +
+          esc(item.optional) +
+          '</p></details>'
+        : '') +
+      (item.planning
+        ? '<details class="optional"><summary>' +
+          esc(item.planning.title) +
+          '</summary><ul>' +
+          item.planning.items.map((instruction) => '<li>' + esc(instruction) + '</li>').join('') +
+          '</ul></details>'
+        : '') +
+      '<details class="source-box"><summary>Source and platform</summary><p>' +
+      esc(item.platform) +
+      '</p><p>' +
+      (item.checked ? 'Source checked ' + item.checked : 'Original handbook entry · source review pending') +
+      '</p>' +
+      guideSources +
+      '</details></div>';
+  } else {
+    detailDialog.innerHTML =
+      '<div class="dialog-top">' +
+      kicker((item.type === 'mission' ? 'MISSION INDEX' : 'ATLAS') + ' · ' + chapterName(item.chapter)) +
+      closeButton('close-detail') +
+      '</div><div class="guide-body">' +
+      '<h2 id="detail-title">' +
+      esc(item.title) +
+      '</h2><p>' +
+      esc(item.summary || 'Open the external reference for the full walkthrough.') +
+      '</p>' +
+      '<div class="guide-actions">' +
+      (item.guide ? action('guide', 'Open walkthrough', 'primary', item.guide, 'guide') : '') +
+      action('add', sessionStop(item) ? 'In My Session' : 'Add to session', '', itemKey(item), 'session') +
+      '</div>' +
+      sourceLink(item.source, item.type === 'mission' ? 'Read on PowerPyx' : 'View source') +
+      '</div>';
+  }
+  if (restoreToast) detailDialog.append(toast);
+  if (!detailDialog.open) detailDialog.showModal();
+  detailDialog.scrollTop = 0;
+  if (resume && allowed(item, state) && item.type === 'guide') {
+    const first = detailDialog.querySelector('input[data-field="step"]:not(:checked)');
+    first?.focus({ preventScroll: true });
+    first?.closest('li').scrollIntoView({ block: 'center' });
+  } else if (focusAfter)
+    detailDialog.querySelector('[data-action="close-detail"]')?.focus({ preventScroll: true });
+}
+function closeButton(name) {
+  return '<button type="button" class="icon-button" data-action="' + name + '" aria-label="Close">×</button>';
+}
+function progressLabel(done, total) {
+  return done === total ? 'Complete · ' + total + '/' + total : done + ' of ' + total + ' complete';
+}
+function tickStep(input) {
+  const guide = route.detail;
+  if (!allowed(guide, state) || guide.type !== 'guide') return;
+  const id = input.dataset.id;
+  const record = recordFor(guide);
+  record.steps = input.checked
+    ? [...new Set([...record.steps, id])]
+    : record.steps.filter((step) => step !== id);
+  updateRecord(guide, record);
+  state.lastGuide = guide.id;
+  save();
+  const { done, total } = readProgress(guide);
+  detailDialog.querySelector('#step-status').textContent = progressLabel(done, total);
+  detailDialog.querySelector('#guide-progress').value = done;
+  cue(input.checked ? 'done' : 'click');
+  if (
+    guide.repeatable &&
+    (done === total || detailDialog.querySelector('[data-action="restart-activity"]'))
+  ) {
+    renderDetail(guide);
+    detailDialog.querySelector('[data-id="' + id + '"]')?.focus();
+  }
+  if (input.checked)
+    notifyUser('Marked objective complete.', () => {
+      if (input.isConnected) input.checked = false;
+      const latest = recordFor(guide);
+      latest.steps = latest.steps.filter((step) => step !== id);
+      updateRecord(guide, latest);
+      save();
+      if (route.detail === guide) renderDetail(guide);
+    });
+}
+function notifyUser(message, undo) {
+  const inside = detailDialog.open ? detailDialog : utilityDialog.open ? utilityDialog : document.body;
+  if (toast.parentElement !== inside) inside.append(toast);
+  toast.querySelector('span').textContent = message;
+  const button = toast.querySelector('button');
+  button.hidden = !undo;
+  button.onclick = undo
+    ? () => {
+        toast.hidden = true;
+        undo();
+      }
+    : null;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (toast.hidden = true), undo ? 8000 : 3200);
+}
+function focusAtlasInvoker(item) {
+  const invoker = detailInvokers.get(itemKey(item));
+  const marker = atlas.markers.querySelector('[data-id="' + item.id + '"]');
+  const row = atlas.frame.querySelector(
+    (phoneLayout() ? '.map-sheet' : '.atlas-index') + ' .place-row[data-id="' + item.id + '"]',
+  );
+  const fallback = invoker?.matches('.place-row') ? row : marker || row;
+  (invoker?.isConnected ? invoker : fallback || atlas.viewport)?.focus({ preventScroll: true });
+}
+function restoreDetailFocus() {
+  if (!dismissedItem) return;
+  const invoker = detailInvokers.get(itemKey(dismissedItem));
+  if (invoker?.isConnected && invoker !== document.body) invoker.focus({ preventScroll: true });
+  else if (route.detail?.type === 'place' && atlas) {
+    atlas.sheet.querySelector('[data-action="guide"], .sheet-actions button')?.focus({ preventScroll: true });
+  }
+  dismissedItem = null;
+  if (toast.parentElement === detailDialog) document.body.append(toast);
+}
+function initialise() {
+  document.querySelector('#storage-warning').textContent = storageProblem;
+  if (!location.hash || location.hash === '#main') {
+    const view = readRoute().view;
+    history.replaceState(
+      { life: true },
+      '',
+      pathFor(view, view === 'atlas' ? findItem('place', state.map.selected) : null),
+    );
+  }
+  const entry = readRoute();
+  if (entry.detail && !history.state?.detail) {
+    const deepLink = location.hash;
+    history.replaceState({ life: true }, '', pathFor(entry.view, null, entry.region));
+    history.pushState({ life: true, detail: true }, '', deepLink);
+  }
+  applyRoute();
+  const header = document.querySelector('#topbar');
+  new ResizeObserver(() =>
+    document.body.style.setProperty('--bar-actual', header.offsetHeight + 'px'),
+  ).observe(header);
+  addEventListener('popstate', applyRoute);
+  addEventListener('hashchange', () => {
+    const next = readRoute();
+    if (next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
+      applyRoute();
+  });
+  detailDialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeDetail();
+  });
+  detailDialog.addEventListener('close', restoreDetailFocus);
+  utilityDialog.addEventListener('close', () => {
+    const fallback = document.querySelector('[data-action="menu"]');
+    (utilityInvoker?.isConnected ? utilityInvoker : fallback)?.focus({ preventScroll: true });
+    if (toast.parentElement === utilityDialog) document.body.append(toast);
+  });
+  document.addEventListener(
+    'error',
+    (event) => {
+      if (event.target instanceof HTMLImageElement) {
+        event.target.classList.add('missing-art');
+        if (event.target.matches('.map-base')) {
+          atlas?.caption.insertAdjacentHTML(
+            'beforeend',
+            '<span class="map-warning" role="status">Map image missing. The place index is still available.</span>',
+          );
+        }
+      }
+    },
+    true,
+  );
+}

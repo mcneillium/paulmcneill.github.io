@@ -36,7 +36,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(keys
-        .filter(k => k !== CACHE_VERSION)
+        .filter(k => k.startsWith('pmcneill-') && k !== CACHE_VERSION)
         .map(k => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
@@ -59,6 +59,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (!isSameOrigin(url)) return; // don't touch cross-origin
+  if (url.pathname.startsWith('/projects/leonida-life/')) return; // The companion manages its offline maps.
 
   // Never cache the chatbot context — it must be fresh after a build
   if (url.pathname.startsWith('/assets/chatbot/')) return;

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB" data-edition="portfolio" data-pocket-parts="7">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#15131c" />
+    <meta name="apple-mobile-web-app-title" content="Leonida Life" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="life/assets/app-180.png" />
+    <title>Leonida Life · Grand Theft Auto VI companion</title>
+    <link rel="icon" href="Studio-Kit/assets/studio/icons/atlas.svg" />
+    <link rel="stylesheet" href="Studio-Kit/design/tokens.css" />
+    <link rel="stylesheet" href="life/interface.css" />
+    <link rel="stylesheet" href="life/edition.css" />
+    <link rel="stylesheet" href="life/route-book.css" />
+    <link rel="stylesheet" href="life/archive-room.css" />
+    <script src="guides.js" defer></script>
+    <script src="missions.js" defer></script>
+    <script src="life/content.js" defer></script>
+    <script src="life/broadcast-data.js" defer></script>
+    <script src="life/photo-data.js" defer></script>
+    <script src="life/code-data.js" defer></script>
+    <script src="life/pilot-stock.js" defer></script>
+    <script src="life/edition-data.js" defer></script>
+    <script src="life/state.js" defer></script>
+    <script src="life/legacy-data.js" defer></script>
+    <script src="life/glyphs.js" defer></script>
+    <script src="life/map.js" defer></script>
+    <script src="life/interface.js" defer></script>
+    <script src="life/profiles.js" defer></script>
+    <script src="life/edition.js" defer></script>
+    <script src="life/archive.js" defer></script>
+    <script src="life/route-places.js" defer></script>
+    <script src="life/route-postcard.js" defer></script>
+    <script src="life/route-book.js" defer></script>
+    <script src="life/legacy.js" defer></script>
+    <script src="life/dispatch.js" defer></script>
+    <script src="life/release-config.js" defer></script>
+    <script src="life/dispatch-sources.js" defer></script>
+    <script src="life/secondary.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-action="skip-content">Skip to content</a>
+    <header class="topbar" id="topbar"></header>
+    <main id="main" tabindex="-1"></main>
+    <aside id="mini" aria-label="Radio player" hidden></aside>
+    <dialog id="detail-dialog" aria-labelledby="detail-title"></dialog>
+    <dialog id="utility-dialog" aria-labelledby="utility-title"></dialog>
+    <div id="toast" class="toast" hidden>
+      <span role="status"></span><button type="button" hidden>Undo</button>
+    </div>
+    <div id="storage-warning" role="status"></div>
+    <template id="atlas-template">
+      <section class="atlas-frame" aria-label="Leonida atlas">
+        <aside class="atlas-index" aria-label="Map index"></aside>
+        <div class="map-workspace">
+          <div
+            class="map-viewport"
+            tabindex="0"
+            role="region"
+            aria-label="Interactive atlas. Use arrow keys to pan and plus or minus to zoom."
+          >
+            <div class="map-layer">
+              <img class="map-base" src="life/assets/map-overview.webp" alt="" />
+              <div class="map-tiles" aria-hidden="true"></div>
+              <div class="survey-layer" aria-hidden="true"></div>
+              <div class="journey-layer" aria-hidden="true"></div>
+            </div>
+            <div class="map-markers"></div>
+          </div>
+          <div class="map-caption"></div>
+          <div class="map-controls"></div>
+          <div class="map-footer"></div>
+          <div class="map-selection"></div>
+        </div>
+        <aside class="map-sheet" aria-label="Atlas detail"></aside>
+      </section>
+    </template>
+    <noscript>Enable JavaScript to use the local atlas and checklists.</noscript>
+  </body>
+</html>

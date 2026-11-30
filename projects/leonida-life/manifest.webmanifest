@@ -1,0 +1,64 @@
+{
+  "name": "Leonida Life",
+  "short_name": "Leonida Life",
+  "description": "A personal field atlas and offline route book for Grand Theft Auto VI.",
+  "start_url": "./play.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#15131c",
+  "theme_color": "#15131c",
+  "lang": "en-GB",
+  "icons": [
+    {
+      "src": "life/assets/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "life/assets/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "life/assets/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Route book",
+      "url": "./play.html#routes"
+    },
+    {
+      "name": "My Session",
+      "url": "./play.html#session"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "showcase/atlas.webp",
+      "sizes": "1104x690",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "desktop atlas"
+    },
+    {
+      "src": "showcase/routes.webp",
+      "sizes": "1104x690",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "desktop route book"
+    },
+    {
+      "src": "showcase/legacy.webp",
+      "sizes": "1104x690",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "legacy desktop"
+    }
+  ]
+}

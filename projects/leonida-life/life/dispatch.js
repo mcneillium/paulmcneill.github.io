@@ -1,0 +1,406 @@
+let dispatchGame = 'auto',
+  dispatchEngine = isHosted ? 'studio' : location.protocol === 'file:' ? 'reference' : 'pocket';
+let dispatchRecall = false,
+  dispatchWeb = false,
+  dispatchTurns = [],
+  dispatchRun = null,
+  dispatchStatus = '',
+  pocketLoad = null;
+const pocketCache = 'leonida-pocket-smollm2-135m-q4-v1';
+const gameAliases = {
+  gta: ['gta 1', 'gta i', 'first gta', 'original gta'],
+  gta2: ['gta 2', 'gta ii', 'anywhere city', 'claude speed'],
+  iii: ['gta iii', 'gta 3', 'claude'],
+  iv: ['gta iv', 'gta 4', 'niko bellic', 'niko'],
+  v: ['gta v', 'gta 5', 'franklin clinton', 'michael de santa', 'trevor philips'],
+  vi: ['gta vi', 'gta 6', 'leonida', 'jason duval', 'lucia caminos'],
+  sa: ['san andreas', 'cj', 'carl johnson', 'grove street families'],
+  vice: ['vice city', 'tommy vercetti'],
+  vcs: ['vice city stories', 'victor vance'],
+  lcs: ['liberty city stories', 'toni cipriani'],
+  lost: ['lost and damned', 'johnny klebitz'],
+  tony: ['ballad of gay tony', 'luis lopez', 'luis fernando lopez'],
+  ctw: ['chinatown wars', 'huang lee'],
+  online: ['gta online'],
+  advance: ['gta advance'],
+};
+async function saveDocument(blob, name) {
+  if (packagedAndroid) {
+    const reader = new FileReader();
+    reader.onload = () => window.LeonidaFiles.save(name, blob.type, String(reader.result).split(',')[1]);
+    reader.onerror = () => notifyUser('Could not read the export.');
+    reader.readAsDataURL(blob);
+    return;
+  }
+  const link = document.createElement('a'),
+    url = URL.createObjectURL(blob);
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+function detectGames(question) {
+  const q = ' ' + normalise(question).replaceAll('grand theft auto', 'gta') + ' ';
+  const matches = legacyGames
+    .flatMap((game) => (gameAliases[game.id] || [game.short]).map((a) => [game.id, normalise(a)]))
+    .filter(([, a]) => q.includes(' ' + a + ' '))
+    .sort((a, b) => b[1].length - a[1].length);
+  return [
+    ...new Set(
+      matches
+        .filter(([, a], i) => !matches.slice(0, i).some(([, longer]) => longer.includes(a)))
+        .map(([id]) => id),
+    ),
+  ];
+}
+function retrieveDispatch(question, ids) {
+  const ignore = new Set(
+    'the a an gta auto theft grand how where what do does can my as is it that tell me for in of on to and are who i you about game games play'.split(
+      ' ',
+    ),
+  );
+  const words = [
+    ...new Set(
+      normalise(question)
+        .split(' ')
+        .filter((w) => w.length > 1 && !ignore.has(w)),
+    ),
+  ];
+  const candidates = [];
+  function add(title, text, url, boost = 0, extra = '') {
+    if (!text || !/^https:\/\//.test(url || '')) return;
+    const head = normalise(title),
+      body = normalise(text + ' ' + extra);
+    let score = boost;
+    for (const word of words) {
+      if ((' ' + head + ' ').includes(' ' + word + ' ')) score += 5;
+      if ((' ' + body + ' ').includes(' ' + word + ' ')) score += 1;
+    }
+    if (head.length > 3 && normalise(question).includes(head)) score += 10;
+    if (score > 0) candidates.push({ title, text, url, score });
+  }
+  for (const g of legacyGames.filter((g) => ids.includes(g.id))) {
+    add(
+      g.title,
+      'First release: ' + g.year + '. Setting: ' + g.setting + '. Playable: ' + g.people + '. ' + g.story,
+      g.source,
+      3,
+      'characters protagonist',
+    );
+  }
+  if (ids.includes('vi')) {
+    for (const i of library) {
+      if (!allowed(i, state)) continue;
+      const steps = (i.steps || []).map((s) => [s.title, s.body].filter(Boolean).join(' ')).join(' ');
+      add(
+        i.title,
+        [i.summary, i.instructions, steps, i.caption].filter(Boolean).join(' ').slice(0, 1600),
+        i.source,
+        0,
+        i.category,
+      );
+      if (i.broadcast) {
+        const b = i.broadcast;
+        for (const [song, artist] of b.tracks || [])
+          add(song, artist + ' performs ' + song + ' on ' + b.title + '.', CREDIT_SOURCE, 0, b.title);
+        if (b.hosts?.length)
+          add(b.title + ' hosts', b.title + ' is hosted by ' + b.hosts.join(', ') + '.', CREDIT_SOURCE);
+      }
+    }
+  }
+  return candidates.sort((a, b) => b.score - a.score).slice(0, 4);
+}
+function stopDispatch() {
+  if (dispatchRun) {
+    dispatchRun.abort();
+    dispatchRun = null;
+  }
+  dispatchStatus = '';
+}
+function resetDispatch() {
+  stopDispatch();
+  dispatchTurns = [];
+  dispatchGame = 'auto';
+  dispatchRecall = false;
+  dispatchWeb = false;
+}
+function dispatchRefresh() {
+  if (route?.view === 'assistant') renderDispatch();
+}
+async function pocketModel(signal) {
+  if (!pocketLoad) {
+    pocketLoad = (async () => {
+      const count = Number(document.documentElement.dataset.pocketParts) || 1;
+      const modelFiles = count === 1 ? ['life/pocket/guide.gguf'] :
+        Array.from({length:count}, (_, i) => 'life/pocket/guide-' + (i + 1) + '.bin');
+      const cache = !packagedAndroid && 'caches' in window ? await caches.open(pocketCache) : null;
+      if (cache) {
+        for (const path of ['life/pocket/wllama.mjs', 'life/pocket/wllama.wasm', ...modelFiles])
+          if (!(await cache.match(path))) await cache.add(path);
+      }
+      const { Wllama } = await import('./pocket/wllama.mjs');
+      const runner = new Wllama(
+        { 'single-thread/wllama.wasm': new URL('life/pocket/wllama.wasm', document.baseURI).href },
+        { suppressNativeLog: true },
+      );
+      try {
+        const pieces = [];
+        for (const path of modelFiles) {
+          const response = (await cache?.match(path)) || (await fetch(path));
+          if (!response.ok) throw Error('The Pocket model could not be opened.');
+          pieces.push(await response.blob());
+        }
+        const model = pieces.length === 1 ? pieces[0] : new Blob(pieces);
+        await runner.loadModel([model], { n_ctx: 1536, n_threads: 1, n_batch: 64 });
+        return runner;
+      } catch (error) {
+        await runner.exit().catch(() => {});
+        throw error;
+      }
+    })().catch((error) => {
+      pocketLoad = null;
+      throw error;
+    });
+  }
+  const runner = await pocketLoad;
+  signal.throwIfAborted();
+  return runner;
+}
+let pocketGeneration = Promise.resolve();
+function pocketReply(question, evidence, recall, history, signal) {
+  const run = async () => {
+    signal.throwIfAborted();
+    const model = await pocketModel(signal);
+    const messages = [
+      {
+        role: 'system',
+        content:
+          'You answer questions about Grand Theft Auto games. Give a short, direct answer. ' +
+          (recall ? 'Say when uncertain.' : 'Use the reference only. If it does not answer, say so.'),
+      },
+      ...history.slice(-2).map((m) => ({ ...m, content: m.content.slice(0, 200) })),
+      {
+        role: 'user',
+        content: (evidence ? 'Reference: ' + evidence.slice(0, 1850) + '\n\n' : '') + question,
+      },
+    ];
+    return model.createChatCompletion(messages, {
+      nPredict: 92,
+      abortSignal: signal,
+      sampling: { temp: 0.1, top_k: 10 },
+      useCache: true,
+    });
+  };
+  const result = pocketGeneration.then(run);
+  pocketGeneration = result.catch(() => {});
+  return result;
+}
+async function askDispatch(question) {
+  question = question.trim().slice(0, 700);
+  if (!question || dispatchRun) return;
+  const found = detectGames(question);
+  const ids = [
+    ...(found.length
+      ? found
+      : dispatchGame !== 'auto'
+        ? [dispatchGame]
+        : dispatchTurns.at(-1)?.ids || ['vi']),
+  ];
+  if (ids.includes('iv') && /episodes?|expansions?/i.test(question)) {
+    for (const id of ['lost', 'tony']) if (!ids.includes(id)) ids.push(id);
+  }
+  const notes = retrieveDispatch(question, ids);
+  const history = dispatchTurns.slice(-2).flatMap((t) => [
+    { role: 'user', content: t.question },
+    { role: 'assistant', content: t.answer.slice(0, 600) },
+  ]);
+  const scope = ids.map((id) => legacyGames.find((g) => g.id === id).short).join(' / ');
+  const recall = dispatchRecall;
+  const engine = dispatchEngine;
+  const controller = new AbortController();
+  dispatchRun = controller;
+  const turn = { question, ids, scope, notes, answer: '', label: '', recall };
+  dispatchTurns.push(turn);
+  dispatchTurns = dispatchTurns.slice(-10);
+  dispatchStatus = engine === 'pocket' ? 'Opening Pocket AI and reading the guide…' : 'Reading the guide…';
+  dispatchRefresh();
+  try {
+    if (dispatchWeb && recall) {
+      dispatchStatus = 'Looking up community references…';
+      dispatchRefresh();
+      try {
+        const live = await wikiReferences(
+          question,
+          scope,
+          AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]),
+        );
+        if (controller.signal.aborted) return;
+        notes.unshift(...live);
+      } catch {
+        if (controller.signal.aborted) return;
+        turn.lookupFailed = true;
+      }
+    }
+    const evidence = notes
+      .map((n) => n.title + ' — ' + n.text)
+      .join('\n')
+      .slice(0, 5500);
+    if (engine === 'reference' || (!notes.length && !recall)) {
+      turn.answer =
+        notes[0]?.text ||
+        'I could not find a matching entry. Try the game title and a character, shop or mission name.';
+      turn.label = 'Guide lookup';
+    } else if (engine === 'studio') {
+      const res = await api('assistant', {
+        question,
+        evidence: 'Selected game: ' + scope + '\n' + evidence,
+        history,
+        recall,
+      });
+      if (controller.signal.aborted) return;
+      turn.answer = res.answer;
+      turn.label = 'Studio AI · ' + res.model;
+    } else {
+      turn.answer = (
+        await pocketReply(scope + ' · ' + question, evidence, recall, history, controller.signal)
+      ).trim();
+      if (!turn.answer) throw Error('The model returned an empty answer.');
+      turn.label = 'Pocket AI · SmolLM2';
+    }
+  } catch (err) {
+    if (controller.signal.aborted) return;
+    turn.label = 'Guide lookup · AI unavailable';
+    turn.answer =
+      (engine === 'studio'
+        ? 'Choose Pocket AI to use the bundled model. '
+        : 'Pocket AI could not run on this device. ') +
+      (notes[0]?.text || 'No matching reference was found.');
+  } finally {
+    if (dispatchRun === controller) {
+      dispatchRun = null;
+      dispatchStatus = '';
+      dispatchRefresh();
+      if (matchMedia('(pointer:fine)').matches)
+        main.querySelector('#dispatch-input')?.focus({ preventScroll: true });
+    }
+  }
+}
+function dispatchBubble(t) {
+  return (
+    '<article class="dispatch-turn"><p class="dispatch-question">' +
+    esc(t.question) +
+    '</p><p class="kicker">' +
+    esc(t.label || dispatchStatus || 'Stopped') +
+    '</p>' +
+    (t.answer ? '<p class="dispatch-answer">' + esc(t.answer) + '</p>' : '') +
+    (t.recall && t.label.includes('AI')
+      ? '<small>Includes model recall. Check details against a reference.</small>'
+      : '') +
+    (t.notes.length
+      ? '<details><summary>Guide references · ' +
+        t.notes.length +
+        '</summary>' +
+        t.notes
+          .map((n) => '<p>' + sourceLink(n.url, n.title) + '<br>' + esc(n.text.slice(0, 550)) + '</p>')
+          .join('') +
+        '</details>'
+      : '') +
+    (t.notes.some((n) => n.wiki)
+      ? '<p class="fine">' +
+        sourceLink('https://www.fandom.com/licensing', 'Community text · Fandom licensing') +
+        '</p>'
+      : '') +
+    (t.lookupFailed ? '<p class="fine">Live lookup was unavailable. Showing local coverage.</p>' : '') +
+    (t.answer ? action('dispatch-report', 'Flag answer', 'quiet', String(dispatchTurns.indexOf(t))) : '') +
+    '</article>'
+  );
+}
+function renderDispatch() {
+  const engines = [
+    ...(isHosted ? [['studio', 'Studio AI · this PC']] : []),
+    ...(location.protocol !== 'file:'
+      ? [['pocket', packagedAndroid ? 'Pocket AI · installed' : 'Pocket AI · 105 MB on first use']]
+      : []),
+    ['reference', 'Guide lookup'],
+  ];
+  main.innerHTML =
+    '<section class="dispatch-page"><header class="dispatch-head"><div>' +
+    kicker('LEONIDA LIFE · FIELD DESK') +
+    '<h1>Ask Dispatch</h1><p>Ask about a place, a playthrough or the history of GTA.</p></div><span class="dispatch-wave" aria-hidden="true">▂▄▆▃▇▂▅▃</span></header>' +
+    '<div class="dispatch-layout"><div><div class="dispatch-transcript" aria-live="polite">' +
+    dispatchTurns.map(dispatchBubble).join('') +
+    '</div><form id="dispatch-form"><label for="dispatch-input">Your question</label><textarea id="dispatch-input" rows="3" maxlength="700" required placeholder="Who do you play as in San Andreas?"></textarea><div><button type="submit" class="button primary" ' +
+    (dispatchRun ? 'disabled' : '') +
+    '>Ask Dispatch</button>' +
+    (dispatchRun ? action('dispatch-stop', 'Stop') : '') +
+    '</div></form>' +
+    (!dispatchTurns.length
+      ? '<div class="dispatch-prompts">' +
+        [
+          'Who do you play as in San Andreas?',
+          'Where is De’Luge Swimwear in GTA VI?',
+          'How do GTA IV’s episodes connect?',
+        ]
+          .map((q) => action('dispatch-prompt', q, 'quiet', q))
+          .join('') +
+        '</div>'
+      : '') +
+    '</div>' +
+    '<aside><h2>Field desk</h2><label>Game<select id="dispatch-game">' +
+    choices([['auto', 'Detect from question'], ...legacyGames.map((g) => [g.id, g.short])], dispatchGame) +
+    '</select></label><label>Answer engine<select id="dispatch-engine">' +
+    choices(engines, dispatchEngine) +
+    '</select></label><label class="recall-option"><input type="checkbox" id="dispatch-recall" ' +
+    (dispatchRecall ? 'checked' : '') +
+    '> Allow general model knowledge and spoilers</label>' +
+    (dispatchRecall
+      ? '<label class="recall-option"><input type="checkbox" id="dispatch-web" ' +
+        (dispatchWeb ? 'checked' : '') +
+        '> Send search terms to GTA Wiki for live references</label>'
+      : '') +
+    '<p class="fine">Guide references respect your chapter. AI can make mistakes. Chat history clears when you switch profiles or close the app.</p>' +
+    action('dispatch-clear', 'Clear conversation', 'quiet') +
+    namedView('legacy', 'Open the GTA legacy') +
+    (pendingFlags().length
+      ? '<p>' +
+        pendingFlags().length +
+        ' reports on this device.</p>' +
+        action('flag-export', 'Export reports') +
+        (isHosted || studioFeedbackURL ? action('flag-retry', 'Retry submission') : '') +
+        action('flag-clear', 'Clear local reports', 'quiet')
+      : '') +
+    '</aside></div></section>';
+}
+const dispatchActions = {
+  'dispatch-prompt': (_, q) => askDispatch(q),
+  'dispatch-stop': () => {
+    stopDispatch();
+    dispatchRefresh();
+  },
+  'dispatch-clear': () => {
+    stopDispatch();
+    dispatchTurns = [];
+    dispatchRefresh();
+  },
+};
+document.addEventListener('submit', (e) => {
+  if (e.target.id === 'dispatch-form') {
+    e.preventDefault();
+    askDispatch(document.querySelector('#dispatch-input').value);
+  }
+});
+document.addEventListener('change', (e) => {
+  if (!['dispatch-engine', 'dispatch-game', 'dispatch-recall', 'dispatch-web'].includes(e.target.id)) return;
+  stopDispatch();
+  if (e.target.id === 'dispatch-engine') dispatchEngine = e.target.value;
+  else if (e.target.id === 'dispatch-game') {
+    dispatchGame = e.target.value;
+    dispatchTurns = [];
+  } else if (e.target.id === 'dispatch-web') dispatchWeb = e.target.checked;
+  else {
+    dispatchRecall = e.target.checked;
+    dispatchWeb = false;
+    dispatchTurns = [];
+  }
+  dispatchRefresh();
+});
