@@ -658,19 +658,19 @@
   },
   {
     "local": "Studio-Kit/assets/studio/studio-lockup.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
     "dimensions": null,
     "focalPoint": null,
-    "sha256": "eafb0f8ca788a3db6e5edc01b8f7ed258a06750bfb9ec550263bbb755ad4ffc9",
+    "sha256": "42c421e0d65c9c5e2444acfa572b9a54076ccf949f836d6f1c090f135cb0e9b5",
     "parent": null,
-    "bytes": 411
+    "bytes": 1982
   },
   {
     "local": "Studio-Kit/assets/studio/icons/atlas.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -682,7 +682,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/bookmark.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -694,7 +694,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/chapter.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -706,7 +706,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/complete.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -718,7 +718,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/filter.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -730,7 +730,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/gallery.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -742,7 +742,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/guide.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -754,7 +754,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/note.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -766,7 +766,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/pause.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -778,7 +778,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/place.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -790,7 +790,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/play.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -802,7 +802,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/radio.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -814,7 +814,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/recenter.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -826,7 +826,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/search.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -838,7 +838,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/session.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -850,7 +850,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/spoiler-lock.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -862,7 +862,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/volume.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -874,7 +874,7 @@
   },
   {
     "local": "Studio-Kit/assets/studio/icons/waypoint.svg",
-    "author": "ELPABLOAWAKENS STUDIOS",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Independent companion identity / glyph",
@@ -2116,43 +2116,43 @@
   },
   {
     "local": "life/assets/studio-mark.svg",
-    "author": "ELPablo Studios",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Studio identity",
     "dimensions": null,
     "focalPoint": null,
-    "sha256": "abf2df5567afd9296ed020d333a6b59e7d2786ea46ba063d7c2cd1489663e937",
+    "sha256": "b8f6d02be518f58c9ae66f619d17db9c388f1b7c58d13761b21e1e8dfecd9680",
     "parent": "Studio-Kit/design/ELPablo-Studios.svg",
-    "bytes": 390
+    "bytes": 442
   },
   {
     "local": "life/assets/studio-signature.svg",
-    "author": "ELPablo Studios",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Studio identity",
     "dimensions": null,
     "focalPoint": null,
-    "sha256": "424ebb3e720b4fc0a9a1ccf6a9d8632ceaad5fe6486458a0665ec419c40ee301",
+    "sha256": "42c421e0d65c9c5e2444acfa572b9a54076ccf949f836d6f1c090f135cb0e9b5",
     "parent": "Studio-Kit/design/ELPablo-Studios.svg",
-    "bytes": 1930
+    "bytes": 1982
   },
   {
     "local": "life/assets/studio-icon.svg",
-    "author": "ELPablo Studios",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Studio identity",
     "dimensions": null,
     "focalPoint": null,
-    "sha256": "f47399eb9656607cf93f822e8775f8b0ebe40ec9fa0b873b14f0d160d51d34ad",
+    "sha256": "b5a75c077493555c08e2a569f26cb974f42362d24db2a029bc4227382b7a30c9",
     "parent": "Studio-Kit/design/ELPablo-Studios.svg",
-    "bytes": 470
+    "bytes": 522
   },
   {
     "local": "life/assets/app-180.png",
-    "author": "ELPablo Studios",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Studio identity",
@@ -2161,13 +2161,13 @@
       180
     ],
     "focalPoint": null,
-    "sha256": "125887aeb17003d6ab690a267b63407fc48acb7e38150abb092dc41dcb4d868d",
+    "sha256": "cc0fb241d65eb82bc8fbe1091cc38c37db8484994aaf925c67bd3bf30895b6c2",
     "parent": "Studio-Kit/design/ELPablo-Studios.svg",
-    "bytes": 3099
+    "bytes": 3306
   },
   {
     "local": "life/assets/app-192.png",
-    "author": "ELPablo Studios",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Studio identity",
@@ -2176,13 +2176,13 @@
       192
     ],
     "focalPoint": null,
-    "sha256": "4c56bdd62958bd70d7844be6472b43c5bff85028597df7f220091e6df33b39ef",
+    "sha256": "91c734753a5ab5cb674e4de877f167dc2352ad270a83b81ccdd01ea1f4db27e6",
     "parent": "Studio-Kit/design/ELPablo-Studios.svg",
-    "bytes": 3325
+    "bytes": 3563
   },
   {
     "local": "life/assets/app-512.png",
-    "author": "ELPablo Studios",
+    "author": "ELPABLO Studios",
     "origin": null,
     "download": null,
     "usage": "Studio identity",
@@ -2191,8 +2191,8 @@
       512
     ],
     "focalPoint": null,
-    "sha256": "cc652d9a2bfbbdda3141a888585e347005ba2d6207975af9d5c0a68ea6ab4240",
+    "sha256": "40c21541a6281ab1483dd5cb7c0365cfc5d6e94b33ddca1b16e0ab19b939f203",
     "parent": "Studio-Kit/design/ELPablo-Studios.svg",
-    "bytes": 8089
+    "bytes": 10095
   }
 ]

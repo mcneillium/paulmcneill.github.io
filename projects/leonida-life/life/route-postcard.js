@@ -144,7 +144,7 @@ async function exportPostcard(original) {
   );
   text('IMPORT THE ORIGINAL PNG IN ROUTE BOOK', 54, 679, '19px monospace', '#554458');
   c.textAlign = 'right';
-  text('ELPablo Studios', 1028, 653, 'bold 22px monospace', '#111315', 390);
+  text('ELPABLO Studios', 1028, 653, 'bold 22px monospace', '#111315', 390);
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw Error('This browser could not create the postcard.');
   const bytes = new Uint8Array(await blob.arrayBuffer());

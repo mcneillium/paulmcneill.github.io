@@ -89,6 +89,20 @@ function retrieveDispatch(question, ids) {
   }
   if (ids.includes('vi')) {
     const phrase = ' ' + normalise(question) + ' ';
+    if (/rating|speed|acceleration|handling|strength|tuning/i.test(question)) {
+      for (const [name,maker,,stats] of vehicleResearch) {
+        const shortName=normalise(name).replace(normalise(maker),'').trim();
+        if (!stats || !(phrase.includes(' '+normalise(name)+' ') || (shortName.length>3 && phrase.includes(' '+shortName+' ')))) continue;
+        add(name, name+' · '+ratingLabels.map((label,i)=>label+' '+stats[i].toFixed(1)+'/10').join(', ')+'.',
+          'https://meowdb.com/gta6/vehicles',30,'','','#database/vehicles/q='+encodeURIComponent(name));
+      }
+    }
+    if (/animal|wildlife|species|study|bird|fish/i.test(question)) {
+      for (const row of wildlifeResearch) if (phrase.includes(' '+normalise(row.name)+' ')) {
+        add(row.name,row.name+' appears in the '+row.group+' checklist.'+(row.photo?' Its real-world identification photo is available in the database.':''),
+          row.source,26,'','','#database/wildlife/q='+encodeURIComponent(row.name));
+      }
+    }
     const questionField = /reward|earn|payout/i.test(question) ? 'reward' :
       /require|unlock|prerequisite/i.test(question) ? 'requirement' :
       /objective|task/i.test(question) ? 'objectives' : /where|start|contact/i.test(question) ? 'start' : '';

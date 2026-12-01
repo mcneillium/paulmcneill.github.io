@@ -38,7 +38,7 @@ function renderReferenceCollection(mode) {
       'Find a model by its game identifier and record the vehicles you have scanned in this playthrough.':
       'Look up an effect or input for the classic game. Keep a separate save before experimenting with cheats.',
       garage?'Studio-Kit/assets/screenshots/vice-city-24.webp':ASSETS+'legacy-1.webp')+
-    (garage?'<a href="#field/entry/vehicle-scan">How to scan a vehicle</a>':'<a href="#legacy">The GTA legacy</a>')+
+    (garage?'<a href="#field/entry/vehicle-scan">How to scan a vehicle</a> · <a href="#database/vehicles">Vehicle photos and tuning ratings</a>':'<a href="#legacy">The GTA legacy</a>')+
     '<div class="reference-filters"><label>Search '+(garage?'models':'cheats')+'<input type="search" maxlength="100" autocomplete="off"></label>'+
     (!garage?'<label>Platform<select name="platform"><option>PC keyboard</option><option>PlayStation</option></select></label>':'')+
     '<label>Category<select name="category"><option value="">All categories</option>'+categories.map(v=>'<option>'+esc(v)+'</option>').join('')+'</select></label>'+

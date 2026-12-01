@@ -103,7 +103,7 @@ const primaryViews = {
   session: ['My Session', 'session'],
   radio: ['Broadcasts', 'radio'],
 };
-const entryViews = new Set(['welcome', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes']);
+const entryViews = new Set(['welcome', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database']);
 let route = null;
 const detailInvokers = new Map();
 let dismissedItem = null;
@@ -190,6 +190,7 @@ function applyRoute() {
   }
   route = next;
   if (next.view === 'discover' && previous?.view === 'discover') syncDiscoveryRoute();
+  if (next.view === 'database' && previous?.view === 'database') researchView();
   if (next.view===previous?.view && ['garage','classic-codes'].includes(next.view)) renderReferenceCollection(next.view);
   if (next.view !== 'welcome') state.intro = true;
   if (next.view !== 'welcome' && entryViews.has(next.view)) state.lastView = next.view;
@@ -240,7 +241,7 @@ function renderHeader() {
   const view = route.view;
   bar.innerHTML =
     '<a class="brand" href="#atlas" data-action="nav" data-id="atlas" aria-label="Leonida Life Atlas">' +
-    '<img class="brand-emblem" src="life/assets/studio-mark.svg" alt=""><span>LEONIDA LIFE<small>ELPablo Studios</small></span></a>' +
+    '<img class="brand-emblem" src="life/assets/studio-mark.svg" alt=""><span>LEONIDA LIFE<small>ELPABLO Studios</small></span></a>' +
     '<nav class="primary-nav" aria-label="Main navigation">' +
     Object.entries(primaryViews)
       .map(
@@ -266,6 +267,7 @@ function renderView() {
   switch (route.view) {
     case 'discover': renderDiscoveryMap(); break;
     case 'routes': renderRouteBook(); break;
+    case 'database': researchView(); break;
     case 'garage': case 'classic-codes': renderReferenceCollection(route.view); break;
     case 'legacy': renderLegacy(); break;
     case 'assistant': renderDispatch(); break;
@@ -317,7 +319,7 @@ function renderIntro() {
     '</div><div class="hero-copy">' +
     '<img class="studio-signature" src="' +
     ASSETS +
-    'studio-signature.svg" alt="ELPablo Studios">' +
+    'studio-signature.svg" alt="ELPABLO Studios">' +
     '<h1>Leonida Life<span class="hero-period">.</span></h1>' +
     '<p class="hero-deck">The field atlas for Grand Theft Auto&nbsp;VI.</p>' +
     '<div class="hero-actions">' +
@@ -887,7 +889,7 @@ function initialise() {
   addEventListener('popstate', applyRoute);
   addEventListener('hashchange', () => {
     const next = readRoute();
-    if (['garage','classic-codes','discover'].includes(next.view) || next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
+    if (['database','garage','classic-codes','discover'].includes(next.view) || next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
       applyRoute();
   });
   detailDialog.addEventListener('cancel', (event) => {

@@ -85,6 +85,7 @@ function renderGuides() {
 }
 function rankedSearch(query) {
   const q = normalise(query);
+  const tokens = finderTerms(query);
   if (!q) return [];
   const matching = [];
   for (const item of library) {
@@ -115,6 +116,7 @@ function rankedSearch(query) {
     else if (aliases.includes(q)) score = 1;
     else if (title.startsWith(q) || (local && terms.includes(q))) score = local ? 2 : 3;
     else if (q.split(' ').every((word) => terms.includes(word))) score = local ? 4 : 5;
+    else if (tokens.length && tokens.every(word=>terms.includes(word))) score = local ? 6 : 7;
     else continue;
     matching.push({ item, score });
   }
@@ -257,8 +259,8 @@ function renderGuideResults() {
 function searchWithMap(query, save = false) {
   const items = rankedSearch(query);
   const q = normalise(query);
-  const terms = q.split(' ').filter(Boolean);
-  const places = q.length < 3 ? [] : discoveryRecords().rows.filter(row =>
+  const terms = finderTerms(query);
+  const places = q.length < 3 || !terms.length ? [] : discoveryRecords().rows.filter(row =>
     (!state.spoilers || publicDiscoveryKinds.has(row.kind)) &&
     terms.every(term => normalise([row.name, row.type, row.area].join(' ')).includes(term))
   ).sort((a,b) => {
@@ -268,7 +270,9 @@ function searchWithMap(query, save = false) {
   const links = places.map(row => '<li><a href="' + discoveryPinHref(row.id) + '" data-action="discovery-search">' +
     esc(row.name) + '</a> <small>' + esc([row.type,discoveryArea(row)].filter(Boolean).join(' · ')) + '</small></li>').join('');
   const pins = links ? '<section class="map-search-matches"><h3>Matching map locations</h3><ul>' + links + '</ul></section>' : '';
-  return discoverySearchLink(query) + pins + (items.length || !places.length ? searchResults(items,save) : '');
+  const direct = finderLinks(terms);
+  const results = items.length || (!places.length && !direct) ? searchResults(items,save) : '';
+  return direct + pins + results + discoverySearchLink(terms.join(' ') || query);
 }
 function searchResults(matches, save = false) {
   return (
@@ -749,7 +753,7 @@ function renderCredits() {
     pageHeading('STUDIO & SOURCES', 'Credits', 'Independent Grand Theft Auto VI player companion.') +
     '<img class="credits-logo" src="' +
     ASSETS +
-    'studio-signature.svg" alt="ELPablo Studios"><h2>Created by ELPablo Studios</h2>' +
+    'studio-signature.svg" alt="ELPABLO Studios"><h2>Created by ELPABLO Studios</h2>' +
     '<p>Leonida Life’s interface, studio identity and companion glyphs are studio work. Grand Theft Auto VI, the map, game art and music assets belong to Rockstar Games / Take-Two and their respective rightsholders.</p>' +
     '<ul><li>' +
     sourceLink(ART_SOURCE, 'Rockstar artwork and print map') +
@@ -776,7 +780,7 @@ function renderStyleGuide() {
   main.innerHTML =
     '<div class="page-shell style-page">' +
     pageHeading(
-      'ELPablo Studios',
+      'ELPABLO Studios',
       'Production style guide',
       'Leonida Life components and their live states.',
     ) +

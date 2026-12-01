@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 79"><title>ELPablo Studios</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 79"><title>ELPABLO Studios</title>
 <g id="signature">
-      <g fill="#FF712C" transform="translate(0 5) scale(1.03)"><g id="ep" transform="translate(15 0) skewX(-13)">
-      <path d="M0 14 14 0H57L47 14H19V25H43L34 38H19V49H43L33 64H0Z"/>
-      <path fill-rule="evenodd" d="M64 0H96L108 12V30L94 44H67V64H49V20L58 7V30H87L91 26V18L87 14H64Z"/>
+      <g fill="#FF712C" transform="translate(0 5) scale(1.03)"><g id="ep" transform="translate(13 1) skewX(-12)">
+      <path d="M1 15 16 0H60L49 13H21V24H46L36 37H21V49H51L40 62H1Z"/>
+      <path fill-rule="evenodd" d="M65 0H98L111 13V32L97 47H72V62H53V21L63 9V32H88L94 26V19L89 14H63Z"/>
+      <path d="M76 53H106L100 60H76Z" fill="#B9BEBA"/>
     </g></g>
       <g transform="translate(149)" fill="#F6F0E3"><g id="lettering" fill-rule="evenodd" transform="translate(8 0) skewX(-8)">
       <path aria-label="E" transform="translate(0)" d="M0 0H38L35 10H12V20H32V30H12V41H39L36 52H0Z"/>

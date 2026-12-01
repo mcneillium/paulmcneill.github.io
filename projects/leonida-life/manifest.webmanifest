@@ -1,7 +1,7 @@
 {
   "name": "Leonida Life",
   "short_name": "Leonida Life",
-  "description": "A personal field atlas and offline route book for Grand Theft Auto VI, by ELPablo Studios.",
+  "description": "A personal field atlas and offline route book for Grand Theft Auto VI, by ELPABLO Studios.",
   "start_url": "./play.html",
   "scope": "./",
   "display": "standalone",
