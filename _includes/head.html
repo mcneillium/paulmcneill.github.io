@@ -49,7 +49,7 @@
     `page.title` check would render a dangling " | Paul McNeill".
   {%- endcomment -%}
   {% assign trimmed_title = page.title | default: "" | strip %}
-  {% if trimmed_title == "" %}{% assign full_title = "Paul Martin McNeill | AI Engineer, Web Developer & Data Analyst" %}
+  {% if trimmed_title == "" %}{% assign full_title = "Paul Martin McNeill | Data Solutions & AI Consultant" %}
   {% else %}{% assign full_title = trimmed_title | append: " | Paul McNeill" %}{% endif %}
 
   <title>{{ full_title }}</title>
@@ -161,7 +161,7 @@
     "alternateName": "Paul McNeill",
     "url": "{{ site.url }}",
     "image": "{{ '/img/about/PaulMartinMcNeill.jpg' | absolute_url }}",
-    "jobTitle": "AI Engineer · Web Developer · Data Analyst",
+    "jobTitle": "Data Solutions & AI Consultant",
     "description": "{{ site.description }}",
     "email": "mailto:{{ site.email }}",
     "sameAs": {{ sameas | jsonify }},
