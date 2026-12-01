@@ -1,6 +1,6 @@
-self.LEONIDA_SHOWCASE = {"revision": "b13116e702639fca", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
+self.LEONIDA_SHOWCASE = {"revision": "2dff6aabcdaf0364", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/discover.webp", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
 // Each edition installs its own shell; account responses never enter Cache Storage.
-const EDITION = 'll-field-e509216b444f';
+const EDITION = 'll-field-9f9a99ea8115';
 const MAP_PACKS = 'leonida-map-rockstar-print-2026-11-crop1';
 const scopePath = new URL(self.registration.scope).pathname;
 const shellPrefix = scopePath === '/' ? 'll-field-' : 'll-project:' + scopePath + ':';
@@ -13,6 +13,9 @@ const base = [
   'life/route-book.css',
   'life/archive-room.css',
   'life/hd-gallery.css',
+  'life/fieldwork.css',
+  'life/discovery-map.css',
+  'life/assets/discovery/overview.webp',
   ...['leonida-keys-07','vice-city-26','port-gellhorn-06','grassrivers-08','ambrosia-06',
     'mount-kalaga-national-park-06','jason-and-lucia-rooftop-landscape',
     'jason-and-lucia-rooftop-portrait','florida-moonlight'].map(id => 'life/assets/hd/'+id+'-thumb.webp'),
@@ -29,6 +32,15 @@ const base = [
   'life/edition.css',
   ...[
     'content',
+    'encounter-guides',
+    'chapter-five-guides',
+    'mission-evidence-data',
+    'mission-fieldwork',
+    'early-mission-guides',
+    'vice-mission-guides',
+    'late-mission-guides',
+    'discovery-data',
+    'discovery-map',
     'broadcast-data',
     'photo-data',
     'code-data',
@@ -110,7 +122,9 @@ self.addEventListener('fetch', (e) => {
       const cache = await caches.open(shellName);
       const hit = await cache.match(e.request);
       if (hit) return hit;
-      if (/^life\/assets\/hd\/[a-z0-9-]+-(screen|detail)\.webp$/.test(u.pathname.slice(appPath.length))) {
+      const path = u.pathname.slice(appPath.length);
+      if (/^life\/assets\/hd\/[a-z0-9-]+-(screen|detail)\.webp$/.test(path) ||
+          /^life\/assets\/discovery\/\d+-\d+\.svg$/.test(path)) {
         const response = await fetch(e.request);
         if (response.ok) {
           try { await cache.put(e.request,response.clone()); } catch { /* A full cache can still display the image. */ }

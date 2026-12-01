@@ -71,6 +71,7 @@ for (const [title, region, category, x, y] of surveyLabels) {
 }
 const locations = {
   deluge: {
+    discoveryPin: 'clothing-061',
     title: 'De’Luge Swimwear',
     area: shop,
     source: shopSource,
@@ -79,14 +80,16 @@ const locations = {
       'Ocean Beach, near Atlantic Court. Enter through the glass door beside the mannequin window. Follow the green swimwear arrow upstairs for the bikini racks.',
   },
   barnacle: {
+    discoveryPin: 'haircut-004',
     title: 'Barnacle Beauties',
     area: findItem('place', 'key-lento'),
     source: salonSource,
     region: keys,
     directions:
-      'In southern Key Lento, find the turquoise frontage with the mermaid sign. Approach the barber’s chair. The atlas opens the island reference.',
+      'In southern Key Lento, find the turquoise frontage with the mermaid sign. Approach the barber’s chair.',
   },
   kahuna: {
+    discoveryPin: 'clothing-046',
     title: 'Key Lento Kahuna',
     area: findItem('place', 'key-lento'),
     source: clothesSource,

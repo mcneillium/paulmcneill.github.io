@@ -1,6 +1,6 @@
 - title: "Leonida Life"
   category: "Web Engineering"
-  description: "An installable GTA companion from ELPablo Studios. Save a route on the map, tick off guide steps and reopen your stops offline."
+  description: "ELPablo Studios’ installable GTA companion pairs 150 mission checklists with a searchable map of 6,857 community records. Save your finds and share an itinerary from your phone."
   image: "/projects/leonida-life/showcase/atlas.webp"
   tags: ["JavaScript", "Progressive web app", "Offline maps"]
   url: "/projects/leonida-life/"

@@ -49,6 +49,7 @@ function resetView(view) {
   fieldQuery = '';
   fieldKind = 'All';
   unmountAtlas();
+  unmountDiscoveryMap();
   if (detailDialog.open) detailDialog.close();
   if (utilityDialog.open) closeUtility();
   route = null;
@@ -66,8 +67,15 @@ function activateProfile(profile, view = 'profiles') {
 }
 function newProfile(name, snapshot = freshState(), id = uid()) {
   const profile = { id, name: name.trim().slice(0, 60) || 'New playthrough', key: saveKey(owner, id) };
+  const current = roster();
   localStorage.setItem(profile.key, JSON.stringify(snapshot));
-  writeRoster([...roster(), profile]);
+  try {
+    writeRoster([...current, profile]);
+  } catch (error) {
+    // A quota failure must not leave an imported save stranded outside the roster.
+    localStorage.removeItem(profile.key);
+    throw error;
+  }
   activateProfile(profile);
   return profile;
 }
@@ -83,8 +91,14 @@ function validatePlaythrough(input) {
   if (!plain(input) || input.version !== 2 || !plain(input.records) || !Array.isArray(input.queue))
     throw Error('Choose a Leonida Life playthrough export.');
   const s = { ...freshState(), ...input };
+  if (plain(s.map)) {
+    const camera = freshMap();
+    s.map = s.map.revision === camera.revision ? { ...camera, ...s.map } : camera;
+  }
   if(!plain(s.legacy)||!legacyGames.some(g=>g.id===s.legacy.current)||!Array.isArray(s.legacy.stamps)||s.legacy.stamps.length>legacyGames.length||s.legacy.stamps.some(id=>!legacyGames.some(g=>g.id===id)))throw Error('Invalid legacy passport.');
   if (!validTripBook(s)) throw Error('Invalid saved routes.');
+  if (!validDiscoveryFound(s.discoveryFound)) throw Error('Invalid discovery checklist.');
+  if (!validDiscoveryTrailBook(s.discoveryTrails)) throw Error('Invalid discovery itineraries.');
   const core = validateImport({ ...s, format: 'leonida-life-session', version: 2 });
   for (const key of ['records', 'repeats', 'queue', 'notes']) s[key] = core[key];
   if (
@@ -101,6 +115,9 @@ function validatePlaythrough(input) {
     ) ||
     !plain(s.map) ||
     ![s.map.x, s.map.y, s.map.z].every(Number.isFinite) ||
+    s.map.x < 0 || s.map.x > MAP.width || s.map.y < 0 || s.map.y > MAP.height ||
+    s.map.z < 1 || s.map.z > 52 ||
+    !['peek', 'expanded'].includes(s.map.sheet) ||
     typeof s.map.query !== 'string' ||
     typeof s.spoilers !== 'boolean' ||
     !plain(s.audio) ||
@@ -117,8 +134,11 @@ function validatePlaythrough(input) {
     !plain(s.map) ||
     !plain(s.audio) ||
     !Array.isArray(s.reveals) ||
+    !s.reveals.every((key) => typeof key === 'string') ||
     !Array.isArray(s.favourites) ||
+    !s.favourites.every((id) => typeof id === 'string') ||
     !Array.isArray(s.followed) ||
+    !s.followed.every((id) => typeof id === 'string') ||
     !Array.isArray(s.owned) ||
     !s.owned.every((id) => wardrobeItem(id)) ||
     !plain(s.mysteries) ||
@@ -129,6 +149,7 @@ function validatePlaythrough(input) {
       (l) =>
         plain(l) &&
         typeof l.id === 'string' &&
+        /^[a-zA-Z0-9-]{1,80}$/.test(l.id) &&
         typeof l.name === 'string' &&
         ['Jason', 'Lucia'].includes(l.character) &&
         Array.isArray(l.pieces) &&
@@ -161,14 +182,14 @@ function installBundle(bundle) {
     throw error;
   }
 }
-async function api(path, data) {
+async function api(path, data, expectedOwner = account?.uid) {
   const response = await fetch('/api/' + path, {
     method: data === undefined ? 'GET' : 'POST',
     credentials: 'same-origin',
     cache: 'no-store',
     headers: {
       ...(data === undefined ? {} : { 'Content-Type': 'application/json' }),
-      ...(account && path !== 'me' ? { 'X-Leonida-Owner': account.uid } : {}),
+      ...(expectedOwner && path !== 'me' ? { 'X-Leonida-Owner': expectedOwner } : {}),
     },
     body: data === undefined ? undefined : JSON.stringify(data),
   });
@@ -260,7 +281,7 @@ async function syncAccount() {
       meta = { ...meta, pending: { op: uid(), payload: current } };
       await replica(who, meta);
     }
-    const latest = await api('save');
+    const latest = await api('save', undefined, who);
     if (owner !== who) return;
     let payload = current;
     if (latest.revision !== meta.revision && latest.body)
@@ -268,10 +289,11 @@ async function syncAccount() {
     const op = meta.pending && equalSave(meta.pending.payload, payload) ? meta.pending.op : uid();
     const pending = { op, payload };
     await replica(who, { ...meta, pending });
+    if (owner !== who) return;
     const unchanged = equalSave(payload, latest.body);
     const version = unchanged
       ? latest.revision
-      : (await api('save', { op, expected: latest.revision, payload })).revision;
+      : (await api('save', { op, expected: latest.revision, payload }, who)).revision;
     if (owner !== who) return;
     const now = deviceBundle();
     const result = equalSave(now, current) ? payload : mergeBundles(current, now, payload);
@@ -289,9 +311,11 @@ async function syncAccount() {
       }
     }
     await replica(who, { revision: version, base: payload });
+    if (owner !== who) return;
     if (!equalSave(result, payload)) syncAgain = true;
     syncMessage('Saved to your local account.');
   } catch (err) {
+    if (owner !== who) return;
     if (err.status === 409) syncAgain = true;
     syncMessage('Saved on this device. ' + err.message);
   } finally {
@@ -308,7 +332,7 @@ function scheduleSync() {
   syncTimer = setTimeout(syncAccount, 700);
 }
 async function enterAccount(user) {
-  const latest = await api('save'); // guest remains active if the server fails
+  const latest = await api('save', undefined, user.uid); // Keep the guest active until the owner's save arrives.
   const guestOwner = owner;
   const previouslyActive = STATE_KEY;
   owner = user.uid;

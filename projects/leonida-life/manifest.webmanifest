@@ -40,6 +40,13 @@
   ],
   "screenshots": [
     {
+      "src": "showcase/discover.webp",
+      "sizes": "1104x690",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "discovery storefront desktop"
+    },
+    {
       "src": "showcase/atlas.webp",
       "sizes": "1104x690",
       "type": "image/webp",

@@ -62,7 +62,7 @@ function renderGuides() {
     '<input type="search" id="guide-search" aria-label="Search the companion" placeholder="Search guides, places, missions or stations…" value="' +
     esc(guideSearch) +
     '"></label><div class="pills" aria-label="Library views">' +
-    ['All', 'Walkthroughs', 'Mission index', 'Saved', 'Completed', 'Coverage']
+    ['All', 'Walkthroughs', 'Mission index', 'Side missions', 'Saved', 'Completed', 'Coverage']
       .map(
         (label) =>
           '<button class="pill" type="button" aria-pressed="' +
@@ -85,7 +85,7 @@ function rankedSearch(query) {
     if (!allowed(item, state)) continue;
     if (item.type === 'mission' && allowed(findItem('guide', item.guide), state)) continue;
     const mission = item.type === 'guide' && findItem('mission', item.missionId);
-    const aliases = [...(item.aliases || []), allowed(mission, state) && mission.title].map(normalise);
+    const aliases = [...(item.aliases || []), ...(allowed(mission, state) ? [mission.title, ...(mission.aliases || [])] : [])].map(normalise);
     const title = normalise(item.title);
     const region = findItem('region', item.region)?.title;
     const local = item.region === state.map.region || item.chapter === state.chapter;
@@ -98,6 +98,9 @@ function rankedSearch(query) {
         region,
         chapterName(item.chapter),
         item.summary,
+        item.encounter?.landmark,
+        ...(item.searchMetadata || []),
+        ...(allowed(mission,state) ? mission.searchMetadata || [] : []),
         ...(item.steps || []).map((step) => [step.title, step.body].join(' ')),
       ].join(' '),
     );
@@ -117,7 +120,7 @@ function resultRow(item, save = false) {
   const region = findItem('region', item.region);
   const meta = {
     guide: 'Walkthrough · ' + chapterName(item.chapter),
-    mission: 'External mission · ' + chapterName(item.chapter),
+    mission: 'Mission briefing · ' + chapterName(item.chapter),
     place: 'Map place · ' + region?.title,
     region: 'Region · ' + item.district,
     station: 'Radio preview · ' + item.category,
@@ -165,7 +168,7 @@ function renderGuideResults() {
   const output = main.querySelector('#library-results');
   if (!output) return;
   if (normalise(guideSearch)) {
-    output.innerHTML = searchResults(rankedSearch(guideSearch), true);
+    output.innerHTML = searchWithMap(guideSearch, true);
     return;
   }
   const visibleGuides = companionGuides.filter((guide) => allowed(guide, state));
@@ -189,12 +192,20 @@ function renderGuideResults() {
       .sort((a, b) => (a ?? -1) - (b ?? -1))
       .map(chapterName);
     output.innerHTML =
-      '<section class="coverage"><h2>Coverage</h2><p>Entries available with your current spoiler settings.</p>' +
-      '<table><thead><tr><th scope="col">Chapter</th><th scope="col">Local</th><th scope="col">External</th></tr></thead><tbody>' +
+      '<section class="coverage"><h2>Coverage</h2><p>Your spoiler settings show ' + visibleGuides.length + ' local checklists and ' + visibleMissions.length +
+      ' indexed mission briefings. A mission with a local checklist appears in both columns.</p>' +
+      '<table><thead><tr><th scope="col">Chapter</th><th scope="col">Checklists</th><th scope="col">Mission index</th></tr></thead><tbody>' +
       group(chapters, (item) => chapterName(item.chapter)) +
-      '</tbody></table><table><thead><tr><th scope="col">Activity</th><th scope="col">Local</th><th scope="col">External</th></tr></thead><tbody>' +
+      '</tbody></table><table><thead><tr><th scope="col">Activity</th><th scope="col">Checklists</th><th scope="col">Mission index</th></tr></thead><tbody>' +
       group(activity, (item) => item.category) +
       '</tbody></table></section>';
+    return;
+  }
+  if (guideFilter === 'Side missions') {
+    const optionalMissions = visibleMissions.filter(m => ['Side mission','Strangers and Freaks'].includes(missionEvidence[m.source]?.kind));
+    const linked = optionalMissions.map(m => allowed(findItem('guide',m.guide),state) ? findItem('guide',m.guide) : m);
+    const rows = [...new Set([...visibleGuides.filter(g => g.encounter && g.category !== 'Story missions'), ...linked])];
+    output.innerHTML = '<p class="result-count">' + rows.length + ' entries available at your chapter</p>' + rows.map(item => resultRow(item,true)).join('');
     return;
   }
   if (guideFilter === 'Mission index') {
@@ -236,6 +247,22 @@ function renderGuideResults() {
     (rows.length
       ? rows.map((item) => resultRow(item, true)).join('')
       : emptyState('Nothing here yet', 'Saved and completed walkthroughs will appear here.'));
+}
+function searchWithMap(query, save = false) {
+  const items = rankedSearch(query);
+  const q = normalise(query);
+  const terms = q.split(' ').filter(Boolean);
+  const places = q.length < 3 ? [] : discoveryRecords().rows.filter(row =>
+    (!state.spoilers || publicDiscoveryKinds.has(row.kind)) &&
+    terms.every(term => normalise([row.name, row.type, row.area].join(' ')).includes(term))
+  ).sort((a,b) => {
+    const rank = row => normalise(row.name) === q ? 0 : normalise(row.name).startsWith(q) ? 1 : 2;
+    return rank(a) - rank(b) || a.name.localeCompare(b.name);
+  }).slice(0,4);
+  const links = places.map(row => '<li><a href="' + discoveryPinHref(row.id) + '" data-action="discovery-search">' +
+    esc(row.name) + '</a> <small>' + esc([row.type,discoveryArea(row)].filter(Boolean).join(' · ')) + '</small></li>').join('');
+  const pins = links ? '<section class="map-search-matches"><h3>Matching map locations</h3><ul>' + links + '</ul></section>' : '';
+  return discoverySearchLink(query) + pins + (items.length || !places.length ? searchResults(items,save) : '');
 }
 function searchResults(matches, save = false) {
   return (
@@ -295,6 +322,7 @@ function renderSession() {
     ) +
     (activeItem?.type === 'guide' && readProgress(activeItem).first ? resumeCard(activeItem) : '') +
     sessionDoorways() +
+    discoveryNotebook() +
     '<div class="section-line queue-heading"><h2>Session queue</h2><span class="kicker">' +
     completed +
     ' / ' +
@@ -720,6 +748,8 @@ function renderCredits() {
     '<ul><li>' +
     sourceLink(ART_SOURCE, 'Rockstar artwork and print map') +
     '</li><li>' + communityCredit() +
+    '</li><li>' + sourceLink(discoverySource,'Open GTA 6 Map · fbritoferreira and contributors') + ' · ' +
+    sourceLink('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0') + '. Adapted map records, vector layers and coordinates. Individual capture credits appear on the map and in each walkthrough.' +
     '</li><li>' + sourceLink('https://github.com/google/fonts/tree/e77fdf0f4f6757f773feeea5603898e7d875dceb/apache/yellowtail','Yellowtail · Brian J. Bonislawsky / Astigmatic') + ' · <a href="life/assets/yellowtail-LICENSE.txt">Apache 2.0 licence</a>' +
     '</li><li>' +
     sourceLink('https://www.rockstargames.com/VI/media/screenshots', 'Rockstar screenshots') +
@@ -803,6 +833,7 @@ function openUtility(kind, data = null) {
     cluster: 'Places in this area',
     import: 'Import a session',
     hd: 'HD gallery viewer',
+    capture: 'Gameplay photograph',
     lightbox: 'Gallery viewer',
     sample: 'Style preview',
     flag: 'Flag this answer',
@@ -811,17 +842,7 @@ function openUtility(kind, data = null) {
   const content = {
     flag: ()=>flagPanel(data),
     install: installationHelp,
-    menu: () =>
-      '<div class="menu-list">' +
-      studioMenu() +
-      action('nav', 'Gallery', '', 'gallery', 'gallery') +
-      namedView('hd', 'HD gallery') +
-      action('nav', 'Credits', '', 'credits', 'atlas') +
-      action('sound', 'Sound settings', '', '', 'volume') +
-      action('spoilers', 'Spoiler settings', '', '', 'spoiler-lock') +
-      action('nav', 'Replay intro', '', 'welcome', 'play') +
-      action('nav', 'Production style guide', '', 'style', 'guide') +
-      '</div>',
+    menu: studioDirectory,
     regions: () =>
       '<div class="postcard-grid picker-grid">' +
       regions.map(regionCard).join('') +
@@ -875,6 +896,9 @@ function openUtility(kind, data = null) {
       '<p>Preview then merge stops, checklist progress and notes by their stable IDs.</p><input type="file" accept="application/json,.json" data-field="import" aria-label="Choose session export">' +
       '<p id="transfer-preview" role="status"></p><button type="button" class="button primary" data-action="apply-import" disabled>Merge session</button>',
     hd: hdViewer,
+    capture: () => '<p>' + esc(data.alt) + ' · ' + data.naturalWidth + ' × ' + data.naturalHeight + '</p>' +
+      '<label class="capture-scale"><input type="checkbox"> View actual pixels</label>' +
+      '<div class="capture-viewport" tabindex="0" aria-label="Pan enlarged photograph"><img referrerpolicy="no-referrer" src="' + esc(data.src) + '" alt="' + esc(data.alt) + '"></div>',
     lightbox: () =>
       '<div id="lightbox-art"></div><div class="light-controls">' +
       action('light-prev', 'Previous') +
@@ -930,6 +954,10 @@ function changeSpoilers() {
 }
 
 const clickActions = {
+  'discovery-search': link => {
+    closeUtility();
+    navigate(link.hash);
+  },
   nav: (_, id) => {
     closeUtility();
     nav(id);
@@ -1144,7 +1172,7 @@ document.addEventListener('input', (event) => {
   }
   if (input.id === 'global-search')
     utilityDialog.querySelector('#global-results').innerHTML = normalise(input.value)
-      ? searchResults(rankedSearch(input.value))
+      ? searchWithMap(input.value)
       : searchHint();
   if (input.id === 'map-query' || input.id === 'sheet-query') {
     state.map.query = input.value;

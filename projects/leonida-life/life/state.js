@@ -25,6 +25,8 @@ const freshState = () => ({
   version: 2,
   intro: false,
   lastView: 'atlas',
+  discoveryFound: [],
+  discoveryTrails: {active:'', routes:[]},
   lastGuide: '',
   chapter: 1,
   spoilers: true,
@@ -95,6 +97,7 @@ function loadState() {
       return {
         ...defaults,
         ...saved,
+        discoveryFound: Array.isArray(saved.discoveryFound) ? [...new Set(saved.discoveryFound.filter(id => typeof id === 'string'))] : [],
         audio: { ...defaults.audio, ...saved.audio },
         map: saved.map?.revision === MAP.revision ? { ...defaults.map, ...saved.map } : defaults.map,
       };

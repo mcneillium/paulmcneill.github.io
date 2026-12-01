@@ -67,7 +67,7 @@ function retrieveDispatch(question, ids) {
     ),
   ];
   const candidates = [];
-  function add(title, text, url, boost = 0, extra = '') {
+  function add(title, text, url, boost = 0, extra = '', pinId = '') {
     if (!text || !/^https:\/\//.test(url || '')) return;
     const head = normalise(title),
       body = normalise(text + ' ' + extra);
@@ -77,7 +77,7 @@ function retrieveDispatch(question, ids) {
       if ((' ' + body + ' ').includes(' ' + word + ' ')) score += 1;
     }
     if (head.length > 3 && normalise(question).includes(head)) score += 10;
-    if (score > 0) candidates.push({ title, text, url, score });
+    if (score > 0) candidates.push({ title, text, url, score, pinId });
   }
   for (const g of legacyGames.filter((g) => ids.includes(g.id))) {
     add(
@@ -89,12 +89,20 @@ function retrieveDispatch(question, ids) {
     );
   }
   if (ids.includes('vi')) {
+    const phrase = ' ' + normalise(question) + ' ';
+    if (words.length) for (const row of discoveryRecords().rows) {
+      if (state.spoilers && !publicDiscoveryKinds.has(row.kind)) continue;
+      const name = normalise(row.name);
+      if (name.length < 4 || !phrase.includes(' ' + name + ' ')) continue;
+      const text = [row.type, discoveryArea(row), 'Community map coordinates ' + row.x + ', ' + row.y].filter(Boolean).join('. ') + '.';
+      add(row.name, text, discoverySource, 15, row.category, row.id);
+    }
     for (const i of library) {
       if (!allowed(i, state)) continue;
       const steps = (i.steps || []).map((s) => [s.title, s.body].filter(Boolean).join(' ')).join(' ');
       add(
         i.title,
-        [i.summary, i.instructions, steps, i.caption].filter(Boolean).join(' ').slice(0, 1600),
+        [i.summary, i.encounter?.landmark, i.prerequisite, i.instructions, steps, i.caption].filter(Boolean).join(' ').slice(0, 1600),
         i.source,
         0,
         i.category,
@@ -301,7 +309,8 @@ function dispatchBubble(t) {
         t.notes.length +
         '</summary>' +
         t.notes
-          .map((n) => '<p>' + sourceLink(n.url, n.title) + '<br>' + esc(n.text.slice(0, 550)) + '</p>')
+          .map((n) => '<p>' + sourceLink(n.url, n.title) + '<br>' + esc(n.text.slice(0, 550)) +
+            (n.pinId ? '<br><a href="' + discoveryPinHref(n.pinId) + '">Open ' + esc(n.title) + ' on the discovery map</a>' : '') + '</p>')
           .join('') +
         '</details>'
       : '') +

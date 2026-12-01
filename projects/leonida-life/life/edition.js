@@ -19,17 +19,6 @@ const choices = (items, current) =>
     )
     .join('');
 const namedView = (view, label, style = '') => action('nav', label, style, view);
-function studioMenu() {
-  return (
-    namedView('assistant','Ask Dispatch') + namedView('legacy','The GTA legacy') +
-    namedView('routes', 'Route book') + installAction() +
-    namedView('profiles', 'Profiles and playthroughs') +
-    namedView('wardrobe', 'Character wardrobe') +
-    namedView('field', 'Field encyclopedia') +
-    namedView('tonight', 'Tonight in Leonida') +
-    '<a class="button" href="life/privacy.html">Privacy</a>'
-  );
-}
 function pilotActions(place) {
   if (!['key-lento', 'vice-beach', shop.id].includes(place.id)) return '';
   const look = state.looks.find((l) => l.id === state.activeLook);
@@ -286,6 +275,7 @@ function renderWardrobe() {
     ' · ' +
     sourceLink(hairLucia, 'Lucia’s salon options') +
     '</aside></div>' +
+    shoppingMapDirectory() +
     '<section class="edition-panel"><h2>My looks</h2><p>My collection · ' +
     state.owned.length +
     ' owned or applied. My wishlist · ' +
@@ -421,7 +411,7 @@ function entryDetail(item) {
     (item.instructions ? '<p>' + esc(item.instructions) + '</p>' : '') +
     (item.tracker ? storyTracker() : '') +
     (store
-      ? '<div class="studio-strip">' +
+      ? '<p><a class="atlas-crosslink" href="' + discoveryPinHref(store.discoveryPin) + '">Locate ' + esc(store.title) + ' on the discovery map</a></p><div class="studio-strip">' +
         action(
           'shop-map',
           store.area === shop ? 'Show storefront block' : 'Show island reference',
@@ -555,6 +545,7 @@ function renderFieldResults() {
     : '';
   document.querySelector('#field-results').innerHTML =
     shelf +
+    (fieldKind === 'Shopping' && !q ? shoppingMapDirectory() : q ? discoverySearchLink(fieldQuery) : '') +
     '<p class="fine">' +
     rows.length +
     ' entries</p>' +

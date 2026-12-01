@@ -21,8 +21,16 @@ const action = (name, label, cls = '', id = '', symbol = '') =>
   (symbol ? icon(symbol) : '') +
   esc(label) +
   '</button>';
-const sourceLink = (url, label) =>
-  '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + ' ↗</a>';
+function sourceLink(url, label) {
+  try {
+    const dest = new URL(url);
+    const testInbox = dest.origin === 'http://127.0.0.1:48763' && isHosted;
+    if ((dest.protocol === 'https:' || testInbox) && !dest.username && !dest.password) {
+      return '<a href="' + esc(dest.href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>';
+    }
+  } catch { /* A missing catalogue URL still has a readable source label. */ }
+  return esc(label);
+}
 const picture = (src, alt = '', cls = '', lazy = true) =>
   '<img class="' +
   cls +
@@ -41,7 +49,7 @@ const primaryViews = {
   session: ['My Session', 'session'],
   radio: ['Broadcasts', 'radio'],
 };
-const entryViews = new Set(['welcome', ...Object.keys(primaryViews), 'gallery', 'hd', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant']);
+const entryViews = new Set(['welcome', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant']);
 let route = null;
 const detailInvokers = new Map();
 let dismissedItem = null;
@@ -104,6 +112,7 @@ function applyRoute() {
   const previous = route;
   if (previous?.view !== next.view) {
     if(previous?.view==='assistant')stopDispatch();
+    if (previous?.view === 'discover') unmountDiscoveryMap();
     if (previous) {
       oldScroll[previous.view] = scrollY;
       if (atlas) atlasIndexScroll = atlas.index.scrollTop;
@@ -126,6 +135,7 @@ function applyRoute() {
     state.map.sheet = 'peek';
   }
   route = next;
+  if (next.view === 'discover' && previous?.view === 'discover') syncDiscoveryRoute();
   if (next.view !== 'welcome') state.intro = true;
   if (next.view !== 'welcome' && entryViews.has(next.view)) state.lastView = next.view;
   if (previous?.view !== next.view) {
@@ -199,6 +209,7 @@ function renderHeader() {
 }
 function renderView() {
   switch (route.view) {
+    case 'discover': renderDiscoveryMap(); break;
     case 'routes': renderRouteBook(); break;
     case 'legacy': renderLegacy(); break;
     case 'assistant': renderDispatch(); break;
@@ -260,7 +271,9 @@ function renderIntro() {
     '<img class="game-mark" src="' +
     KIT +
     'artwork/game-logo.webp" alt="Grand Theft Auto VI">' +
-    '</div></section><div class="archive-doors">'+namedView('legacy','Explore the GTA legacy')+namedView('assistant','Ask Dispatch')+'</div><section class="postcard-section" aria-labelledby="postcards-title"><div class="section-line"><div>' +
+    '</div></section><nav class="field-doors" aria-label="Explore the companion">' +
+    menuLink('discover','Discovery map') + menuLink('guides','Mission library') + menuLink('legacy','Explore the GTA legacy') + menuLink('assistant','Ask Dispatch') +
+    '</nav><section class="postcard-section" aria-labelledby="postcards-title"><div class="section-line"><div>' +
     '<h2 id="postcards-title">Pick a postcard</h2></div><span class="kicker">SIX REGIONS</span></div>' +
     '<div class="postcard-grid">' +
     regions.map((region) => regionCard(region)).join('') +
@@ -390,6 +403,7 @@ function renderAtlasCaption() {
     '<i></i><span>' +
     esc(region?.title || 'All Leonida') +
     '</span><span aria-hidden="true">⌄</span></button>' +
+    '<a class="map-mode-link" href="#discover">Discovery map <span aria-hidden="true">↗</span></a>' +
     (resume ? action('resume', 'Resume guide', 'map-resume', resume.id, 'guide') : '');
 }
 function filterPicker() {
@@ -478,12 +492,13 @@ function renderAtlasSheet() {
   const guide = findItem('guide', place.guide);
   const canRead = allowed(guide, state);
   const art =
-    place.id === shop.id ? ASSETS+'deluge-entrance.svg' : place.id === 'key-lento' ? ASSETS + 'keys-flight.webp' : findItem('region', place.region)?.thumb;
+    place.id === shop.id ? ASSETS+'deluge-entrance.svg' : place.id === 'key-lento' ? ASSETS + 'keys-flight.webp' : '';
   const active = state.active === itemKey(place);
   atlas.sheet.innerHTML =
     sheetBar +
     '<div class="sheet-art">' +
-    picture(art, '', '', false) +
+    (art ? picture(art, '', '', false) : posterLocator(place)) +
+    '<span class="sheet-art-caption">' + (place.id === shop.id ? 'Studio entrance illustration' : art ? 'Leonida Keys · region photograph' : 'Rockstar print map · ' + esc(place.grid)) + '</span>' +
     dismiss +
     '</div>' +
     '<div class="sheet-body"><div class="sheet-summary"><div>' +
@@ -511,7 +526,7 @@ function renderAtlasSheet() {
       'waypoint',
     ) +
     '</div>' +
-    routeSheetActions(place) + pilotActions(place) + '<div class="sheet-meta"><p class="fine">' +
+    placeMissionIndex(place) + routeSheetActions(place) + pilotActions(place) + '<div class="sheet-meta"><p class="fine">' +
     esc(place.caption || 'Named on Rockstar’s print map') +
     '</p>' +
     (canRead
@@ -634,6 +649,7 @@ function renderDetail(item, resume = false) {
       (item.prerequisite
         ? '<p class="prerequisite"><strong>Before you start</strong> ' + esc(item.prerequisite) + '</p>'
         : '') +
+      encounterDirections(item) +
       (item.repeatable
         ? '<p class="fine">Earlier runs: ' +
           (recordFor(item).runs?.length || 0) +
@@ -677,6 +693,7 @@ function renderDetail(item, resume = false) {
           item.planning.items.map((instruction) => '<li>' + esc(instruction) + '</li>').join('') +
           '</ul></details>'
         : '') +
+      missionReferencePanel(item) +
       '<details class="source-box"><summary>Source and platform</summary><p>' +
       esc(item.platform) +
       '</p><p>' +
@@ -699,7 +716,8 @@ function renderDetail(item, resume = false) {
       (item.guide ? action('guide', 'Open walkthrough', 'primary', item.guide, 'guide') : '') +
       action('add', sessionStop(item) ? 'In My Session' : 'Add to session', '', itemKey(item), 'session') +
       '</div>' +
-      sourceLink(item.source, item.type === 'mission' ? 'Read on PowerPyx' : 'View source') +
+      (item.type === 'mission' ? missionReferencePanel(item) : '') +
+      sourceLink(item.source, item.type === 'mission' ? 'Read the illustrated walkthrough on PowerPyx' : 'View source') +
       '</div>';
   }
   if (restoreToast) detailDialog.append(toast);
@@ -809,7 +827,7 @@ function initialise() {
   addEventListener('popstate', applyRoute);
   addEventListener('hashchange', () => {
     const next = readRoute();
-    if (next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
+    if (next.view === 'discover' || next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
       applyRoute();
   });
   detailDialog.addEventListener('cancel', (event) => {
