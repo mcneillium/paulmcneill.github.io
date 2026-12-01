@@ -595,7 +595,7 @@ const stationStatus = () =>
     loading: 'Connecting…',
     playing: 'Playing preview',
     paused: 'Paused',
-    error: 'Preview unavailable. Check your connection or listen on Rockstar.',
+    error: 'Preview unavailable. Reconnect and select Retry preview.',
   })[radioPhase];
 const stationAction = () =>
   ({

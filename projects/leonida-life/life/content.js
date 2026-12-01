@@ -673,19 +673,18 @@ for (const guide of companionGuides) {
 }
 
 const stations = [
-  ['circoloco-records', 'Circoloco Records', 'House & techno', 'Circoloco.0-sd~0su.v2t9.mp3'],
-  ['cocoteo-fm', 'Cocoteo FM', 'Modern Latin', 'CocoTeo%20FM.0n-4zp0t4l~if.mp3'],
-  ['back-country-radio', 'Back Country Radio', 'Country', 'Back%20Country%20Radio.08cmgjn3.p-j_.mp3'],
-  ['afrobank-fm', 'AfroBank FM', 'Amapiano & African classics', 'Afrobank.0rtmh0bm33.ky.mp3'],
-  ['the-chamber', 'The Chamber', 'Metal', 'The%20Chamber%20106.6.11_iey2p6kb55.mp3'],
-  ['flash-fm', 'Flash FM', 'Pop', 'Flash%20FM.059xksp1t-k7h.mp3'],
+  ['circoloco-records', 'Circoloco Records', 'House & techno'],
+  ['cocoteo-fm', 'Cocoteo FM', 'Modern Latin'],
+  ['back-country-radio', 'Back Country Radio', 'Country'],
+  ['afrobank-fm', 'AfroBank FM', 'Amapiano & African classics'],
+  ['the-chamber', 'The Chamber', 'Metal'],
+  ['flash-fm', 'Flash FM', 'Pop'],
   [
     'dirty-south-classics',
     'Dirty South Classics',
     'Southern hip-hop',
-    'Dirty%20South%20Classics.11o18zry-5mp7.mp3',
   ],
-].map(([id, title, category, file]) => ({
+].map(([id, title, category]) => ({
   id,
   title,
   category,
@@ -693,7 +692,7 @@ const stations = [
   type: 'station',
   source: MUSIC_SOURCE,
   art: ASSETS + id + '.webp',
-  stream: 'https://www.rockstargames.com/VI/_next/static/media/' + file,
+  stream: ASSETS + 'radio/' + id + '.mp3',
   aliases: id === 'afrobank-fm' ? ['Afro Bank FM'] : [],
 }));
 const library = [...regions, ...places, ...companionGuides, ...missions, ...stations];

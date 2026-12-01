@@ -568,7 +568,7 @@ function coveragePanel() {
       ['Wardrobe variants', garments.length],
       ['Broadcast credit entries', broadcastCredits.filter((b) => !b.art).length],
       ['Local video clips', broadcastCredits.filter((b) => b.file).length],
-      ['Online station previews', stations.length],
+      ['Bundled station previews', stations.length],
     ]
       .map(([l, n]) => '<div><dt>' + l + '</dt><dd>' + n + '</dd></div>')
       .join('') +
