@@ -1,6 +1,6 @@
-self.LEONIDA_SHOWCASE = {"revision": "5b4f07ca63cf8204", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/discover.webp", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
+self.LEONIDA_SHOWCASE = {"revision": "16814d3d2b6980e4", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/discover.webp", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
 // Each edition installs its own shell; account responses never enter Cache Storage.
-const EDITION = 'll-field-0beece903e00';
+const EDITION = 'll-field-9c2e7eeda1bd';
 const MAP_PACKS = 'leonida-map-rockstar-print-2026-11-crop1';
 const scopePath = new URL(self.registration.scope).pathname;
 const shellPrefix = scopePath === '/' ? 'll-field-' : 'll-project:' + scopePath + ':';
@@ -14,6 +14,7 @@ const base = [
   'life/archive-room.css',
   'life/hd-gallery.css',
   'life/fieldwork.css',
+  'life/friends.css',
   'life/discovery-map.css',
   'life/assets/discovery/overview.webp',
   'Studio-Kit/assets/screenshots/vice-city-24.webp',
@@ -36,6 +37,7 @@ const base = [
     'encounter-guides',
     'completion-guides',
     'finders',
+    'friends',
     'vehicle-research-data',
     'wildlife-research-data',
     'research-library',

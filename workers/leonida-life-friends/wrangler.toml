@@ -1,0 +1,18 @@
+name = "leonida-life-friends"
+main = "worker.js"
+compatibility_date = "2025-05-01"
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "CARDS"
+class_name = "ProgressCard"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ProgressCard"]
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "41017"
+simple = { limit = 90, period = 60 }

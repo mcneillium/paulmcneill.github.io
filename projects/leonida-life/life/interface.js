@@ -103,7 +103,7 @@ const primaryViews = {
   session: ['My Session', 'session'],
   radio: ['Broadcasts', 'radio'],
 };
-const entryViews = new Set(['welcome', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database']);
+const entryViews = new Set(['welcome', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database','friends']);
 let route = null;
 const detailInvokers = new Map();
 let dismissedItem = null;
@@ -191,6 +191,7 @@ function applyRoute() {
   route = next;
   if (next.view === 'discover' && previous?.view === 'discover') syncDiscoveryRoute();
   if (next.view === 'database' && previous?.view === 'database') researchView();
+  if (next.view === 'friends' && previous?.view === 'friends') renderFriends();
   if (next.view===previous?.view && ['garage','classic-codes'].includes(next.view)) renderReferenceCollection(next.view);
   if (next.view !== 'welcome') state.intro = true;
   if (next.view !== 'welcome' && entryViews.has(next.view)) state.lastView = next.view;
@@ -284,6 +285,7 @@ function renderView() {
     case 'guides':
       renderGuides();
       break;
+    case 'friends': renderFriends(); break;
     case 'session':
       renderSession();
       break;
@@ -889,7 +891,7 @@ function initialise() {
   addEventListener('popstate', applyRoute);
   addEventListener('hashchange', () => {
     const next = readRoute();
-    if (['database','garage','classic-codes','discover'].includes(next.view) || next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
+    if (['friends','database','garage','classic-codes','discover'].includes(next.view) || next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
       applyRoute();
   });
   detailDialog.addEventListener('cancel', (event) => {

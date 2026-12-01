@@ -135,6 +135,7 @@ function sessionDoorways() {
   const look = state.looks.find((l) => l.id === state.activeLook);
   return (
     '<div class="studio-strip">' +
+    namedView('friends', 'Friends') +
     namedView('routes', 'Route book') +
     namedView('tonight', 'Tonight in Leonida') +
     namedView('wardrobe', look ? 'Resume ' + look.name : 'Build a look') +
