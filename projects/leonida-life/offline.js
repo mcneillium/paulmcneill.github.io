@@ -1,6 +1,6 @@
-self.LEONIDA_SHOWCASE = {"revision": "1e4ef0d06dc2e19b", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/discover.webp", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
+self.LEONIDA_SHOWCASE = {"revision": "de9ad73704ac90a6", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/discover.webp", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
 // Each edition installs its own shell; account responses never enter Cache Storage.
-const EDITION = 'll-field-a5a2d7d1e091';
+const EDITION = 'll-field-bb7f7607e4c0';
 const MAP_PACKS = 'leonida-map-rockstar-print-2026-11-crop1';
 const scopePath = new URL(self.registration.scope).pathname;
 const shellPrefix = scopePath === '/' ? 'll-field-' : 'll-project:' + scopePath + ':';

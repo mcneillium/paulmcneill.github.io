@@ -161,3 +161,10 @@
 .map-in-view a,.map-checklist a { color:var(--ll-tide); }
 .map-in-view li { margin-block:.4rem; }
 @media(max-width:760px){ .map-in-view {order:5;} .map-checklist {order:3;} }
+
+.map-report { border-top:1px solid var(--discovery-stroke); margin-block:.8rem; }
+.map-report summary { cursor:pointer; padding-block:.7rem; font-size:.86rem; }
+.map-report-form { display:grid; gap:.7rem; justify-items:start; }
+.map-report-form label { display:grid; width:100%; gap:.25rem; font-size:.85rem; }
+.map-report-form textarea,.map-report-form input { width:100%; color:var(--ll-bone); background:var(--ll-ink); padding:.6rem; border:1px solid #647074; border-radius:4px; }
+.map-report-form p { margin:0; color:var(--ll-muted); font-size:.84rem; }
