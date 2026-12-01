@@ -1,12 +1,12 @@
 {
   "name": "Leonida Life",
   "short_name": "Leonida Life",
-  "description": "A personal field atlas and offline route book for Grand Theft Auto VI.",
+  "description": "A personal field atlas and offline route book for Grand Theft Auto VI, by ELPablo Studios.",
   "start_url": "./play.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#15131c",
-  "theme_color": "#15131c",
+  "background_color": "#111315",
+  "theme_color": "#111315",
   "lang": "en-GB",
   "icons": [
     {

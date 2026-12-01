@@ -39,7 +39,7 @@ function renderLegacy() {
   const select = legacyGames.map((g) => [g.id, g.year + ' · ' + g.short]);
   main.innerHTML =
     '<div class="museum"><header class="museum-head"><div>' +
-    kicker('ELPABLOAWAKENS STUDIOS') +
+    kicker('ELPablo Studios') +
     '<h1>The GTA legacy</h1></div><label>Jump to a release<select id="museum-select">' +
     choices(select, game.id) +
     '</select></label></header>' +

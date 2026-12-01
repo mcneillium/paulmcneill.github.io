@@ -17,11 +17,11 @@
 }
 :root {
   color-scheme: dark;
-  --ink: #14121b;
-  --paper: #fff2df;
-  --muted: #d1c8ce;
-  --peach: #ffb389;
-  --aqua: #9ce6d2;
+  --ink: #111315;
+  --paper: #F6F0E3;
+  --muted: #BAC1C1;
+  --peach: #FF712C;
+  --aqua: #A5DACF;
   --pad: clamp(1.15rem, 6vw, 7rem);
   font:
     100%/1.55 Inter,
@@ -94,15 +94,9 @@ footer,
   letter-spacing: 0.04em;
 }
 .signature img {
-  border-radius: 0.5rem;
-}
-.signature b {
   display: block;
-  font:
-    650 0.71rem/1.4 Inter,
-    sans-serif;
-  letter-spacing: 0.19em;
-  color: var(--peach);
+  max-width: 100%;
+  height: auto;
 }
 .hero {
   position: relative;
@@ -129,7 +123,7 @@ footer,
   content: '';
   background:
     linear-gradient(90deg, rgba(20, 15, 28, 0.93) 0%, rgba(28, 17, 36, 0.77) 33%, rgba(26, 19, 34, 0.1) 79%),
-    linear-gradient(0deg, #14121b8a, transparent 36%);
+    linear-gradient(0deg, #1113158a, transparent 36%);
 }
 .hero-inner {
   padding: 3.5rem var(--pad) 4rem;
@@ -161,7 +155,7 @@ h1 em {
   font:
     400 0.92em/.9 Yellowtail,
     cursive;
-  color: var(--aqua);
+  color: var(--peach);
   margin-left: -0.04em;
 }
 .intro {
@@ -194,7 +188,7 @@ button,
 }
 .primary {
   background: var(--peach);
-  color: #251a22;
+  color: #111315;
 }
 .secondary {
   background: #231b29dd;
@@ -250,10 +244,10 @@ h2 {
 }
 .preview {
   display: block;
-  border: 1px solid #504454;
+  border: 1px solid #51585C;
   border-radius: 0.6rem;
   overflow: hidden;
-  background: #211c28;
+  background: #292E32;
 }
 .preview img {
   display: block;
@@ -296,7 +290,7 @@ footer strong {
 dialog {
   max-width: min(29rem, 92vw);
   border-radius: 0.7rem;
-  background: #241d2b;
+  background: #1B1E20;
   color: var(--paper);
   padding: 1.6rem;
   border: 1px solid #766777;
@@ -320,7 +314,7 @@ dialog h2 {
     object-position: 65% center;
   }
   .hero:after {
-    background: linear-gradient(0deg, #14121b 0%, #1d1424d6 43%, #271d2e25 96%);
+    background: linear-gradient(0deg, #111315 0%, #1d1424d6 43%, #271d2e25 96%);
   }
   .hero-inner {
     padding: 6rem var(--pad) 2.4rem;

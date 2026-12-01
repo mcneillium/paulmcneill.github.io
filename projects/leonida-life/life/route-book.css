@@ -44,7 +44,7 @@
   min-width: 0;
   width: 100%;
   color: var(--ll-bone);
-  background: #1d1925;
+  background: var(--ll-asphalt);
   border: 1px solid var(--edge);
   border-radius: 6px;
   min-height: 44px;
@@ -61,7 +61,7 @@
   overflow: hidden;
   border-radius: 14px;
   border: 1px solid #85706c;
-  background: #171922;
+  background: var(--ll-ink);
 }
 .pass-photo {
   min-height: clamp(220px, 22vw, 306px);
@@ -185,7 +185,7 @@
   border-radius: 50%;
   color: #ffd7ba;
   border: 1px solid #ad806e;
-  background: #332331;
+  background: #33271F;
   font-size: 0.9rem;
 }
 .visited .stop-stamp {

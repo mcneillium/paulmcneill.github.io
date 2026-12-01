@@ -2113,5 +2113,86 @@
     "sha256": "720ecf83c3a06cec45bca7452b17723b6bacd8778c869636c271e26534e2be8e",
     "parent": "rockstar-print-2026-11-crop1",
     "bytes": 262
+  },
+  {
+    "local": "life/assets/studio-mark.svg",
+    "author": "ELPablo Studios",
+    "origin": null,
+    "download": null,
+    "usage": "Studio identity",
+    "dimensions": null,
+    "focalPoint": null,
+    "sha256": "abf2df5567afd9296ed020d333a6b59e7d2786ea46ba063d7c2cd1489663e937",
+    "parent": "Studio-Kit/design/ELPablo-Studios.svg",
+    "bytes": 390
+  },
+  {
+    "local": "life/assets/studio-signature.svg",
+    "author": "ELPablo Studios",
+    "origin": null,
+    "download": null,
+    "usage": "Studio identity",
+    "dimensions": null,
+    "focalPoint": null,
+    "sha256": "424ebb3e720b4fc0a9a1ccf6a9d8632ceaad5fe6486458a0665ec419c40ee301",
+    "parent": "Studio-Kit/design/ELPablo-Studios.svg",
+    "bytes": 1930
+  },
+  {
+    "local": "life/assets/studio-icon.svg",
+    "author": "ELPablo Studios",
+    "origin": null,
+    "download": null,
+    "usage": "Studio identity",
+    "dimensions": null,
+    "focalPoint": null,
+    "sha256": "f47399eb9656607cf93f822e8775f8b0ebe40ec9fa0b873b14f0d160d51d34ad",
+    "parent": "Studio-Kit/design/ELPablo-Studios.svg",
+    "bytes": 470
+  },
+  {
+    "local": "life/assets/app-180.png",
+    "author": "ELPablo Studios",
+    "origin": null,
+    "download": null,
+    "usage": "Studio identity",
+    "dimensions": [
+      180,
+      180
+    ],
+    "focalPoint": null,
+    "sha256": "125887aeb17003d6ab690a267b63407fc48acb7e38150abb092dc41dcb4d868d",
+    "parent": "Studio-Kit/design/ELPablo-Studios.svg",
+    "bytes": 3099
+  },
+  {
+    "local": "life/assets/app-192.png",
+    "author": "ELPablo Studios",
+    "origin": null,
+    "download": null,
+    "usage": "Studio identity",
+    "dimensions": [
+      192,
+      192
+    ],
+    "focalPoint": null,
+    "sha256": "4c56bdd62958bd70d7844be6472b43c5bff85028597df7f220091e6df33b39ef",
+    "parent": "Studio-Kit/design/ELPablo-Studios.svg",
+    "bytes": 3325
+  },
+  {
+    "local": "life/assets/app-512.png",
+    "author": "ELPablo Studios",
+    "origin": null,
+    "download": null,
+    "usage": "Studio identity",
+    "dimensions": [
+      512,
+      512
+    ],
+    "focalPoint": null,
+    "sha256": "cc652d9a2bfbbdda3141a888585e347005ba2d6207975af9d5c0a68ea6ab4240",
+    "parent": "Studio-Kit/design/ELPablo-Studios.svg",
+    "bytes": 8089
   }
 ]

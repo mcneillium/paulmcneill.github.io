@@ -1,3 +1,13 @@
+- title: "Leonida Life"
+  category: "Web Engineering"
+  description: "An installable GTA companion from ELPablo Studios. Save a route on the map, tick off guide steps and reopen your stops offline."
+  image: "/projects/leonida-life/showcase/atlas.webp"
+  tags: ["JavaScript", "Progressive web app", "Offline maps"]
+  url: "/projects/leonida-life/"
+  demo: "/projects/leonida-life/play.html"
+  featured: true
+  size: "md"
+
 - title: "Leakage Intelligence Platform"
   problem: "A water utility needs to know each week where leakage is rising and where detection crews will do most good."
   contribution: "Built the weekly pipeline, forecasting and risk models and web application, then audited the models' validation and rebuilt it against simple baselines."
@@ -42,16 +52,6 @@
   demo: null
   featured: true
   size: "lg"
-
-- title: "Leonida Life"
-  category: "Web Engineering"
-  description: "An installable GTA companion from ELPABLOAWAKENS STUDIOS. Save a route on the map, tick off guide steps and reopen your stops offline."
-  image: "/projects/leonida-life/showcase/atlas.webp"
-  tags: ["JavaScript", "Progressive web app", "Offline maps"]
-  url: "/projects/leonida-life/"
-  demo: "/projects/leonida-life/play.html"
-  featured: false
-  size: "md"
 
 - title: "McNeillium_AI: A Checked Video Pipeline"
   problem: "Automated video makes it easy to publish claims nobody has checked."

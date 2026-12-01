@@ -1,8 +1,8 @@
 :root {
   color-scheme: dark;
-  --ll-ink:#100e16; --ll-asphalt:#1a1721; --ll-panel:#292330;
-  --ll-line:#76667a; --ll-bone:#fff4e3; --ll-muted:#cbbdce;
-  --ll-peach:#ffbc88; --ll-coral:#ff9dbb; --ll-tide:#7bedda;
+  --ll-ink:#111315; --ll-asphalt:#1B1E20; --ll-panel:#292E32;
+  --ll-line:#737C80; --ll-bone:#F6F0E3; --ll-muted:#BAC1C1;
+  --ll-signal:#FF712C; --ll-peach:var(--ll-signal); --ll-coral:#ff9dbb; --ll-tide:#7bedda;
   --ll-success:#b4e49a; --ll-danger:#ffaaa6; --ll-focus:#ffdb81;
   --ll-display:'Barlow Condensed','Archivo Black',Impact,'Arial Black',sans-serif;
   --ll-body:Inter,system-ui,sans-serif; --ll-mono:'IBM Plex Mono',Consolas,monospace;

@@ -674,6 +674,7 @@ function renderGallery() {
   main.innerHTML =
     '<div class="page-shell">' +
     pageHeading('ROCKSTAR GAMES MEDIA', 'Gallery', 'Postcards, screenshots and character clips.') +
+    namedView('hd','Open HD gallery') +
     photoFilters() +
     '<div class="gallery-grid">' +
     gallery.slice(0,featuredCount)
@@ -713,8 +714,8 @@ function renderCredits() {
     '<div class="page-shell credits-page">' +
     pageHeading('STUDIO & SOURCES', 'Credits', 'Independent Grand Theft Auto VI player companion.') +
     '<img class="credits-logo" src="' +
-    KIT +
-    'studio/studio-lockup.svg" alt="ELPABLOAWAKENS STUDIOS"><h2>Created by ELPABLOAWAKENS STUDIOS</h2>' +
+    ASSETS +
+    'studio-signature.svg" alt="ELPablo Studios"><h2>Created by ELPablo Studios</h2>' +
     '<p>Leonida Life’s interface, studio identity and companion glyphs are studio work. Grand Theft Auto VI, the map, game art and music assets belong to Rockstar Games / Take-Two and their respective rightsholders.</p>' +
     '<ul><li>' +
     sourceLink(ART_SOURCE, 'Rockstar artwork and print map') +
@@ -738,13 +739,13 @@ function renderStyleGuide() {
   main.innerHTML =
     '<div class="page-shell style-page">' +
     pageHeading(
-      'ELPABLOAWAKENS STUDIOS',
+      'ELPablo Studios',
       'Production style guide',
       'Leonida Life components and their live states.',
     ) +
     '<div class="style-grid"><section><h2>Palette & type</h2><div class="palette">' +
-    ['ink', 'asphalt', 'panel', 'bone', 'muted', 'peach', 'coral', 'tide', 'success', 'focus']
-      .map((name) => '<div><i style="background:var(--ll-' + name + ')"></i>' + name + '</div>')
+    [['ink','Carbon'], ['panel','Gunmetal'], ['bone','Ivory'], ['muted','Alloy'], ['signal','Signal'], ['tide','Waypoint'], ['success','Complete'], ['focus','Focus']]
+      .map(([token, label]) => '<div><i style="background:var(--ll-' + token + ')"></i>' + label + '</div>')
       .join('') +
     '</div><p class="sample-display">Barlow Condensed Bold</p><p>Inter · Follow the route into the wetlands.</p><p class="mono">IBM Plex Mono · GRID K8 · 01 / 04</p></section>' +
     '<section><h2>Postcard</h2>' +
@@ -762,7 +763,7 @@ function renderStyleGuide() {
     ]
       .map(([glyph, label]) => '<span>' + icon(glyph) + esc(label) + '</span>')
       .join('') +
-    '<span><b class="cluster-sample">3</b> Cluster</span></div><p>The aqua ring identifies the active waypoint. Place selection uses peach.</p></section>' +
+    '<span><b class="cluster-sample">3</b> Cluster</span></div><p>The aqua ring identifies the active waypoint. Selected places use signal orange.</p></section>' +
     '<section><h2>Search row & checklist</h2>' +
     resultRow(findItem('guide', 'return-check')) +
     '<ol class="steps"><li><label><input type="checkbox"><span><span class="step-title">Review the map</span>Find the first stop.</span></label></li><li><label><input type="checkbox" checked><span><span class="step-title">Save the guide</span>Stored in My Session.</span></label></li></ol></section>' +
@@ -801,6 +802,7 @@ function openUtility(kind, data = null) {
     sound: 'Sound settings',
     cluster: 'Places in this area',
     import: 'Import a session',
+    hd: 'HD gallery viewer',
     lightbox: 'Gallery viewer',
     sample: 'Style preview',
     flag: 'Flag this answer',
@@ -813,6 +815,7 @@ function openUtility(kind, data = null) {
       '<div class="menu-list">' +
       studioMenu() +
       action('nav', 'Gallery', '', 'gallery', 'gallery') +
+      namedView('hd', 'HD gallery') +
       action('nav', 'Credits', '', 'credits', 'atlas') +
       action('sound', 'Sound settings', '', '', 'volume') +
       action('spoilers', 'Spoiler settings', '', '', 'spoiler-lock') +
@@ -871,6 +874,7 @@ function openUtility(kind, data = null) {
     import: () =>
       '<p>Preview then merge stops, checklist progress and notes by their stable IDs.</p><input type="file" accept="application/json,.json" data-field="import" aria-label="Choose session export">' +
       '<p id="transfer-preview" role="status"></p><button type="button" class="button primary" data-action="apply-import" disabled>Merge session</button>',
+    hd: hdViewer,
     lightbox: () =>
       '<div id="lightbox-art"></div><div class="light-controls">' +
       action('light-prev', 'Previous') +
@@ -896,6 +900,7 @@ function openUtility(kind, data = null) {
   if (kind === 'search') utilityDialog.querySelector('input').focus();
   else utilityDialog.querySelector('[data-action="close-utility"]').focus({ preventScroll: true });
   if (kind === 'lightbox') updateLightbox();
+  if (kind === 'hd') updateHdViewer();
 }
 function updateLightbox() {
   const [image, title] = gallery[galleryIndex];
@@ -1208,6 +1213,11 @@ document.addEventListener('keydown', (event) => {
     return;
   }
   if (event.key === 'Escape' && route.detail?.type === 'place') closeDetail();
+  if (utilityDialog.open && utilityKind === 'hd' && ['ArrowLeft', 'ArrowRight'].includes(event.key) &&
+      !(hdZoom && event.target.id === 'hd-stage')) {
+    event.preventDefault();
+    moveHd(event.key === 'ArrowLeft' ? -1 : 1);
+  }
   if (utilityDialog.open && utilityKind === 'lightbox' && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
     event.preventDefault();
     clickActions[event.key === 'ArrowLeft' ? 'light-prev' : 'light-next']();
@@ -1248,6 +1258,6 @@ for (const dialog of [detailDialog, utilityDialog])
       else closeUtility();
     }
   });
-Object.assign(clickActions,editionActions,tripActions,museumActions,dispatchActions,flagActions);
+Object.assign(clickActions,editionActions,tripActions,museumActions,dispatchActions,flagActions,hdActions);
 initialise();
 initEdition();

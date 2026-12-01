@@ -41,7 +41,7 @@ const primaryViews = {
   session: ['My Session', 'session'],
   radio: ['Broadcasts', 'radio'],
 };
-const entryViews = new Set(['welcome', ...Object.keys(primaryViews), 'gallery', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant']);
+const entryViews = new Set(['welcome', ...Object.keys(primaryViews), 'gallery', 'hd', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant']);
 let route = null;
 const detailInvokers = new Map();
 let dismissedItem = null;
@@ -175,9 +175,7 @@ function renderHeader() {
   const view = route.view;
   bar.innerHTML =
     '<a class="brand" href="#atlas" data-action="nav" data-id="atlas" aria-label="Leonida Life Atlas">' +
-    '<span class="brand-emblem">' +
-    icon('atlas') +
-    '</span><span>LEONIDA LIFE<small>GTA VI COMPANION</small></span></a>' +
+    '<img class="brand-emblem" src="life/assets/studio-mark.svg" alt=""><span>LEONIDA LIFE<small>ELPablo Studios</small></span></a>' +
     '<nav class="primary-nav" aria-label="Main navigation">' +
     Object.entries(primaryViews)
       .map(
@@ -223,6 +221,9 @@ function renderView() {
     case 'radio':
       renderRadio();
       break;
+    case 'hd':
+      renderHdGallery();
+      break;
     case 'gallery':
       renderGallery();
       break;
@@ -248,15 +249,14 @@ function renderIntro() {
     action('skip', 'Skip intro', 'ghost') +
     '</div><div class="hero-copy">' +
     '<img class="studio-signature" src="' +
-    KIT +
-    'studio/studio-lockup.svg" alt="ELPABLOAWAKENS STUDIOS">' +
+    ASSETS +
+    'studio-signature.svg" alt="ELPablo Studios">' +
     '<h1>Leonida Life<span class="hero-period">.</span></h1>' +
     '<p class="hero-deck">The field atlas for Grand Theft Auto&nbsp;VI.</p>' +
     '<div class="hero-actions">' +
     action('skip', 'Open the atlas', 'primary', '', 'atlas') +
     action('nav', 'Plan a route', 'ghost', 'routes') + installAction('ghost') +
-    '</div>' +
-    '<p class="hero-credit">Created by ELPABLOAWAKENS STUDIOS</p></div>' +
+    '</div></div>' +
     '<img class="game-mark" src="' +
     KIT +
     'artwork/game-logo.webp" alt="Grand Theft Auto VI">' +
@@ -536,6 +536,7 @@ function renderAtlasSheet() {
 }
 function regionResources(region) {
   const guideRows = companionGuides.filter((guide) => guide.region === region.id && allowed(guide, state));
+  const photo = hdPhotos.findIndex(item => item.id.startsWith(region.id + '-'));
   return (
     '<h3>Regional guides</h3>' +
     regionalExtras(region) +
@@ -549,6 +550,7 @@ function regionResources(region) {
     '" placeholder="Add a note for this region…">' +
     esc(state.notes[itemKey(region)] || '') +
     '</textarea></label>' +
+    (photo >= 0 ? action('hd-open', 'View region in HD', '', photo) : '') +
     sourceLink(region.source, 'Postcard source')
   );
 }

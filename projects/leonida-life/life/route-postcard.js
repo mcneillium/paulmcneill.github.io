@@ -63,12 +63,12 @@ async function exportPostcard(original) {
     c.fillText(value, x, y, max || 1000);
   }
   const bg = c.createLinearGradient(0, 0, 1080, 708);
-  bg.addColorStop(0, '#3c2846');
-  bg.addColorStop(0.68, '#241e32');
-  bg.addColorStop(1, '#152d35');
+  bg.addColorStop(0, '#292E32');
+  bg.addColorStop(0.68, '#1B1E20');
+  bg.addColorStop(1, '#111315');
   c.fillStyle = bg;
   c.fillRect(0, 0, 1080, 708);
-  c.strokeStyle = '#514154';
+  c.strokeStyle = '#444B50';
   c.lineWidth = 1;
   for (let x = 0; x < 1080; x += 48) {
     c.beginPath();
@@ -82,7 +82,7 @@ async function exportPostcard(original) {
     c.lineTo(1080, y);
     c.stroke();
   }
-  text('LEONIDA LIFE   /   ROUTE POSTCARD', 54, 66, 'bold 24px monospace', '#ffd2ac');
+  text('LEONIDA LIFE   /   ROUTE POSTCARD', 54, 66, 'bold 24px monospace', '#FF9E69');
   text(trip.name, 50, 165, '84px Yellowtail, cursive', '#fff1da', 975);
   const first = placeOf(trip.stops[0]),
     last = placeOf(trip.stops.at(-1));
@@ -98,7 +98,7 @@ async function exportPostcard(original) {
   const dots = coords.map(([x, y]) => [294 + (x - minX - dx / 2) * scale, 402 + (y - minY - dy / 2) * scale]);
   c.beginPath();
   dots.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
-  c.strokeStyle = '#ffd2ac';
+  c.strokeStyle = '#FF9E69';
   c.lineWidth = 5;
   c.setLineDash([10, 8]);
   c.stroke();
@@ -112,7 +112,7 @@ async function exportPostcard(original) {
     c.stroke();
   });
   labels.forEach(([x, y], i) => {
-    c.fillStyle = trip.visited.includes(trip.stops[i]) ? '#8bd5c5' : '#ffbd99';
+    c.fillStyle = trip.visited.includes(trip.stops[i]) ? '#8bd5c5' : '#FF712C';
     c.beginPath();
     c.arc(x, y, 16, 0, 2 * Math.PI);
     c.fill();
@@ -133,7 +133,7 @@ async function exportPostcard(original) {
   }
   if (trip.stops.length > 5)
     text('+' + (trip.stops.length - 5) + ' more in the route file', 565, 547, '22px sans-serif', '#a9dbd4');
-  c.fillStyle = '#f4dfc2';
+  c.fillStyle = '#F6F0E3';
   c.fillRect(0, 591, 1080, 117);
   text(
     trip.visited.length + ' / ' + trip.stops.length + ' visited',
@@ -144,7 +144,7 @@ async function exportPostcard(original) {
   );
   text('IMPORT THE ORIGINAL PNG IN ROUTE BOOK', 54, 679, '19px monospace', '#554458');
   c.textAlign = 'right';
-  text('ELPABLOAWAKENS STUDIOS', 1028, 653, 'bold 22px monospace', '#493547', 390);
+  text('ELPablo Studios', 1028, 653, 'bold 22px monospace', '#111315', 390);
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw Error('This browser could not create the postcard.');
   const bytes = new Uint8Array(await blob.arrayBuffer());

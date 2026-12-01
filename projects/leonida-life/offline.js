@@ -1,6 +1,6 @@
-self.LEONIDA_SHOWCASE = {"revision": "6b18faddbfc3cd9b", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
+self.LEONIDA_SHOWCASE = {"revision": "b13116e702639fca", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
 // Each edition installs its own shell; account responses never enter Cache Storage.
-const EDITION = 'll-field-be34b1dd2124';
+const EDITION = 'll-field-e509216b444f';
 const MAP_PACKS = 'leonida-map-rockstar-print-2026-11-crop1';
 const scopePath = new URL(self.registration.scope).pathname;
 const shellPrefix = scopePath === '/' ? 'll-field-' : 'll-project:' + scopePath + ':';
@@ -12,12 +12,18 @@ const base = [
   'manifest.webmanifest',
   'life/route-book.css',
   'life/archive-room.css',
+  'life/hd-gallery.css',
+  ...['leonida-keys-07','vice-city-26','port-gellhorn-06','grassrivers-08','ambrosia-06',
+    'mount-kalaga-national-park-06','jason-and-lucia-rooftop-landscape',
+    'jason-and-lucia-rooftop-portrait','florida-moonlight'].map(id => 'life/assets/hd/'+id+'-thumb.webp'),
   'life/privacy.html',
   'Studio-Kit/assets/studio/icons/atlas.svg',
   'guides.js',
   'missions.js',
   'Studio-Kit/design/tokens.css',
-  'Studio-Kit/assets/studio/studio-lockup.svg',
+  'life/assets/studio-signature.svg',
+  'life/assets/studio-mark.svg',
+  'life/assets/studio-icon.svg',
   'Studio-Kit/assets/artwork/game-logo.webp',
   'life/interface.css',
   'life/edition.css',
@@ -39,6 +45,7 @@ const base = [
     'route-postcard',
     'route-book',
     'legacy-data',
+    'hd-data','hd-gallery',
     'legacy',
     'dispatch',
     'dispatch-sources','release-config',
@@ -103,6 +110,13 @@ self.addEventListener('fetch', (e) => {
       const cache = await caches.open(shellName);
       const hit = await cache.match(e.request);
       if (hit) return hit;
+      if (/^life\/assets\/hd\/[a-z0-9-]+-(screen|detail)\.webp$/.test(u.pathname.slice(appPath.length))) {
+        const response = await fetch(e.request);
+        if (response.ok) {
+          try { await cache.put(e.request,response.clone()); } catch { /* A full cache can still display the image. */ }
+        }
+        return response;
+      }
       if(u.pathname.slice(appPath.length).startsWith('life/pocket/')){
         const pocket=await caches.open('leonida-pocket-smollm2-135m-q4-v1');
         const modelPart=await pocket.match(e.request);if(modelPart)return modelPart;
