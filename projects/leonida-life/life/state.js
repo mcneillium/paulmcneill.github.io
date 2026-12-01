@@ -140,8 +140,8 @@ function updateRecord(guide, changes) {
 const sessionStop = (item) => state.queue.find((stop) => stop.key === itemKey(item));
 
 function sessionExport() {
-  const { records, repeats, queue, notes, active, archive } = state;
-  return { format: 'leonida-life-session', version: 2, records, repeats, queue, notes, active, archive };
+  const { records, repeats, queue, notes, active, archive, discoveryFound } = state;
+  return { format: 'leonida-life-session', version: 2, records, repeats, queue, notes, active, archive, discoveryFound };
 }
 
 function validateImport(data) {
@@ -187,6 +187,8 @@ function validateImport(data) {
   }
   const records = recordsFrom(data.records, false);
   const repeats = recordsFrom(data.repeats ?? {}, true);
+  const discoveries = data.discoveryFound === undefined ? [] : data.discoveryFound;
+  if (!validDiscoveryFound(discoveries)) throw Error('This file contains an invalid discovery checklist.');
   const seen = new Set();
   const queue = data.queue.map((stop) => {
     if (
@@ -206,7 +208,7 @@ function validateImport(data) {
   if (notes.some(([key, value]) => !byKey(key) || typeof value !== 'string' || value.length > 600))
     throw Error('This file contains an invalid note.');
   if (data.active && !seen.has(data.active)) throw Error('The active stop is missing from this file.');
-  return { ...data, records, repeats, queue, notes: Object.fromEntries(notes) };
+  return { ...data, records, repeats, queue, discoveryFound:discoveries, notes: Object.fromEntries(notes) };
 }
 function mergeImport(data) {
   const current = structuredClone(state);
@@ -229,6 +231,7 @@ function mergeImport(data) {
     } else current.queue.push(incoming);
   }
   current.notes = { ...data.notes, ...current.notes };
+  current.discoveryFound = [...new Set([...current.discoveryFound, ...data.discoveryFound])];
   current.archive = { ...data.archive, ...current.archive };
   current.active =
     [current.active, data.active].find((key) =>

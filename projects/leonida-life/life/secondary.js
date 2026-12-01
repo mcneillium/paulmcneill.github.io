@@ -493,7 +493,7 @@ async function previewImport(input) {
       data.queue.length +
       ' stops · ' +
       count +
-      ' completed objectives · ' +
+      ' completed objectives · ' + data.discoveryFound.length + ' found locations · ' +
       Object.keys(data.notes).length +
       ' map notes · ' +
       Object.keys(data.archive).length +

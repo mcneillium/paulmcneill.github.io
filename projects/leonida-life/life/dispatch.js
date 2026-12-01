@@ -125,6 +125,18 @@ function stopDispatch() {
   }
   dispatchStatus = '';
 }
+
+function checkedDispatchAnswer(question, ids, notes, proposed) {
+  const game = ids.length===1 && legacyGames.find(g=>g.id===ids[0]);
+  if (game && /^(?:who (?:do|can) (?:you|we|i) play as|who (?:is|are) the (?:playable characters?|main protagonists?))\b/i.test(question) &&
+      !/\b(mission|chapter|heist)\b/i.test(question)) {
+    return game.people + ' · ' + game.title;
+  }
+  const quote = proposed.trim();
+  if (quote.length>=9 && notes.some(n=>n.text.includes(quote))) return quote;
+  const first=notes[0];
+  return first ? first.title + '\n' + first.text : 'The current guide has no matching reference for this question.';
+}
 function resetDispatch() {
   stopDispatch();
   dispatchTurns = [];
@@ -184,7 +196,7 @@ function pocketReply(question, evidence, recall, history, signal) {
         role: 'system',
         content:
           'You answer questions about Grand Theft Auto games. Give a short, direct answer. ' +
-          (recall ? 'Say when uncertain.' : 'Use the reference only. If it does not answer, say so.'),
+          (recall ? 'Say when uncertain.' : 'Select the shortest complete passage from the reference that answers the question. Copy the passage exactly.'),
       },
       ...history.slice(-2).map((m) => ({ ...m, content: m.content.slice(0, 200) })),
       {
@@ -274,6 +286,11 @@ async function askDispatch(question) {
       ).trim();
       if (!turn.answer) throw Error('The model returned an empty answer.');
       turn.label = 'Pocket AI · SmolLM2';
+    }
+    if (!recall && notes.length) {
+      const checked=checkedDispatchAnswer(question,ids,notes,turn.answer);
+      if (checked!==turn.answer && engine!=='reference') turn.label+=' · guide reference';
+      turn.answer=checked;
     }
   } catch (err) {
     if (controller.signal.aborted) return;
