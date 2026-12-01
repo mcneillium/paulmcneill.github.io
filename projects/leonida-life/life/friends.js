@@ -146,7 +146,7 @@ function renderFriends() {
     friendRequest('GET',selected.code).then(card=>{
       if(!panel.isConnected || key!==friendStorage())return;
       const current=friendBook(key),contact=current.contacts.find(c=>c.code===selected.code);
-      if(!contact || card.revision<contact.card.revision)return;
+      if(!contact || card.revision<=contact.card.revision)return;
       contact.card=card;writeFriendBook(key,current);
       renderFriendComparison(panel.querySelector('.crew-results'),card);
     }).catch(err=>{
@@ -160,12 +160,14 @@ function renderFriends() {
 }
 function renderFriendComparison(target,other) {
   const mine=myFriendCard('You'),catalog=catalogueForFriends();
+  const filters=[...target.querySelectorAll('.crew-filters select')].map(select=>select.value);
   const date=new Date(other.revision).toLocaleString();
   target.innerHTML='<p>Last shared '+esc(date)+'</p><table><thead><tr><th>Progress</th><th>You</th><th>'+esc(other.name)+'</th><th>Both</th></tr></thead><tbody>'+
     Object.entries(friendGroups).map(([id,label])=>{const yours=new Set(mine[id]);return '<tr><th>'+label+'</th><td>'+yours.size+'</td><td>'+other[id].length+'</td><td>'+other[id].filter(x=>yours.has(x)).length+'</td></tr>';}).join('')+
     '</tbody></table><div class="crew-filters"><label>Activity<select>'+Object.entries(friendGroups).map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('')+'</select></label>'+
     '<label>Show<select><option value="them">Only '+esc(other.name)+'</option><option value="me">Only you</option><option value="both">Both</option></select></label></div><div class="crew-items"></div>';
   const [group,which]=target.querySelectorAll('select'),items=target.querySelector('.crew-items');
+  if(filters.length===2){group.value=filters[0];which.value=filters[1];}
   let limit=40;
   function paint(){
     const a=new Set(mine[group.value]),b=new Set(other[group.value]);
