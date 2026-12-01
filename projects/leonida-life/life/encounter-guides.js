@@ -1,4 +1,4 @@
-// Published gameplay captures are linked at the original publisher.
+// Map stop IDs connect the walkthroughs to the bundled discovery atlas.
 (() => {
   const entries = [
     {
@@ -22,11 +22,6 @@
       ],
       discoveryStops: [
         ["random-event-122", "Frank’s Waffles meeting"],
-      ],
-      media: [
-        ["Watson Bay starting area", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-the-final-flush-8.jpg"],
-        ["Coast approach", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-the-final-flush-6.jpg"],
-        ["Lower chamber controls", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-the-final-flush-19.jpg"],
       ],
       references: [
         ["Windows Central · restroom and diner captures", "https://www.windowscentral.com/gaming/how-to-start-and-complete-the-final-flush-hidden-side-mission-in-gta-6-and-get-a-permanent-stamina-increase"],
@@ -53,11 +48,6 @@
       discoveryStops: [
         ["bar-012", "Skeeter’s flyer location"],
         ["random-event-017", "Kirk’s first search"],
-      ],
-      media: [
-        ["Kirk’s starting area", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-search-for-skunk-ape-location-3.jpg"],
-        ["Swamp search clue", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-search-for-skunk-ape-2.jpg"],
-        ["First carved tree", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-search-for-skunk-ape-7.jpg"],
       ],
       references: [
         ["GamesRadar+ · Joel Franey’s skunk ape hunt", "https://www.gamesradar.com/games/grand-theft-auto/gta-6-bigfoot-skunk-ape-mr-mangrove/"],
@@ -86,11 +76,6 @@
         ["random-event-056", "Southern effigy"],
         ["random-event-057", "Eastern effigy"],
       ],
-      media: [
-        ["First carving in the publisher’s route", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-search-for-tree-effigies-1-3.jpg"],
-        ["Second carving in the publisher’s route", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-search-for-tree-effigies-2-3.jpg"],
-        ["Third carving in the publisher’s route", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-search-for-tree-effigies-3-3.jpg"],
-      ],
       references: [
         ["GamesRadar+ · Kirk’s quest and gameplay captures", "https://www.gamesradar.com/games/grand-theft-auto/gta-6-bigfoot-skunk-ape-mr-mangrove/"],
       ],
@@ -116,11 +101,6 @@
       ],
       discoveryStops: [
       ],
-      media: [
-        ["Helicopter meeting", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-help-kirk-find-mr-mangrove-2.jpg"],
-        ["Frog sequence", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-help-kirk-find-mr-mangrove-9.jpg"],
-        ["Finding Kirk", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-help-kirk-find-mr-mangrove-11.jpg"],
-      ],
       references: [
         ["GamesRadar+ · swamp hunt and endings", "https://www.gamesradar.com/games/grand-theft-auto/gta-6-bigfoot-skunk-ape-mr-mangrove/"],
       ],
@@ -145,11 +125,6 @@
       discoveryStops: [
         ["random-event-075", "Shirley’s house"],
       ],
-      media: [
-        ["Shirley’s starting location", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-get-shirleys-rum-1.jpg"],
-        ["Peggy’s scooter", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-steal-the-scooter-4.jpg"],
-        ["Delivery porch", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-steal-the-scooter-5.jpg"],
-      ],
       references: [
       ],
     },
@@ -172,11 +147,6 @@
         ["Send the catch to Cal", "Use the send prompt on the qualifying catch. The completed challenge increases Focus."],
       ],
       discoveryStops: [
-      ],
-      media: [
-        ["Starting location in Gambit Bay", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-cal-catch-a-bigger-fish-parrotfish-4.jpg"],
-        ["Anchored fishing setup", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-cal-catch-a-bigger-fish-parrotfish-7.jpg"],
-        ["Catch result", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-cal-catch-a-bigger-fish-parrotfish-10.jpg"],
       ],
       references: [
       ],
@@ -205,12 +175,6 @@
         ["random-event-043", "Donald’s submerged car"],
         ["random-event-044", "Susanne’s pink car"],
       ],
-      media: [
-        ["Photo locker", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-gellhorns-missing-tourists-10.jpg"],
-        ["Wild Hog Point search", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-gellhorns-missing-tourists-18.jpg"],
-        ["Junkyard search", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-gellhorns-missing-tourists-14.jpg"],
-        ["Trailer park search", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-gellhorns-missing-tourists-22.jpg"],
-      ],
       references: [
         ["PC Gamer · Andrea Shearon’s location captures", "https://www.pcgamer.com/games/grand-theft-auto/gta-6-missing-persons-locations/"],
       ],
@@ -235,11 +199,6 @@
       ],
       discoveryStops: [
         ["random-event-027", "Warehouse photo locker"],
-      ],
-      media: [
-        ["Warehouse return", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-missing-person-3.jpg"],
-        ["Solo route to the mine", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-missing-person-5.jpg"],
-        ["Rescue objective", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-missing-person-9.jpg"],
       ],
       references: [
       ],
@@ -266,11 +225,6 @@
         ["safehouse-003", "Starlet Motel reception"],
         ["random-event-105", "McKittrick Farm job marker"],
       ],
-      media: [
-        ["Starting flyer", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-check-out-mckittrick-farm-start-location-4.jpg"],
-        ["Farm and airstrip", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-check-out-mckittrick-farm-3.jpg"],
-        ["Field objective", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-check-out-mckittrick-farm-6.jpg"],
-      ],
       references: [
       ],
     },
@@ -295,11 +249,6 @@
       discoveryStops: [
         ["landmark-022", "Thrillbilly Mud Club"],
       ],
-      media: [
-        ["Merchandise stall", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-thrillbillies-4.jpg"],
-        ["Bike rentals", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-thrillbillies-6.jpg"],
-        ["Race organiser", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-thrillbillies-8.jpg"],
-      ],
       references: [
       ],
     },
@@ -322,11 +271,6 @@
       ],
       discoveryStops: [
         ["safehouse-002", "Bayside Apartments noticeboard building"],
-      ],
-      media: [
-        ["Ocean Beach stunt crew", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-the-unknown-stuntman-3.jpg"],
-        ["Ramp objective", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-the-unknown-stuntman-4.jpg"],
-        ["Engineer conversation", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-the-unknown-stuntman-6.jpg"],
       ],
       references: [
       ],
@@ -351,12 +295,6 @@
       ],
       discoveryStops: [
       ],
-      media: [
-        ["Garage meeting", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-trial-by-tire-3.jpg"],
-        ["Lower-deck course", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-trial-by-tire-5.jpg"],
-        ["Roof trial", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-trial-by-tire-8.jpg"],
-        ["Final jump", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-trial-by-tire-10.jpg"],
-      ],
       references: [
       ],
     },
@@ -378,11 +316,6 @@
         ["Finish the circuit", "Meet Yago at the starting line and follow the race checkpoints. The winner earns $3,000. Stay for Yago’s conversation after the finish to continue his story."],
       ],
       discoveryStops: [
-      ],
-      media: [
-        ["Salton starting area", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-join-a-street-race-3.jpg"],
-        ["Rental selection", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-join-a-street-race-4.jpg"],
-        ["Race finish", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-join-a-street-race-5.jpg"],
       ],
       references: [
       ],
@@ -406,12 +339,6 @@
         ["Ambrosia · homeowner’s garage", "Retrieve the third parcel from Andy’s garage and read the magazine beside it if collecting. At the delivery house, knock and keep the parcel when the stranger asks. Leave it inside when the homeowner opens the garage."],
       ],
       discoveryStops: [
-      ],
-      media: [
-        ["Kitchen essentials kit", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-climbing-the-cellerichain-7.jpg"],
-        ["Waning Sands handoff", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-climbing-the-cellerichain-delivery-1.jpg"],
-        ["Market stall", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-climbing-the-cellerichain-17.jpg"],
-        ["Ambrosia delivery", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-climbing-the-cellerichain-25.jpg"],
       ],
       references: [
         ["Gameplay video · Climbing the Cellerichain", "https://www.youtube.com/watch?v=HsCyWI5qU3Y"],
@@ -444,13 +371,6 @@
         ["random-event-063", "One reported roadside encounter"],
         ["easter-egg-019", "Hamlet bunker"],
       ],
-      media: [
-        ["The abandoned car", "https://cdn.mos.cms.futurecdn.net/9bhgQwktPLV95VZz3j3h3W.png"],
-        ["Eggs at the yellow warning distance", "https://cdn.mos.cms.futurecdn.net/tKKwiRDaSbzKegTZUGzs4W.png"],
-        ["Control panel with all lights green", "https://cdn.mos.cms.futurecdn.net/MbsiMDomfmXu8NrHyaCS5W.png"],
-        ["Bunker location on the game map", "https://cdn.mos.cms.futurecdn.net/RnSXyKVbH5fBX6crQF8g4j.png"],
-        ["Abandoned building exterior", "https://cdn.mos.cms.futurecdn.net/7Xu74rKwYt3wJaNokAUv7W.png"],
-      ],
       references: [
       ],
     },
@@ -475,12 +395,6 @@
       ],
       discoveryStops: [
         ["easter-egg-056", "Belville UFO house"],
-      ],
-      media: [
-        ["Gameplay gallery · first photograph", "https://cdn.mos.cms.futurecdn.net/sP5YiJ7a2emCXsMnpXK6wN.png"],
-        ["Gameplay gallery · second photograph", "https://cdn.mos.cms.futurecdn.net/DPZRyXdhrYYniafoMb6ejN.png"],
-        ["Gameplay gallery · third photograph", "https://cdn.mos.cms.futurecdn.net/b3gZNhJKLXLN6rpzWBzsRN.png"],
-        ["Watch xGarbett visit the house", "https://www.youtube.com/shorts/vsPFEyMl5aw", "video"],
       ],
       references: [
         ["xGarbett · original discovery video", "https://www.youtube.com/shorts/vsPFEyMl5aw"],
@@ -533,13 +447,6 @@
         ["wyman-car-014", "Reynolds · Watson Bay"],
         ["wyman-car-015", "Reynolds · Capri"],
       ],
-      media: [
-        ["Transgressor wreck", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-find-cars-for-wyman-3.jpg"],
-        ["Riata wreck", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-find-cars-for-wyman-16.jpg"],
-        ["Mamba GT wreck", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-find-cars-for-wyman-28.jpg"],
-        ["Reynolds wreck", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-find-cars-for-wyman-43.jpg"],
-        ["Final car", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-find-cars-for-wyman-61.jpg"],
-      ],
       references: [
       ],
     },
@@ -563,10 +470,6 @@
       discoveryStops: [
         ["fence-014", "Kenton’s shop, Key Lento"],
       ],
-      media: [
-        ["Shop map reference", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-check-in-with-kenton-1.jpg"],
-        ["Kenton meeting", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-check-in-with-kenton-3.jpg"],
-      ],
       references: [
       ],
     },
@@ -581,7 +484,7 @@
       aliases: entry.aliases,
       region: entry.region,
       source: entry.source,
-      sourceLabel: entry.sourceLabel || "Walkthrough and gameplay captures · PowerPyx",
+      sourceLabel: entry.sourceLabel || "Mission research · PowerPyx",
       references: entry.references,
       missionId: mission?.id || null,
       encounter: {
@@ -589,7 +492,6 @@
         precision: entry.precision,
         placeId: entry.placeId,
         discoveryStops: entry.discoveryStops.map(([id, label]) => ({ id, label })),
-        media: entry.media.map(([label, url, kind = "image"]) => ({ label, url, kind })),
       },
     });
     if (mission && !mission.guide) {

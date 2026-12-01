@@ -1,7 +1,6 @@
 let dispatchGame = 'auto',
   dispatchEngine = isHosted ? 'studio' : location.protocol === 'file:' ? 'reference' : 'pocket';
 let dispatchRecall = false,
-  dispatchWeb = false,
   dispatchTurns = [],
   dispatchRun = null,
   dispatchStatus = '',
@@ -90,6 +89,18 @@ function retrieveDispatch(question, ids) {
   }
   if (ids.includes('vi')) {
     const phrase = ' ' + normalise(question) + ' ';
+    const questionField = /reward|earn|payout/i.test(question) ? 'reward' :
+      /require|unlock|prerequisite/i.test(question) ? 'requirement' :
+      /objective|task/i.test(question) ? 'objectives' : /where|start|contact/i.test(question) ? 'start' : '';
+    if (questionField) for (const mission of missions) {
+      if (!allowed(mission,state) || !phrase.includes(' '+normalise(mission.title)+' ')) continue;
+      const facts = missionEvidence[mission.source];
+      const guide = findItem('guide',mission.guide);
+      if (!facts || !guide || !allowed(guide,state)) continue;
+      const value = facts[questionField];
+      const fieldName = {reward:'Reward',requirement:'Requirements',objectives:'Listed objectives',start:'Starting location'}[questionField];
+      if (value) add(mission.title,fieldName+' · '+(Array.isArray(value)?value.join(' → '):value),mission.source,35,'','','#guides/guide/'+guide.id);
+    }
     for(const [model,gameName,category] of communityReference.vehicles) {
       if(![model,gameName].some(id=>phrase.includes(' '+normalise(id)+' '))) continue;
       add(model,model+' is listed under '+category+' in the GTA VI vehicle compendium. Its game-name identifier is '+gameName+'.',
@@ -157,7 +168,6 @@ function resetDispatch() {
   dispatchTurns = [];
   dispatchGame = 'auto';
   dispatchRecall = false;
-  dispatchWeb = false;
 }
 function dispatchRefresh() {
   if (route?.view === 'assistant') renderDispatch();
@@ -260,22 +270,6 @@ async function askDispatch(question) {
   dispatchStatus = engine === 'pocket' ? 'Opening Pocket AI and reading the guide…' : 'Reading the guide…';
   dispatchRefresh();
   try {
-    if (dispatchWeb && recall) {
-      dispatchStatus = 'Looking up community references…';
-      dispatchRefresh();
-      try {
-        const live = await wikiReferences(
-          question,
-          scope,
-          AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]),
-        );
-        if (controller.signal.aborted) return;
-        notes.unshift(...live);
-      } catch {
-        if (controller.signal.aborted) return;
-        turn.lookupFailed = true;
-      }
-    }
     const evidence = notes
       .map((n) => n.title + ' — ' + n.text)
       .join('\n')
@@ -347,12 +341,6 @@ function dispatchBubble(t) {
           .join('') +
         '</details>'
       : '') +
-    (t.notes.some((n) => n.wiki)
-      ? '<p class="fine">' +
-        sourceLink('https://www.fandom.com/licensing', 'Community text · Fandom licensing') +
-        '</p>'
-      : '') +
-    (t.lookupFailed ? '<p class="fine">Live lookup was unavailable. Showing local coverage.</p>' : '') +
     (t.answer ? action('dispatch-report', 'Flag answer', 'quiet', String(dispatchTurns.indexOf(t))) : '') +
     '</article>'
   );
@@ -395,11 +383,6 @@ function renderDispatch() {
     '</select></label><label class="recall-option"><input type="checkbox" id="dispatch-recall" ' +
     (dispatchRecall ? 'checked' : '') +
     '> Allow general model knowledge and spoilers</label>' +
-    (dispatchRecall
-      ? '<label class="recall-option"><input type="checkbox" id="dispatch-web" ' +
-        (dispatchWeb ? 'checked' : '') +
-        '> Send search terms to GTA Wiki for live references</label>'
-      : '') +
     '<p class="fine">Guide references respect your chapter. AI can make mistakes. Chat history clears when you switch profiles or close the app.</p>' +
     action('dispatch-clear', 'Clear conversation', 'quiet') +
     namedView('legacy', 'Open the GTA legacy') +
@@ -432,16 +415,14 @@ document.addEventListener('submit', (e) => {
   }
 });
 document.addEventListener('change', (e) => {
-  if (!['dispatch-engine', 'dispatch-game', 'dispatch-recall', 'dispatch-web'].includes(e.target.id)) return;
+  if (!['dispatch-engine', 'dispatch-game', 'dispatch-recall'].includes(e.target.id)) return;
   stopDispatch();
   if (e.target.id === 'dispatch-engine') dispatchEngine = e.target.value;
   else if (e.target.id === 'dispatch-game') {
     dispatchGame = e.target.value;
     dispatchTurns = [];
-  } else if (e.target.id === 'dispatch-web') dispatchWeb = e.target.checked;
-  else {
+  } else {
     dispatchRecall = e.target.checked;
-    dispatchWeb = false;
     dispatchTurns = [];
   }
   dispatchRefresh();

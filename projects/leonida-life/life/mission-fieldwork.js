@@ -9,7 +9,7 @@ for (const mission of missions) {
   const area = parts.map(part => places.find(p => normalise(p.title) === normalise(part))).find(Boolean);
   mission.startArea = area?.id || '';
   mission.summary = [evidence.kind, evidence.start, evidence.character].filter(Boolean).join(' · ');
-  mission.searchMetadata = [evidence.giver, evidence.kind, ...parts].filter(Boolean);
+  mission.searchMetadata = [evidence.giver, evidence.kind, evidence.requirement, evidence.reward, ...(evidence.objectives || []), ...parts].filter(Boolean);
   if (area) {
     if (!startsByPlace.has(area.id)) startsByPlace.set(area.id, []);
     startsByPlace.get(area.id).push(mission);
@@ -31,8 +31,8 @@ function registerMissionGuides(chapter, entries) {
     const category = facts.kind === 'Story mission' ? 'Story missions' : 'Side missions';
     const guide = addGuide('walk-' + mission.id,mission.title,category,chapter,entry.landmark,entry.steps,{
       checked:'2026-12-01', missionId:mission.id, region:area?.region || mission.region || '',
-      source:mission.source, sourceLabel:'Walkthrough and gameplay captures · PowerPyx',
-      encounter:{landmark:facts.start, placeId:area?.id || '', precision:'', discoveryStops:stops, media:[]},
+      source:mission.source, sourceLabel:'Mission research · PowerPyx',
+      encounter:{landmark:facts.start, placeId:area?.id || '', precision:'', discoveryStops:stops},
     });
     mission.guide=guide.id;
     companionGuides.push(guide);
@@ -40,20 +40,72 @@ function registerMissionGuides(chapter, entries) {
   }
 }
 
+function objectiveRows(mission) {
+  const counts = new Map();
+  return (missionEvidence[mission.source]?.objectives || []).map(label => {
+    const text = normalise(label);
+    const occurrence = (counts.get(text) || 0) + 1;
+    counts.set(text, occurrence);
+    return {label, key:text + '/' + occurrence};
+  });
+}
+
+function validMissionObjectives(book) {
+  return plain(book) && Object.entries(book).every(([id, keys]) => {
+    const mission = findItem('mission', id);
+    if (!mission || !Array.isArray(keys) || new Set(keys).size !== keys.length) return false;
+    const known = new Set(objectiveRows(mission).map(row => row.key));
+    return keys.every(key => known.has(key));
+  });
+}
+
+function objectiveSheet(mission) {
+  const rows = objectiveRows(mission);
+  if (!rows.length) return '';
+  const done = state.missionObjectives[mission.id] || [];
+  return '<details class="mission-objectives" data-mission="'+esc(mission.id)+'"><summary>Mission objectives <span aria-live="polite">'+done.length+' / '+rows.length+'</span></summary>' +
+    rows.map(({key,label}) => '<label><input type="checkbox" data-mission-objective="'+esc(key)+'" '+(done.includes(key)?'checked':'')+'><span>'+esc(label)+'</span></label>').join('')+'</details>';
+}
+
+document.addEventListener('change', event => {
+  const input = event.target.closest('input[data-mission-objective]');
+  if (!input) return;
+  const panel = input.closest('.mission-objectives');
+  const mission = findItem('mission',panel.dataset.mission);
+  if (!allowed(mission,state)) return;
+  const key = input.dataset.missionObjective;
+  const previous = state.missionObjectives;
+  const keys = new Set(previous[mission.id] || []);
+  if (input.checked) keys.add(key); else keys.delete(key);
+  state.missionObjectives = {...previous, [mission.id]: [...keys]};
+  if (!save()) {
+    state.missionObjectives = previous;
+    input.checked = !input.checked;
+    notifyUser('Could not save this objective on this device.');
+    return;
+  }
+  panel.querySelector('summary span').textContent = keys.size+' / '+objectiveRows(mission).length;
+});
+
+function relatedMissionList(title, rows) {
+  const visible = rows.filter(m => m && allowed(m,state));
+  if (!visible.length) return '';
+  return '<p>'+title+'</p><ul>'+visible.map(m => '<li><a href="'+pathFor('guides',findItem('guide',m.guide) || m)+'">'+esc(m.title)+'</a></li>').join('')+'</ul>';
+}
+
 function missionReferencePanel(item) {
   const mission = missionForGuide(item);
   const facts = mission && missionEvidence[mission.source];
   if (!facts) return '';
   const area = findItem('place', mission.startArea);
-  const prior = (facts.priorSources || []).map(url => missionsBySource.get(url)).filter(m => m && allowed(m, state));
-  const fields = [['Start', facts.start], ['Contact', facts.giver], ['Playable', facts.character]];
-  const frameCount = facts.frames.reduce((count, group) => count + group.photos.length, 0);
+  const prior = (facts.priorSources || []).map(url => missionsBySource.get(url));
+  const following = missions.filter(m => missionEvidence[m.source]?.priorSources?.includes(mission.source.replace(/\/$/, '')));
+  const fields = [['Start', facts.start], ['Contact', facts.giver], ['Playable', facts.character], ['Requires', facts.requirement], ['Reward', facts.reward]];
   return '<section class="mission-field"><h3>Mission briefing</h3><dl>' +
     fields.filter(([, value]) => value).map(([label, value]) => '<div><dt>' + label + '</dt><dd>' + esc(value) + '</dd></div>').join('') +
-    '</dl>' + (area ? '<a href="' + pathFor('atlas', area, area.region) + '">View ' + esc(area.title) + ' on the print map</a><small>Area label on Rockstar’s poster.</small>' : '') +
-    (prior.length ? '<p>Missions mentioned in the unlock notes</p><ul>' + prior.map(m => '<li><a href="' + pathFor('guides',m) + '">' + esc(m.title) + '</a></li>').join('') + '</ul>' : '') +
-    pinDirections(mission, item) +
-    (frameCount ? '<details class="mission-frames" data-mission="' + esc(mission.id) + '"><summary>' + (item.encounter?.media?.length ? 'Full mission photo sequence' : 'View gameplay photographs') + ' <span>' + frameCount + '</span></summary><div class="frame-reader"></div></details>' : '') + '</section>';
+    '</dl>' + objectiveSheet(mission) + (area ? '<a href="' + pathFor('atlas', area, area.region) + '">View ' + esc(area.title) + ' on the print map</a><small>Area label on Rockstar’s poster.</small>' : '') +
+    relatedMissionList('Earlier missions in the unlock notes',prior) + relatedMissionList('Later missions that list this prerequisite',following) +
+    pinDirections(mission,item) + localLocationPanel(item,mission) + '</section>';
 }
 
 const venuePins = {
@@ -90,54 +142,28 @@ function pinDirections(mission, item) {
     '<li><a href="#discover/' + encodeURIComponent(id) + '">' + esc(label) + '</a></li>').join('') + '</ul>';
 }
 
-function openMissionFrames(details) {
-  const guide = details.dataset.guide && findItem('guide', details.dataset.guide);
-  const item = guide || findItem('mission', details.dataset.mission);
-  if (!allowed(item, state)) return;
-  const reader = details.querySelector('.frame-reader');
-  if (reader.hasChildNodes()) return;
-  let sequence = 0;
-  const frames = guide ? guide.encounter.media.filter(m => m.kind === 'image') : missionEvidence[item.source].frames.flatMap(group => {
-    const label = group.start ? 'Starting location' : 'Walkthrough sequence ' + (++sequence);
-    return group.photos.map((file, i) => ({ url: 'https://www.powerpyx.com/wp-content/uploads/' + encodeURIComponent(file), label: label + ' · frame ' + (i + 1) }));
-  });
-  if (!frames.length) return;
-  reader.innerHTML = '<figure><div class="frame-photo"></div><figcaption></figcaption></figure>' +
-    '<label>Photograph <select></select></label><div class="frame-controls"><button type="button">Previous</button><button type="button">Next</button><button type="button" disabled>Enlarge photograph</button></div>' +
-    '<p class="fine">' + sourceLink(item.source, guide ? guide.sourceLabel : 'Gameplay captures by PowerPyx') + '</p>';
-  const select = reader.querySelector('select');
-  frames.forEach(({ label }, i) => select.add(new Option(label, String(i))));
-  const [previous, next, enlarge] = reader.querySelectorAll('button');
-  function paint(i) {
-    select.selectedIndex = i;
-    previous.disabled = i === 0;
-    next.disabled = i === frames.length - 1;
-    enlarge.disabled = true;
-    const {url: src, label} = frames[i];
-    const slot = reader.querySelector('.frame-photo');
-    const image = new Image();
-    image.alt = item.title + ' · ' + label;
-    image.referrerPolicy = 'no-referrer';
-    image.onload = () => {
-      if (image.parentElement !== slot) return;
-      enlarge.disabled = false;
-      enlarge.onclick = () => openUtility('capture',image);
-    };
-    image.onerror = () => {
-      if (image.parentElement === slot) slot.textContent = 'This photograph could not load. Choose another frame or reopen this sequence to retry.';
-    };
-    reader.querySelector('figcaption').textContent = label + ' · ' + (i + 1) + ' of ' + frames.length;
-    slot.replaceChildren(image);
-    image.src = src;
+function localLocationPanel(item,mission) {
+  const guide = item.type === 'guide' ? item : findItem('guide',mission?.guide);
+  const stops = new Map(guide?.encounter?.discoveryStops?.map(stop => [stop.id,stop.label]) || []);
+  for (const [id,label] of guidePinStops[guide?.id] || []) if (!stops.has(id)) stops.set(id,label);
+  const venue = missionEvidence[mission?.source]?.start?.split('>').pop().trim().replaceAll('’',"'");
+  if (venuePins[venue] && !stops.has(venuePins[venue])) stops.set(venuePins[venue],venue);
+  const rows = [...stops].map(([id,label])=>({row:discoveryRecords().byId.get(id),label})).filter(stop=>stop.row);
+  if (!rows.length) {
+    const area = findItem('place',guide?.encounter?.placeId || mission?.startArea);
+    return area?.point ? '<details class="mission-locations"><summary>Starting area on the print map</summary>'+posterLocator(area)+'<a href="'+pathFor('atlas',area,area.region)+'">'+esc(area.title)+'</a></details>' : '';
   }
-  previous.onclick = () => paint(select.selectedIndex - 1);
-  next.onclick = () => paint(select.selectedIndex + 1);
-  select.onchange = () => paint(select.selectedIndex);
-  paint(0);
+  return '<details class="mission-locations"><summary>Mapped locations <span>'+rows.length+'</span></summary>'+rows.map(({row,label}) => {
+    const image = row.shot ? '<button type="button" class="location-photo" aria-label="'+esc('Enlarge map reference for '+row.name)+'"><img loading="lazy" alt="'+esc('Map reference for '+row.name)+'" src="'+esc(discoveryCaptureBase+encodeURIComponent(row.shot))+'"></button>' : '';
+    return '<figure>'+image+'<figcaption><a href="#discover/'+encodeURIComponent(row.id)+'">'+esc(label)+'</a><small>'+
+      esc([row.name,discoveryArea(row)].filter(Boolean).join(' · '))+'</small></figcaption></figure>';
+  }).join('')+'</details>';
 }
-document.addEventListener('toggle', event => {
-  if (event.target.matches?.('.mission-frames[open]')) openMissionFrames(event.target);
-}, true);
+
+document.addEventListener('click',event=>{
+  const image=event.target.closest('.location-photo')?.querySelector('img');
+  if (image?.naturalWidth) openUtility('capture',image);
+});
 
 function posterLocator(place) {
   const scale = 0.48;
@@ -151,14 +177,11 @@ function encounterDirections(item) {
   const e = item.encounter;
   if (!e) return '';
   const area = findItem('place', e.placeId);
-  const photographs = e.media.filter(m => m.kind === 'image');
-  const otherMedia = e.media.filter(m => m.kind !== 'image');
   return '<section class="mission-field"><h3>Find the start</h3><p>' + esc(e.landmark) + '</p>' +
     (e.precision ? '<small>' + esc(e.precision) + '</small>' : '') +
     (area ? '<a href="' + pathFor('atlas',area,area.region) + '">Open ' + esc(area.title) + ' on the print map</a>' : '') +
     (e.discoveryStops || []).map(pin => '<a href="#discover/' + encodeURIComponent(pin.id) + '">' + icon('waypoint') + esc(pin.label) + '</a>').join('') +
-    (photographs.length ? '<details class="mission-frames" data-guide="' + esc(item.id) + '"><summary>Photos from this playthrough <span>' + photographs.length + '</span></summary><div class="frame-reader"></div></details>' : '') +
-    otherMedia.map(m => '<p>' + sourceLink(m.url,m.label) + '</p>').join('') + '</section>';
+    (missionForGuide(item) ? '' : localLocationPanel(item,null)) + '</section>';
 }
 
 function placeMissionIndex(place) {

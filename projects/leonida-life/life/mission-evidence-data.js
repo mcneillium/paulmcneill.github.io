@@ -4,32 +4,13 @@ const missionEvidence = {
   "giver": "Lucia",
   "character": "Lucia",
   "kind": "Story mission",
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-prologue-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-prologue-2.jpg",
-     "gta-6-walkthrough-prologue-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-prologue-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-prologue-5.jpg"
-    ]
-   }
+  "requirement": "None, start the game",
+  "reward": "None",
+  "objectives": [
+   "Talk to your cell mates",
+   "Go with the prison guard",
+   "Threaten the teller and grab the cash",
+   "Lose the cops"
   ]
  },
  "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/": {
@@ -40,47 +21,15 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-prologue-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-gone-fishing-1.jpg",
-     "gta-6-walkthrough-gone-fishing-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-gone-fishing-3.jpg",
-     "gta-6-walkthrough-gone-fishing-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-gone-fishing-5.jpg",
-     "gta-6-walkthrough-gone-fishing-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-gone-fishing-8.jpg",
-     "gta-6-walkthrough-gone-fishing-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-gone-fishing-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-gone-fishing-11.jpg"
-    ]
-   }
+  "requirement": "starts immediately after Prologue",
+  "reward": "Jason’s House in Key Lento",
+  "objectives": [
+   "Follow the Plane & Collect the Packages",
+   "Search the camp for Donnie",
+   "Find a Way into the Shack & Untie Donnie",
+   "Head to the Plane",
+   "Get in the Sea Plane",
+   "Fly back to Brian’s Marina"
   ]
  },
  "https://www.powerpyx.com/gta-6-gear-up-pick-up-another-gun-walkthrough/": {
@@ -91,21 +40,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-gear-up-1.jpg",
-     "gta-6-walkthrough-gear-up-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-gear-up-3.jpg",
-     "gta-6-walkthrough-gear-up-4.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Gone Fishing”.",
+  "reward": "Longarm Weapon of your choice",
+  "objectives": [
+   "Approach Andrew and purchase a Longarm"
   ]
  },
  "https://www.powerpyx.com/gta-6-lab-fees-collect-brians-rent-walkthrough/": {
@@ -116,41 +54,13 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-lab-fees-1.jpg",
-     "gta-6-walkthrough-lab-fees-2.jpg",
-     "gta-6-walkthrough-lab-fees-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-lab-fees-4.jpg",
-     "gta-6-walkthrough-lab-fees-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-lab-fees-6.jpg",
-     "gta-6-walkthrough-lab-fees-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-lab-fees-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-lab-fees-9.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Gone Fishing”.",
+  "reward": "$600",
+  "objectives": [
+   "Talk to the clerk",
+   "Enter the lab and collect acid",
+   "Call Brian",
+   "Stash the acid in Brian’s lockup"
   ]
  },
  "https://www.powerpyx.com/gta-6-just-a-scratch-fix-your-car-walkthrough/": {
@@ -161,27 +71,11 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-just-a-scratch-1.jpg",
-     "gta-6-walkthrough-just-a-scratch-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-just-a-scratch-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-just-a-scratch-4.jpg",
-     "gta-6-walkthrough-just-a-scratch-5.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Gone Fishing”.",
+  "reward": "free engine repair & repaint for your car",
+  "objectives": [
+   "Look at Joey",
+   "Restore the Engine and get a respray"
   ]
  },
  "https://www.powerpyx.com/gta-6-unwanted-attention-go-see-cal-walkthrough/": {
@@ -192,63 +86,17 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-unwanted-attention-1.jpg",
-     "gta-6-walkthrough-unwanted-attention-2.jpg",
-     "gta-6-walkthrough-unwanted-attention-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-unwanted-attention-4.jpg",
-     "gta-6-walkthrough-unwanted-attention-5.jpg",
-     "gta-6-walkthrough-unwanted-attention-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-unwanted-attention-7.jpg",
-     "gta-6-walkthrough-unwanted-attention-7-2.jpg",
-     "gta-6-walkthrough-unwanted-attention-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-unwanted-attention-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-unwanted-attention-10.jpg",
-     "gta-6-walkthrough-unwanted-attention-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-unwanted-attention-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-unwanted-attention-12-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-unwanted-attention-13.jpg",
-     "gta-6-walkthrough-unwanted-attention-14.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Gone Fishing”.",
+  "reward": "Police radio scanner + $150 (at car dropoff)",
+  "objectives": [
+   "Drive to the Impound in Hamlet with Cal",
+   "Search the impound for the Phoenix car",
+   "Lose the cops",
+   "Take the Phoenix to the Pay ‘n’ Spray",
+   "Deliver the Phoenix to Brian’s Garage",
+   "Collect the Cash",
+   "Adjust your hat and glasses to lower recognition",
+   "Buy an outfit at the gun store"
   ]
  },
  "https://www.powerpyx.com/gta-6-pipework-collect-mandys-rent-walkthrough/": {
@@ -262,35 +110,12 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-just-a-scratch-fix-your-car-walkthrough",
    "https://www.powerpyx.com/gta-6-unwanted-attention-go-see-cal-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-pipework-1.jpg",
-     "gta-6-walkthrough-pipework-2.jpg",
-     "gta-6-walkthrough-pipework-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-pipework-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-pipework-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-pipework-6.jpg",
-     "gta-6-walkthrough-pipework-7.jpg",
-     "gta-6-walkthrough-pipework-8.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 main quests – Gear Up, Lab Fees, Just a Scratch, Unwanted Attention.",
+  "reward": "Macizo Cigar (if you pick it up from the floor when Mandy throws it out)",
+  "objectives": [
+   "Follow Mandy",
+   "Pick up the plunger",
+   "Fix the sink"
   ]
  },
  "https://www.powerpyx.com/gta-6-get-shirleys-rum-walkthrough/": {
@@ -306,32 +131,11 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-pipework-collect-mandys-rent-walkthrough",
    "https://www.powerpyx.com/gta-6-tourist-trap-take-up-mattias-offer-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-get-shirleys-rum-4.jpg",
-     "gta6-walkthrough-get-shirleys-rum-5.jpg",
-     "gta6-walkthrough-get-shirleys-rum-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-get-shirleys-rum-6.jpg",
-     "gta6-walkthrough-get-shirleys-rum-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-get-shirleys-rum-2.jpg",
-     "gta6-walkthrough-get-shirleys-rum-8.jpg",
-     "gta6-walkthrough-get-shirleys-rum-9.jpg",
-     "gta6-walkthrough-get-shirleys-rum-10.jpg",
-     "gta6-walkthrough-get-shirleys-rum-3.jpg"
-    ]
-   }
+  "requirement": "Finish Gear Up, Lab Fees, Just a Scratch and Unwanted Attention. Listen for Shirley on the way to Pipework. Starting Tourist Trap closes this opportunity. Trophies and completion do not depend on it.",
+  "reward": "Focus Increase, Professional Criminal Rating Increase",
+  "objectives": [
+   "Get Shirley’s Rum",
+   "Ask the clerk for Shirley’s Rum"
   ]
  },
  "https://www.powerpyx.com/gta-6-steal-the-scooter-walkthrough/": {
@@ -343,35 +147,13 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-get-shirleys-rum-walkthrough",
    "https://www.powerpyx.com/gta-6-tourist-trap-take-up-mattias-offer-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-get-shirleys-rum-4.jpg",
-     "gta6-walkthrough-get-shirleys-rum-5.jpg",
-     "gta6-walkthrough-get-shirleys-rum-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-steal-the-scooter-1.jpg",
-     "gta6-walkthrough-steal-the-scooter-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-steal-the-scooter-3.jpg",
-     "gta6-walkthrough-steal-the-scooter-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-steal-the-scooter-5.jpg"
-    ]
-   }
+  "requirement": "Complete Get Shirley’s Rum before starting Tourist Trap. This optional errand has no trophy or completion requirement.",
+  "reward": "None",
+  "objectives": [
+   "Steal the scooter",
+   "Steal Peggy’s scooter",
+   "Deliver the scooter to Shirley",
+   "Park the scooter inside Shirley’s house"
   ]
  },
  "https://www.powerpyx.com/gta-6-hey-arnold-meet-brian-walkthrough/": {
@@ -382,47 +164,14 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-pipework-collect-mandys-rent-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-hey-arnold-1.jpg",
-     "gta-6-walkthrough-hey-arnold-2.jpg",
-     "gta-6-walkthrough-hey-arnold-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-hey-arnold-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-hey-arnold-5.jpg",
-     "gta-6-walkthrough-hey-arnold-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-hey-arnold-7.jpg",
-     "gta-6-walkthrough-hey-arnold-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-hey-arnold-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-hey-arnold-10.jpg"
-    ]
-   }
+  "requirement": "After Pipework, give Brian a few minutes to call. His call adds the marker.",
+  "reward": "None",
+  "objectives": [
+   "Follow Brian",
+   "Drive to the liquor store",
+   "Find Arnold / Drive to the radar station",
+   "Chase Arnold",
+   "Choose what to do with Arnold"
   ]
  },
  "https://www.powerpyx.com/gta-6-island-dreams-work-for-kenton-walkthrough/": {
@@ -433,57 +182,15 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-hey-arnold-meet-brian-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-island-dreams-1.jpg",
-     "gta-6-walkthrough-island-dreams-2.jpg",
-     "gta-6-walkthrough-island-dreams-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-island-dreams-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-island-dreams-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-island-dreams-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-island-dreams-6-2.jpg",
-     "gta-6-walkthrough-island-dreams-8.jpg",
-     "gta-6-walkthrough-island-dreams-7.jpg",
-     "gta-6-walkthrough-island-dreams-10.jpg",
-     "gta-6-walkthrough-island-dreams-9.jpg",
-     "gta-6-walkthrough-island-dreams-12.jpg",
-     "gta-6-walkthrough-island-dreams-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-island-dreams-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-island-dreams-14.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Hey Arnold! (Meet Brian)”",
+  "reward": "$400",
+  "objectives": [
+   "Go to the diving spot",
+   "Change into the scuba gear",
+   "Escort the bachelor party through the trench",
+   "Look around until you locate a signal / Search for treasure near the wreck",
+   "Rescue Dobbs",
+   "Escort the bachelor party to the boat"
   ]
  },
  "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough/": {
@@ -494,26 +201,13 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-island-dreams-work-for-kenton-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-feng-shui-1.jpg",
-     "gta-6-walkthrough-feng-shui-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-feng-shui-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-feng-shui-8.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Island Dreams (Work for Kenton)”.",
+  "reward": "None",
+  "objectives": [
+   "Sit on the couch",
+   "Move the TV / Coffee Table / Couch / Chair",
+   "Play Tenebrae Lux",
+   "Play Street Trash III"
   ]
  },
  "https://www.powerpyx.com/gta-6-pick-up-groceries-walkthrough/": {
@@ -524,28 +218,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-pick-up-groceries-1.jpg",
-     "gta-6-walkthrough-pick-up-groceries-2.jpg",
-     "gta-6-walkthrough-pick-up-groceries-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-pick-up-groceries-4.jpg",
-     "gta-6-walkthrough-pick-up-groceries-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-pick-up-groceries-7.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Feng Shui (Meet Cal)”",
+  "reward": "love increase with Lucia",
+  "objectives": [
+   "Buy some groceries"
   ]
  },
  "https://www.powerpyx.com/gta-6-buy-flowers-walkthrough/": {
@@ -556,15 +232,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-buy-flowers-1.jpg",
-     "gta-6-walkthrough-buy-flowers-2.jpg",
-     "gta-6-walkthrough-buy-flowers-3.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Feng Shui (Meet Cal)”",
+  "reward": "love increase with Lucia",
+  "objectives": [
+   "Buy Flowers"
   ]
  },
  "https://www.powerpyx.com/gta-6-buy-lucia-a-necklace-walkthrough/": {
@@ -575,15 +246,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-buy-lucia-a-necklace-1.jpg",
-     "gta-6-walkthrough-buy-lucia-a-necklace-2.jpg",
-     "gta-6-walkthrough-buy-lucia-a-necklace-3.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Feng Shui (Meet Cal)”",
+  "reward": "love increase with Lucia",
+  "objectives": [
+   "Buy a Necklace"
   ]
  },
  "https://www.powerpyx.com/gta-6-get-the-chop-walkthrough/": {
@@ -594,20 +260,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-get-the-chop-1.jpg",
-     "gta-6-walkthrough-get-the-chop-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-get-the-chop-3.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Feng Shui (Meet Cal)”",
+  "reward": "love increase with Lucia",
+  "objectives": [
+   "Get a new Haircut"
   ]
  },
  "https://www.powerpyx.com/gta-6-get-lucias-clothes-walkthrough/": {
@@ -618,27 +274,12 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-get-lucias-clothes-1.jpg",
-     "gta-6-walkthrough-get-lucias-clothes-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-get-lucias-clothes-3.jpg",
-     "gta-6-walkthrough-get-lucias-clothes-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-get-lucias-clothes-5.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Feng Shui (Meet Cal)”",
+  "reward": "love increase with Lucia",
+  "objectives": [
+   "Talk to Andy",
+   "Follow Andy",
+   "Collect Lucia’s clothes"
   ]
  },
  "https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough/": {
@@ -649,85 +290,24 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coming-home-1.jpg",
-     "gta-6-walkthrough-coming-home-2.jpg",
-     "gta-6-walkthrough-coming-home-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coming-home-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coming-home-5.jpg",
-     "gta-6-walkthrough-coming-home-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coming-home-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coming-home-9.jpg",
-     "gta-6-walkthrough-coming-home-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coming-home-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coming-home-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coming-home-13.jpg",
-     "gta-6-walkthrough-coming-home-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coming-home-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coming-home-17.jpg",
-     "gta-6-walkthrough-coming-home-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coming-home-19.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coming-home-20.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Feng Shui (Meet Cal)”",
+  "reward": "None, but Lucia is released from prison and lives at Jason’s house",
+  "objectives": [
+   "Optional – complete the 5 optional missions: Groceries & Drop Off Groceries , Buy Flowers , Buy Lucia a Necklace , Get The Chop , Get Lucia’s Clothes",
+   "Wait for a call",
+   "Head to the prison",
+   "Get in your vehicle",
+   "Drive to the bar",
+   "Enter Rusty Anchor",
+   "Order Lucia and yourself a drink from a bartender",
+   "Meet up with Lucia when you’re ready",
+   "Return to Lucia",
+   "Hang out with your friends",
+   "Dance with Lucia",
+   "Find Mattia / Hang out with your friends",
+   "Pick up a pool cue, play pool with Mattia",
+   "Deal with D-Man",
+   "Follow Lucia"
   ]
  },
  "https://www.powerpyx.com/gta-6-clean-up-after-donnie-donnies-drop-walkthrough/": {
@@ -738,42 +318,13 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-clean-up-after-donnie-1.jpg",
-     "gta-6-walkthrough-clean-up-after-donnie-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-clean-up-after-donnie-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-clean-up-after-donnie-5.jpg",
-     "gta-6-walkthrough-clean-up-after-donnie-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-clean-up-after-donnie-6.jpg",
-     "gta-6-walkthrough-clean-up-after-donnie-7.jpg",
-     "gta-6-walkthrough-clean-up-after-donnie-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-clean-up-after-donnie-9.jpg",
-     "gta-6-walkthrough-clean-up-after-donnie-10.jpg"
-    ]
-   }
+  "requirement": "Answer Donnie the morning after Coming Home. Look for his marker in Hamlet.",
+  "reward": "$600",
+  "objectives": [
+   "Search the area for the package",
+   "Examine the package",
+   "Search the shack for the cocaine",
+   "Deliver the cocaine to Donnie’s trailer"
   ]
  },
  "https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough/": {
@@ -784,27 +335,13 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-buck-me-1.jpg",
-     "gta-6-walkthrough-buck-me-2.jpg",
-     "gta-6-walkthrough-buck-me-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-buck-me-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-buck-me-5.jpg"
-    ]
-   }
+  "requirement": "Allow about half an in-game day after Coming Home. Lucia calls to arrange a bank visit.",
+  "reward": "BuckMe App (bank account)",
+  "objectives": [
+   "Ask about setting up a bank account",
+   "Speak to the manager",
+   "Open BuckMe",
+   "Move Money into Family Savings account"
   ]
  },
  "https://www.powerpyx.com/gta-6-down-to-earth-walkthrough/": {
@@ -816,61 +353,17 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-clean-up-after-donnie-donnies-drop-walkthrough",
    "https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-down-to-earth-1.jpg",
-     "gta-6-walkthrough-down-to-earth-2.jpg",
-     "gta-6-walkthrough-down-to-earth-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-down-to-earth-4.jpg",
-     "gta-6-walkthrough-down-to-earth-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-down-to-earth-6.jpg",
-     "gta-6-walkthrough-down-to-earth-7.jpg",
-     "gta-6-walkthrough-down-to-earth-8.jpg",
-     "gta-6-walkthrough-down-to-earth-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-down-to-earth-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-down-to-earth-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-down-to-earth-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-down-to-earth-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-down-to-earth-14.jpg"
-    ]
-   }
+  "requirement": "Complete Clean Up After Donnie and Buck Me in Chapter 1.",
+  "reward": "None",
+  "objectives": [
+   "Follow Brian",
+   "Clean the boat with the pressure washer",
+   "Go to the plane, fly to Bobcat Bay, land near the boat",
+   "Incapacitate or take out the enemies",
+   "Fly & land near the drops",
+   "Land near the dock",
+   "Hide the narcotics in the shed",
+   "Support Lucia"
   ]
  },
  "https://www.powerpyx.com/gta-6-deposit-cash-into-buckme-walkthrough/": {
@@ -881,23 +374,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-deposit-cash-into-buckme-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-deposit-cash-into-buckme-2.jpg",
-     "gta-6-walkthrough-deposit-cash-into-buckme-3.jpg",
-     "gta-6-walkthrough-deposit-cash-into-buckme-4.jpg",
-     "gta-6-walkthrough-deposit-cash-into-buckme-5.jpg",
-     "gta-6-walkthrough-deposit-cash-into-buckme-6.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Buck Me (Set Up Bank Account)”",
+  "reward": "None",
+  "objectives": [
+   "Use the index or BuckMe to find nearby ATMs."
   ]
  },
  "https://www.powerpyx.com/gta-6-save-for-the-future-walkthrough/": {
@@ -908,14 +388,8 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-save-for-the-future.jpg"
-    ]
-   }
-  ]
+  "requirement": "Finished Chapter 1 “Buck Me (Set Up Bank Account)”",
+  "reward": "Each family savings tier raises your BuckMe checking limit or adds shopping discounts."
  },
  "https://www.powerpyx.com/gta-6-find-the-lost-drugs-walkthrough/": {
   "start": "Mariana County",
@@ -925,47 +399,13 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-down-to-earth-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-find-the-lost-drugs-1.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-3.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-2.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-4.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-find-the-lost-drugs-6.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-7.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-8.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-9.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-10.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-11.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-find-the-lost-drugs-13.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-14.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-find-the-lost-drugs-16.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-17.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-18.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-20.jpg",
-     "gta-6-walkthrough-find-the-lost-drugs-21.jpg"
-    ]
-   }
+  "requirement": "Starts via call after Chapter 1 “Down to Earth”",
+  "reward": "No direct reward, but can sell the lost drugs for money to a fence",
+  "objectives": [
+   "Search the Recreation Area",
+   "Search the Burned Houses",
+   "Search the Pelican Valley",
+   "Search Thorpe Adventures"
   ]
  },
  "https://www.powerpyx.com/gta-6-day-release-meet-mattia-kat-walkthrough/": {
@@ -976,60 +416,18 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-down-to-earth-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-day-release-1.jpg",
-     "gta-6-walkthrough-day-release-2.jpg",
-     "gta-6-walkthrough-day-release-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-day-release-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-day-release-6.jpg",
-     "gta-6-walkthrough-day-release-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-day-release-8.jpg",
-     "gta-6-walkthrough-day-release-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-day-release-10.jpg",
-     "gta-6-walkthrough-day-release-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-day-release-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-day-release-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-day-release-15.jpg"
-    ]
-   }
+  "requirement": "Starts via call after Chapter 1 “Down to Earth”",
+  "reward": "None",
+  "objectives": [
+   "Get in the speedboat",
+   "Drive to the yacht",
+   "Race the Jetski",
+   "Shoot the champagne bottles",
+   "Find Mattia",
+   "Keep up with Mattia / drive to Huxley Motel",
+   "Follow Mattia",
+   "Dance with Jason",
+   "Find Jason"
   ]
  },
  "https://www.powerpyx.com/gta-6-clock-out-walkthrough/": {
@@ -1040,21 +438,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-day-release-meet-mattia-kat-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-clock-out-1.jpg",
-     "gta-6-walkthrough-clock-out-2.jpg",
-     "gta-6-walkthrough-clock-out-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-clock-out-5.jpg"
-    ]
-   }
+  "requirement": "After Day Release, answer Lucia’s daytime call and accept the pickup. Collect her before 4 p.m. Declining skips this outing.",
+  "reward": "builds love with Lucia",
+  "objectives": [
+   "Pick up Lucia before 4pm"
   ]
  },
  "https://www.powerpyx.com/gta-6-clear-skies-join-donnie-on-a-job-walkthrough/": {
@@ -1065,60 +452,19 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-down-to-earth-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-clear-skies-1.jpg",
-     "gta-6-walkthrough-clear-skies-2.jpg",
-     "gta-6-walkthrough-clear-skies-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-clear-skies-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-clear-skies-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-clear-skies-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-clear-skies-8.jpg",
-     "gta-6-walkthrough-clear-skies-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-clear-skies-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-clear-skies-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-clear-skies-15.jpg",
-     "gta-6-walkthrough-clear-skies-16.jpg",
-     "gta-6-walkthrough-clear-skies-17.jpg"
-    ]
-   }
+  "requirement": "Starts via call after Chapter 1 “Down to Earth”",
+  "reward": "None",
+  "objectives": [
+   "Talk to Brian",
+   "Taxi the plane into water / Take off",
+   "Fly to the intercept point",
+   "Catch up to Pilot Pete’s plane / Escort the plane to the landing strip",
+   "Fly to the next airstrip",
+   "Follow Donnie & Observe the Deal",
+   "Find & Rescue Donnie",
+   "Escape with Donnie",
+   "Hold off the Final Chapter",
+   "Grab a Bike and catch up with Donnie / Get in the Plane"
   ]
  },
  "https://www.powerpyx.com/gta-6-building-a-life-walkthrough/": {
@@ -1129,19 +475,11 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-clear-skies-join-donnie-on-a-job-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-building-a-life-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-building-a-life-3.jpg"
-    ]
-   }
+  "requirement": "automatically starts immediately after Chapter 1 “Clear Skies”",
+  "reward": "None",
+  "objectives": [
+   "Help build the coffee table",
+   "Pick up the glass top"
   ]
  },
  "https://www.powerpyx.com/gta-6-swamped-walkthrough/": {
@@ -1154,38 +492,13 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-clear-skies-join-donnie-on-a-job-walkthrough",
    "https://www.powerpyx.com/gta-6-building-a-life-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-swamped-1.jpg",
-     "gta-6-walkthrough-swamped-2.jpg",
-     "gta-6-walkthrough-swamped-3.jpg",
-     "gta-6-walkthrough-swamped-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-swamped-5.jpg",
-     "gta-6-walkthrough-swamped-6.jpg",
-     "gta-6-walkthrough-swamped-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-swamped-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-swamped-10.jpg",
-     "gta-6-walkthrough-swamped-11.jpg",
-     "gta-6-walkthrough-swamped-12.jpg"
-    ]
-   }
+  "requirement": "Complete Day Release, Clear Skies and Building a Life.",
+  "reward": "None",
+  "objectives": [
+   "Go to the Kingfishers Camp",
+   "Escape with Brian / Get to Lori with Brian",
+   "Get into the Helicopter",
+   "Rescue Lori"
   ]
  },
  "https://www.powerpyx.com/gta-6-don-gone-head-to-donnies-trailer-walkthrough/": {
@@ -1196,33 +509,13 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-swamped-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-don-gone-1.jpg",
-     "gta-6-walkthrough-don-gone-2.jpg",
-     "gta-6-walkthrough-don-gone-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-don-gone-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-don-gone-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-don-gone-6.jpg"
-    ]
-   }
+  "requirement": "automatically starts immediately after Chapter 1 “Swamped”",
+  "reward": "Optional pickup in Donnie’s trunk: Donnie’s H&L.38. Collect it before the car is destroyed.",
+  "objectives": [
+   "Find & collect Donnie’s bag",
+   "Pack Donnie’s belongings",
+   "Get in the car, leave Key Lento",
+   "Destroy Donnie’s Car"
   ]
  },
  "https://www.powerpyx.com/gta-6-donnies-lost-drugs-walkthrough/": {
@@ -1233,23 +526,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-swamped-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-donnies-lost-drugs-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-donnies-lost-drugs-2.jpg",
-     "gta-6-walkthrough-donnies-lost-drugs-3.jpg",
-     "gta-6-walkthrough-donnies-lost-drugs-4.jpg",
-     "gta-6-walkthrough-donnies-lost-drugs-5.jpg",
-     "gta-6-walkthrough-donnies-lost-drugs-6.jpg"
-    ]
-   }
+  "requirement": "automatically starts immediately after Chapter 1 “Swamped”",
+  "reward": "$1200 if fencing the lost drugs to Brian",
+  "objectives": [
+   "Search underwater for the cocaine"
   ]
  },
  "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/": {
@@ -1261,59 +541,17 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-don-gone-head-to-donnies-trailer-walkthrough",
    "https://www.powerpyx.com/gta-6-donnies-lost-drugs-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-recalibration-1.jpg",
-     "gta-6-walkthrough-recalibration-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-recalibration-3.jpg",
-     "gta-6-walkthrough-recalibration-4.jpg",
-     "gta-6-walkthrough-recalibration-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-recalibration-6.jpg",
-     "gta-6-walkthrough-recalibration-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-recalibration-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-recalibration-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-recalibration-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-recalibration-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-recalibration-12.jpg"
-    ]
-   }
+  "requirement": "Watch for Lucia’s call around Don Gone and Donnie’s Lost Drugs. Return home after the call to begin.",
+  "reward": "None",
+  "objectives": [
+   "Go to the Liquor Store / Buy a 6-pack for Cal",
+   "Go to Cal’s",
+   "Find Cal / Speak to Cal",
+   "Drive the boat / Go to the fishing spot",
+   "Catch Fish",
+   "Return to Cal’s / Pull up at Cal’s dock",
+   "Open the grill / Grill the fish",
+   "Follow Lucia / Return to your house with Lucia"
   ]
  },
  "https://www.powerpyx.com/gta-6-tourist-trap-take-up-mattias-offer-walkthrough/": {
@@ -1324,47 +562,16 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-tourist-trap-1.jpg",
-     "gta-6-walkthrough-tourist-trap-2.jpg",
-     "gta-6-walkthrough-tourist-trap-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-tourist-trap-4.jpg",
-     "gta-6-walkthrough-tourist-trap-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-tourist-trap-6.jpg",
-     "gta-6-walkthrough-tourist-trap-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-tourist-trap-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-tourist-trap-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-tourist-trap-12.jpg"
-    ]
-   }
+  "requirement": "automatically starts immediately after “Recalibration”.",
+  "reward": "None",
+  "objectives": [
+   "Find the locker in the Visitor Center / Get the bag from the locker",
+   "Return to the car",
+   "Follow the cop",
+   "Pick up the bag",
+   "Follow Jason / Protect Jason / Escape with Jason",
+   "Escape to open water",
+   "Go to Cal’s house"
   ]
  },
  "https://www.powerpyx.com/gta-6-home-sweet-home-walkthrough/": {
@@ -1375,26 +582,11 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-tourist-trap-take-up-mattias-offer-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-home-sweet-home-1.jpg",
-     "gta-6-walkthrough-home-sweet-home-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-home-sweet-home-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-home-sweet-home-4.jpg"
-    ]
-   }
+  "requirement": "automatically starts immediately after “Tourist Trap (Take Up Mattia’s Offer)”",
+  "reward": "None",
+  "objectives": [
+   "Grab Jason’s stash / Escape the house",
+   "Escape the area"
   ]
  },
  "https://www.powerpyx.com/gta-6-discharge-time-walkthrough/": {
@@ -1405,33 +597,13 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-home-sweet-home-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-discharge-time-2.jpg",
-     "gta-6-walkthrough-discharge-time-3.jpg",
-     "gta-6-walkthrough-discharge-time-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-discharge-time-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-discharge-time-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-discharge-time-6.jpg"
-    ]
-   }
+  "requirement": "automatically starts immediately after “Home Sweet Home” (direct mission transition)",
+  "reward": "None",
+  "objectives": [
+   "Go to the second floor / Find Jason / Go to Jason’s Room",
+   "Defend yourself",
+   "Crawl to the gun",
+   "Defend the ambulance"
   ]
  },
  "https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough/": {
@@ -1442,21 +614,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-discharge-time-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-whats-in-the-bag-4.jpg",
-     "gta-6-walkthrough-whats-in-the-bag-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-whats-in-the-bag-2.jpg",
-     "gta-6-walkthrough-whats-in-the-bag-3.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 1 “Discharge Time”",
+  "reward": "trophy/achievement Paradise Lost, and can now play as Lucia in the open world",
+  "objectives": [
+   "Read the note"
   ]
  },
  "https://www.powerpyx.com/gta-6-take-care-of-jason-walkthrough/": {
@@ -1467,14 +628,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-take-care-of-jason-1.jpg",
-     "gta-6-walkthrough-whats-in-the-bag-5.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “What’s in the Bag?”.",
+  "reward": "Relationship Increase",
+  "objectives": [
+   "Check in regularly"
   ]
  },
  "https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough/": {
@@ -1485,20 +642,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-overnight-charges-1.jpg",
-     "gta-6-walkthrough-overnight-charges-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-overnight-charges-3.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “What’s in the Bag?”.",
+  "reward": "None",
+  "objectives": [
+   "See Linda, The Manager"
   ]
  },
  "https://www.powerpyx.com/gta-6-just-moved-in-walkthrough/": {
@@ -1509,23 +656,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-just-moved-in-1.jpg",
-     "gta-6-walkthrough-just-moved-in-2.jpg",
-     "gta-6-walkthrough-just-moved-in-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-just-moved-in-4.jpg",
-     "gta-6-walkthrough-just-moved-in-5.jpg",
-     "gta-6-walkthrough-just-moved-in-6.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “What’s in the Bag?”.",
+  "reward": "Relationship Increase",
+  "objectives": [
+   "Buy supplies"
   ]
  },
  "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough/": {
@@ -1537,93 +671,25 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough",
    "https://www.powerpyx.com/gta-6-just-moved-in-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-girls-trip-location-1.jpg",
-     "gta-6-walkthrough-girls-trip-location-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-girls-trip-3.jpg",
-     "gta-6-walkthrough-girls-trip-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-girls-trip-4.jpg",
-     "gta-6-walkthrough-girls-trip-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-girls-trip-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-girls-trip-8.jpg",
-     "gta-6-walkthrough-girls-trip-9.jpg",
-     "gta-6-walkthrough-girls-trip-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-girls-trip-27.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-girls-trip-11.jpg",
-     "gta-6-walkthrough-girls-trip-12.jpg",
-     "gta-6-walkthrough-girls-trip-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-girls-trip-14.jpg",
-     "gta-6-walkthrough-girls-trip-15.jpg",
-     "gta-6-walkthrough-girls-trip-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-girls-trip-17.jpg",
-     "gta-6-walkthrough-girls-trip-18.jpg",
-     "gta-6-walkthrough-girls-trip-19.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-girls-trip-20.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-girls-trip-21.jpg",
-     "gta-6-walkthrough-girls-trip-26.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-girls-trip-23.jpg",
-     "gta-6-walkthrough-girls-trip-24.jpg",
-     "gta-6-walkthrough-girls-trip-25.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 2 Main Missions “Overnight Charges (See Linda, The Manager)” &“Just Moved In”.",
+  "reward": "$50 via BuckMe, Vicki pays you back the money for the pills.",
+  "objectives": [
+   "Find Painkillers / Ask around the motel about painkillers for Jason",
+   "Go to Room 10",
+   "Take the pills from Vicki",
+   "Return to Jason with the pills",
+   "Return to Vicki’s room",
+   "Get in Vicki’s car",
+   "Drive to town / Go to Delights",
+   "Wait for Vicki",
+   "Follow Frankie",
+   "Follow Vicki / Get in Vicki’s car",
+   "Go to Dunk’s trailer",
+   "Go to the boatyard / Pull up next to Dunk’s friends",
+   "Go to the car wash",
+   "Confront the Kolts / Open the shutter door",
+   "Approach Dunk",
+   "Get in Vicki’s car / Go to Dunk’s trailer"
   ]
  },
  "https://www.powerpyx.com/gta-6-pick-up-a-gun-walkthrough/": {
@@ -1634,20 +700,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-pick-up-a-gun-1.jpg",
-     "gta-6-walkthrough-pick-up-a-gun-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-pick-up-a-gun-3.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “Girl’s Trip (Find Painkillers)”",
+  "reward": "Gun",
+  "objectives": [
+   "Optional – Pick up a Gun"
   ]
  },
  "https://www.powerpyx.com/gta-6-moses-take-a-vehicle-to-moses-walkthrough/": {
@@ -1658,46 +714,16 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-moses-location-1.jpg",
-     "gta-6-walkthrough-moses-location-2.jpg",
-     "gta-6-walkthrough-moses-3.jpg",
-     "gta-6-walkthrough-moses-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-moses-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-moses-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-moses-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-moses-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-moses-9.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “Girl’s Trip (Find Painkillers)”",
+  "reward": "Unlock the Slim Jim, Scooter Bros vehicle delivery and vehicle registration at Moses’ garage. Lucia receives a registered car. Moses also buys cars without trackers.",
+  "objectives": [
+   "Follow Moses",
+   "Scan vehicles with Waink App",
+   "Pick up Slim Jim",
+   "Break into the Montagne XL",
+   "Follow Moses",
+   "(Steal a suitable vehicle) *only if you didn’t bring one",
+   "Register your new personal vehicle"
   ]
  },
  "https://www.powerpyx.com/gta-6-new-look-walkthrough/": {
@@ -1708,21 +734,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-new-look-1.jpg",
-     "gta-6-walkthrough-new-look-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-new-look-3.jpg",
-     "gta-6-walkthrough-new-look-4.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “Girl’s Trip (Find Painkillers)”",
+  "reward": "None",
+  "objectives": [
+   "Speak to the clerk"
   ]
  },
  "https://www.powerpyx.com/gta-6-how-do-i-look-walkthrough/": {
@@ -1733,20 +748,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-how-do-i-look-1.jpg",
-     "gta-6-walkthrough-how-do-i-look-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-how-do-i-look-3.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “Girl’s Trip (Find Painkillers)”",
+  "reward": "None",
+  "objectives": [
+   "Buy a new outfit (Top & Pants)"
   ]
  },
  "https://www.powerpyx.com/gta-6-painkiller-supplier-walkthrough/": {
@@ -1757,19 +762,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-painkiller-supplier-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-painkiller-supplier-2.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “Girl’s Trip (Find Painkillers)”",
+  "reward": "None – but starts the next mission Slam Dunk (Find Painkillers)",
+  "objectives": [
+   "Wait for a call"
   ]
  },
  "https://www.powerpyx.com/gta-6-ambulance-chaser-move-the-ambulance-walkthrough/": {
@@ -1780,33 +776,11 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-ambulance-chaser-location-1.jpg",
-     "gta-6-walkthrough-ambulance-chaser-location-2.jpg",
-     "gta-6-walkthrough-ambulance-chaser-1.jpg",
-     "gta-6-walkthrough-ambulance-chaser-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-ambulance-chaser-3.jpg",
-     "gta-6-walkthrough-ambulance-chaser-4.jpg",
-     "gta-6-walkthrough-ambulance-chaser-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-ambulance-chaser-6.jpg",
-     "gta-6-walkthrough-ambulance-chaser-7.jpg",
-     "gta-6-walkthrough-ambulance-chaser-9.jpg",
-     "gta-6-walkthrough-ambulance-chaser-10.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “What’s in the Bag?”.",
+  "reward": "None",
+  "objectives": [
+   "Stop the Ambulance",
+   "Destroy the ambulance"
   ]
  },
  "https://www.powerpyx.com/gta-6-check-out-mckittrick-farm-walkthrough/": {
@@ -1814,44 +788,15 @@ const missionEvidence = {
   "giver": "Kyle via one of his flyers",
   "character": "Lucia/Jason",
   "kind": "Strangers and Freaks",
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-check-out-mckittrick-farm-start-location-1.jpg",
-     "gta-6-walkthrough-check-out-mckittrick-farm-start-location-2.jpg",
-     "gta-6-walkthrough-check-out-mckittrick-farm-start-location-3.jpg",
-     "gta-6-walkthrough-check-out-mckittrick-farm-start-location-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-check-out-mckittrick-farm-1.jpg",
-     "gta-6-walkthrough-check-out-mckittrick-farm-2.jpg",
-     "gta-6-walkthrough-check-out-mckittrick-farm-3.jpg",
-     "gta-6-walkthrough-check-out-mckittrick-farm-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-check-out-mckittrick-farm-5.jpg",
-     "gta-6-walkthrough-check-out-mckittrick-farm-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-check-out-mckittrick-farm-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-check-out-mckittrick-farm-8.jpg"
-    ]
-   }
+  "requirement": "Find and read one of Kyle’s flyers",
+  "reward": "$400",
+  "objectives": [
+   "Check out McKittrick Farm",
+   "Get in the crop duster",
+   "Take off",
+   "Crop dust over Kyle",
+   "Land the crop duster on the runway",
+   "Speak to Kyle"
   ]
  },
  "https://www.powerpyx.com/gta-6-behind-on-payments-walkthrough/": {
@@ -1862,20 +807,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-behind-on-payments-1.jpg",
-     "gta-6-walkthrough-behind-on-payments-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-behind-on-payments-3.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “Overnight Charges”",
+  "reward": "None",
+  "objectives": [
+   "Pay Linda for your motel room"
   ]
  },
  "https://www.powerpyx.com/gta-6-slam-dunk-walkthrough/": {
@@ -1886,50 +821,18 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-painkiller-supplier-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-slam-dunk-1.jpg",
-     "gta-6-walkthrough-slam-dunk-2.jpg",
-     "gta-6-walkthrough-slam-dunk-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-slam-dunk-4.jpg",
-     "gta-6-walkthrough-slam-dunk-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-slam-dunk-6.jpg",
-     "gta-6-walkthrough-slam-dunk-7.jpg",
-     "gta-6-walkthrough-slam-dunk-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-slam-dunk-9.jpg",
-     "gta-6-walkthrough-slam-dunk-10.jpg",
-     "gta-6-walkthrough-slam-dunk-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-slam-dunk-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-slam-dunk-13.jpg"
-    ]
-   }
+  "requirement": "Finish the earlier Chapter 2 main missions and answer Dunk’s Painkiller Supplier call.",
+  "reward": "Jason receives painkillers and can use Dunk as a fence. The following day brings a $1,700 BuckMe payment and two robbery tips. Bill can carry about $1,000.",
+  "objectives": [
+   "Follow Dunk",
+   "Go to the docks",
+   "Drive to the office",
+   "Escape the compound",
+   "Lose the Kolts",
+   "Pick up Dr. Bill",
+   "Go to the meeting spot",
+   "Defend yourself / Find Dunk",
+   "Take Dunk to his trailer"
   ]
  },
  "https://www.powerpyx.com/gta-6-collect-chemicals-for-kyle-walkthrough/": {
@@ -1940,36 +843,13 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-check-out-mckittrick-farm-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-collect-chemicals-for-kyle-1.jpg",
-     "gta-6-walkthrough-collect-chemicals-for-kyle-2.jpg",
-     "gta-6-walkthrough-collect-chemicals-for-kyle-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-collect-chemicals-for-kyle-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-collect-chemicals-for-kyle-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-collect-chemicals-for-kyle-6.jpg",
-     "gta-6-walkthrough-collect-chemicals-for-kyle-7.jpg",
-     "gta-6-walkthrough-collect-chemicals-for-kyle-8.jpg",
-     "gta-6-walkthrough-collect-chemicals-for-kyle-9.jpg"
-    ]
-   }
+  "requirement": "Finished Kyle’s 1st side quest Check Out McKittrick Farm and wait until Kyle sends a phone message",
+  "reward": "$1000 & can eat mutated strawberries at Kyle’s Farm",
+  "objectives": [
+   "Enter the compound",
+   "Go to the van / inspect the chemicals",
+   "(Steal the van) *if you don’t pay for it",
+   "Deliver the can to Kyle / (Escape the Final Chapter *if you didn’t pay them)"
   ]
  },
  "https://www.powerpyx.com/gta-6-daily-driver-steal-the-crawler-for-moses-walkthrough/": {
@@ -1980,28 +860,11 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-moses-take-a-vehicle-to-moses-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-daily-driver-1.jpg",
-     "gta-6-walkthrough-daily-driver-2.jpg",
-     "gta-6-walkthrough-daily-driver-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-daily-driver-4.jpg",
-     "gta-6-walkthrough-daily-driver-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-daily-driver-6.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 Main Mission “Moses (Take A Vehicle to Moses)”",
+  "reward": "$1,250 for delivery, plus $500 for good condition. Moses’ follow-up text grants the Port Gellhorn Garage and opens garage purchases through Vice City Real Estate.",
+  "objectives": [
+   "Search the area for the ’82 Crawler",
+   "Deliver the ’82 Crawler to Moses"
   ]
  },
  "https://www.powerpyx.com/gta-6-breakfast-run-check-on-jason-walkthrough/": {
@@ -2012,27 +875,15 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-slam-dunk-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-breakfast-run-1.jpg",
-     "gta-6-walkthrough-breakfast-run-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-breakfast-run-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-breakfast-run-4.jpg",
-     "gta-6-walkthrough-breakfast-run-5.jpg"
-    ]
-   }
+  "requirement": "Completed Chapter 2 “Slam Dunk” and wait for call from Jason",
+  "reward": "Trust trophy/achievement & both Jason and Lucia now have a personal vehicle.",
+  "objectives": [
+   "Go to Hank’s Waffles",
+   "Rob the diner",
+   "Rob the liquor store",
+   "Rob the thrift store",
+   "Get in the car",
+   "Lose the cops"
   ]
  },
  "https://www.powerpyx.com/gta-6-coffee-break-walkthrough/": {
@@ -2043,29 +894,13 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-breakfast-run-check-on-jason-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-coffee-break-2.jpg",
-     "gta-6-walkthrough-coffee-break-3.jpg",
-     "gta-6-walkthrough-coffee-break-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coffee-break-7.jpg",
-     "gta-6-walkthrough-coffee-break-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-coffee-break-5.jpg",
-     "gta-6-walkthrough-coffee-break-6.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “Breakfast Run”.",
+  "reward": "can now freely switch between playing Lucia or Jason",
+  "objectives": [
+   "Go to the motel kitchen with Lucia",
+   "Buy Lucia a coffee",
+   "Go to your car",
+   "Hold to interact with your partner"
   ]
  },
  "https://www.powerpyx.com/gta-6-thrillbillies-check-out-the-mud-club-walkthrough/": {
@@ -2076,46 +911,14 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-coffee-break-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-thrillbillies-1.jpg",
-     "gta-6-walkthrough-thrillbillies-2.jpg",
-     "gta-6-walkthrough-thrillbillies-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-thrillbillies-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-thrillbillies-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-thrillbillies-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-thrillbillies-7.jpg",
-     "gta-6-walkthrough-thrillbillies-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-thrillbillies-9.jpg"
-    ]
-   }
+  "requirement": "Automatically marked on map after Chapter 2 Main Mission “Coffee Break”",
+  "reward": "Varying amount of money depending on your placement in the race (up to $2500 for 1st place)",
+  "objectives": [
+   "Buy a new outfit at the merch stall",
+   "Leave the store",
+   "Rent a vehicle at Roostere’s Rentals",
+   "Go to the race organizer",
+   "Beat a member of Billy’s crew"
   ]
  },
  "https://www.powerpyx.com/gta-6-twist-wrist-smash-grab-join-billy-on-a-job-walkthrough/": {
@@ -2126,38 +929,15 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-thrillbillies-check-out-the-mud-club-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-twist-wrist-smash-grab-1.jpg",
-     "gta-6-walkthrough-twist-wrist-smash-grab-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-twist-wrist-smash-grab-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-twist-wrist-smash-grab-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-twist-wrist-smash-grab-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-twist-wrist-smash-grab-7.jpg"
-    ]
-   }
+  "requirement": "Complete Thrillbillies at the mud club, then wait for Billy’s message.",
+  "reward": "$2000",
+  "objectives": [
+   "Get on the dirt bike",
+   "Follow Billy",
+   "Stop the armored van",
+   "Go to the crash site / Plant a bomb on the rear doors",
+   "Handle the security guard",
+   "Follow Billy"
   ]
  },
  "https://www.powerpyx.com/gta-6-hit-avery-pawn-walkthrough/": {
@@ -2168,29 +948,12 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-coffee-break-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-hit-avery-pawn-1.jpg",
-     "gta-6-walkthrough-hit-avery-pawn-2.jpg",
-     "gta-6-walkthrough-hit-avery-pawn-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-hit-avery-pawn-4.jpg",
-     "gta-6-walkthrough-hit-avery-pawn-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-hit-avery-pawn-6.jpg",
-     "gta-6-walkthrough-hit-avery-pawn-7.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “Coffee Break”.",
+  "reward": "Varying amount of money depending on the amount you steal",
+  "objectives": [
+   "Rob the Pawn Shop",
+   "Lose the Cops",
+   "(Fence Stolen Goods)"
   ]
  },
  "https://www.powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough/": {
@@ -2201,26 +964,11 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-coffee-break-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-hit-kingpin-bowling-1.jpg",
-     "gta-6-walkthrough-hit-kingpin-bowling-2.jpg",
-     "gta-6-walkthrough-hit-kingpin-bowling-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-hit-kingpin-bowling-5.jpg",
-     "gta-6-walkthrough-hit-kingpin-bowling-4.jpg",
-     "gta-6-walkthrough-hit-kingpin-bowling-7.jpg",
-     "gta-6-walkthrough-hit-kingpin-bowling-6.jpg",
-     "gta-6-walkthrough-hit-kingpin-bowling-8.jpg",
-     "gta-6-walkthrough-hit-kingpin-bowling-9.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “Coffee Break”.",
+  "reward": "Fence proceeds depend on the haul. The alley also holds a collectible luxury watch and the unique Gutterball Moreland 850.",
+  "objectives": [
+   "Rob the Compound",
+   "Flee the compound"
   ]
  },
  "https://www.powerpyx.com/gta-6-impounded-vehicle-walkthrough/": {
@@ -2231,15 +979,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-coffee-break-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-impounded-vehicle-1.jpg",
-     "gta-6-walkthrough-impounded-vehicle-2.jpg",
-     "gta-6-walkthrough-impounded-vehicle-3.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “Coffee Break”.",
+  "reward": "Regain access to Lucia’s personal vehicle.",
+  "objectives": [
+   "Steal Lucia’s personal vehicle from the impound"
   ]
  },
  "https://www.powerpyx.com/gta-6-prepare-for-vice-city-walkthrough/": {
@@ -2250,13 +993,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-coffee-break-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-prepare-for-vice-city-1.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “Coffee Break”",
+  "reward": "No direct reward but is needed to get the main mission Checking Out (Move to Vice City).",
+  "objectives": [
+   "Earn more money by partnering up (at least $15,000)"
   ]
  },
  "https://www.powerpyx.com/gta-6-veteran-hunted-meet-bret-walkthrough/": {
@@ -2268,46 +1008,18 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-coffee-break-walkthrough",
    "https://www.powerpyx.com/gta-6-prepare-for-vice-city-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-veteran-hunted-1.jpg",
-     "gta-6-walkthrough-veteran-hunted-2.jpg",
-     "gta-6-walkthrough-veteran-hunted-3.jpg",
-     "gta-6-walkthrough-veteran-hunted-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-veteran-hunted-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-veteran-hunted-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-veteran-hunted-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-veteran-hunted-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-veteran-hunted-9.jpg"
-    ]
-   }
+  "requirement": "Play as Jason after Coffee Break. While saving $15,000 for Prepare for Vice City, watch for Bret Vogel’s text and map marker.",
+  "reward": "$500 from Bret via BuckMe + Unique Weapon Variant “Killtelligence SM-69”.",
+  "objectives": [
+   "Get in the truck",
+   "Focus & Follow the animal tracks",
+   "Equip a sniper rifle or binoculars",
+   "Study the deer",
+   "Take out the deer using your hunting rifle",
+   "Pick up the deer carcass",
+   "Wait for Bret / Stow the deer in Bret’s truck",
+   "Get in the truck / drive back to the cabin",
+   "Unload the deer from Bret’s truck / Drop the deer in the processing area"
   ]
  },
  "https://www.powerpyx.com/gta-6-afternoon-delight-rob-vickis-boss-walkthrough/": {
@@ -2318,46 +1030,14 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-coffee-break-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-afternoon-delights-1.jpg",
-     "gta-6-walkthrough-afternoon-delights-2.jpg",
-     "gta-6-walkthrough-afternoon-delights-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-afternoon-delights-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-afternoon-delights-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-afternoon-delights-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-afternoon-delights-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-afternoon-delights-9.jpg",
-     "gta-6-walkthrough-afternoon-delights-10.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 2 “Coffee Break”, clean up other pending main quests and wait for call from Vicki",
+  "reward": "$10,000 the next day via BuckMe from Vicki",
+  "objectives": [
+   "Find a way backstage",
+   "Watch the show",
+   "Rob Delights safe",
+   "Leave Delights",
+   "Escape the bikers"
   ]
  },
  "https://www.powerpyx.com/gta-6-checking-out-move-to-vice-city-walkthrough/": {
@@ -2365,40 +1045,14 @@ const missionEvidence = {
   "giver": "Lucia & Jason",
   "character": "Lucia & Jason",
   "kind": "Story mission",
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-checking-out-1.jpg",
-     "gta-6-walkthrough-checking-out-2.jpg",
-     "gta-6-walkthrough-checking-out-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-checking-out-4.jpg",
-     "gta-6-walkthrough-checking-out-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-checking-out-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-checking-out-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-checking-out-8.jpg"
-    ]
-   }
+  "requirement": "Finished all Chapter 2 main quests and have at least $15,000",
+  "reward": "None",
+  "objectives": [
+   "Regroup with Lucia",
+   "Defend yourself",
+   "Follow Jason",
+   "Jump to the car",
+   "Escape with Jason"
   ]
  },
  "https://www.powerpyx.com/gta-6-welcome-to-vice-city-walkthrough/": {
@@ -2409,40 +1063,17 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-checking-out-move-to-vice-city-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-welcome-to-vice-city-1.jpg",
-     "gta6-walkthrough-welcome-to-vice-city-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-welcome-to-vice-city-4.jpg",
-     "gta6-walkthrough-welcome-to-vice-city-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-welcome-to-vice-city-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-welcome-to-vice-city-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-welcome-to-vice-city-7.jpg",
-     "gta6-walkthrough-welcome-to-vice-city-8.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 2 “Checking Out”",
+  "reward": "Move into Bayside Apartments 201. Moses texts about registering and selling standard-tracker cars at Pay ’n’ Sprays. The chapter also awards the T**s Ass Drug Money achievement.",
+  "objectives": [
+   "Go to the Jack of Hearts",
+   "Enter the Jack of Hearts",
+   "Go to the back of the Jack of Hearts",
+   "Throw money to the dancers",
+   "Return to Dre’Quan when you’re ready",
+   "Go to the apartment",
+   "Park at the apartment",
+   "Go to the apartment"
   ]
  },
  "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough/": {
@@ -2453,60 +1084,15 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-welcome-to-vice-city-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-dealers-choice-1.jpg",
-     "gta6-walkthrough-dealers-choice-2.jpg",
-     "gta6-walkthrough-dealers-choice-8.jpg",
-     "gta6-walkthrough-dealers-choice-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dealers-choice-3.jpg",
-     "gta6-walkthrough-dealers-choice-4.jpg",
-     "gta6-walkthrough-dealers-choice-10.jpg",
-     "gta6-walkthrough-dealers-choice-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dealers-choice-12.jpg",
-     "gta6-walkthrough-dealers-choice-13.jpg",
-     "gta6-walkthrough-dealers-choice-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dealers-choice-5.jpg",
-     "gta6-walkthrough-dealers-choice-15.jpg",
-     "gta6-walkthrough-dealers-choice-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dealers-choice-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dealers-choice-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dealers-choice-6.jpg",
-     "gta6-walkthrough-dealers-choice-7.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Welcome to Vice City”",
+  "reward": "$1,500 (for selling Pure product)",
+  "objectives": [
+   "Drive to the pick-up location",
+   "Choose which product to take",
+   "Drive to the deal location",
+   "Take the money",
+   "Deal with the confrontation",
+   "Take Dre’Quan to Southside"
   ]
  },
  "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/": {
@@ -2517,109 +1103,8 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-dubious-provenance-1.jpg",
-     "gta6-walkthrough-dubious-provenance-2.jpg",
-     "gta6-walkthrough-dubious-provenance-3.jpg",
-     "gta6-walkthrough-dubious-provenance-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dubious-provenance-4.jpg",
-     "gta6-walkthrough-dubious-provenance-5.jpg",
-     "gta6-walkthrough-dubious-provenance-8.jpg",
-     "gta6-walkthrough-dubious-provenance-9.jpg",
-     "gta6-walkthrough-dubious-provenance-10.jpg",
-     "gta6-walkthrough-dubious-provenance-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dubious-provenance-6.jpg"
-    ]
-   },
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-dubious-provenance-12.jpg",
-     "gta6-walkthrough-dubious-provenance-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dubious-provenance-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dubious-provenance-16.jpg",
-     "gta6-walkthrough-dubious-provenance-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dubious-provenance-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dubious-provenance-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dubious-provenance-19.jpg",
-     "gta6-walkthrough-dubious-provenance-20.jpg",
-     "gta6-walkthrough-dubious-provenance-21.jpg"
-    ]
-   },
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-dubious-provenance-22.jpg",
-     "gta6-walkthrough-dubious-provenance-23.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dubious-provenance-24.jpg",
-     "gta6-walkthrough-dubious-provenance-25.jpg",
-     "gta6-walkthrough-dubious-provenance-26.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dubious-provenance-27.jpg",
-     "gta6-walkthrough-dubious-provenance-28.jpg",
-     "gta6-walkthrough-dubious-provenance-29.jpg",
-     "gta6-walkthrough-dubious-provenance-30.jpg",
-     "gta6-walkthrough-dubious-provenance-31.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dubious-provenance-32.jpg",
-     "gta6-walkthrough-dubious-provenance-33.jpg",
-     "gta6-walkthrough-dubious-provenance-34.jpg",
-     "gta6-walkthrough-dubious-provenance-35.jpg",
-     "gta6-walkthrough-dubious-provenance-36.jpg"
-    ]
-   }
-  ]
+  "requirement": "Complete Chapter 3 “Dealer’s Choice”",
+  "reward": "Part 1: Halifax offers the Crowex Octaine “Bobby Ambrose” watch for the statue. Part 2 has no payout. The final storage container holds roughly $2,500 in cash and jewellery."
  },
  "https://www.powerpyx.com/gta-6-mami-knows-best-catch-up-with-mia-walkthrough/": {
   "start": "Vice City > Peacock Bay",
@@ -2629,67 +1114,21 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-mami-knows-best-1.jpg",
-     "gta6-walkthrough-mami-knows-best-2.jpg",
-     "gta6-walkthrough-mami-knows-best-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-mami-knows-best-3.jpg",
-     "gta6-walkthrough-mami-knows-best-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-mami-knows-best-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-mami-knows-best-8.jpg",
-     "gta6-walkthrough-mami-knows-best-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-mami-knows-best-10.jpg",
-     "gta6-walkthrough-mami-knows-best-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-mami-knows-best-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-mami-knows-best-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-mami-knows-best-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-mami-knows-best-5.jpg",
-     "gta6-walkthrough-mami-knows-best-15.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Dealer’s Choice”",
+  "reward": "None",
+  "objectives": [
+   "Drive to the house",
+   "Follow Mia",
+   "Explore the house",
+   "Help Mia",
+   "Clear the junk from the front lawn",
+   "Follow Mia",
+   "Grab the mattress",
+   "Save Mia",
+   "Get in the excavator",
+   "Smash up the gang member’s property",
+   "Get in Mia’s car",
+   "Drive to Mia’s office"
   ]
  },
  "https://www.powerpyx.com/gta-6-get-your-wheels-walkthrough/": {
@@ -2700,21 +1139,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-get-your-wheels-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-get-your-wheels-2.jpg",
-     "gta-6-get-your-wheels-3.jpg",
-     "gta-6-get-your-wheels-4.jpg"
-    ]
-   }
+  "requirement": "After Dealer’s Choice, select the story icon on the map to see the task. You can complete it anywhere.",
+  "reward": "Get a personal vehicle for Chapter 3",
+  "objectives": [
+   "Register a vehicle at a Pay ‘n’ Spray / Recover an impounded vehicle"
   ]
  },
  "https://www.powerpyx.com/gta-6-join-a-street-race-walkthrough/": {
@@ -2725,27 +1153,11 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-join-a-street-race-1.jpg",
-     "gta-6-walkthrough-join-a-street-race-2.jpg",
-     "gta-6-walkthrough-join-a-street-race-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-join-a-street-race-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-join-a-street-race-5.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 3 main mission “Dealer’s Choice (Go See Dre’Quan)”",
+  "reward": "Varying amount depending on your placement in the race ($3000 for 1st place)",
+  "objectives": [
+   "Select a vehicle",
+   "Finish the race"
   ]
  },
  "https://www.powerpyx.com/gta-6-here-kitty-kitty-speak-with-tyrone-walkthrough/": {
@@ -2756,55 +1168,15 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-here-kitty-kitty-1.jpg",
-     "gta6-walkthrough-here-kitty-kitty-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-here-kitty-kitty-3.jpg",
-     "gta6-walkthrough-here-kitty-kitty-4.jpg",
-     "gta6-walkthrough-here-kitty-kitty-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-here-kitty-kitty-8.jpg",
-     "gta6-walkthrough-here-kitty-kitty-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-here-kitty-kitty-5.jpg",
-     "gta6-walkthrough-here-kitty-kitty-6.jpg",
-     "gta6-walkthrough-here-kitty-kitty-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-here-kitty-kitty-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-here-kitty-kitty-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-here-kitty-kitty-13.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Dubious Provenance” Part 1",
+  "reward": "Tyrone unlocked as a Drop Off – Goods",
+  "objectives": [
+   "Go to Charles’ apartment",
+   "Find out where Charles is",
+   "Go to the camp in La Perle",
+   "Chase after Charles",
+   "Approach Charles",
+   "Search Charles’ body"
   ]
  },
  "https://www.powerpyx.com/gta-6-send-money-to-lorena-walkthrough/": {
@@ -2815,19 +1187,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-mami-knows-best-catch-up-with-mia-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-send-money-to-lorena-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-send-money-to-lorena-2.jpg"
-    ]
-   }
+  "requirement": "Play as Lucia after Mami Knows Best and take Lorena’s call. On the map, press D-pad Right on the storybook icon to find the objective.",
+  "reward": "None",
+  "objectives": [
+   "Send Money to Lorena"
   ]
  },
  "https://www.powerpyx.com/gta-6-encrypted-hard-drive-walkthrough/": {
@@ -2839,13 +1202,10 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough",
    "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-encrypted-hard-drive-1.jpg"
-    ]
-   }
+  "requirement": "Return to Bayside and meet Cal after Dealer’s Choice or Dubious Provenance. Use D-pad Right on the map’s storybook icon to read the task.",
+  "reward": "None",
+  "objectives": [
+   "Wait for a call from Brian"
   ]
  },
  "https://www.powerpyx.com/gta-6-boobie-time-talk-to-boobie-walkthrough/": {
@@ -2856,63 +1216,17 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-boobie-time-1.jpg",
-     "gta6-walkthrough-boobie-time-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-boobie-time-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-boobie-time-3.jpg",
-     "gta6-walkthrough-boobie-time-10.jpg",
-     "gta6-walkthrough-boobie-time-4.jpg",
-     "gta6-walkthrough-boobie-time-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-boobie-time-5.jpg",
-     "gta6-walkthrough-boobie-time-6.jpg",
-     "gta6-walkthrough-boobie-time-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-boobie-time-13.jpg",
-     "gta6-walkthrough-boobie-time-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-boobie-time-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-boobie-time-7.jpg",
-     "gta6-walkthrough-boobie-time-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-boobie-time-8.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Dubious Provenance (Part 1)”",
+  "reward": "Yasmani unlocked as a Drop Off – Goods",
+  "objectives": [
+   "Get in Boobie’s car",
+   "Go to the pick-up location",
+   "Go to the club",
+   "Retrieve the cash bag",
+   "Return to Boobie",
+   "Get in your car",
+   "Go to the smoke shop",
+   "Enter the smoke shop"
   ]
  },
  "https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/": {
@@ -2923,34 +1237,12 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-collect-chemicals-for-kyle-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-buddy-1.jpg",
-     "gta-6-walkthrough-buddy-2.jpg",
-     "gta-6-walkthrough-buddy-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-buddy-4.jpg",
-     "gta-6-walkthrough-buddy-5.jpg",
-     "gta-6-walkthrough-buddy-6.jpg",
-     "gta-6-walkthrough-buddy-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-buddy-8.jpg",
-     "gta-6-walkthrough-buddy-9.jpg",
-     "gta-6-walkthrough-buddy-10.jpg",
-     "gta-6-walkthrough-buddy-11.jpg",
-     "gta-6-walkthrough-buddy-12.jpg"
-    ]
-   }
+  "requirement": "Finish Collect Chemicals for Kyle. His next message adds the meeting to the map.",
+  "reward": "Helping the police pays $5,000. Siding with Kyle pays nothing. Both outcomes count towards Strangers and Freaks.",
+  "objectives": [
+   "Search for Kyle",
+   "Ending 1 (Let Kyle defeat the police) Talk to Kyle",
+   "Ending 2 (Talk to Police and defeat Kyle) Follow the Mutandis agent Equip a hazmat suit Enter the barn"
   ]
  },
  "https://www.powerpyx.com/gta-6-meet-the-heders-walkthrough/": {
@@ -2961,80 +1253,20 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-meet-the-heders-1.jpg",
-     "gta6-walkthrough-meet-the-heders-2.jpg",
-     "gta6-walkthrough-meet-the-heders-3.jpg",
-     "gta6-walkthrough-meet-the-heders-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-meet-the-heders-4.jpg",
-     "gta6-walkthrough-meet-the-heders-5.jpg",
-     "gta6-walkthrough-meet-the-heders-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-meet-the-heders-10.jpg",
-     "gta6-walkthrough-meet-the-heders-11.jpg",
-     "gta6-walkthrough-meet-the-heders-12.jpg",
-     "gta6-walkthrough-meet-the-heders-13.jpg",
-     "gta6-walkthrough-meet-the-heders-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-meet-the-heders-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-meet-the-heders-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-meet-the-heders-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-meet-the-heders-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-meet-the-heders-19.jpg",
-     "gta6-walkthrough-meet-the-heders-20.jpg",
-     "gta6-walkthrough-meet-the-heders-21.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-meet-the-heders-22.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-meet-the-heders-6.jpg",
-     "gta6-walkthrough-meet-the-heders-7.jpg",
-     "gta6-walkthrough-meet-the-heders-23.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Dealer’s Choice”",
+  "reward": "Cut-off Tool (to open orange SCOOP containers)",
+  "objectives": [
+   "Go to the restaurant",
+   "Meet Brian at the bar",
+   "Go to the van",
+   "Open the van’s rear doors",
+   "Go to the dockyard",
+   "Search the dockyard for the Scoop containers",
+   "Break into the container",
+   "Steal the car from the container",
+   "Break the car out of the container",
+   "Lose the cops",
+   "Drive to the lockup"
   ]
  },
  "https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/": {
@@ -3045,45 +1277,12 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-boobie-time-talk-to-boobie-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-yasmani-jewelry-jobs-1.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-2.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-3.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-4.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-5.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-yasmani-jewelry-jobs-19.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-20.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-22.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-23.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-24.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-25.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-26.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-27.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-yasmani-jewelry-jobs-9.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-10.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-16.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-17.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-18.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-14.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-15.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-21.jpg",
-     "gta6-walkthrough-yasmani-jewelry-jobs-28.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Boobie Time”",
+  "reward": "The requested items pay $20,000. Extra loot increases the take. Unlock the Snap Gun for quiet entry and Yasmani pickup at garage drop-offs.",
+  "objectives": [
+   "Hit Casa de Empeno",
+   "Hit Richardson Jewelry",
+   "Hit Donovan Banks & Co."
   ]
  },
  "https://www.powerpyx.com/gta-6-bumper-to-bumper-mentor-yago-walkthrough/": {
@@ -3094,54 +1293,18 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-join-a-street-race-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-bumper-to-bumper-1.jpg",
-     "gta-6-walkthrough-bumper-to-bumper-2.jpg",
-     "gta-6-walkthrough-bumper-to-bumper-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-bumper-to-bumper-4.jpg",
-     "gta-6-walkthrough-bumper-to-bumper-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-bumper-to-bumper-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-bumper-to-bumper-8.jpg",
-     "gta-6-walkthrough-bumper-to-bumper-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-bumper-to-bumper-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-bumper-to-bumper-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-bumper-to-bumper-12.jpg",
-     "gta-6-walkthrough-bumper-to-bumper-13.jpg"
-    ]
-   }
+  "requirement": "Complete Join a Street Race. Yago’s next marker may take several in-game days to appear.",
+  "reward": "$500",
+  "objectives": [
+   "Drive to the mod shop",
+   "Apply the pro build",
+   "Apply the nitrous boost",
+   "Exit the mod shop",
+   "Drive to the race crew",
+   "Follow Yago",
+   "Finish the Race",
+   "Lose the cops",
+   "Drive to the meetup"
   ]
  },
  "https://www.powerpyx.com/gta-6-car-service-steal-the-car-for-raul-walkthrough/": {
@@ -3152,39 +1315,13 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-meet-the-heders-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-car-service-1.jpg",
-     "gta6-walkthrough-car-service-2.jpg",
-     "gta6-walkthrough-car-service-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-car-service-7.jpg",
-     "gta6-walkthrough-car-service-8.jpg",
-     "gta6-walkthrough-car-service-9.jpg",
-     "gta6-walkthrough-car-service-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-car-service-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-car-service-3.jpg",
-     "gta6-walkthrough-car-service-4.jpg",
-     "gta6-walkthrough-car-service-12.jpg",
-     "gta6-walkthrough-car-service-5.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Meet the Heders”",
+  "reward": "Earn $3,000 and unlock Randy as a vehicle drop-off. Port Gellhorn and Key Lento lose their wanted areas.",
+  "objectives": [
+   "Search the chop shop for the Schafter V12",
+   "Steal the Schafter V12",
+   "Escape the area",
+   "Deliver the car to Leonida Auto World"
   ]
  },
  "https://www.powerpyx.com/gta-6-send-more-money-to-lorena-walkthrough/": {
@@ -3195,7 +1332,11 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-send-money-to-lorena-walkthrough"
   ],
-  "frames": []
+  "requirement": "Finish Send Money to Lorena. Her photo of Tommy adds the next payment to the map’s story list.",
+  "reward": "None",
+  "objectives": [
+   "Send More Money to Lorena"
+  ]
  },
  "https://www.powerpyx.com/gta-6-top-billing-watch-the-real-dimez-walkthrough/": {
   "start": "Vice City > Crosstown",
@@ -3205,83 +1346,23 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-car-service-steal-the-car-for-raul-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-top-billing-1.jpg",
-     "gta6-walkthrough-top-billing-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-top-billing-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-top-billing-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-top-billing-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-top-billing-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-top-billing-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-top-billing-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-top-billing-4.jpg",
-     "gta6-walkthrough-top-billing-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-top-billing-11.jpg",
-     "gta6-walkthrough-top-billing-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-top-billing-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-top-billing-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-top-billing-15.jpg",
-     "gta6-walkthrough-top-billing-16.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Car Service (Steal The Car for Raul)”",
+  "reward": "None",
+  "objectives": [
+   "Go backstage",
+   "Find the Dimez",
+   "Go to the Dimez in the parking lot",
+   "Follow Roxy",
+   "Go to Peewees",
+   "Order from the clerk",
+   "Get in Bae-Luxe’s car",
+   "Go to the house party",
+   "Find Roxy",
+   "Lure Jacki away from the door",
+   "Go to Roxy",
+   "Deal with Kaamal",
+   "Cut the power",
+   "Follow Roxy"
   ]
  },
  "https://www.powerpyx.com/gta-6-first-impressions-meeting-with-raul-walkthrough/": {
@@ -3292,60 +1373,17 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-car-service-steal-the-car-for-raul-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-first-impressions-1.jpg",
-     "gta6-walkthrough-first-impressions-2.jpg",
-     "gta6-walkthrough-first-impressions-9.jpg",
-     "gta6-walkthrough-first-impressions-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-first-impressions-3.jpg",
-     "gta6-walkthrough-first-impressions-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-first-impressions-11.jpg",
-     "gta6-walkthrough-first-impressions-12.jpg",
-     "gta6-walkthrough-first-impressions-13.jpg",
-     "gta6-walkthrough-first-impressions-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-first-impressions-5.jpg",
-     "gta6-walkthrough-first-impressions-6.jpg",
-     "gta6-walkthrough-first-impressions-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-first-impressions-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-first-impressions-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-first-impressions-7.jpg",
-     "gta6-walkthrough-first-impressions-8.jpg",
-     "gta6-walkthrough-first-impressions-18.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Car Service (Steal The Car for Raul)”",
+  "reward": "$3,000",
+  "objectives": [
+   "Get in the car",
+   "Go to the meetup",
+   "Hold off the cops",
+   "Drive to Rialto Islands",
+   "Go to the parking lot",
+   "Get out of your car",
+   "Get in the van",
+   "Drive Raul to the drop-off"
   ]
  },
  "https://www.powerpyx.com/gta-6-crosstown-traffic-meet-raul-walkthrough/": {
@@ -3356,68 +1394,16 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-car-service-steal-the-car-for-raul-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-crosstown-traffic-21.jpg",
-     "gta6-walkthrough-crosstown-traffic-1.jpg",
-     "gta6-walkthrough-crosstown-traffic-2.jpg",
-     "gta6-walkthrough-crosstown-traffic-22.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-crosstown-traffic-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-crosstown-traffic-3.jpg",
-     "gta6-walkthrough-crosstown-traffic-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-crosstown-traffic-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-crosstown-traffic-7.jpg",
-     "gta6-walkthrough-crosstown-traffic-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-crosstown-traffic-9.jpg",
-     "gta6-walkthrough-crosstown-traffic-10.jpg",
-     "gta6-walkthrough-crosstown-traffic-11.jpg",
-     "gta6-walkthrough-crosstown-traffic-12.jpg",
-     "gta6-walkthrough-crosstown-traffic-13.jpg",
-     "gta6-walkthrough-crosstown-traffic-14.jpg",
-     "gta6-walkthrough-crosstown-traffic-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-crosstown-traffic-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-crosstown-traffic-18.jpg",
-     "gta6-walkthrough-crosstown-traffic-19.jpg",
-     "gta6-walkthrough-crosstown-traffic-20.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Car Service (Steal The Car for Raul)”",
+  "reward": "$3,000",
+  "objectives": [
+   "Follow the boat",
+   "Go to the next station",
+   "Get on the metro",
+   "Confront the Guardia Brother",
+   "Hijack the boat",
+   "Push the emergency stop button",
+   "Defend the boat"
   ]
  },
  "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough/": {
@@ -3428,117 +1414,34 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-crosstown-traffic-meet-raul-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-credit-check-1.jpg",
-     "gta6-walkthrough-credit-check-2.jpg",
-     "gta6-walkthrough-credit-check-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-12.jpg",
-     "gta6-walkthrough-credit-check-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-14.jpg",
-     "gta6-walkthrough-credit-check-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-3.jpg",
-     "gta6-walkthrough-credit-check-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-18.jpg",
-     "gta6-walkthrough-credit-check-19.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-5.jpg",
-     "gta6-walkthrough-credit-check-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-20.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-21.jpg",
-     "gta6-walkthrough-credit-check-22.jpg",
-     "gta6-walkthrough-credit-check-23.jpg",
-     "gta6-walkthrough-credit-check-24.jpg",
-     "gta6-walkthrough-credit-check-25.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-26.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-7.jpg",
-     "gta6-walkthrough-credit-check-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-27.jpg",
-     "gta6-walkthrough-credit-check-28.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-29.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-30.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-credit-check-9.jpg",
-     "gta6-walkthrough-credit-check-10.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Crosstown Traffic”",
+  "reward": "Earn $6,000 and the Dye Pack Jammer for marked bills. Green map icons now identify bank jobs, big bank jobs and payday lenders.",
+  "objectives": [
+   "Talk to Andrea",
+   "Choose a pair of masks",
+   "Talk to Karim",
+   "Pick up the dye pack jammer",
+   "Leave the planning room",
+   "Go to the Fleeca Bank",
+   "Park outside the bank",
+   "Enter the bank",
+   "Rob the bank",
+   "Leave the bank",
+   "Go to the next Fleeca Bank",
+   "Park outside the bank",
+   "Tell your partner to wait",
+   "Enter the bank",
+   "Rob the bank",
+   "Leave the area",
+   "Go to the next Fleeca Bank",
+   "Park outside the bank",
+   "Tell your partner to wait",
+   "Enter the bank",
+   "Rob the bank",
+   "Leave the bank",
+   "Lose the cops",
+   "Go to your apartment",
+   "Answer the door"
   ]
  },
  "https://www.powerpyx.com/gta-6-clonin-keys-makin-gs-steal-the-zorrusso-for-randy-walkthrough/": {
@@ -3549,50 +1452,14 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-crosstown-traffic-meet-raul-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-clonin-keys-makin-gs-1.jpg",
-     "gta6-walkthrough-clonin-keys-makin-gs-2.jpg",
-     "gta6-walkthrough-clonin-keys-makin-gs-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-clonin-keys-makin-gs-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-clonin-keys-makin-gs-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-clonin-keys-makin-gs-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-clonin-keys-makin-gs-3.jpg",
-     "gta6-walkthrough-clonin-keys-makin-gs-4.jpg",
-     "gta6-walkthrough-clonin-keys-makin-gs-9.jpg",
-     "gta6-walkthrough-clonin-keys-makin-gs-10.jpg",
-     "gta6-walkthrough-clonin-keys-makin-gs-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-clonin-keys-makin-gs-12.jpg",
-     "gta6-walkthrough-clonin-keys-makin-gs-13.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Crosstown Traffic”",
+  "reward": "Base pay is $21,250, with $10,000 extra for an undamaged delivery. The Key Cloner opens high-end vehicle sales to Randy and his optional wish list.",
+  "objectives": [
+   "Install the key cloner",
+   "Search the area for the Zorruso",
+   "Steal the Zorrusso",
+   "Drive the Zorrusso to Randy",
+   "Follow Randy"
   ]
  },
  "https://www.powerpyx.com/gta-6-ride-or-die-meet-drequan-walkthrough/": {
@@ -3603,64 +1470,22 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-ride-or-die-1.jpg",
-     "gta6-walkthrough-ride-or-die-2.jpg",
-     "gta6-walkthrough-ride-or-die-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-ride-or-die-3.jpg",
-     "gta6-walkthrough-ride-or-die-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-ride-or-die-8.jpg",
-     "gta6-walkthrough-ride-or-die-9.jpg",
-     "gta6-walkthrough-ride-or-die-10.jpg",
-     "gta6-walkthrough-ride-or-die-11.jpg",
-     "gta6-walkthrough-ride-or-die-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-ride-or-die-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-ride-or-die-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-ride-or-die-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-ride-or-die-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-ride-or-die-5.jpg",
-     "gta6-walkthrough-ride-or-die-6.jpg",
-     "gta6-walkthrough-ride-or-die-17.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Credit Check”",
+  "reward": "None",
+  "objectives": [
+   "Go to the Eris store",
+   "Objective 2",
+   "Find a pair of DWNPLY sneakers",
+   "Return to Dre’Quan",
+   "Follow Dre’Quan to the VIP lounge",
+   "Approach DWNPLY",
+   "Hand DWNPLY the shoes",
+   "Take DWNPLY’s keys",
+   "Escape with Dre’Quan",
+   "Search the parking lot for DWNPLY’s car",
+   "Steal DWNPLY’s car",
+   "Drive to the Speedshop",
+   "Escape with DWNPLY’s car"
   ]
  },
  "https://www.powerpyx.com/gta-6-rauls-next-job-walkthrough/": {
@@ -3671,13 +1496,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-rauls-next-job-1.jpg"
-    ]
-   }
+  "requirement": "After Credit Check, wait for Raul’s text. It usually arrives within one in-game day.",
+  "reward": "None, but can start “The Cartel Heist” story questline after Raul reaches out to you.",
+  "objectives": [
+   "Wait for Raul to reach out (waiting objective)"
   ]
  },
  "https://www.powerpyx.com/gta-6-race-against-yago-walkthrough/": {
@@ -3688,21 +1510,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-bumper-to-bumper-mentor-yago-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-race-against-yago-1.jpg",
-     "gta-6-walkthrough-race-against-yago-2.jpg",
-     "gta-6-walkthrough-race-against-yago-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-race-against-yago-4.jpg"
-    ]
-   }
+  "requirement": "Complete Bumper to Bumper. Several in-game days can pass before Yago sends the race invitation.",
+  "reward": "Varying amount depending on placement in race ($3800 for 1st place)",
+  "objectives": [
+   "Finish the race"
   ]
  },
  "https://www.powerpyx.com/gta-6-sinfrontera-national-bank-scope-out-the-bank-walkthrough/": {
@@ -3713,41 +1524,13 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-sinfrontera-national-bank-1.jpg",
-     "gta6-walkthrough-sinfrontera-national-bank-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-sinfrontera-national-bank-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-sinfrontera-national-bank-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-sinfrontera-national-bank-5.jpg",
-     "gta6-walkthrough-sinfrontera-national-bank-6.jpg",
-     "gta6-walkthrough-sinfrontera-national-bank-7.jpg",
-     "gta6-walkthrough-sinfrontera-national-bank-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-sinfrontera-national-bank-9.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Credit Check”",
+  "reward": "None",
+  "objectives": [
+   "Enter the bank",
+   "Follow Jason",
+   "Check for security features",
+   "Join Raul"
   ]
  },
  "https://www.powerpyx.com/gta-6-security-expert-walkthrough/": {
@@ -3758,37 +1541,16 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-sinfrontera-national-bank-scope-out-the-bank-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-security-expert-1.jpg",
-     "gta6-walkthrough-security-expert-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-security-expert-5.jpg",
-     "gta6-walkthrough-security-expert-6.jpg",
-     "gta6-walkthrough-security-expert-7.jpg",
-     "gta6-walkthrough-security-expert-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-security-expert-9.jpg",
-     "gta6-walkthrough-security-expert-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-security-expert-2.jpg",
-     "gta6-walkthrough-security-expert-3.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Sinfrontera National Bank”",
+  "reward": "None",
+  "objectives": [
+   "Find Nicole",
+   "Park the vehicle",
+   "Find Nicole",
+   "Pick up Nicole",
+   "Escape with Nicole",
+   "Escape the area",
+   "Take Nicole to the planning room"
   ]
  },
  "https://www.powerpyx.com/gta-6-caught-slipping-walkthrough/": {
@@ -3800,32 +1562,15 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-boobie-time-talk-to-boobie-walkthrough",
    "https://www.powerpyx.com/gta-6-first-impressions-meeting-with-raul-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-caught-slipping-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-caught-slipping-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-caught-slipping-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-caught-slipping-1.jpg",
-     "gta6-walkthrough-caught-slipping-2.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Boobie Time” & “First Impressions”",
+  "reward": "None",
+  "objectives": [
+   "Catch the thief",
+   "Search the thief’s bag",
+   "Catch the thief",
+   "Search the thief’s bag",
+   "Go to Big House Storage",
+   "Follow Jason"
   ]
  },
  "https://www.powerpyx.com/gta-6-heist-planning-walkthrough/": {
@@ -3836,13 +1581,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-security-expert-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-heist-planning-1.jpg"
-    ]
-   }
+  "requirement": "automatically gets added to map’s mission list after Chapter 3 “Security Expert”",
+  "reward": "None, but can do The Cartel Heist to finish Chapter 3.",
+  "objectives": [
+   "Complete prep work"
   ]
  },
  "https://www.powerpyx.com/gta-6-company-property-walkthrough/": {
@@ -3853,70 +1595,18 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-security-expert-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-company-property-1.jpg",
-     "gta6-walkthrough-company-property-2.jpg",
-     "gta6-walkthrough-company-property-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-company-property-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-company-property-3.jpg",
-     "gta6-walkthrough-company-property-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-company-property-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-company-property-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-company-property-9.jpg",
-     "gta6-walkthrough-company-property-10.jpg",
-     "gta6-walkthrough-company-property-11.jpg",
-     "gta6-walkthrough-company-property-12.jpg",
-     "gta6-walkthrough-company-property-13.jpg",
-     "gta6-walkthrough-company-property-14.jpg",
-     "gta6-walkthrough-company-property-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-company-property-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-company-property-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-company-property-18.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Security Expert”",
+  "reward": "Outcome determines how many explosives you have available in “Hidden Charges”",
+  "objectives": [
+   "Follow Brian",
+   "Drive to the airfield",
+   "Place the weapons crate in the truck",
+   "Pick up a weapons crate",
+   "Escape with Pete",
+   "Escape the area",
+   "Protect the cargo",
+   "Return to the planning room",
+   "Land the plane"
   ]
  },
  "https://www.powerpyx.com/gta-6-safe-word-steal-the-practice-safe-walkthrough/": {
@@ -3927,98 +1617,27 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-company-property-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-safe-word-1.jpg",
-     "gta6-walkthrough-safe-word-2.jpg",
-     "gta6-walkthrough-safe-word-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-safe-word-3.jpg",
-     "gta6-walkthrough-safe-word-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-safe-word-8.jpg",
-     "gta6-walkthrough-safe-word-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-safe-word-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-safe-word-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-safe-word-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-safe-word-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-safe-word-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-safe-word-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-safe-word-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-safe-word-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-safe-word-5.jpg",
-     "gta6-walkthrough-safe-word-6.jpg",
-     "gta6-walkthrough-safe-word-18.jpg",
-     "gta6-walkthrough-safe-word-19.jpg",
-     "gta6-walkthrough-safe-word-20.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-safe-word-21.jpg",
-     "gta6-walkthrough-safe-word-22.jpg",
-     "gta6-walkthrough-safe-word-23.jpg",
-     "gta6-walkthrough-safe-word-24.jpg",
-     "gta6-walkthrough-safe-word-25.jpg",
-     "gta6-walkthrough-safe-word-26.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Company Property”",
+  "reward": "Finish the optional safe practice to receive $1,500 and Gil’s Kalinga.50 Pistol.",
+  "objectives": [
+   "Drive to Gil’s mansion",
+   "Find a way into the mansion",
+   "Follow Gil’s assistant",
+   "Go to your mark",
+   "Skim the pool",
+   "Look at Samantha",
+   "Spread lotion on Sasha",
+   "Punch Rodney",
+   "Take punches from Rodney",
+   "Knock out Rodney",
+   "Enter the mansion",
+   "Enter Gil’s office",
+   "Search Gil’s office",
+   "Open the window",
+   "Attach the winch to the safe",
+   "Escape with the safe",
+   "Deliver the safe to Felipe",
+   "Practice on the safe"
   ]
  },
  "https://www.powerpyx.com/gta-6-the-missing-link-meet-andrea-walkthrough/": {
@@ -4029,72 +1648,27 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-company-property-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-the-missing-link-1.jpg",
-     "gta6-walkthrough-the-missing-link-2.jpg",
-     "gta6-walkthrough-the-missing-link-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-missing-link-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-missing-link-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-missing-link-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-missing-link-9.jpg",
-     "gta6-walkthrough-the-missing-link-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-missing-link-3.jpg",
-     "gta6-walkthrough-the-missing-link-4.jpg",
-     "gta6-walkthrough-the-missing-link-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-missing-link-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-missing-link-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-missing-link-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-missing-link-15.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Company Property”",
+  "reward": "If picked up during the mission – Monty’s 1992 Pistol weapon",
+  "objectives": [
+   "Follow Andrea",
+   "Check in with Andrea",
+   "Follow Andrea",
+   "Enter the room",
+   "Knock out Monty",
+   "Clear a path for Andrea",
+   "Get in the car",
+   "Go to the site",
+   "Go and meet Lucia",
+   "Pick up Monty",
+   "Keep Monty walking",
+   "Knock Monty down",
+   "Lower Monty",
+   "Wait for Monty to answer",
+   "Raise Monty",
+   "Lower Monty",
+   "Wait for Monty to answer",
+   "Deal with Monty"
   ]
  },
  "https://www.powerpyx.com/gta-6-mall-rats-walkthrough/": {
@@ -4105,40 +1679,13 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-twist-wrist-smash-grab-join-billy-on-a-job-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-mall-rats-1.jpg",
-     "gta-6-walkthrough-mall-rats-2.jpg",
-     "gta-6-walkthrough-mall-rats-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-mall-rats-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-mall-rats-5.jpg",
-     "gta-6-walkthrough-mall-rats-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-mall-rats-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-mall-rats-8.jpg"
-    ]
-   }
+  "requirement": "Finish Billy’s Twist Wrist, Smash, Grab job. He contacts you again during Chapter 3.",
+  "reward": "$12,000",
+  "objectives": [
+   "Follow Billy",
+   "Enter the jewelry store / Rob the jewelry store",
+   "Follow Billy",
+   "Get in the back of the van"
   ]
  },
  "https://www.powerpyx.com/gta-6-brother-to-brother-back-up-yago-walkthrough/": {
@@ -4146,52 +1693,17 @@ const missionEvidence = {
   "giver": "Yago",
   "character": "Jason only",
   "kind": "Strangers and Freaks",
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-brother-to-brother-1.jpg",
-     "gta-6-walkthrough-brother-to-brother-2.jpg",
-     "gta-6-walkthrough-brother-to-brother-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-brother-to-brother-4.jpg",
-     "gta-6-walkthrough-brother-to-brother-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-brother-to-brother-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-brother-to-brother-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-brother-to-brother-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-brother-to-brother-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-brother-to-brother-11.jpg"
-    ]
-   }
+  "requirement": "Finished Yago’s previous missions and wait until he sends another phone message",
+  "reward": "Yago’s car and the mission counts toward Strangers & Freaks",
+  "objectives": [
+   "Drive to the deal",
+   "Park in the space",
+   "Follow Yago",
+   "Follow Manuel to the deal",
+   "Pick up the bag",
+   "Get back in the car",
+   "Follow Yago",
+   "Go to Yago"
   ]
  },
  "https://www.powerpyx.com/gta-6-cooties-shoot-the-music-video-walkthrough/": {
@@ -4199,38 +1711,12 @@ const missionEvidence = {
   "giver": "Dre’Quan",
   "character": "Lucia/Jason",
   "kind": "Story mission",
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-cooties-1.jpg",
-     "gta6-walkthrough-cooties-2.jpg",
-     "gta6-walkthrough-cooties-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-cooties-4.jpg",
-     "gta6-walkthrough-cooties-5.jpg",
-     "gta6-walkthrough-cooties-6.jpg",
-     "gta6-walkthrough-cooties-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-cooties-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-cooties-9.jpg",
-     "gta6-walkthrough-cooties-10.jpg",
-     "gta6-walkthrough-cooties-11.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Ride or Die”",
+  "reward": "Bae-Luxe’s Bat variant weapon",
+  "objectives": [
+   "Shoot the music video",
+   "Escape with DWNPLY’s car",
+   "Drive to the studio"
   ]
  },
  "https://www.powerpyx.com/gta-6-hidden-charges-walkthrough/": {
@@ -4242,65 +1728,15 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-company-property-walkthrough",
    "https://www.powerpyx.com/gta-6-cooties-shoot-the-music-video-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-hidden-charges-1.jpg",
-     "gta6-walkthrough-hidden-charges-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-hidden-charges-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-hidden-charges-3.jpg",
-     "gta6-walkthrough-hidden-charges-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-hidden-charges-11.jpg",
-     "gta6-walkthrough-hidden-charges-12.jpg",
-     "gta6-walkthrough-hidden-charges-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-hidden-charges-5.jpg",
-     "gta6-walkthrough-hidden-charges-6.jpg",
-     "gta6-walkthrough-hidden-charges-14.jpg",
-     "gta6-walkthrough-hidden-charges-15.jpg",
-     "gta6-walkthrough-hidden-charges-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-hidden-charges-7.jpg",
-     "gta6-walkthrough-hidden-charges-8.jpg",
-     "gta6-walkthrough-hidden-charges-17.jpg",
-     "gta6-walkthrough-hidden-charges-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-hidden-charges-9.jpg",
-     "gta6-walkthrough-hidden-charges-19.jpg",
-     "gta6-walkthrough-hidden-charges-20.jpg",
-     "gta6-walkthrough-hidden-charges-21.jpg",
-     "gta6-walkthrough-hidden-charges-22.jpg",
-     "gta6-walkthrough-hidden-charges-23.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Company Property” & “Cooties”",
+  "reward": "Increased time limit in “The Cartel Heist” depending on how many bombs are placed",
+  "objectives": [
+   "Get in the van",
+   "Drive to the garage",
+   "Park in the garage",
+   "Plant the charge at East Cell Tower",
+   "Plant the charge at South Cell Tower",
+   "Plant the charge at West Cell Tower"
   ]
  },
  "https://www.powerpyx.com/gta-6-bricked-up-return-to-the-apartment-walkthrough/": {
@@ -4308,77 +1744,18 @@ const missionEvidence = {
   "giver": "Boobie",
   "character": "Lucia/Jason",
   "kind": "Story mission",
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-bricked-up-1.jpg",
-     "gta6-walkthrough-bricked-up-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bricked-up-3.jpg",
-     "gta6-walkthrough-bricked-up-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bricked-up-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bricked-up-8.jpg",
-     "gta6-walkthrough-bricked-up-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bricked-up-10.jpg",
-     "gta6-walkthrough-bricked-up-11.jpg",
-     "gta6-walkthrough-bricked-up-12.jpg",
-     "gta6-walkthrough-bricked-up-13.jpg",
-     "gta6-walkthrough-bricked-up-14.jpg",
-     "gta6-walkthrough-bricked-up-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bricked-up-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bricked-up-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bricked-up-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bricked-up-19.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bricked-up-5.jpg",
-     "gta6-walkthrough-bricked-up-6.jpg",
-     "gta6-walkthrough-bricked-up-20.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Hidden Charges” & all other remaining main missions",
+  "reward": "$3,500 (if you pick up Boobie’s drugs on the way out of the apartment)",
+  "objectives": [
+   "Go to Venture Apartments",
+   "Park away from Venture Apartments",
+   "Ask for Raymond in the lobby",
+   "Escape Venture Apartments",
+   "Help Lucia",
+   "Get in a car",
+   "Pick up Jason",
+   "Lose the cops",
+   "Go to the Jack of Hearts"
   ]
  },
  "https://www.powerpyx.com/gta-6-south-leonida-real-estate-meet-mia-walkthrough/": {
@@ -4386,81 +1763,20 @@ const missionEvidence = {
   "giver": "Mia",
   "character": "Lucia",
   "kind": "Story mission",
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-south-leonida-real-estate-1.jpg",
-     "gta6-walkthrough-south-leonida-real-estate-2.jpg",
-     "gta6-walkthrough-south-leonida-real-estate-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-south-leonida-real-estate-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-south-leonida-real-estate-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-south-leonida-real-estate-9.jpg",
-     "gta6-walkthrough-south-leonida-real-estate-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-south-leonida-real-estate-11.jpg",
-     "gta6-walkthrough-south-leonida-real-estate-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-south-leonida-real-estate-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-south-leonida-real-estate-4.jpg",
-     "gta6-walkthrough-south-leonida-real-estate-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-south-leonida-real-estate-5.jpg",
-     "gta6-walkthrough-south-leonida-real-estate-15.jpg",
-     "gta6-walkthrough-south-leonida-real-estate-6.jpg",
-     "gta6-walkthrough-south-leonida-real-estate-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-south-leonida-real-estate-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-south-leonida-real-estate-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-south-leonida-real-estate-19.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “Mami Knows Best”",
+  "reward": "$2,000 from Mia many in-game days after completing the mission",
+  "objectives": [
+   "Go to the house",
+   "Find Mia",
+   "Go outside",
+   "Follow the car",
+   "Search the building for Mia",
+   "Get in the car",
+   "Drive to the property",
+   "Drive to the next property",
+   "Follow Mia",
+   "Protect Mia/Find Viper",
+   "Get back to Mia"
   ]
  },
  "https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough/": {
@@ -4468,170 +1784,39 @@ const missionEvidence = {
   "giver": "Raul",
   "character": "Lucia/Jason",
   "kind": "Story mission",
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-1.jpg",
-     "gta6-walkthrough-the-cartel-heist-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-3.jpg",
-     "gta6-walkthrough-the-cartel-heist-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-7.jpg",
-     "gta6-walkthrough-the-cartel-heist-8.jpg",
-     "gta6-walkthrough-the-cartel-heist-9.jpg",
-     "gta6-walkthrough-the-cartel-heist-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-11.jpg",
-     "gta6-walkthrough-the-cartel-heist-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-17.jpg",
-     "gta6-walkthrough-the-cartel-heist-18.jpg",
-     "gta6-walkthrough-the-cartel-heist-19.jpg",
-     "gta6-walkthrough-the-cartel-heist-20.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-21.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-22.jpg",
-     "gta6-walkthrough-the-cartel-heist-23.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-24.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-25.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-26.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-27.jpg",
-     "gta6-walkthrough-the-cartel-heist-28.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-29.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-30.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-31.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-32.jpg",
-     "gta6-walkthrough-the-cartel-heist-33.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-34.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-35.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-36.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-the-cartel-heist-37.jpg",
-     "gta6-walkthrough-the-cartel-heist-38.jpg"
-    ]
-   }
+  "requirement": "Complete “Hidden Charges” and all other Chapter 3 main missions",
+  "reward": "$120,000, Break the Bank trophy/achievement",
+  "objectives": [
+   "Get in the car",
+   "Drive toward the cell towers",
+   "Park the vehicle",
+   "Go to the bank",
+   "Enter the bank",
+   "Wait for Karim’s signal",
+   "Knock out a security guard",
+   "Enter the elevator",
+   "Intimidate the security guard",
+   "Confront La Polilla Negra Security",
+   "Take the elevator to the roof",
+   "Secure the backup terminal",
+   "Open the vault",
+   "Loot the vault",
+   "Hold off the cops",
+   "Regroup with Raul",
+   "Deal with the SWAT team",
+   "Search the SWAT truck",
+   "Get to the bus",
+   "Help Nicole",
+   "Find a way down to the basement",
+   "Go to the delivery bay",
+   "Leave the bank",
+   "Steal the Brigade",
+   "Escape the area",
+   "Defend the bus",
+   "Push back the helicopter",
+   "Catch up to the bus",
+   "Pull alongside the bus",
+   "Escape on the freeway"
   ]
  },
  "https://www.powerpyx.com/gta-6-ocean-beach-walkthrough/": {
@@ -4642,47 +1827,18 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-ocean-beach-1.jpg",
-     "gta6-walkthrough-ocean-beach-2.jpg",
-     "gta6-walkthrough-ocean-beach-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-ocean-beach-3.jpg",
-     "gta6-walkthrough-ocean-beach-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-ocean-beach-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-ocean-beach-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-ocean-beach-8.jpg",
-     "gta6-walkthrough-ocean-beach-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-ocean-beach-10.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 3 “The Cartel Heist”",
+  "reward": "Room 701 at Y Hotel",
+  "objectives": [
+   "Drive to the Y Hotel",
+   "Enter the hotel",
+   "Meet with Valentina",
+   "Follow Valentina",
+   "Take the elevator to the 7th floor",
+   "Go to room 701",
+   "Explore your new suite with Lucia",
+   "Check out the wardrobe",
+   "Join Lucia on the balcony"
   ]
  },
  "https://www.powerpyx.com/gta-6-another-life-walkthrough/": {
@@ -4693,31 +1849,15 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-ocean-beach-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-another-life-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-another-life-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-another-life-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-another-life-4.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Ocean Beach”",
+  "reward": "Buckme Black Account ($2,000,000 account limit) + Vice City, baby! trophy/achievement",
+  "objectives": [
+   "Pick up your phone",
+   "Check on Tomás",
+   "Pick up Tomás",
+   "Comfort Tomás",
+   "Turn up the radio",
+   "Dance with Tomás"
   ]
  },
  "https://www.powerpyx.com/gta-6-pool-day-walkthrough/": {
@@ -4728,36 +1868,12 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-another-life-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-pool-day-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-pool-day-2.jpg",
-     "gta6-walkthrough-pool-day-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-pool-day-4.jpg",
-     "gta6-walkthrough-pool-day-5.jpg",
-     "gta6-walkthrough-pool-day-6.jpg",
-     "gta6-walkthrough-pool-day-7.jpg",
-     "gta6-walkthrough-pool-day-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-pool-day-9.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Another Life”",
+  "reward": "None",
+  "objectives": [
+   "Get Lucia a cocktail from the bar",
+   "Give Lucia her drink",
+   "Walk with Lucia"
   ]
  },
  "https://www.powerpyx.com/gta-6-company-cars-speak-to-the-concierge-walkthrough/": {
@@ -4768,42 +1884,15 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-pool-day-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-company-cars-1.jpg",
-     "gta6-walkthrough-company-cars-2.jpg",
-     "gta6-walkthrough-company-cars-5.jpg",
-     "gta6-walkthrough-company-cars-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-company-cars-7.jpg",
-     "gta6-walkthrough-company-cars-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-company-cars-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-company-cars-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-company-cars-3.jpg",
-     "gta6-walkthrough-company-cars-4.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Pool Day”",
+  "reward": "New cars for Jason and Lucia",
+  "objectives": [
+   "Speak to the salesman",
+   "Follow Rob",
+   "Choose a car for Jason",
+   "Choose a car for Lucia",
+   "Chase Lucia",
+   "Race to the Y Hotel"
   ]
  },
  "https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough/": {
@@ -4814,26 +1903,11 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-pool-day-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-lawyer-up-1.jpg",
-     "gta6-walkthrough-lawyer-up-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-lawyer-up-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-lawyer-up-4.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Pool Day”",
+  "reward": "None",
+  "objectives": [
+   "Go to Sandy",
+   "Go to Abe"
   ]
  },
  "https://www.powerpyx.com/gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough/": {
@@ -4844,127 +1918,33 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-1.jpg",
-     "gta6-walkthrough-heavy-lifting-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-3.jpg",
-     "gta6-walkthrough-heavy-lifting-4.jpg",
-     "gta6-walkthrough-heavy-lifting-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-5.jpg",
-     "gta6-walkthrough-heavy-lifting-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-12.jpg",
-     "gta6-walkthrough-heavy-lifting-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-19.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-20.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-21.jpg",
-     "gta6-walkthrough-heavy-lifting-22.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-23.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-24.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-heavy-lifting-25.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Lawyer Up”",
+  "reward": "None",
+  "objectives": [
+   "Take the elevator to the stash",
+   "Go to the houseboat",
+   "Go to the upper deck",
+   "Drive to the gym",
+   "Pull up to the dock",
+   "Enter Ajax Gym",
+   "Speak to the receptionist",
+   "Follow J-Wang",
+   "Change into your gym outfit at the locker",
+   "Search Raina’s backpack",
+   "Go to the main gym",
+   "Use the leg extension",
+   "Head to the tanning salon",
+   "Go to the tanning room",
+   "Find Nate",
+   "Trap Nate with a lifting strap",
+   "Search Nate’s bag",
+   "Find Nate’s plans",
+   "Save Nate",
+   "Leave the gym",
+   "Tail the bodybuilders",
+   "Enter the Grand Majestic Aparthotel",
+   "Tail the bodybuilders",
+   "Take the elevator to the roof"
   ]
  },
  "https://www.powerpyx.com/gta-6-its-a-date-walkthrough/": {
@@ -4975,21 +1955,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-its-a-date-1.jpg",
-     "gta-6-its-a-date-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-its-a-date-3.jpg",
-     "gta-6-its-a-date-4.jpg"
-    ]
-   }
+  "requirement": "The marker appears when Heavy Lifting ends in Chapter 4.",
+  "reward": "Relationship increase",
+  "objectives": [
+   "Buy a drink in Courtyard Bar"
   ]
  },
  "https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough/": {
@@ -5000,83 +1969,21 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-party-hard-1.jpg",
-     "gta6-walkthrough-party-hard-2.jpg",
-     "gta6-walkthrough-party-hard-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-party-hard-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-party-hard-3.jpg",
-     "gta6-walkthrough-party-hard-4.jpg",
-     "gta6-walkthrough-party-hard-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-party-hard-5.jpg",
-     "gta6-walkthrough-party-hard-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-party-hard-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-party-hard-12.jpg",
-     "gta6-walkthrough-party-hard-13.jpg",
-     "gta6-walkthrough-party-hard-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-party-hard-15.jpg",
-     "gta6-walkthrough-party-hard-16.jpg",
-     "gta6-walkthrough-party-hard-17.jpg",
-     "gta6-walkthrough-party-hard-18.jpg",
-     "gta6-walkthrough-party-hard-19.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-party-hard-20.jpg",
-     "gta6-walkthrough-party-hard-21.jpg",
-     "gta6-walkthrough-party-hard-22.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-party-hard-23.jpg",
-     "gta6-walkthrough-party-hard-24.jpg",
-     "gta6-walkthrough-party-hard-25.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-party-hard-7.jpg",
-     "gta6-walkthrough-party-hard-26.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Lawyer Up”",
+  "reward": "None",
+  "objectives": [
+   "Follow the car",
+   "Pick up Andrés’ order",
+   "Drive to the Megamundo offices",
+   "Follow Andrés",
+   "Follow Petra",
+   "Check on Andrés",
+   "Pick up the radio",
+   "Go to the stairwell",
+   "Eliminate the gunmen",
+   "Rescue the Navarros",
+   "Get in the helicopter",
+   "Land on the helipad"
   ]
  },
  "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough/": {
@@ -5087,20 +1994,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-pay-abes-fee-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-pay-abes-fee-2.jpg",
-     "gta-6-pay-abes-fee-3.jpg"
-    ]
-   }
+  "requirement": "Finish Party Hard. Lureatia Law Group texts a $75,000 payment request for Abe Gonzalez.",
+  "reward": "You lose -$75,000, no reward but it’s mandatory to pay the fee to advance the story",
+  "objectives": [
+   "Pay Abe’s $75,000 Fee"
   ]
  },
  "https://www.powerpyx.com/gta-6-photoshoot-shoot-a-promo-walkthrough/": {
@@ -5111,36 +2008,12 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-party-hard-1-1.jpg",
-     "gta6-walkthrough-party-hard-2-1.jpg",
-     "gta6-walkthrough-party-hard-3-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-party-hard-4-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-party-hard-5-1.jpg",
-     "gta6-walkthrough-party-hard-6-1.jpg",
-     "gta6-walkthrough-party-hard-7-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-party-hard-8-1.jpg",
-     "gta6-walkthrough-party-hard-9-1.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Party Hard”",
+  "reward": "$6,000 + Roxy’s W-10 SMG weapon variant + Bae-Luxe’s W-10 weapon variant",
+  "objectives": [
+   "Photograph the Dimez",
+   "Chase after Dre’Quan’s car",
+   "Rescue Dre’Quan"
   ]
  },
  "https://www.powerpyx.com/gta-6-bad-driver-find-felipe-walkthrough/": {
@@ -5152,28 +2025,12 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough",
    "https://www.powerpyx.com/gta-6-power-play-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-bad-driver-1.jpg",
-     "gta6-walkthrough-bad-driver-2.jpg",
-     "gta6-walkthrough-bad-driver-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bad-driver-4.jpg",
-     "gta6-walkthrough-bad-driver-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bad-driver-6.jpg"
-    ]
-   }
+  "requirement": "Available between Party Hard and Power Play in Chapter 4. Finish it before completing Power Play.",
+  "reward": "Killing Felipe pays $20,000. Sparing him unlocks Collect Felipe’s Gift and his vehicle.",
+  "objectives": [
+   "Look for Felipe",
+   "Chase after Felipe",
+   "Deal with Felipe"
   ]
  },
  "https://www.powerpyx.com/gta-6-attend-eddie-acostas-party-walkthrough/": {
@@ -5184,45 +2041,11 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-pool-day-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-attend-eddie-acostas-party-1.jpg",
-     "gta-6-walkthrough-attend-eddie-acostas-party-2.jpg",
-     "gta-6-walkthrough-attend-eddie-acostas-party-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-attend-eddie-acostas-party-4.jpg",
-     "gta-6-walkthrough-attend-eddie-acostas-party-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-attend-eddie-acostas-party-6.jpg",
-     "gta-6-walkthrough-attend-eddie-acostas-party-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-eddie-acosta-nft.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-attend-eddie-acostas-party-8.jpg",
-     "gta-6-walkthrough-attend-eddie-acostas-party-9.jpg",
-     "gta-6-walkthrough-attend-eddie-acostas-party-10.jpg",
-     "gta-6-walkthrough-attend-eddie-acostas-party-11.jpg",
-     "gta-6-walkthrough-attend-eddie-acostas-party-12.jpg"
-    ]
-   }
+  "requirement": "During Chapter 4 main mission “Pool Day”.",
+  "reward": "None if you refuse to pay Eddie or -$50,000 loss if you choose to pay him",
+  "objectives": [
+   "Attend Eddie Acosta’s Party",
+   "Meet Eddie Acosta at the Elevator"
   ]
  },
  "https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/": {
@@ -5233,20 +2056,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-photoshoot-shoot-a-promo-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-drequans-gift-1.jpg",
-     "gta6-walkthrough-drequans-gift-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-drequans-gift-3.jpg"
-    ]
-   }
+  "requirement": "Complete Photo/Shoot. Allow a few in-game days for Dre’Quan to send the location.",
+  "reward": "KD’s SFB 1000 race bike",
+  "objectives": [
+   "Collect Dre’Quan’s gift"
   ]
  },
  "https://www.powerpyx.com/gta-6-making-gainz-walkthrough/": {
@@ -5257,53 +2070,18 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-making-gainz-1.jpg",
-     "gta6-walkthrough-making-gainz-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-making-gainz-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-making-gainz-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-making-gainz-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-making-gainz-9.jpg",
-     "gta6-walkthrough-making-gainz-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-making-gainz-3.jpg",
-     "gta6-walkthrough-making-gainz-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-making-gainz-4.jpg",
-     "gta6-walkthrough-making-gainz-5.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Heavy Lifting”",
+  "reward": "None",
+  "objectives": [
+   "Locate Nate in the workout area",
+   "Get Nate’s attention",
+   "Use the bench press",
+   "Follow Nate",
+   "Use the exercise bike",
+   "Leave the gym",
+   "Meet Jason",
+   "Go to the planning room",
+   "Enter the planning room"
   ]
  },
  "https://www.powerpyx.com/gta-6-blood-sweat-and-gear-work-out-walkthrough/": {
@@ -5314,34 +2092,15 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-making-gainz-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-blood-sweat-and-gear-1.jpg",
-     "gta6-walkthrough-blood-sweat-and-gear-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-blood-sweat-and-gear-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-blood-sweat-and-gear-5.jpg",
-     "gta6-walkthrough-blood-sweat-and-gear-6.jpg",
-     "gta6-walkthrough-blood-sweat-and-gear-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-blood-sweat-and-gear-8.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Making Gainz”",
+  "reward": "None",
+  "objectives": [
+   "Go to the trauma floor",
+   "Change at the locker",
+   "Talk to Nate",
+   "Work out with the bodybuilders",
+   "Take a rest",
+   "Leave the gym when ready"
   ]
  },
  "https://www.powerpyx.com/gta-6-too-much-baggage-scope-out-the-airport-walkthrough/": {
@@ -5352,71 +2111,22 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-making-gainz-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-too-much-baggage-1.jpg",
-     "gta6-walkthrough-too-much-baggage-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-too-much-baggage-3.jpg",
-     "gta6-walkthrough-too-much-baggage-5.jpg",
-     "gta6-walkthrough-too-much-baggage-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-too-much-baggage-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-too-much-baggage-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-too-much-baggage-4.jpg",
-     "gta6-walkthrough-too-much-baggage-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-too-much-baggage-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-too-much-baggage-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-too-much-baggage-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-too-much-baggage-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-too-much-baggage-14.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Making Gainz”",
+  "reward": "None",
+  "objectives": [
+   "Enter the parking lot",
+   "Go to the office",
+   "Follow Omar",
+   "Get in the baggage tub",
+   "Attach the trailers to the baggage tug",
+   "Go to the plane",
+   "Pick up the bag",
+   "Go to the loading bay",
+   "Go to the security office",
+   "Enter the restroom",
+   "Plant the device",
+   "Return to Omar",
+   "Talk to Omar"
   ]
  },
  "https://www.powerpyx.com/gta-6-watch-it-walkthrough/": {
@@ -5427,51 +2137,18 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-making-gainz-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-watch-it-1.jpg",
-     "gta6-walkthrough-watch-it-2.jpg",
-     "gta6-walkthrough-watch-it-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-watch-it-3.jpg",
-     "gta6-walkthrough-watch-it-4.jpg",
-     "gta6-walkthrough-watch-it-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-watch-it-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-watch-it-12.jpg",
-     "gta6-walkthrough-watch-it-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-watch-it-6.jpg",
-     "gta6-walkthrough-watch-it-14.jpg",
-     "gta6-walkthrough-watch-it-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-watch-it-7.jpg",
-     "gta6-walkthrough-watch-it-8.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Making Gainz”",
+  "reward": "None",
+  "objectives": [
+   "Meet up with Dre’Quan",
+   "Follow Dre’Quan",
+   "Go to the Cruda parking lot",
+   "Meet the Crowex dealer",
+   "Accompany Dre’Quan",
+   "Escape the area",
+   "Go to Nola",
+   "Go to Doight d’Or",
+   "Follow Dre’Quan"
   ]
  },
  "https://www.powerpyx.com/gta-6-amateur-hour-walkthrough/": {
@@ -5482,51 +2159,19 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-blood-sweat-and-gear-work-out-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-amateur-hour-1.jpg",
-     "gta6-walkthrough-amateur-hour-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-amateur-hour-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-amateur-hour-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-amateur-hour-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-amateur-hour-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-amateur-hour-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-amateur-hour-4.jpg",
-     "gta6-walkthrough-amateur-hour-5.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Blood Sweat and Gear”",
+  "reward": "$1,000",
+  "objectives": [
+   "Go to the trauma floor",
+   "Change outfit at the locker",
+   "Go to Francisco’s car",
+   "Go to the pick-up location",
+   "Park the vehicle near the pick-up location",
+   "Wait on the bench",
+   "Stop the Coochie Camper",
+   "Wait for Francisco to get the money",
+   "Drop off Francisco at the back of Ajax Gym",
+   "Park Francisco’s car at his spot"
   ]
  },
  "https://www.powerpyx.com/gta-6-call-nate-walkthrough/": {
@@ -5537,13 +2182,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-amateur-hour-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-call-nate.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 4 “Amateur Hour (Workout)”",
+  "reward": "None, but marks the next main mission “Cash Injections (Hang Out With Nate)”.",
+  "objectives": [
+   "Call Nate"
   ]
  },
  "https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough/": {
@@ -5555,61 +2197,19 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-amateur-hour-walkthrough",
    "https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-cash-injections-1.jpg",
-     "gta6-walkthrough-cash-injections-2.jpg",
-     "gta6-walkthrough-cash-injections-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-cash-injections-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-cash-injections-3.jpg",
-     "gta6-walkthrough-cash-injections-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-cash-injections-9.jpg",
-     "gta6-walkthrough-cash-injections-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-cash-injections-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-cash-injections-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-cash-injections-13.jpg",
-     "gta6-walkthrough-cash-injections-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-cash-injections-4.jpg",
-     "gta6-walkthrough-cash-injections-5.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Amateur Hour” then “Call Nate”",
+  "reward": "None",
+  "objectives": [
+   "Follow Nate",
+   "Get in Nate’s car",
+   "Reach the deal location",
+   "Open Nate’s trunk",
+   "Protect Nate",
+   "Get in the car",
+   "Chase down Nate’s car",
+   "Retrieve Nate’s car",
+   "Lose the cops / Leave the area",
+   "Go to the ice cream parlor"
   ]
  },
  "https://www.powerpyx.com/gta-6-dirty-work-deal-with-raina-walkthrough/": {
@@ -5621,47 +2221,16 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-too-much-baggage-scope-out-the-airport-walkthrough",
    "https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-dirty-work-1.jpg",
-     "gta6-walkthrough-dirty-work-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dirty-work-3.jpg",
-     "gta6-walkthrough-dirty-work-4.jpg",
-     "gta6-walkthrough-dirty-work-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dirty-work-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dirty-work-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dirty-work-5.jpg",
-     "gta6-walkthrough-dirty-work-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-dirty-work-10.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Too Much Baggage” & “Cash Injections”",
+  "reward": "None",
+  "objectives": [
+   "Go to Velvet Palm Motel",
+   "Choose a vantage point",
+   "Take a photo of Raina",
+   "Continue taking photographs or leave",
+   "Regroup with Lucia",
+   "Meet Nate at the pool",
+   "Speak to Nate"
   ]
  },
  "https://www.powerpyx.com/gta-6-nate-will-be-in-touch-walkthrough/": {
@@ -5672,13 +2241,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-dirty-work-deal-with-raina-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-nate-will-be-in-touch.jpg"
-    ]
-   }
+  "requirement": "Finish Dirty Work in Chapter 4 to add the task to the map list.",
+  "reward": "None, but starts the next main mission “Power Play (Help Kordell’s Crew)”.",
+  "objectives": [
+   "Wait for a call"
   ]
  },
  "https://www.powerpyx.com/gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough/": {
@@ -5689,126 +2255,29 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-making-gainz-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-1.jpg",
-     "gta6-walkthrough-adventures-in-babystting-2.jpg",
-     "gta6-walkthrough-adventures-in-babystting-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-3.jpg",
-     "gta6-walkthrough-adventures-in-babystting-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-14.jpg",
-     "gta6-walkthrough-adventures-in-babystting-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-5.jpg",
-     "gta6-walkthrough-adventures-in-babystting-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-18.jpg",
-     "gta6-walkthrough-adventures-in-babystting-19.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-6.jpg",
-     "gta6-walkthrough-adventures-in-babystting-20.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-21.jpg",
-     "gta6-walkthrough-adventures-in-babystting-22.jpg",
-     "gta6-walkthrough-adventures-in-babystting-23.jpg",
-     "gta6-walkthrough-adventures-in-babystting-24.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-25.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-26.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-27.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-adventures-in-babystting-28.jpg",
-     "gta6-walkthrough-adventures-in-babystting-29.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Making Gainz”",
+  "reward": "None",
+  "objectives": [
+   "Drive to The Vault",
+   "Escort Andrés",
+   "Order Andrés a drink from the bartender",
+   "Give Andrés his drink",
+   "Take a picture of Andrés",
+   "Talk to the group",
+   "Confirm the order with a bartender",
+   "Join Andrés group",
+   "Talk to Donatello’s security",
+   "Take a drink",
+   "Return to Andrés table",
+   "Find Andrés in the bathroom",
+   "Talk to the dealer",
+   "Return to Andrés",
+   "Protect Andrés",
+   "Follow Paulo",
+   "Move Andrés",
+   "Get to the helipad",
+   "Put Andrés in the helicopter",
+   "Defend Andrés"
   ]
  },
  "https://www.powerpyx.com/gta-6-rafas-kidnapping-walkthrough/": {
@@ -5819,19 +2288,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-rafas-kidnapping-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-rafas-kidnapping-2.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 4 “Adventures in Babysitting (Work Security for Andrés)”.",
+  "reward": "None, but marks the next main mission “Child’s Play (Rescue Rafa from Kidnappers)”.",
+  "objectives": [
+   "Wait for a call"
   ]
  },
  "https://www.powerpyx.com/gta-6-fresh-evidence-walkthrough/": {
@@ -5843,106 +2303,28 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-watch-it-walkthrough",
    "https://www.powerpyx.com/gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-1.jpg",
-     "gta6-walkthrough-fresh-evidence-2.jpg",
-     "gta6-walkthrough-fresh-evidence-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-3.jpg",
-     "gta6-walkthrough-fresh-evidence-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-7.jpg",
-     "gta6-walkthrough-fresh-evidence-8.jpg",
-     "gta6-walkthrough-fresh-evidence-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-10.jpg",
-     "gta6-walkthrough-fresh-evidence-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-15.jpg",
-     "gta6-walkthrough-fresh-evidence-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-17.jpg",
-     "gta6-walkthrough-fresh-evidence-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-19.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-20.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-21.jpg",
-     "gta6-walkthrough-fresh-evidence-22.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-23.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fresh-evidence-24.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Watch It” & “Adventures in Babysitting”",
+  "reward": "$10,000",
+  "objectives": [
+   "Follow Dre’Quan",
+   "Go to Starfish Island",
+   "Enter the mansion",
+   "Hide the body in the closet",
+   "Find the bedroom",
+   "Find the key card",
+   "Follow Dre’Quan",
+   "Go to the elevator",
+   "Find something to lure the tiger",
+   "Follow Dre’Quan",
+   "Find the surveillance room",
+   "Play Rock Paper Scissors with Dre’Quan",
+   "Grab a d*ck",
+   "Insert the d*ck into the hole",
+   "Enter the surveillance room",
+   "Browse the files while the evidence is copying",
+   "Get back to the elevator",
+   "Escape with Dante’s speedboat",
+   "Lose the cops"
   ]
  },
  "https://www.powerpyx.com/gta-6-childs-play-rescue-rafa-from-kidnappers-walkthrough/": {
@@ -5950,87 +2332,23 @@ const missionEvidence = {
   "giver": "Andrés",
   "character": "Lucia/Jason",
   "kind": "Story mission",
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-childs-play-1.jpg",
-     "gta6-walkthrough-childs-play-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-childs-play-3.jpg",
-     "gta6-walkthrough-childs-play-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-childs-play-5.jpg",
-     "gta6-walkthrough-childs-play-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-childs-play-7.jpg",
-     "gta6-walkthrough-childs-play-8.jpg",
-     "gta6-walkthrough-childs-play-9.jpg",
-     "gta6-walkthrough-childs-play-10.jpg",
-     "gta6-walkthrough-childs-play-11.jpg",
-     "gta6-walkthrough-childs-play-12.jpg",
-     "gta6-walkthrough-childs-play-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-childs-play-14.jpg",
-     "gta6-walkthrough-childs-play-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-childs-play-16.jpg",
-     "gta6-walkthrough-childs-play-17.jpg",
-     "gta6-walkthrough-childs-play-18.jpg",
-     "gta6-walkthrough-childs-play-19.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-childs-play-20.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-childs-play-21.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-childs-play-22.jpg",
-     "gta6-walkthrough-childs-play-23.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-childs-play-24.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-childs-play-25.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Fresh Evidence”",
+  "reward": "$30,000 + Family Matters trophy/achievement",
+  "objectives": [
+   "Go to the quarry",
+   "Drive to the deal",
+   "Use your binoculars to find Rafa",
+   "Rescue Rafa",
+   "Protect Andrés",
+   "Switch to Lucia",
+   "Escape with Rafa",
+   "Give Rafa to Gustavo",
+   "Chase down Gustavo",
+   "Protect Andrés",
+   "Get in a vehicle",
+   "Rescue Rafa",
+   "Chase down Gustavo",
+   "Deal with Gustavo"
   ]
  },
  "https://www.powerpyx.com/gta-6-this-is-a-free-call-from-pick-up-shayna-walkthrough/": {
@@ -6041,37 +2359,12 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-this-is-a-free-call-from-1.jpg",
-     "gta6-walkthrough-this-is-a-free-call-from-2.jpg",
-     "gta6-walkthrough-this-is-a-free-call-from-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-this-is-a-free-call-from-3.jpg",
-     "gta6-walkthrough-this-is-a-free-call-from-4.jpg",
-     "gta6-walkthrough-this-is-a-free-call-from-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-this-is-a-free-call-from-7.jpg",
-     "gta6-walkthrough-this-is-a-free-call-from-8.jpg",
-     "gta6-walkthrough-this-is-a-free-call-from-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-this-is-a-free-call-from-10.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Lawyer Up”",
+  "reward": "Taking all the valuables after defeating the gang can net about $6,500 at a fence.",
+  "objectives": [
+   "Escort Shayna home",
+   "Enter Raph’s house",
+   "Split the bag with Shayna"
   ]
  },
  "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough/": {
@@ -6082,80 +2375,21 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-childs-play-rescue-rafa-from-kidnappers-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-power-play-1.jpg",
-     "gta6-walkthrough-power-play-2.jpg",
-     "gta6-walkthrough-power-play-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-power-play-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-power-play-6.jpg",
-     "gta6-walkthrough-power-play-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-power-play-3.jpg",
-     "gta6-walkthrough-power-play-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-power-play-9.jpg",
-     "gta6-walkthrough-power-play-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-power-play-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-power-play-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-power-play-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-power-play-14.jpg",
-     "gta6-walkthrough-power-play-15.jpg",
-     "gta6-walkthrough-power-play-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-power-play-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-power-play-18.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Child’s Play”",
+  "reward": "$40,000",
+  "objectives": [
+   "Ask the receptionist about Kordell",
+   "Go to Kordell",
+   "Find a way inside the building",
+   "Reach the planning room",
+   "Find the heist plans",
+   "Place the cones on the road",
+   "Follow Kordell",
+   "Pick up a weapon",
+   "Cover the gang",
+   "Follow Kordell",
+   "Steal a vehicle",
+   "Lose the cops"
   ]
  },
  "https://www.powerpyx.com/gta-6-close-surveillance-spy-on-the-bodybuilders-walkthrough/": {
@@ -6166,66 +2400,22 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-close-surveillance-1.jpg",
-     "gta6-walkthrough-close-surveillance-2.jpg",
-     "gta6-walkthrough-close-surveillance-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-close-surveillance-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-close-surveillance-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-close-surveillance-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-close-surveillance-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-close-surveillance-9.jpg",
-     "gta6-walkthrough-close-surveillance-10.jpg",
-     "gta6-walkthrough-close-surveillance-11.jpg",
-     "gta6-walkthrough-close-surveillance-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-close-surveillance-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-close-surveillance-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-close-surveillance-3.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Power Play”",
+  "reward": "None",
+  "objectives": [
+   "Fly the drone to The Calique",
+   "Search the roof for the bodybuilders",
+   "Follow Nate and Francisco",
+   "Search the alley for the bodybuilders’ car",
+   "Follow Nate and Francisco",
+   "Enter the apartment",
+   "Enter the apartment",
+   "Place cameras around the apartment",
+   "Listen to the interrogation",
+   "Escape the apartment",
+   "Fly to the van",
+   "Get in the car",
+   "Drop Lucia in the alley"
   ]
  },
  "https://www.powerpyx.com/gta-6-delivery-method-help-andrea-walkthrough/": {
@@ -6236,58 +2426,20 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-delivery-method-1.jpg",
-     "gta6-walkthrough-delivery-method-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-delivery-method-3.jpg",
-     "gta6-walkthrough-delivery-method-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-delivery-method-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-delivery-method-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-delivery-method-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-delivery-method-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-delivery-method-9.jpg",
-     "gta6-walkthrough-delivery-method-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-delivery-method-11.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Power Play”",
+  "reward": "None",
+  "objectives": [
+   "Go to the security gate",
+   "Go to the TSS office",
+   "Talk to the receptionist",
+   "Hack the computer",
+   "Remove the flash drive",
+   "Cause an evacuation",
+   "Find the Airport Security Department",
+   "Find a computer with database access",
+   "Wait for the hack to complete",
+   "Remove the flash drive",
+   "Leave the area"
   ]
  },
  "https://www.powerpyx.com/gta-6-team-building-meet-kordell-walkthrough/": {
@@ -6298,44 +2450,15 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-team-building-1.jpg",
-     "gta6-walkthrough-team-building-2.jpg",
-     "gta6-walkthrough-team-building-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-team-building-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-team-building-3.jpg",
-     "gta6-walkthrough-team-building-4.jpg",
-     "gta6-walkthrough-team-building-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-team-building-10.jpg",
-     "gta6-walkthrough-team-building-11.jpg",
-     "gta6-walkthrough-team-building-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-team-building-5.jpg",
-     "gta6-walkthrough-team-building-6.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Power Play”",
+  "reward": "None",
+  "objectives": [
+   "Follow Kordell",
+   "Drive to the warehouse",
+   "Win the fight",
+   "Get in Kordell’s car",
+   "Go to Riverbank",
+   "Follow Kordell"
   ]
  },
  "https://www.powerpyx.com/gta-6-fully-catered-steal-a-catering-truck-walkthrough/": {
@@ -6346,37 +2469,12 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-fully-catered-1.jpg",
-     "gta6-walkthrough-fully-catered-2.jpg",
-     "gta6-walkthrough-fully-catered-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fully-catered-6.jpg",
-     "gta6-walkthrough-fully-catered-7.jpg",
-     "gta6-walkthrough-fully-catered-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fully-catered-3.jpg",
-     "gta6-walkthrough-fully-catered-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-fully-catered-9.jpg",
-     "gta6-walkthrough-fully-catered-10.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Power Play”",
+  "reward": "None",
+  "objectives": [
+   "Steal a Plane & Simple catering truck",
+   "Deliver the catering truck to the drop-off",
+   "Pick up the cash/Put the cash in the bag"
   ]
  },
  "https://www.powerpyx.com/gta-6-heist-plans-in-place-walkthrough/": {
@@ -6387,14 +2485,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-fully-catered-steal-a-catering-truck-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-heist-plans-in-place-1.jpg",
-     "gta-6-walkthrough-heist-plans-in-place-2.jpg"
-    ]
-   }
+  "requirement": "Finish Fully Catered and the rest of the VCIA Takedown preparations.",
+  "reward": "None, but starts the next main mission “VCIA Takedown (Start the Airport Heist)”.",
+  "objectives": [
+   "Wait for a call"
   ]
  },
  "https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/": {
@@ -6405,88 +2499,22 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-headliners-1.jpg",
-     "gta6-walkthrough-headliners-2.jpg",
-     "gta6-walkthrough-headliners-4.jpg",
-     "gta6-walkthrough-headliners-3.jpg",
-     "gta6-walkthrough-headliners-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-headliners-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-headliners-7.jpg",
-     "gta6-walkthrough-headliners-8.jpg",
-     "gta6-walkthrough-headliners-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-headliners-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-headliners-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-headliners-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-headliners-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-headliners-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-headliners-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-headliners-16.jpg",
-     "gta6-walkthrough-headliners-17.jpg",
-     "gta6-walkthrough-headliners-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-headliners-19.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-headliners-20.jpg",
-     "gta6-walkthrough-headliners-21.jpg"
-    ]
-   }
+  "requirement": "Complete all other Chapter 4 main missions prior to “VCIA Takedown”.",
+  "reward": "The outcome sets your payout, up to about $50,000. Also awards Brass Knuckles and the DWNFALL achievement.",
+  "objectives": [
+   "Test the lights",
+   "Assign the VIP tables",
+   "Check on Maleek Rivers",
+   "Check on KD",
+   "Take a picture of KD",
+   "Meet up with Dre’Quan",
+   "Open the car door",
+   "Follow Dre’Quan",
+   "Escort Sexxy Red to the dance floor",
+   "Free up a table",
+   "Follow Jason",
+   "Grab DWNPLY",
+   "Watch the show"
   ]
  },
  "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough/": {
@@ -6497,135 +2525,36 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-1.jpg",
-     "gta6-walkthrough-vcia-takedown-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-3.jpg",
-     "gta6-walkthrough-vcia-takedown-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-8.jpg",
-     "gta6-walkthrough-vcia-takedown-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-4.jpg",
-     "gta6-walkthrough-vcia-takedown-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-15.jpg",
-     "gta6-walkthrough-vcia-takedown-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-19.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-20.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-21.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-22.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-23.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-24.jpg",
-     "gta6-walkthrough-vcia-takedown-25.jpg",
-     "gta6-walkthrough-vcia-takedown-26.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vcia-takedown-27.jpg",
-     "gta6-walkthrough-vcia-takedown-28.jpg"
-    ]
-   }
+  "requirement": "Complete all VCIA Takedown preparation quests and complete Dre’Quan’s quest “Headliners”",
+  "reward": "Earn $250,000 and Hi-Jacked. Francisco’s LMG-6 is an optional pickup during the mission.",
+  "objectives": [
+   "Follow Nate",
+   "Go to the cargo terminal",
+   "Follow Nate",
+   "Follow Janice",
+   "Knock out Janice",
+   "Follow the vault manager",
+   "Go to the network terminal",
+   "Follow the vault manager",
+   "Inspect the wine crate",
+   "Open the vault gates",
+   "Go to the vault",
+   "Follow Franciso",
+   "Knock out Omar",
+   "Place Omar in the container",
+   "Go to the plane",
+   "Pick up a bag/Put down the bag on the loader",
+   "Go to Lucia",
+   "Defend yourself",
+   "Chase the airplane",
+   "Drive close to the airplane",
+   "Chase the truck",
+   "Fight Raina",
+   "Chase the truck",
+   "Investigate the truck",
+   "Find Raul",
+   "Defend Andrea",
+   "Get in the van"
   ]
  },
  "https://www.powerpyx.com/gta-6-tie-up-loose-ends-walkthrough/": {
@@ -6636,13 +2565,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-tie-up-loose-ends-1.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “VCIA Takedown”",
+  "reward": "None",
+  "objectives": [
+   "Wait for a message"
   ]
  },
  "https://www.powerpyx.com/gta-6-thats-where-the-money-is-wait-at-the-cafe-walkthrough/": {
@@ -6650,38 +2576,13 @@ const missionEvidence = {
   "giver": "Yasmani",
   "character": "Lucia/Jason",
   "kind": "Side mission",
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-thats-where-the-money-is-1.jpg",
-     "gta6-walkthrough-thats-where-the-money-is-2.jpg",
-     "gta6-walkthrough-thats-where-the-money-is-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-thats-where-the-money-is-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-thats-where-the-money-is-5.jpg",
-     "gta6-walkthrough-thats-where-the-money-is-6.jpg",
-     "gta6-walkthrough-thats-where-the-money-is-7.jpg",
-     "gta6-walkthrough-thats-where-the-money-is-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-thats-where-the-money-is-9.jpg",
-     "gta6-walkthrough-thats-where-the-money-is-10.jpg",
-     "gta6-walkthrough-thats-where-the-money-is-11.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “VCIA Takedown”",
+  "reward": "All marked bills total about $80,000. Yasmani begins selling security van tips. This mission can also award A Classic Blitz Play.",
+  "objectives": [
+   "Tail the security van",
+   "Tail the guard",
+   "Rob the vault",
+   "Lose the cops"
   ]
  },
  "https://www.powerpyx.com/gta-6-call-valentina-back-walkthrough/": {
@@ -6692,13 +2593,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-call-valentina-back-1.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “VCIA Takedown”",
+  "reward": "None",
+  "objectives": [
+   "Call Valentina Back"
   ]
  },
  "https://www.powerpyx.com/gta-6-sunset-stop-by-the-front-desk-walkthrough/": {
@@ -6709,48 +2607,15 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-sunset-1.jpg",
-     "gta6-walkthrough-sunset-2.jpg",
-     "gta6-walkthrough-sunset-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-sunset-3.jpg",
-     "gta6-walkthrough-sunset-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-sunset-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-sunset-8.jpg",
-     "gta6-walkthrough-sunset-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-sunset-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-sunset-11.jpg",
-     "gta6-walkthrough-sunset-12.jpg"
-    ]
-   }
+  "requirement": "Complete “VCIA Takedown”",
+  "reward": "None",
+  "objectives": [
+   "Go to the marina",
+   "Go to Raul’s houseboat",
+   "Look for Raul",
+   "Escape with Jason",
+   "Get in the boat",
+   "Defend the boat"
   ]
  },
  "https://www.powerpyx.com/gta-6-starting-from-zero-walkthrough/": {
@@ -6761,29 +2626,17 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-sunset-stop-by-the-front-desk-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-starting-from-zero-1.jpg",
-     "gta6-walkthrough-starting-from-zero-5.jpg",
-     "gta6-walkthrough-starting-from-zero-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-starting-from-zero-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-starting-from-zero-7.jpg",
-     "gta6-walkthrough-starting-from-zero-3.jpg",
-     "gta6-walkthrough-starting-from-zero-4.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Sunset”",
+  "reward": "Top of the World, Ma trophy/achievement",
+  "objectives": [
+   "Go to the Aqua Stadium",
+   "Find Andrea",
+   "Go to Big House Storage Inc",
+   "Go to the elevator",
+   "Follow the hostess",
+   "Take the elevator to the terrace",
+   "Follow Giorgio",
+   "Follow Dardan"
   ]
  },
  "https://www.powerpyx.com/gta-6-bird-in-the-hand-walkthrough/": {
@@ -6794,117 +2647,26 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-starting-from-zero-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-7.jpg",
-     "gta6-walkthrough-bird-in-the-hand-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-1.jpg",
-     "gta6-walkthrough-bird-in-the-hand-2.jpg",
-     "gta6-walkthrough-bird-in-the-hand-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-11.jpg",
-     "gta6-walkthrough-bird-in-the-hand-12.jpg",
-     "gta6-walkthrough-bird-in-the-hand-13.jpg",
-     "gta6-walkthrough-bird-in-the-hand-14.jpg",
-     "gta6-walkthrough-bird-in-the-hand-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-3.jpg",
-     "gta6-walkthrough-bird-in-the-hand-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-5.jpg",
-     "gta6-walkthrough-bird-in-the-hand-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-19.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-20.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-6.jpg",
-     "gta6-walkthrough-bird-in-the-hand-22.jpg",
-     "gta6-walkthrough-bird-in-the-hand-23.jpg",
-     "gta6-walkthrough-bird-in-the-hand-24.jpg",
-     "gta6-walkthrough-bird-in-the-hand-25.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-26.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-27.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-28.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-29.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-bird-in-the-hand-30.jpg",
-     "gta6-walkthrough-bird-in-the-hand-31.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 4 “Starting from Zero”",
+  "reward": "None",
+  "objectives": [
+   "Get changed at the wardrobe",
+   "Meet Giorgio",
+   "Fly to the coast guard base",
+   "Scope out the coast guard base",
+   "Fly to the bridge",
+   "Fly to meet with Kevin",
+   "Get on the boat",
+   "Go to the military base",
+   "Follow Vinny",
+   "Open the grate",
+   "Follow Vinny",
+   "Go to the hangar",
+   "Get to the roof hatch",
+   "Open the hangar doors",
+   "Hold off the military",
+   "Get in the chopper",
+   "Defend the helicopter"
   ]
  },
  "https://www.powerpyx.com/gta-6-taking-liberties-walkthrough/": {
@@ -6915,14 +2677,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-bird-in-the-hand-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-taking-liberties-1.jpg",
-     "gta6-walkthrough-taking-liberties-2.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 5 “Bird in the Hand”",
+  "reward": "None",
+  "objectives": [
+   "Meet with Giorgio"
   ]
  },
  "https://www.powerpyx.com/gta-6-doggie-bag-meet-vinny-walkthrough/": {
@@ -6933,54 +2691,16 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-taking-liberties-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-doggie-bag-1.jpg",
-     "gta6-walkthrough-doggie-bag-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-doggie-bag-4.jpg",
-     "gta6-walkthrough-doggie-bag-5.jpg",
-     "gta6-walkthrough-doggie-bag-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-doggie-bag-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-doggie-bag-8.jpg",
-     "gta6-walkthrough-doggie-bag-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-doggie-bag-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-doggie-bag-2.jpg",
-     "gta6-walkthrough-doggie-bag-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-doggie-bag-12.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 5 “Taking Liberties”",
+  "reward": "None",
+  "objectives": [
+   "Board the ship",
+   "Take the elevator to the top deck",
+   "Find Rocco",
+   "Give Rocco the drugged biscuit",
+   "Pick up Rocco",
+   "Get to the landing zone",
+   "Get in the helicopter"
   ]
  },
  "https://www.powerpyx.com/gta-6-vc-baby-talk-to-mattia-walkthrough/": {
@@ -6991,46 +2711,16 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-taking-liberties-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-vc-baby-1.jpg",
-     "gta6-walkthrough-vc-baby-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vc-baby-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vc-baby-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vc-baby-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vc-baby-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-vc-baby-2.jpg",
-     "gta6-walkthrough-vc-baby-3.jpg",
-     "gta6-walkthrough-vc-baby-9.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 5 “Taking Liberties”",
+  "reward": "None",
+  "objectives": [
+   "Follow Mattia",
+   "Wait for Lucia to distract Dardan",
+   "Steal the key fob",
+   "Go back to Mattia",
+   "Use an elevator to find a vehicle",
+   "Get Mattia to the hospital",
+   "Follow Mattia"
   ]
  },
  "https://www.powerpyx.com/gta-6-operation-savage-glory-walkthrough/": {
@@ -7042,145 +2732,34 @@ const missionEvidence = {
    "https://www.powerpyx.com/gta-6-doggie-bag-meet-vinny-walkthrough",
    "https://www.powerpyx.com/gta-6-vc-baby-talk-to-mattia-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-1.jpg",
-     "gta6-walkthrough-operation-savage-glory-2.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-6.jpg",
-     "gta6-walkthrough-operation-savage-glory-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-8.jpg",
-     "gta6-walkthrough-operation-savage-glory-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-13.jpg",
-     "gta6-walkthrough-operation-savage-glory-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-19.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-20.jpg",
-     "gta6-walkthrough-operation-savage-glory-21.jpg",
-     "gta6-walkthrough-operation-savage-glory-22.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-23.jpg",
-     "gta6-walkthrough-operation-savage-glory-24.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-3.jpg",
-     "gta6-walkthrough-operation-savage-glory-25.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-26.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-27.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-28.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-operation-savage-glory-29.jpg",
-     "gta6-walkthrough-operation-savage-glory-30.jpg",
-     "gta6-walkthrough-operation-savage-glory-31.jpg",
-     "gta6-walkthrough-operation-savage-glory-32.jpg",
-     "gta6-walkthrough-operation-savage-glory-33.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 5 “Doggie Bag” & “VC Baby”",
+  "reward": "Receive $50,000, the Pegassi Residences penthouse and Snow Storm. Your equipment, outfits and weapons become available again.",
+  "objectives": [
+   "Meet up with Vinny",
+   "Go to the bridge",
+   "Get on the bridge pier",
+   "Plant explosives on the pillar",
+   "Clear the cargo ship",
+   "Follow Rocco",
+   "Find the cargo",
+   "Follow Rocco",
+   "Plant explosives on the container",
+   "Break into the container",
+   "Wait for the helicopter to arrive",
+   "Board the helicopter",
+   "Detonate the explosives",
+   "Use the controls to raise the bridge",
+   "Dive off the bridge",
+   "Plant explosives on the boat",
+   "Enter the tunnel",
+   "Enter the National Coast Guard Offices",
+   "Open the shutter door",
+   "Fly to the National Coast Guard base",
+   "Defend the cargo",
+   "Protect Kevin from the RPG operator",
+   "Attach the winch",
+   "Defend the helicopter",
+   "Leave the penthouse when ready"
   ]
  },
  "https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough/": {
@@ -7191,14 +2770,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-operation-savage-glory-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-honest-abe-1.jpg",
-     "gta6-walkthrough-honest-abe-2.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 5 “Operation Savage Glory”",
+  "reward": "None",
+  "objectives": [
+   "Meet Abe in his office"
   ]
  },
  "https://www.powerpyx.com/gta-6-unfinished-business-walkthrough/": {
@@ -7209,19 +2784,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-unfinished-business-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-unfinished-business-2.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 5 “Honest Abe (Negotiate a Deal with Abe)”",
+  "reward": "None",
+  "objectives": [
+   "Use the time to tie up loose ends"
   ]
  },
  "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough-chapter-5/": {
@@ -7232,19 +2798,10 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta-6-walkthrough-pay-abes-fee-1.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-walkthrough-pay-abes-fee-2.jpg"
-    ]
-   }
+  "requirement": "Finished Chapter 5 “Honest Abe (Negotiate a Deal with Abe)”",
+  "reward": "None, you lose -$150,000 but it’s needed to trigger the ending",
+  "objectives": [
+   "Pay $150,000 to Lucretia Law Group"
   ]
  },
  "https://www.powerpyx.com/gta-6-protective-custody-walkthrough/": {
@@ -7255,118 +2812,28 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough-chapter-5"
   ],
-  "frames": [
-   {
-    "start": true,
-    "photos": [
-     "gta6-walkthrough-protective-custody-1.jpg",
-     "gta6-walkthrough-protective-custody-2.jpg",
-     "gta6-walkthrough-protective-custody-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-3.jpg",
-     "gta6-walkthrough-protective-custody-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-9.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-11.jpg",
-     "gta6-walkthrough-protective-custody-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-14.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-18.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-19.jpg",
-     "gta6-walkthrough-protective-custody-20.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-21.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-7.jpg",
-     "gta6-walkthrough-protective-custody-22.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-protective-custody-23.jpg",
-     "gta6-walkthrough-protective-custody-24.jpg",
-     "gta6-walkthrough-protective-custody-25.jpg",
-     "gta6-walkthrough-protective-custody-26.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 5 “Pay Abe’s Fee”",
+  "reward": "None",
+  "objectives": [
+   "Go to the penthouse",
+   "Sink the 8-ball",
+   "Go to the drop location",
+   "Sit on the bench",
+   "Return to Dardan",
+   "Go to the cell",
+   "Escape the ambush",
+   "Go to the precinct",
+   "Escape the precinct",
+   "Barricade the door with the lockers",
+   "Escape upstairs",
+   "Go to the east exit",
+   "Escape over the railing",
+   "Go to the armory",
+   "Defend the precinct",
+   "Clear a path to the warehouse",
+   "Survive the NOOSE assault",
+   "Get to Jason",
+   "Take out Méndez’ task force"
   ]
  },
  "https://www.powerpyx.com/gta-6-the-end-of-the-road-walkthrough/": {
@@ -7377,95 +2844,25 @@ const missionEvidence = {
   "priorSources": [
    "https://www.powerpyx.com/gta-6-protective-custody-walkthrough"
   ],
-  "frames": [
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-end-of-the-road-4.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-end-of-the-road-5.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-end-of-the-road-1.jpg",
-     "gta6-walkthrough-end-of-the-road-6.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-end-of-the-road-7.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-end-of-the-road-8.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-end-of-the-road-9.jpg",
-     "gta6-walkthrough-end-of-the-road-10.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-end-of-the-road-11.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-end-of-the-road-12.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-end-of-the-road-13.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-end-of-the-road-14.jpg",
-     "gta6-walkthrough-end-of-the-road-15.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-end-of-the-road-16.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-end-of-the-road-17.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta6-walkthrough-end-of-the-road-2.jpg",
-     "gta6-walkthrough-end-of-the-road-3.jpg"
-    ]
-   },
-   {
-    "start": false,
-    "photos": [
-     "gta-6-ending-choice.jpg"
-    ]
-   }
+  "requirement": "Complete Chapter 5 “Protective Custody”",
+  "reward": "100% Checklist unlocked + You Gott Know When to Get Off trophy/achievement",
+  "objectives": [
+   "Choose weapons and leave the area",
+   "Attack the penthouse",
+   "Find a way to Giorgio’s office",
+   "Use the computer",
+   "Distract the helicopter",
+   "Cover Jason",
+   "Get back to Giorgio’s office",
+   "Retrieve the hard drive",
+   "Escape from the helicopter",
+   "Get to Lucia",
+   "Rescue Lucia",
+   "Find a way out",
+   "Evade the helicopter",
+   "Get in the elevator",
+   "Drive to Cal’s house",
+   "Go to Fleming Key"
   ]
  }
 };

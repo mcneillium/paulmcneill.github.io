@@ -52,10 +52,15 @@ function renderGuides() {
     pageHeading(
       'THE FIELD LIBRARY',
       'Guides',
-      'Local walkthroughs and linked mission references by chapter.',
+      'Walkthroughs, unlock requirements and rewards, organised by chapter.',
       action('spoilers', chapterName(state.chapter), '', '', 'chapter'),
     ) +
     action('nav','Field encyclopedia','', 'field','guide') +
+    '<details class="mission-field completion-directory"><summary>100% completion and collectibles</summary><ul>' +
+    ['completion-story','completion-exploration','completion-discovery','sculpture-scans','playlist-posters'].map(id=>{
+      const guide=findItem('guide',id);
+      return '<li><a href="'+pathFor('guides',guide)+'">'+esc(guide.title)+'</a></li>';
+    }).join('')+'</ul></details>' +
     chapterReminders() +
     (resume ? resumeCard(resume) : '') +
     '<div class="library-toolbar"><label class="search-box">' +
@@ -750,7 +755,7 @@ function renderCredits() {
     sourceLink(ART_SOURCE, 'Rockstar artwork and print map') +
     '</li><li>' + communityCredit() +
     '</li><li>' + sourceLink(discoverySource,'Open GTA 6 Map · fbritoferreira and contributors') + ' · ' +
-    sourceLink('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0') + '. Adapted map records, day and night artwork, vector layers, pin symbols and coordinates. Individual capture credits appear on the map and in each walkthrough.' +
+    sourceLink('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0') + '. Adapted map records, day and night artwork, vector layers, pin symbols and coordinates. Open a location on the discovery map for its capture and source notes.' +
     '</li><li>' + sourceLink('https://github.com/google/fonts/tree/e77fdf0f4f6757f773feeea5603898e7d875dceb/apache/yellowtail','Yellowtail · Brian J. Bonislawsky / Astigmatic') + ' · <a href="life/assets/yellowtail-LICENSE.txt">Apache 2.0 licence</a>' +
     '</li><li>' +
     sourceLink('https://www.rockstargames.com/VI/media/screenshots', 'Rockstar screenshots') +
@@ -933,10 +938,9 @@ function updateLightbox() {
   utilityDialog.querySelector('#lightbox-art').innerHTML = picture(image, title, '', false);
   utilityDialog.querySelector('#lightbox-label').textContent = title;
   const media = photoArchive[galleryIndex-featuredCount];
-  const formats = media?.originals || [];
-  utilityDialog.querySelector('#official-formats').innerHTML = formats.length ?
-    '<span>Rockstar originals</span>' + formats.map(([variant,url])=>sourceLink(url,variant==='1'?'Original image':variant.replaceAll('_',' '))).join(' ') :
-    sourceLink('https://www.rockstargames.com/VI/media','Rockstar media library');
+  const originals = (media?.originals || []).filter(([,url]) => hdPhotos.some(item => item.original === url));
+  utilityDialog.querySelector('#official-formats').innerHTML = '<span>Rockstar Games · gallery photograph</span>' +
+    originals.map(([label,url])=>sourceLink(url,'Original JPEG · '+label)).join('');
 }
 function closeUtility() {
   if (!utilityDialog.open) return;

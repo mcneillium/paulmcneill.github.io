@@ -20,12 +20,6 @@
       stops: [
         ["safehouse-006", "Pegassi Residences penthouse"],
       ],
-      photos: [
-        ["Door to Giorgio’s gym", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-bird-in-the-hand-9.jpg"],
-        ["Base survey from the helicopter", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-bird-in-the-hand-12.jpg"],
-        ["Marked boat near Key Lento", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-bird-in-the-hand-17.jpg"],
-        ["Hangar roof hatch", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-bird-in-the-hand-26.jpg"],
-      ],
     },
     {
       id: "story-ch5-taking-liberties",
@@ -42,10 +36,6 @@
       ],
       stops: [
         ["safehouse-006", "Pegassi Residences penthouse"],
-      ],
-      photos: [
-        ["Approaching the spa", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-taking-liberties-1.jpg"],
-        ["Meeting with Giorgio", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-taking-liberties-2.jpg"],
       ],
     },
     {
@@ -65,12 +55,6 @@
       ],
       stops: [
         ["safehouse-006", "Pegassi Residences penthouse"],
-      ],
-      photos: [
-        ["Vinny beside the pool", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-doggie-bag-1.jpg"],
-        ["Ship elevator", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-doggie-bag-7.jpg"],
-        ["Rocco near the pool", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-doggie-bag-9.jpg"],
-        ["Departure helicopter", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-doggie-bag-12.jpg"],
       ],
     },
     {
@@ -92,12 +76,6 @@
         ["safehouse-006", "Pegassi Residences penthouse"],
         ["garage-013", "Pegassi Residences garage"],
       ],
-      photos: [
-        ["Kat and Mattia’s location", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-vc-baby-1.jpg"],
-        ["Key fob objective", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-vc-baby-7.jpg"],
-        ["Car lift", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-vc-baby-8.jpg"],
-        ["Hospital arrival", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-vc-baby-9.jpg"],
-      ],
     },
     {
       id: "story-ch5-operation-savage-glory",
@@ -118,12 +96,6 @@
       stops: [
         ["safehouse-006", "Pegassi Residences penthouse"],
       ],
-      photos: [
-        ["Vinny upstairs", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-operation-savage-glory-4.jpg"],
-        ["Following Rocco on deck", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-operation-savage-glory-10.jpg"],
-        ["Shutter door", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-operation-savage-glory-23.jpg"],
-        ["Cargo pickup", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-operation-savage-glory-28.jpg"],
-      ],
     },
     {
       id: "story-ch5-honest-abe",
@@ -140,10 +112,6 @@
       ],
       stops: [
         ["safehouse-006", "Pegassi Residences penthouse"],
-      ],
-      photos: [
-        ["Downtown office location", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-honest-abe-1.jpg"],
-        ["Meeting Abe", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-honest-abe-2.jpg"],
       ],
     },
     {
@@ -163,10 +131,6 @@
       ],
       stops: [
       ],
-      photos: [
-        ["Story list entry", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-unfinished-business-1.jpg"],
-        ["Loose ends objective", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-unfinished-business-2.jpg"],
-      ],
     },
     {
       id: "story-ch5-pay-abes-fee",
@@ -183,10 +147,6 @@
         ["Look for Abe’s invitation", "Read the follow-up message and use the office marker when ready to start Protective Custody."],
       ],
       stops: [
-      ],
-      photos: [
-        ["Chapter 5 story objective", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-pay-abes-fee-1.jpg"],
-        ["BuckMe payment screen", "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-pay-abes-fee-2.jpg"],
       ],
     },
     {
@@ -209,12 +169,6 @@
         ["police-station-008", "Hamlet Police Station"],
         ["safehouse-006", "Pegassi Residences penthouse"],
       ],
-      photos: [
-        ["Abe’s final confirmation", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-protective-custody-2.jpg"],
-        ["Marked bench at Panos Plaza", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-protective-custody-10.jpg"],
-        ["Precinct cell", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-protective-custody-12.jpg"],
-        ["Hamlet warehouse approach", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-protective-custody-7.jpg"],
-      ],
     },
     {
       id: "story-ch5-the-end-of-the-road",
@@ -235,12 +189,6 @@
       stops: [
         ["safehouse-006", "Pegassi Residences penthouse"],
       ],
-      photos: [
-        ["Starting area at Brian’s hangar", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-end-of-the-road-4.jpg"],
-        ["Hard drive in Giorgio’s office", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-end-of-the-road-11.jpg"],
-        ["Garage rescue", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-end-of-the-road-13.jpg"],
-        ["Route to Cal’s house", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-end-of-the-road-2.jpg"],
-      ],
     },
   ];
 
@@ -252,7 +200,7 @@
       missionId: mission.id,
       region: route.region,
       source: route.source,
-      sourceLabel: "Walkthrough and gameplay captures · PowerPyx",
+      sourceLabel: "Mission research · PowerPyx",
       prerequisite: route.prerequisite,
       aliases: [route.landmark],
       encounter: {
@@ -260,7 +208,6 @@
         placeId: route.placeId,
         precision: route.precision,
         discoveryStops: route.stops.map(([id, label]) => ({ id, label })),
-        media: route.photos.map(([label, url]) => ({ label, url, kind: "image" })),
       },
     });
     mission.guide = guide.id;

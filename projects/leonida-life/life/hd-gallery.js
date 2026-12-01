@@ -19,7 +19,7 @@ function hdTiles(items) {
     .join('');
 }
 function renderHdGallery() {
-  const films = 'https://media-rockstargames-com.akamaized.net/VI/downloads/videos/';
+  const films = broadcastCredits.filter(row => row.watch && row.art);
   main.innerHTML =
     '<div class="page-shell hd-page">' +
     pageHeading(
@@ -36,13 +36,8 @@ function renderHdGallery() {
     '<section class="hd-orbit"><div><h2>Florida from space</h2><p>A real-world reference from NASA’s astronaut photography collection. Follow the light along the coast from Miami towards the Keys.</p></div>' +
     hdTiles(hdPhotos.slice(8)) +
     '</section>' +
-    '<section><h2>Rockstar films in 4K</h2><p>Play the original films here. Video streams from Rockstar when you press play. The extended film is 14.1 GB.</p><div class="hd-links">' +
-    sourceLink(films + 'GTAVI_Launch_Trailer/GTAVI_Launch_Trailer.mp4', 'Launch Trailer · 1 min 29 sec') +
-    sourceLink(
-      films + 'GTAVI_An_Extended_Look/GTAVI_An_Extended_Look.mp4',
-      'An Extended Look · 26 min 48 sec',
-    ) +
-    sourceLink('https://www.rockstargames.com/VI/media/videos', 'Rockstar video library') +
+    '<section><h2>Rockstar film room</h2><p>Four trailers in 720p and the complete 26-minute extended look in 360p. Choose a film to play here.</p><div class="hd-links">' +
+    films.map(row => sourceLink(row.watch,row.title)).join('') +
     '</div></section>' +
     namedView('gallery', 'All gallery collections') +
     '</div>';
@@ -103,7 +98,7 @@ function updateHdViewer() {
     esc(item.author) +
     '</p><p class="hd-image-status" role="status"></p><div class="hd-links">' +
     sourceLink(item.original, 'Original JPEG · ' + item.dimensions.join(' × ')) +
-    sourceLink(item.source, 'Publisher page') +
+    sourceLink(item.source, 'Photo credit') +
     '</div>';
 }
 function moveHd(step) {

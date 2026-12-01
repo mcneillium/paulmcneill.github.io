@@ -37,6 +37,8 @@ function openSourceRecord(button) {
   const label = button.textContent;
   let body;
   const bundled=hdPhotos.find(item=>item.original===url.href);
+  const film = broadcastCredits.find(row => row.watch === url.href && row.art);
+  const legacy = legacyGames.find(game => game.source === url.href);
   const reference=communityReference.notices.findIndex((_,i)=>repositoryURL(i)===url.href);
   if(reference>=0) {
     const item=communityReference.notices[reference];
@@ -49,35 +51,31 @@ function openSourceRecord(button) {
       '<p>Game artwork and captures belong to their respective owners. The community data and original work use CC BY 4.0.</p>' +
       '<p class="source-address">'+esc(discoverySource)+'</p><details><summary>Map licence and attribution</summary><pre>'+esc(openMapData.license)+'</pre></details>'+
       '<details><summary>Icon licence</summary><pre>'+esc(openMapData.iconLicense)+'</pre></details>';
-  } else if (/\.(mp4|webm)$/i.test(url.pathname)) {
-    body = '<video controls playsinline preload="none" src="'+esc(url.href)+'"></video><p>Stream from '+esc(url.hostname)+'. Press play to begin.</p>';
-  } else if (/\.(jpe?g|webp|png|avif)$/i.test(url.pathname)) {
-    const imageURL=bundled?ASSETS+'hd/'+bundled.id+'-original.jpg':url.href;
-    body = '<img class="source-image" referrerpolicy="no-referrer" src="'+esc(imageURL)+'" alt="'+esc(label)+'">';
+  } else if (film) {
+    const file = film.art.split('/').pop().replace(/\.webp$/, '.mp4');
+    body = '<video controls playsinline preload="none" poster="'+esc(film.art)+'" src="'+esc(ASSETS+'films/'+file)+'"></video><p>Rockstar Games · '+(file.includes('extended-look')?'360p':'720p')+'</p>';
+  } else if (bundled) {
+    body = '<img class="source-image" src="'+esc(ASSETS+'hd/'+bundled.id+'-original.jpg')+'" alt="'+esc(bundled.title)+'">';
+  } else if (legacy) {
+    body = '<article><h3>'+esc(legacy.title)+'</h3><p>'+esc(legacy.year+' · '+legacy.setting)+'</p><p>'+esc(legacy.story)+'</p><p><strong>Playable</strong> '+esc(legacy.people)+'</p><a href="#legacy">Explore the GTA legacy</a></article>';
   } else {
-    const videoId = ['www.youtube.com','youtube.com','m.youtube.com'].includes(url.hostname)
-      ? url.searchParams.get('v') || url.pathname.match(/^\/shorts\/([\w-]+)$/)?.[1] : url.hostname==='youtu.be'?url.pathname.slice(1):'';
-    if (videoId && /^[\w-]{11}$/.test(videoId)) {
-      body = '<iframe title="'+esc(label)+'" src="https://www.youtube-nocookie.com/embed/'+videoId+'" sandbox="allow-scripts allow-same-origin allow-presentation" allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-    } else {
       const records=library.filter(item => allowed(item,state) && (item.source===url.href ||
         item.references?.some(ref=>ref[1]===url.href)));
       const current=route?.detail;
       if(current && records.includes(current)) records.unshift(records.splice(records.indexOf(current),1)[0]);
-      body='<p class="source-address">'+esc(url.href)+'</p>'+
-        records.slice(0,6).map(item=>{
+      const entries = [...new Set(records.map(item=>item.type==='mission'?findItem('guide',item.guide)||item:item))].filter(item=>allowed(item,state));
+      body=entries.slice(0,6).map(item=>{
           const view=({place:'atlas',region:'atlas',guide:'guides',mission:'guides',station:'radio',entry:'field'})[item.type];
           const name=esc(item.title);
           return '<article><h3>'+(view?'<a href="'+esc(pathFor(view,item,item.region))+'">'+name+'</a>':name)+'</h3><p>'+esc(item.summary || item.description || '')+'</p></article>';
-        }).join('');
-    }
+        }).join('') || '<p>'+esc(label)+' is credited in the Leonida Life catalogue.</p>';
   }
   sourceDialog.innerHTML='<div class="source-reader"><form method="dialog"><button class="button" autofocus>Close</button></form>'+
     kicker(bundled?bundled.author:url.hostname)+'<h2 id="source-title">'+esc(label)+'</h2>'+body+'<p role="status"></p></div>';
   const medium=sourceDialog.querySelector('video,img');
   if(medium) medium.addEventListener('error',()=>{const status=sourceDialog.querySelector('[role=status]');
     if(!status || !medium.isConnected) return;
-    status.textContent=bundled?'The full-resolution photo is unavailable on this device. Close this viewer to return to the gallery preview.':'The publisher’s media could not load. Check the connection and reopen this viewer to retry.';});
+    status.textContent=bundled?'The full-resolution photo is unavailable on this device. Close this viewer to return to the gallery preview.':'The film is unavailable on this device. Reconnect and open it again.';});
   sourceDialog.showModal();
 }
 document.addEventListener('click', event=>{
@@ -672,7 +670,7 @@ function renderDetail(item, resume = false) {
   } else if (item.type === 'guide') {
     const { done, total } = readProgress(item);
     const source = new URL(item.source).hostname.replace(/^www\./, '');
-    const sourceLabel = item.sourceLabel || 'Read on ' + (source === 'powerpyx.com' ? 'PowerPyx' : source);
+    const sourceLabel = item.sourceLabel || 'Research · ' + (source === 'powerpyx.com' ? 'PowerPyx' : source);
     const primarySource = sourceLink(item.source, sourceLabel);
     const guideSources = item.references?.length
       ? '<ul><li>' +
@@ -714,7 +712,7 @@ function renderDetail(item, resume = false) {
           '</p>' +
           (done === total ? action('restart-activity', 'Start another run', '', item.id) : '')
         : '') +
-      '<div class="checklist-heading"><h3>Objectives</h3><span id="step-status" aria-live="polite">' +
+      '<div class="checklist-heading"><h3>Walkthrough steps</h3><span id="step-status" aria-live="polite">' +
       progressLabel(done, total) +
       '</span></div>' +
       '<progress id="guide-progress" aria-label="Objective progress" value="' +
@@ -735,7 +733,11 @@ function renderDetail(item, resume = false) {
             (step.title ? esc(step.title) : 'Step ' + (index + 1)) +
             '</span><span>' +
             esc(step.body) +
-            '</span></span></label></li>',
+            '</span></span></label>' +
+            (item.stepPaths?.[index] ? '<a class="step-reference" href="'+esc(item.stepPaths[index])+'">'+
+              (item.stepPaths[index].startsWith('#discover/search/') ? 'Find locations in the atlas' :
+               item.stepPaths[index].startsWith('#discover/') ? 'Open map location' :
+               item.stepPaths[index] === '#garage' ? 'Open vehicle compendium' : 'Open guide')+'</a>' : '')+'</li>',
         )
         .join('') +
       '</ol>' +

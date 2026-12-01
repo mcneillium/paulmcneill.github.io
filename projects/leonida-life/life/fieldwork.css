@@ -53,13 +53,19 @@
 .mission-field summary { cursor: pointer; padding: 12px 0; font-weight: 650; }
 .mission-field summary span { color: var(--ll-muted); margin-inline-start: 6px; }
 .mission-field ul,.frame-index { padding-inline-start: 20px; }
-.frame-reader figure { margin: 8px 0 14px; }
-.frame-photo { aspect-ratio: 16/9; background: #16191c; color: var(--ll-muted); display:grid; place-items:center; text-align:center; }
-.frame-photo img { width:100%; height:100%; object-fit:contain; }
-.frame-reader figcaption { font-size:.85rem; color:var(--ll-muted); margin-top:6px; }
-.frame-reader select { max-width:100%; min-height:44px; }
-.frame-controls { display:flex; gap:16px; }
-.frame-controls { flex-wrap:wrap; }
+.mission-objectives,.mission-locations { margin-block:12px; border-block:1px solid var(--edge); }
+.mission-objectives label { display:flex; align-items:baseline; gap:12px; padding:12px 2px; cursor:pointer; }
+.mission-objectives label + label { border-top:1px solid var(--edge); }
+.mission-objectives input { flex:none; accent-color:var(--ll-signal); }
+.mission-objectives label:has(:checked) span { color:var(--ll-muted); text-decoration:line-through; }
+.mission-locations figure { margin:8px 0 16px; }
+.mission-locations img { display:block; max-width:100%; max-height:330px; object-fit:contain; }
+.mission-locations figcaption { margin-top:8px; }
+.mission-locations .sheet-locator { position:relative; height:180px; }
+.mission-field dd { overflow-wrap:anywhere; }
+.steps .step-reference { display:inline-block; margin:0 0 12px 2.5rem; color:var(--ll-tide); text-underline-offset:3px; }
+.completion-directory li { margin-block:10px; }
+.mission-locations .location-photo { display:block; max-width:100%; background:transparent; border:0; padding:0; cursor:zoom-in; }
 dialog[data-utility="capture"] { width:min(94vw,1250px); max-width:96vw; }
 .capture-scale { display:inline-flex; align-items:center; gap:6px; min-height:44px; }
 .capture-viewport { display:grid; overflow:auto; max-height:70vh; background:#101519; }

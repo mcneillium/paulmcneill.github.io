@@ -26,6 +26,7 @@ const freshState = () => ({
   intro: false,
   lastView: 'atlas',
   discoveryFound: [],
+  missionObjectives: {},
   vehicleScans: [],
   discoveryTrails: {active:'', routes:[]},
   lastGuide: '',
@@ -99,6 +100,7 @@ function loadState() {
         ...defaults,
         ...saved,
         vehicleScans: Array.isArray(saved.vehicleScans) ? [...new Set(saved.vehicleScans.filter(id=>vehicleModels.has(id)))] : [],
+        missionObjectives: validMissionObjectives(saved.missionObjectives) ? saved.missionObjectives : {},
         discoveryFound: Array.isArray(saved.discoveryFound) ? [...new Set(saved.discoveryFound.filter(id => typeof id === 'string'))] : [],
         audio: { ...defaults.audio, ...saved.audio },
         map: saved.map?.revision === MAP.revision ? { ...defaults.map, ...saved.map } : defaults.map,
@@ -142,8 +144,8 @@ function updateRecord(guide, changes) {
 const sessionStop = (item) => state.queue.find((stop) => stop.key === itemKey(item));
 
 function sessionExport() {
-  const { records, repeats, queue, notes, active, archive, discoveryFound, vehicleScans } = state;
-  return { format: 'leonida-life-session', version: 2, records, repeats, queue, notes, active, archive, discoveryFound, vehicleScans };
+  const { records, repeats, queue, notes, active, archive, discoveryFound, missionObjectives, vehicleScans } = state;
+  return { format: 'leonida-life-session', version: 2, records, repeats, queue, notes, active, archive, discoveryFound, missionObjectives, vehicleScans };
 }
 
 function validateImport(data) {
@@ -191,6 +193,8 @@ function validateImport(data) {
   const repeats = recordsFrom(data.repeats ?? {}, true);
   const vehicleScans = data.vehicleScans === undefined ? [] : data.vehicleScans;
   if (!validVehicleScans(vehicleScans)) throw Error('This file contains an invalid vehicle checklist.');
+  const missionObjectives = data.missionObjectives === undefined ? {} : data.missionObjectives;
+  if (!validMissionObjectives(missionObjectives)) throw Error("Unknown mission objective in this session.");
   const discoveries = data.discoveryFound === undefined ? [] : data.discoveryFound;
   if (!validDiscoveryFound(discoveries)) throw Error('This file contains an invalid discovery checklist.');
   const seen = new Set();
@@ -212,7 +216,7 @@ function validateImport(data) {
   if (notes.some(([key, value]) => !byKey(key) || typeof value !== 'string' || value.length > 600))
     throw Error('This file contains an invalid note.');
   if (data.active && !seen.has(data.active)) throw Error('The active stop is missing from this file.');
-  return { ...data, records, repeats, queue, vehicleScans, discoveryFound:discoveries, notes: Object.fromEntries(notes) };
+  return { ...data, records, repeats, queue, vehicleScans, missionObjectives, discoveryFound:discoveries, notes: Object.fromEntries(notes) };
 }
 function mergeImport(data) {
   const current = structuredClone(state);
@@ -235,6 +239,9 @@ function mergeImport(data) {
     } else current.queue.push(incoming);
   }
   current.notes = { ...data.notes, ...current.notes };
+  for (const [id,keys] of Object.entries(data.missionObjectives)) {
+    current.missionObjectives[id] = [...new Set([...(current.missionObjectives[id] || []), ...keys])];
+  }
   current.vehicleScans = [...new Set([...current.vehicleScans, ...data.vehicleScans])];
   current.discoveryFound = [...new Set([...current.discoveryFound, ...data.discoveryFound])];
   current.archive = { ...data.archive, ...current.archive };
