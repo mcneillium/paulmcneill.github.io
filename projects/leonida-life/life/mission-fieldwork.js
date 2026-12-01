@@ -215,7 +215,7 @@ function menuLink(view, label) {
 
 function studioDirectory() {
   const groups = [
-    ['Maps & guides', [['atlas','Regional atlas'],['discover','Discovery map'],['guides','Walkthroughs'],['routes','Route book'],['field','Field encyclopedia']]],
+    ['Maps & guides', [['atlas','Regional atlas'],['discover','Discovery map'],['guides','Walkthroughs'],['routes','Route book'],['field','Field encyclopedia'],['garage','Vehicle compendium']]],
     ['Your playthrough', [['session','My Session'],['profiles','Profiles and playthroughs'],['wardrobe','Character wardrobe'],['tonight','Tonight in Leonida'],['assistant','Ask Dispatch']]],
     ['Media & history', [['legacy','The GTA legacy'],['radio','Broadcasts'],['gallery','Gallery'],['hd','HD gallery']]],
   ];

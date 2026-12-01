@@ -26,6 +26,7 @@ const freshState = () => ({
   intro: false,
   lastView: 'atlas',
   discoveryFound: [],
+  vehicleScans: [],
   discoveryTrails: {active:'', routes:[]},
   lastGuide: '',
   chapter: 1,
@@ -97,6 +98,7 @@ function loadState() {
       return {
         ...defaults,
         ...saved,
+        vehicleScans: Array.isArray(saved.vehicleScans) ? [...new Set(saved.vehicleScans.filter(id=>vehicleModels.has(id)))] : [],
         discoveryFound: Array.isArray(saved.discoveryFound) ? [...new Set(saved.discoveryFound.filter(id => typeof id === 'string'))] : [],
         audio: { ...defaults.audio, ...saved.audio },
         map: saved.map?.revision === MAP.revision ? { ...defaults.map, ...saved.map } : defaults.map,
@@ -140,8 +142,8 @@ function updateRecord(guide, changes) {
 const sessionStop = (item) => state.queue.find((stop) => stop.key === itemKey(item));
 
 function sessionExport() {
-  const { records, repeats, queue, notes, active, archive, discoveryFound } = state;
-  return { format: 'leonida-life-session', version: 2, records, repeats, queue, notes, active, archive, discoveryFound };
+  const { records, repeats, queue, notes, active, archive, discoveryFound, vehicleScans } = state;
+  return { format: 'leonida-life-session', version: 2, records, repeats, queue, notes, active, archive, discoveryFound, vehicleScans };
 }
 
 function validateImport(data) {
@@ -187,6 +189,8 @@ function validateImport(data) {
   }
   const records = recordsFrom(data.records, false);
   const repeats = recordsFrom(data.repeats ?? {}, true);
+  const vehicleScans = data.vehicleScans === undefined ? [] : data.vehicleScans;
+  if (!validVehicleScans(vehicleScans)) throw Error('This file contains an invalid vehicle checklist.');
   const discoveries = data.discoveryFound === undefined ? [] : data.discoveryFound;
   if (!validDiscoveryFound(discoveries)) throw Error('This file contains an invalid discovery checklist.');
   const seen = new Set();
@@ -208,7 +212,7 @@ function validateImport(data) {
   if (notes.some(([key, value]) => !byKey(key) || typeof value !== 'string' || value.length > 600))
     throw Error('This file contains an invalid note.');
   if (data.active && !seen.has(data.active)) throw Error('The active stop is missing from this file.');
-  return { ...data, records, repeats, queue, discoveryFound:discoveries, notes: Object.fromEntries(notes) };
+  return { ...data, records, repeats, queue, vehicleScans, discoveryFound:discoveries, notes: Object.fromEntries(notes) };
 }
 function mergeImport(data) {
   const current = structuredClone(state);
@@ -231,6 +235,7 @@ function mergeImport(data) {
     } else current.queue.push(incoming);
   }
   current.notes = { ...data.notes, ...current.notes };
+  current.vehicleScans = [...new Set([...current.vehicleScans, ...data.vehicleScans])];
   current.discoveryFound = [...new Set([...current.discoveryFound, ...data.discoveryFound])];
   current.archive = { ...data.archive, ...current.archive };
   current.active =

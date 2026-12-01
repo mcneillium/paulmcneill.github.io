@@ -56,6 +56,7 @@ function renderGuides() {
       action('spoilers', chapterName(state.chapter), '', '', 'chapter'),
     ) +
     action('nav','Field encyclopedia','', 'field','guide') +
+    chapterReminders() +
     (resume ? resumeCard(resume) : '') +
     '<div class="library-toolbar"><label class="search-box">' +
     icon('search') +
@@ -763,6 +764,7 @@ function renderCredits() {
       'Barlow Condensed, Inter and IBM Plex Mono · SIL OFL',
     ) +
     '</li><li><a href="review/asset-provenance.json">Local asset provenance ↗</a></li><li><a href="#style" data-action="nav" data-id="style">Production style guide ↗</a></li></ul>' +
+    communityCredits() +
     '<p>Walkthrough sources appear in each guide. Profiles can sync to the local account service. The Ocean Beach street survey and entrance illustration are studio interpretations of the cited map and storefront.</p>'+sourceLink(shopSource,'Ocean Beach storefront evidence')+'</div>';
 }
 function renderStyleGuide() {

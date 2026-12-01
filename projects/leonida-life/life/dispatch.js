@@ -67,7 +67,7 @@ function retrieveDispatch(question, ids) {
     ),
   ];
   const candidates = [];
-  function add(title, text, url, boost = 0, extra = '', pinId = '') {
+  function add(title, text, url, boost = 0, extra = '', pinId = '', localPath = '') {
     if (!text || !/^https:\/\//.test(url || '')) return;
     const head = normalise(title),
       body = normalise(text + ' ' + extra);
@@ -77,7 +77,7 @@ function retrieveDispatch(question, ids) {
       if ((' ' + body + ' ').includes(' ' + word + ' ')) score += 1;
     }
     if (head.length > 3 && normalise(question).includes(head)) score += 10;
-    if (score > 0) candidates.push({ title, text, url, score, pinId });
+    if (score > 0) candidates.push({ title, text, url, score, pinId, localPath });
   }
   for (const g of legacyGames.filter((g) => ids.includes(g.id))) {
     add(
@@ -90,6 +90,11 @@ function retrieveDispatch(question, ids) {
   }
   if (ids.includes('vi')) {
     const phrase = ' ' + normalise(question) + ' ';
+    for(const [model,gameName,category] of communityReference.vehicles) {
+      if(![model,gameName].some(id=>phrase.includes(' '+normalise(id)+' '))) continue;
+      add(model,model+' is listed under '+category+' in the GTA VI vehicle compendium. Its game-name identifier is '+gameName+'.',
+        repositoryURL(0),12,'vehicle model scan','','#garage/model/'+encodeURIComponent(model));
+    }
     if (words.length) for (const row of discoveryRecords().rows) {
       if (state.spoilers && !publicDiscoveryKinds.has(row.kind)) continue;
       const name = normalise(row.name);
@@ -114,6 +119,16 @@ function retrieveDispatch(question, ids) {
         if (b.hosts?.length)
           add(b.title + ' hosts', b.title + ' is hosted by ' + b.hosts.join(', ') + '.', CREDIT_SOURCE);
       }
+    }
+  }
+  if(ids.includes('sa')) {
+    const requested= /playstation|\bps[2-5]?\b/i.test(question)?'PlayStation':/\bpc\b|keyboard/i.test(question)?'PC keyboard':'';
+    const terms=words.filter(word=>!['san','andreas','cheat','cheats','code','codes','playstation','pc','keyboard','ps2','ps3','ps4','ps5'].includes(word));
+    if(terms.length) for(const [platform,category,effect,code] of communityReference.classic) {
+      if(requested && platform!==requested || classicConflicts.has(platform+'|'+code)) continue;
+      if(!terms.some(term=>normalise(effect+' '+code).split(' ').includes(term))) continue;
+      add(effect+' · '+platform,effect+' in classic GTA San Andreas. '+platform+' input: '+code+'.',
+        repositoryURL(2),words.includes(normalise(code))?40:requested || /cheat|code/i.test(question)?18:0,category,'','#classic-codes/'+(platform==='PlayStation'?'ps':'pc')+'/'+encodeURIComponent(code));
     }
   }
   return candidates.sort((a, b) => b.score - a.score).slice(0, 4);
@@ -327,7 +342,8 @@ function dispatchBubble(t) {
         '</summary>' +
         t.notes
           .map((n) => '<p>' + sourceLink(n.url, n.title) + '<br>' + esc(n.text.slice(0, 550)) +
-            (n.pinId ? '<br><a href="' + discoveryPinHref(n.pinId) + '">Open ' + esc(n.title) + ' on the discovery map</a>' : '') + '</p>')
+            (n.pinId ? '<br><a href="' + discoveryPinHref(n.pinId) + '">Open ' + esc(n.title) + ' on the discovery map</a>' : '') +
+            (n.localPath ? '<br><a href="'+esc(n.localPath)+'">Open catalogue entry</a>' : '') + '</p>')
           .join('') +
         '</details>'
       : '') +

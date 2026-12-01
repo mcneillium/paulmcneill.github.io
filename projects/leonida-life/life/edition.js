@@ -408,6 +408,7 @@ function entryDetail(item) {
         b.cast.map((t) => '<li>' + esc(t.join(' · ')) + '</li>').join('') +
         '</ul></details>'
       : '') +
+    (item.id==='vehicle-scan'?'<p><a href="#garage">Open my vehicle scan checklist</a></p>':'')+
     (item.instructions ? '<p>' + esc(item.instructions) + '</p>' : '') +
     (item.tracker ? storyTracker() : '') +
     (store
@@ -495,6 +496,7 @@ function renderField() {
       'Find a signal, follow a lead or look up a shop before you set out.',
       ASSETS + 'vice-dusk.webp',
     ) +
+    '<p><a href="#garage">Vehicle compendium and scan checklist</a></p>' +
     '<div class="field-tools"><label>Search the encyclopedia<input type="search" id="field-query" placeholder="Show, song, shop or activity" value="' +
     esc(fieldQuery) +
     '"></label><label>Collection<select id="field-kind">' +

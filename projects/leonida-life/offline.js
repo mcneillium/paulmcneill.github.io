@@ -1,6 +1,6 @@
-self.LEONIDA_SHOWCASE = {"revision": "de9ad73704ac90a6", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/discover.webp", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
+self.LEONIDA_SHOWCASE = {"revision": "cb5a376c4249d45e", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/discover.webp", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
 // Each edition installs its own shell; account responses never enter Cache Storage.
-const EDITION = 'll-field-bb7f7607e4c0';
+const EDITION = 'll-field-e6299853a0d7';
 const MAP_PACKS = 'leonida-map-rockstar-print-2026-11-crop1';
 const scopePath = new URL(self.registration.scope).pathname;
 const shellPrefix = scopePath === '/' ? 'll-field-' : 'll-project:' + scopePath + ':';
@@ -16,6 +16,7 @@ const base = [
   'life/fieldwork.css',
   'life/discovery-map.css',
   'life/assets/discovery/overview.webp',
+  'Studio-Kit/assets/screenshots/vice-city-24.webp',
   ...['leonida-keys-07','vice-city-26','port-gellhorn-06','grassrivers-08','ambrosia-06',
     'mount-kalaga-national-park-06','jason-and-lucia-rooftop-landscape',
     'jason-and-lucia-rooftop-portrait','florida-moonlight'].map(id => 'life/assets/hd/'+id+'-thumb.webp'),
@@ -47,6 +48,7 @@ const base = [
     'photo-data',
     'code-data',
     'pilot-stock',
+    'community-reference-data','community-reference',
     'edition-data',
     'state',
     'glyphs',
@@ -125,7 +127,7 @@ self.addEventListener('fetch', (e) => {
       const hit = await cache.match(e.request);
       if (hit) return hit;
       const path = u.pathname.slice(appPath.length);
-      if (/^life\/assets\/hd\/[a-z0-9-]+-(screen|detail)\.webp$/.test(path) ||
+      if (/^life\/assets\/hd\/[a-z0-9-]+-(?:screen\.webp|detail\.webp|original\.jpg)$/.test(path) ||
           /^life\/assets\/discovery\/(?:\d+-\d+\.svg|captures\/[\w.-]+|icons\/pins\/[\w-]+\.webp|raster\/(?:day|night)\/-?\d\/[-\d,]+\.webp)$/.test(path)) {
         const response = await fetch(e.request);
         if (response.ok) {

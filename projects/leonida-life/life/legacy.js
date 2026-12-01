@@ -93,6 +93,7 @@ function renderLegacy() {
       ? action('museum-go', 'Next release →', 'primary', legacyGames[i + 1].id)
       : namedView('atlas', 'Explore Leonida', 'primary')) +
     '</div>' +
+    (game.id==='sa'?'<section class="city-return"><h2>Cheats for San Andreas</h2><a href="#classic-codes">Browse keyboard and PlayStation inputs</a></section>':'') +
     museumConnections(game) +
     '<section class="passport"><div><h2>My passport</h2><span>' +
     state.legacy.stamps.length +

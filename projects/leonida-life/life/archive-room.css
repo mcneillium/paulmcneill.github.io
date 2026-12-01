@@ -276,3 +276,30 @@
   gap: 8px;
   margin-top: 12px;
 }
+
+.reference-page { max-width:72rem; margin-inline:auto; }
+.reference-page > a,.reference-list code,.chapter-reminders a { color:var(--ll-tide); }
+.reference-filters { display:flex; flex-wrap:wrap; align-items:end; gap:1rem; padding-block:1.35rem; border-bottom:1px solid #4e5758; }
+.reference-filters label { display:grid; gap:.4rem; color:var(--ll-muted); font-size:.85rem; }
+.reference-filters label:first-child { flex:1 1 15rem; }
+.reference-filters input[type=search],.reference-filters select { min-height:44px; min-width:0; width:100%; border:1px solid #687174; border-radius:4px; padding:.5rem; background:var(--ll-ink); color:var(--ll-bone); font:inherit; }
+.reference-filters .reference-check,.reference-list label { display:flex; gap:.5rem; align-items:center; min-height:44px; cursor:pointer; }
+.reference-page input[type=checkbox] { width:18px; height:18px; accent-color:var(--ll-signal); }
+.reference-count,.reference-list small { color:var(--ll-muted); font: .8rem/1.5 var(--ll-mono); }
+.reference-list { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); column-gap:2rem; }
+.reference-list li { min-width:0; border-top:1px solid #4a5152; padding:.8rem 0; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.reference-list li div { display:grid; gap:.28rem; min-width:0; }
+.reference-list strong { font-size:1.15rem; overflow-wrap:anywhere; }
+.reference-list code { line-height:1.6; overflow-wrap:anywhere; }
+.reference-list li span,.reference-list label { font-size:.85rem; }
+.chapter-reminders { margin-block:1rem; padding:.9rem 1rem; border-left:3px solid var(--ll-signal); background:var(--ll-asphalt); }
+.chapter-reminders summary { cursor:pointer; padding:.25rem 0; }
+.chapter-reminders details { margin-block:.65rem; }
+.reference-license { white-space:pre-wrap; overflow-wrap:anywhere; font: .85rem/1.6 var(--ll-mono); }
+.credits-page .source-box p { overflow-wrap:anywhere; }
+@media(max-width:560px){ .reference-filters label:first-child { flex-basis:100%; } .reference-filters label { flex:1; } }
+
+.reference-list details { font-size:.85rem; }
+.reference-list summary { color:var(--ll-tide); cursor:pointer; padding-block:.35rem; }
+.reference-list details a { display:block; padding:.35rem 0; line-height:1.5; }
+.reference-page > .edition-hero + a { display:inline-block; padding:.65rem 0; }

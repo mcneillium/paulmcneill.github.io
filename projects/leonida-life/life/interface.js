@@ -36,7 +36,14 @@ function openSourceRecord(button) {
   const url = new URL(button.dataset.source);
   const label = button.textContent;
   let body;
-  if (url.href === discoverySource || url.href === 'https://github.com/fbritoferreira/gta6' ||
+  const bundled=hdPhotos.find(item=>item.original===url.href);
+  const reference=communityReference.notices.findIndex((_,i)=>repositoryURL(i)===url.href);
+  if(reference>=0) {
+    const item=communityReference.notices[reference];
+    const [hash,title]=[['#garage','Open vehicle compendium'],['#guides','Open chapter guides'],['#classic-codes','Open San Andreas cheat book']][reference];
+    body='<p>'+esc(item.repository)+'</p><p class="source-address">'+esc(item.revision)+'</p><a href="'+hash+'">'+title+'</a>'+
+      '<details><summary>MIT licence</summary><pre>'+esc(item.license)+'</pre></details>';
+  } else if (url.href === discoverySource || url.href === 'https://github.com/fbritoferreira/gta6' ||
       url.href === 'https://creativecommons.org/licenses/by/4.0/') {
     body = '<p>Map research by fbritoferreira and Open GTA 6 Map contributors. Leonida Life adapts their coordinates, field notes, day and night tiles and pin symbols for its atlas and itineraries.</p>' +
       '<p>Game artwork and captures belong to their respective owners. The community data and original work use CC BY 4.0.</p>' +
@@ -45,7 +52,8 @@ function openSourceRecord(button) {
   } else if (/\.(mp4|webm)$/i.test(url.pathname)) {
     body = '<video controls playsinline preload="none" src="'+esc(url.href)+'"></video><p>Stream from '+esc(url.hostname)+'. Press play to begin.</p>';
   } else if (/\.(jpe?g|webp|png|avif)$/i.test(url.pathname)) {
-    body = '<img class="source-image" referrerpolicy="no-referrer" src="'+esc(url.href)+'" alt="'+esc(label)+'">';
+    const imageURL=bundled?ASSETS+'hd/'+bundled.id+'-original.jpg':url.href;
+    body = '<img class="source-image" referrerpolicy="no-referrer" src="'+esc(imageURL)+'" alt="'+esc(label)+'">';
   } else {
     const videoId = ['www.youtube.com','youtube.com','m.youtube.com'].includes(url.hostname)
       ? url.searchParams.get('v') || url.pathname.match(/^\/shorts\/([\w-]+)$/)?.[1] : url.hostname==='youtu.be'?url.pathname.slice(1):'';
@@ -65,9 +73,11 @@ function openSourceRecord(button) {
     }
   }
   sourceDialog.innerHTML='<div class="source-reader"><form method="dialog"><button class="button" autofocus>Close</button></form>'+
-    kicker(url.hostname)+'<h2 id="source-title">'+esc(label)+'</h2>'+body+'<p role="status"></p></div>';
+    kicker(bundled?bundled.author:url.hostname)+'<h2 id="source-title">'+esc(label)+'</h2>'+body+'<p role="status"></p></div>';
   const medium=sourceDialog.querySelector('video,img');
-  if(medium) medium.addEventListener('error',()=>{sourceDialog.querySelector('[role=status]').textContent='The publisher’s media could not load. Check the connection and reopen this viewer to retry.';});
+  if(medium) medium.addEventListener('error',()=>{const status=sourceDialog.querySelector('[role=status]');
+    if(!status || !medium.isConnected) return;
+    status.textContent=bundled?'The full-resolution photo is unavailable on this device. Close this viewer to return to the gallery preview.':'The publisher’s media could not load. Check the connection and reopen this viewer to retry.';});
   sourceDialog.showModal();
 }
 document.addEventListener('click', event=>{
@@ -95,7 +105,7 @@ const primaryViews = {
   session: ['My Session', 'session'],
   radio: ['Broadcasts', 'radio'],
 };
-const entryViews = new Set(['welcome', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant']);
+const entryViews = new Set(['welcome', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes']);
 let route = null;
 const detailInvokers = new Map();
 let dismissedItem = null;
@@ -182,6 +192,7 @@ function applyRoute() {
   }
   route = next;
   if (next.view === 'discover' && previous?.view === 'discover') syncDiscoveryRoute();
+  if (next.view===previous?.view && ['garage','classic-codes'].includes(next.view)) renderReferenceCollection(next.view);
   if (next.view !== 'welcome') state.intro = true;
   if (next.view !== 'welcome' && entryViews.has(next.view)) state.lastView = next.view;
   if (previous?.view !== next.view) {
@@ -257,6 +268,7 @@ function renderView() {
   switch (route.view) {
     case 'discover': renderDiscoveryMap(); break;
     case 'routes': renderRouteBook(); break;
+    case 'garage': case 'classic-codes': renderReferenceCollection(route.view); break;
     case 'legacy': renderLegacy(); break;
     case 'assistant': renderDispatch(); break;
     case 'profiles': renderProfiles(); break;
@@ -873,7 +885,7 @@ function initialise() {
   addEventListener('popstate', applyRoute);
   addEventListener('hashchange', () => {
     const next = readRoute();
-    if (next.view === 'discover' || next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
+    if (['garage','classic-codes','discover'].includes(next.view) || next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
       applyRoute();
   });
   detailDialog.addEventListener('cancel', (event) => {
