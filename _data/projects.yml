@@ -1,7 +1,7 @@
-- title: "Your GTA 6 companion app"
+- title: "Leonida Life"
   category: "Web Engineering"
-  description: "Leonida Life Beta by ELPABLO Studios. Find clothes and haircuts by name, check prices, and track purchases at their map pins. Explore 6,857 mapped locations and compare progress with friends."
-  image: "/projects/leonida-life/showcase/atlas.webp"
+  description: "Your GTA 6 companion app by ELPABLO Studios. Search clothes and hairstyles, open their shop pins and keep a collection for Jason and Lucia."
+  image: "/projects/leonida-life/showcase/wardrobe.webp"
   tags: ["JavaScript", "Progressive web app", "Offline maps"]
   url: "/projects/leonida-life/"
   demo: "/projects/leonida-life/play.html"
