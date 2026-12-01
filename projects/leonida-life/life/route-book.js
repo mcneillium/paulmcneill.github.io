@@ -256,7 +256,7 @@ function communityRows(items) {
     .map(
       ([id, name, area, real]) =>
         '<li>' +
-        sourceLink('https://fbritoferreira.github.io/gta6/l/' + encodeURIComponent(id) + '/', name) +
+        '<a href="'+discoveryPinHref(id)+'">'+esc(name)+'</a>' +
         '<small>' +
         esc(area) +
         '</small>' +

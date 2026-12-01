@@ -619,7 +619,7 @@ function renderRadio() {
     esc(station.category) +
     '</p><div class="tuner-actions">' +
     action('tune', stationAction(), 'primary', station.id, radioPhase === 'playing' ? 'pause' : 'play') +
-    sourceLink(station.source, 'Listen on Rockstar') +
+    sourceLink(station.source, 'Station credits') +
     '</div><p class="radio-status" role="status">' +
     esc(stationStatus()) +
     '</p></div></section>' +
@@ -749,7 +749,7 @@ function renderCredits() {
     sourceLink(ART_SOURCE, 'Rockstar artwork and print map') +
     '</li><li>' + communityCredit() +
     '</li><li>' + sourceLink(discoverySource,'Open GTA 6 Map · fbritoferreira and contributors') + ' · ' +
-    sourceLink('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0') + '. Adapted map records, vector layers and coordinates. Individual capture credits appear on the map and in each walkthrough.' +
+    sourceLink('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0') + '. Adapted map records, day and night artwork, vector layers, pin symbols and coordinates. Individual capture credits appear on the map and in each walkthrough.' +
     '</li><li>' + sourceLink('https://github.com/google/fonts/tree/e77fdf0f4f6757f773feeea5603898e7d875dceb/apache/yellowtail','Yellowtail · Brian J. Bonislawsky / Astigmatic') + ' · <a href="life/assets/yellowtail-LICENSE.txt">Apache 2.0 licence</a>' +
     '</li><li>' +
     sourceLink('https://www.rockstargames.com/VI/media/screenshots', 'Rockstar screenshots') +
@@ -814,7 +814,7 @@ function renderStyleGuide() {
     esc(currentStation().title) +
     '<small>Radio preview</small></span>' +
     action('tune', 'Play preview', '', '', 'play') +
-    '</div><p class="radio-status">Connecting…</p><p class="radio-status">Preview unavailable. Listen on Rockstar.</p>' +
+    '</div><p class="radio-status">Connecting…</p><p class="radio-status">Preview unavailable. Station credits.</p>' +
     '<table><thead><tr><th>Action</th><th>Kenney cue</th></tr></thead><tbody>' +
     Object.entries(cueFiles)
       .map(([name, file]) => '<tr><td>' + name + '</td><td class="mono">' + file + '.ogg</td></tr>')

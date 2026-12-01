@@ -387,7 +387,7 @@ function entryDetail(item) {
         esc(b.file) +
         '"></video>'
       : '') +
-    (b?.watch ? sourceLink(b.watch, 'Watch officially') : '') +
+    (b?.watch ? sourceLink(b.watch, 'Play official video') : '') +
     (item.garment
       ? '<div class="studio-strip">' +
         action('try-piece', 'Try in wardrobe', 'primary', item.garment) +
@@ -779,7 +779,7 @@ function renderProfiles() {
           (verifyingEmail ? 'Verify code' : 'Send sign-in code') +
           '</button></form>' +
           (verifyingEmail
-            ? sourceLink('http://127.0.0.1:48763', 'Open local test inbox') +
+            ? sourceLink('http://127.0.0.1:48763', 'Local test inbox address') +
               ' ' +
               action('reset-code', 'Change email')
             : '')

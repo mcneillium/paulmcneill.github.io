@@ -26,11 +26,57 @@ function sourceLink(url, label) {
     const dest = new URL(url);
     const testInbox = dest.origin === 'http://127.0.0.1:48763' && isHosted;
     if ((dest.protocol === 'https:' || testInbox) && !dest.username && !dest.password) {
-      return '<a href="' + esc(dest.href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>';
+      return '<button type="button" class="source-credit" data-source="' + esc(dest.href) + '">' + esc(label) + '</button>';
     }
   } catch { /* A missing catalogue URL still has a readable source label. */ }
   return esc(label);
 }
+const sourceDialog = document.querySelector('#source-dialog');
+function openSourceRecord(button) {
+  const url = new URL(button.dataset.source);
+  const label = button.textContent;
+  let body;
+  if (url.href === discoverySource || url.href === 'https://github.com/fbritoferreira/gta6' ||
+      url.href === 'https://creativecommons.org/licenses/by/4.0/') {
+    body = '<p>Map research by fbritoferreira and Open GTA 6 Map contributors. Leonida Life adapts their coordinates, field notes, day and night tiles and pin symbols for its atlas and itineraries.</p>' +
+      '<p>Game artwork and captures belong to their respective owners. The community data and original work use CC BY 4.0.</p>' +
+      '<p class="source-address">'+esc(discoverySource)+'</p><details><summary>Map licence and attribution</summary><pre>'+esc(openMapData.license)+'</pre></details>'+
+      '<details><summary>Icon licence</summary><pre>'+esc(openMapData.iconLicense)+'</pre></details>';
+  } else if (/\.(mp4|webm)$/i.test(url.pathname)) {
+    body = '<video controls playsinline preload="none" src="'+esc(url.href)+'"></video><p>Stream from '+esc(url.hostname)+'. Press play to begin.</p>';
+  } else if (/\.(jpe?g|webp|png|avif)$/i.test(url.pathname)) {
+    body = '<img class="source-image" referrerpolicy="no-referrer" src="'+esc(url.href)+'" alt="'+esc(label)+'">';
+  } else {
+    const videoId = ['www.youtube.com','youtube.com','m.youtube.com'].includes(url.hostname)
+      ? url.searchParams.get('v') || url.pathname.match(/^\/shorts\/([\w-]+)$/)?.[1] : url.hostname==='youtu.be'?url.pathname.slice(1):'';
+    if (videoId && /^[\w-]{11}$/.test(videoId)) {
+      body = '<iframe title="'+esc(label)+'" src="https://www.youtube-nocookie.com/embed/'+videoId+'" sandbox="allow-scripts allow-same-origin allow-presentation" allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    } else {
+      const records=library.filter(item => allowed(item,state) && (item.source===url.href ||
+        item.references?.some(ref=>ref[1]===url.href)));
+      const current=route?.detail;
+      if(current && records.includes(current)) records.unshift(records.splice(records.indexOf(current),1)[0]);
+      body='<p class="source-address">'+esc(url.href)+'</p>'+
+        records.slice(0,6).map(item=>{
+          const view=({place:'atlas',region:'atlas',guide:'guides',mission:'guides',station:'radio',entry:'field'})[item.type];
+          const name=esc(item.title);
+          return '<article><h3>'+(view?'<a href="'+esc(pathFor(view,item,item.region))+'">'+name+'</a>':name)+'</h3><p>'+esc(item.summary || item.description || '')+'</p></article>';
+        }).join('');
+    }
+  }
+  sourceDialog.innerHTML='<div class="source-reader"><form method="dialog"><button class="button" autofocus>Close</button></form>'+
+    kicker(url.hostname)+'<h2 id="source-title">'+esc(label)+'</h2>'+body+'<p role="status"></p></div>';
+  const medium=sourceDialog.querySelector('video,img');
+  if(medium) medium.addEventListener('error',()=>{sourceDialog.querySelector('[role=status]').textContent='The publisher’s media could not load. Check the connection and reopen this viewer to retry.';});
+  sourceDialog.showModal();
+}
+document.addEventListener('click', event=>{
+  const button=event.target.closest('[data-source]');
+  if(button) openSourceRecord(button);
+  if(event.target.closest('#source-dialog a')) sourceDialog.close();
+});
+sourceDialog.addEventListener('close',()=>sourceDialog.replaceChildren());
+window.addEventListener('hashchange',()=>{if(sourceDialog.open) sourceDialog.close();});
 const picture = (src, alt = '', cls = '', lazy = true) =>
   '<img class="' +
   cls +
@@ -710,14 +756,14 @@ function renderDetail(item, resume = false) {
       '<h2 id="detail-title">' +
       esc(item.title) +
       '</h2><p>' +
-      esc(item.summary || 'Open the external reference for the full walkthrough.') +
+      esc(item.summary || 'Mission reference and field notes.') +
       '</p>' +
       '<div class="guide-actions">' +
       (item.guide ? action('guide', 'Open walkthrough', 'primary', item.guide, 'guide') : '') +
       action('add', sessionStop(item) ? 'In My Session' : 'Add to session', '', itemKey(item), 'session') +
       '</div>' +
       (item.type === 'mission' ? missionReferencePanel(item) : '') +
-      sourceLink(item.source, item.type === 'mission' ? 'Read the illustrated walkthrough on PowerPyx' : 'View source') +
+      sourceLink(item.source, item.type === 'mission' ? 'Walkthrough source · PowerPyx' : 'View source') +
       '</div>';
   }
   if (restoreToast) detailDialog.append(toast);

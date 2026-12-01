@@ -104,7 +104,7 @@ function openMissionFrames(details) {
   if (!frames.length) return;
   reader.innerHTML = '<figure><div class="frame-photo"></div><figcaption></figcaption></figure>' +
     '<label>Photograph <select></select></label><div class="frame-controls"><button type="button">Previous</button><button type="button">Next</button><button type="button" disabled>Enlarge photograph</button></div>' +
-    '<p class="fine">' + sourceLink(item.source, guide ? guide.sourceLabel : 'Gameplay captures by PowerPyx') + ' · <a class="frame-original" target="_blank" rel="noopener noreferrer">Original photograph ↗</a></p>';
+    '<p class="fine">' + sourceLink(item.source, guide ? guide.sourceLabel : 'Gameplay captures by PowerPyx') + '</p>';
   const select = reader.querySelector('select');
   frames.forEach(({ label }, i) => select.add(new Option(label, String(i))));
   const [previous, next, enlarge] = reader.querySelectorAll('button');
@@ -124,10 +124,9 @@ function openMissionFrames(details) {
       enlarge.onclick = () => openUtility('capture',image);
     };
     image.onerror = () => {
-      if (image.parentElement === slot) slot.textContent = 'This photograph could not load. Open the original or choose another frame.';
+      if (image.parentElement === slot) slot.textContent = 'This photograph could not load. Choose another frame or reopen this sequence to retry.';
     };
     reader.querySelector('figcaption').textContent = label + ' · ' + (i + 1) + ' of ' + frames.length;
-    reader.querySelector('.frame-original').href = src;
     slot.replaceChildren(image);
     image.src = src;
   }

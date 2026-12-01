@@ -25,7 +25,7 @@ function renderHdGallery() {
     pageHeading(
       'FIELD PHOTOGRAPHY',
       'Leonida in HD',
-      'Six regions in six frames. Open a photograph to inspect the details or visit the original.',
+      'Six regions in six frames. Open a photograph to inspect the details or view the original here.',
     ) +
     '<div class="hd-grid">' +
     hdTiles(hdPhotos.slice(0, 6)) +
@@ -36,7 +36,7 @@ function renderHdGallery() {
     '<section class="hd-orbit"><div><h2>Florida from space</h2><p>A real-world reference from NASA’s astronaut photography collection. Follow the light along the coast from Miami towards the Keys.</p></div>' +
     hdTiles(hdPhotos.slice(8)) +
     '</section>' +
-    '<section><h2>Rockstar films in 4K</h2><p>The original MP4 files open at Rockstar. The extended film is a 14.1 GB file.</p><div class="hd-links">' +
+    '<section><h2>Rockstar films in 4K</h2><p>Play the original films here. Video streams from Rockstar when you press play. The extended film is 14.1 GB.</p><div class="hd-links">' +
     sourceLink(films + 'GTAVI_Launch_Trailer/GTAVI_Launch_Trailer.mp4', 'Launch Trailer · 1 min 29 sec') +
     sourceLink(
       films + 'GTAVI_An_Extended_Look/GTAVI_An_Extended_Look.mp4',

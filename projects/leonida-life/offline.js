@@ -1,6 +1,6 @@
-self.LEONIDA_SHOWCASE = {"revision": "88308fdf5ad7144c", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/discover.webp", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
+self.LEONIDA_SHOWCASE = {"revision": "1e4ef0d06dc2e19b", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/discover.webp", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
 // Each edition installs its own shell; account responses never enter Cache Storage.
-const EDITION = 'll-field-10d395fe8f25';
+const EDITION = 'll-field-a5a2d7d1e091';
 const MAP_PACKS = 'leonida-map-rockstar-print-2026-11-crop1';
 const scopePath = new URL(self.registration.scope).pathname;
 const shellPrefix = scopePath === '/' ? 'll-field-' : 'll-project:' + scopePath + ':';
@@ -39,6 +39,8 @@ const base = [
     'early-mission-guides',
     'vice-mission-guides',
     'late-mission-guides',
+    'open-map-search',
+    'open-map-data',
     'discovery-data',
     'discovery-map',
     'broadcast-data',
@@ -124,7 +126,7 @@ self.addEventListener('fetch', (e) => {
       if (hit) return hit;
       const path = u.pathname.slice(appPath.length);
       if (/^life\/assets\/hd\/[a-z0-9-]+-(screen|detail)\.webp$/.test(path) ||
-          /^life\/assets\/discovery\/\d+-\d+\.svg$/.test(path)) {
+          /^life\/assets\/discovery\/(?:\d+-\d+\.svg|captures\/[\w.-]+|icons\/pins\/[\w-]+\.webp|raster\/(?:day|night)\/-?\d\/[-\d,]+\.webp)$/.test(path)) {
         const response = await fetch(e.request);
         if (response.ok) {
           try { await cache.put(e.request,response.clone()); } catch { /* A full cache can still display the image. */ }
