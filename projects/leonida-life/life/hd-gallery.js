@@ -39,7 +39,7 @@ function renderHdGallery() {
     '<section><h2>Rockstar film room</h2><p>Four trailers in 720p and the complete 26-minute extended look in 360p. Choose a film to play here.</p><div class="hd-links">' +
     films.map(row => sourceLink(row.watch,row.title)).join('') +
     '</div></section>' +
-    namedView('gallery', 'All gallery collections') +
+    catalogAnchor('#catalog/group/Wallpapers','Browse wallpapers','class="button"') + ' ' + namedView('gallery', 'All gallery collections') +
     '</div>';
 }
 function hdViewer() {

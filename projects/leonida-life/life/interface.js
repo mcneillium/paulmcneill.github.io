@@ -97,13 +97,13 @@ const picture = (src, alt = '', cls = '', lazy = true) =>
   'decoding="async">';
 const kicker = (label) => '<p class="kicker">' + esc(label) + '</p>';
 const primaryViews = {
-  atlas: ['Atlas', 'atlas'],
-  routes: ['Routes', 'waypoint'],
+  discover: ['Map', 'atlas'],
+  catalog: ['Catalog', 'search'],
   guides: ['Guides', 'guide'],
   session: ['My Session', 'session'],
-  radio: ['Broadcasts', 'radio'],
+
 };
-const entryViews = new Set(['welcome', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database','friends']);
+const entryViews = new Set(['welcome','atlas','radio', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database','friends']);
 let route = null;
 const detailInvokers = new Map();
 let dismissedItem = null;
@@ -191,6 +191,7 @@ function applyRoute() {
   route = next;
   if (next.view === 'discover' && previous?.view === 'discover') syncDiscoveryRoute();
   if (next.view === 'database' && previous?.view === 'database') researchView();
+  if (next.view === 'catalog' && previous?.view === 'catalog') renderCatalog();
   if (next.view === 'friends' && previous?.view === 'friends') renderFriends();
   if (next.view===previous?.view && ['garage','classic-codes'].includes(next.view)) renderReferenceCollection(next.view);
   if (next.view !== 'welcome') state.intro = true;
@@ -241,8 +242,8 @@ function renderHeader() {
   const bar = document.querySelector('#topbar');
   const view = route.view;
   bar.innerHTML =
-    '<a class="brand" href="#atlas" data-action="nav" data-id="atlas" aria-label="Leonida Life Atlas">' +
-    '<img class="brand-emblem" src="life/assets/studio-mark.svg" alt=""><span>LEONIDA LIFE<small>ELPABLO Studios</small></span></a>' +
+    '<a class="brand" href="#discover" data-action="nav" data-id="discover" aria-label="Your GTA 6 companion app · Map">' +
+    '<img class="brand-emblem" src="life/assets/studio-mark.svg" alt=""><span>Your GTA 6 companion app<small>ELPABLO Studios · Beta</small></span></a>' +
     '<nav class="primary-nav" aria-label="Main navigation">' +
     Object.entries(primaryViews)
       .map(
@@ -268,6 +269,7 @@ function renderView() {
   switch (route.view) {
     case 'discover': renderDiscoveryMap(); break;
     case 'routes': renderRouteBook(); break;
+    case 'catalog': renderCatalog(); break;
     case 'database': researchView(); break;
     case 'garage': case 'classic-codes': renderReferenceCollection(route.view); break;
     case 'legacy': renderLegacy(); break;
@@ -308,7 +310,7 @@ function renderView() {
 }
 function renderIntro() {
   main.innerHTML =
-    '<section class="opening" aria-label="Welcome to Leonida Life">' +
+    '<section class="opening" aria-label="Welcome to Your GTA 6 companion app">' +
     '<picture class="opening-photo"><source media="(max-width: 820px)" srcset="' +
     ASSETS +
     'vice-dusk-small.webp">' +
@@ -322,17 +324,17 @@ function renderIntro() {
     '<img class="studio-signature" src="' +
     ASSETS +
     'studio-signature.svg" alt="ELPABLO Studios">' +
-    '<h1>Leonida Life<span class="hero-period">.</span></h1>' +
-    '<p class="hero-deck">The field atlas for Grand Theft Auto&nbsp;VI.</p>' +
+    '<h1 class="beta-name">Your GTA 6<br>companion app<span class="hero-period">.</span></h1>' +
+    '<p class="hero-deck">Leonida Life Beta · Maps, walkthroughs and your playthrough.</p>' +
     '<div class="hero-actions">' +
-    action('skip', 'Open the atlas', 'primary', '', 'atlas') +
-    action('nav', 'Plan a route', 'ghost', 'routes') + installAction('ghost') +
+    action('nav', 'Open the map', 'primary', 'discover', 'atlas') +
+    action('nav', 'Browse catalog', 'ghost', 'catalog') + installAction('ghost') +
     '</div></div>' +
     '<img class="game-mark" src="' +
     KIT +
     'artwork/game-logo.webp" alt="Grand Theft Auto VI">' +
     '</div></section><nav class="field-doors" aria-label="Explore the companion">' +
-    menuLink('discover','Discovery map') + menuLink('guides','Mission library') + menuLink('legacy','Explore the GTA legacy') + menuLink('assistant','Ask Dispatch') +
+    menuLink('routes','Plan a route') + menuLink('guides','Mission library') + menuLink('legacy','Explore the GTA legacy') + menuLink('assistant','Ask Dispatch') +
     '</nav><section class="postcard-section" aria-labelledby="postcards-title"><div class="section-line"><div>' +
     '<h2 id="postcards-title">Pick a postcard</h2></div><span class="kicker">SIX REGIONS</span></div>' +
     '<div class="postcard-grid">' +
@@ -741,6 +743,7 @@ function renderDetail(item, resume = false) {
             (item.stepPaths?.[index] ? '<a class="step-reference" href="'+esc(item.stepPaths[index])+'">'+
               (item.stepPaths[index].startsWith('#discover/search/') ? 'Find locations in the atlas' :
                item.stepPaths[index].startsWith('#discover/') ? 'Open map location' :
+               item.stepPaths[index].startsWith('#catalog/card/') ? 'Card details and sightings' :
                item.stepPaths[index] === '#garage' ? 'Open vehicle compendium' : 'Open guide')+'</a>' : '')+'</li>',
         )
         .join('') +

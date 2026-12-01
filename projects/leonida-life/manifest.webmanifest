@@ -1,7 +1,7 @@
 {
-  "name": "Leonida Life",
-  "short_name": "Leonida Life",
-  "description": "A personal field atlas and offline route book for Grand Theft Auto VI, by ELPABLO Studios.",
+  "name": "Your GTA 6 companion app",
+  "short_name": "GTA 6 Companion",
+  "description": "Leonida Life Beta by ELPABLO Studios. Explore Leonida, track your finds and share progress with friends.",
   "start_url": "./play.html",
   "scope": "./",
   "display": "standalone",
@@ -29,6 +29,10 @@
     }
   ],
   "shortcuts": [
+    {
+      "name": "Search the map",
+      "url": "./play.html#discover"
+    },
     {
       "name": "Route book",
       "url": "./play.html#routes"

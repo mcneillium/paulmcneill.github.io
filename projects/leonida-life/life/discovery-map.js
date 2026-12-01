@@ -138,17 +138,17 @@ function renderDiscoveryMap() {
   const layers = [...new Set(source.rows.map(discoveryLayer))].sort((a,b) => a.localeCompare(b));
   const counts = new Map();
   for (const row of source.rows) counts.set(discoveryLayer(row),(counts.get(discoveryLayer(row)) || 0)+1);
-  main.innerHTML = '<section class="discovery-page" aria-labelledby="discovery-heading">' +
+  main.innerHTML = '<section class="discovery-page" data-pane="map" aria-labelledby="discovery-heading">' +
     '<header class="discovery-head"><div><p class="discovery-brow">LEONIDA FIELD ATLAS</p><h1 id="discovery-heading">Discovery map</h1></div>' +
-    '<a href="#atlas" data-action="nav" data-id="atlas">Return to print atlas <span aria-hidden="true">↗</span></a></header>' +
+    '<a href="#atlas" data-action="nav" data-id="atlas">Regional atlas <span aria-hidden="true">↗</span></a></header>' +
     '<div class="discovery-layout"><aside class="discovery-rail" aria-label="Discovery index">' +
     '<div class="discovery-tools"><label for="discovery-search">Search the map</label><input id="discovery-search" type="search" maxlength="120" placeholder="Place, clue or activity…" autocomplete="off">' +
-    '<div class="discovery-filter"><label for="discovery-layer">Layer</label><select id="discovery-layer"><option value="">All locations</option>' +
+    '<details class="discovery-extra"><summary>Map filters</summary><div class="discovery-filter"><label for="discovery-layer">Layer</label><select id="discovery-layer"><option value="">All locations</option>' +
     layers.map(layer=>'<option value="'+esc(layer)+'">'+esc(layer)+' ('+counts.get(layer)+')</option>').join('') +
     '</select></div><div class="discovery-filter"><label for="discovery-district">District</label><select id="discovery-district"><option value="">All districts</option>'+
     [...new Set(source.rows.map(row=>row.district).filter(Boolean))].sort().map(d=>'<option>'+esc(d)+'</option>').join('')+
     '</select></div><div class="discovery-switches"><label class="discovery-check"><input type="checkbox" id="discovery-photos"> With photo</label><label class="discovery-check"><input type="checkbox" id="discovery-hide"> Hide found locations</label></div>' +
-    '<details class="coordinate-tool"><summary>Go to coordinates</summary><form id="discovery-coordinate-form"><label>Coordinate system<select name="system"><option value="map">Source map X / Y</option><option value="game">Game X / Y</option></select></label><div><label>X<input required type="number" step="any" name="x"></label><label>Y<input required type="number" step="any" name="y"></label></div><button type="submit">Show on map</button><small role="status"></small></form></details></div>' +
+    '<details class="coordinate-tool"><summary>Go to coordinates</summary><form id="discovery-coordinate-form"><label>Coordinate system<select name="system"><option value="map">Source map X / Y</option><option value="game">Game X / Y</option></select></label><div><label>X<input required type="number" step="any" name="x"></label><label>Y<input required type="number" step="any" name="y"></label></div><button type="submit">Show on map</button><small role="status"></small></form></details></details><div class="map-pane-switch" aria-label="Location display"><button type="button" data-pane-choice="map" aria-pressed="true">Map</button><button type="button" data-pane-choice="list" aria-pressed="false">Results</button></div></div>' +
     '<details class="map-in-view"><summary>In view</summary><ol></ol></details><div id="discovery-results"></div></aside><div class="discovery-map-column">' +
     '<div class="discovery-stage"><canvas id="discovery-canvas" tabindex="0" role="region" aria-label="Discovery map. Drag to pan, pinch to zoom or use the arrow and plus or minus keys. Press Enter to inspect the centre. Every pin is also in the location index."></canvas>' +
     '<div class="discovery-map-buttons" aria-label="Map controls"><button type="button" data-discovery="in" aria-label="Zoom in">+</button><button type="button" data-discovery="out" aria-label="Zoom out">−</button><button type="button" data-discovery="fit" aria-label="Fit all matching locations">⛶</button></div>' +
@@ -160,6 +160,10 @@ function renderDiscoveryMap() {
     matches:[],hits:[],images:new Map(),rasters:new Map(),pointers:new Map(),frame:0,rememberTimer:0,abort:new AbortController()};
   const on=(node,type,fn,options={})=>node.addEventListener(type,fn,{signal:view.abort.signal,...options});
   on(page,'click',discoveryClick);
+  on(page,'click',event=>{
+    const choice=event.target.closest('[data-pane-choice]');
+    if(choice) discoveryPane(choice.dataset.paneChoice);
+  });
   on(page,'submit',discoveryTrailSubmit);
   on(page.querySelector('.map-in-view'),'toggle',discoveryPaintSoon);
   on(document,'keydown',event=>{
@@ -195,6 +199,7 @@ function renderDiscoveryMap() {
     if (event.target.id==='discovery-trail-select') discoverySetActiveTrail(event.target.value);
   });
   on(page.querySelector('#discovery-search'),'input',e=>{
+    discoveryPane(e.target.value?'list':'map');
     view.query=e.target.value; view.layer=''; discoveryFilterChanged();
   });
   on(page.querySelector('#discovery-layer'),'change',e=>{
@@ -264,6 +269,7 @@ function syncDiscoveryRoute() {
     view.query=''; view.layer=discoveryLayer(view.active); view.hide=false;
     view.x=view.active.x; view.y=view.active.y; view.zoom=13;
   }
+  discoveryPane(view.active || view.point || !view.query?'map':'list');
   view.stack=null;
   if (view.previewTrail) { view.layer='';view.query='';view.hide=false;view.photosOnly=false; }
   discoveryRefresh();
@@ -319,12 +325,20 @@ function discoveryRefresh() {
   discoveryPaintSoon();
 }
 
+function discoveryPane(pane) {
+  const page=discoveryView.page;
+  page.dataset.pane=pane;
+  for(const button of page.querySelectorAll('[data-pane-choice]'))
+    button.setAttribute('aria-pressed',String(button.dataset.paneChoice===pane));
+  if(pane==='map') discoveryPaintSoon();
+}
 function discoveryResults() {
   const view=discoveryView, rows=view.stack || view.matches;
   const displayed=rows.slice(0,view.limit);
   if (view.active && !view.stack && rows.includes(view.active) && !displayed.includes(view.active)) displayed.unshift(view.active);
   const list=view.page.querySelector('#discovery-results');
   const count=rows.length.toLocaleString('en-GB');
+  view.page.querySelector('[data-pane-choice=list]').textContent='Results ('+count+')';
   const heading=view.stack ? 'Pins at this point' : view.fuzzy?'Closest spelling matches':'Location index';
   list.innerHTML='<div class="discovery-list-title"><h2>'+heading+'</h2><span role="status">'+count+' '+(rows.length===1?'result':'results')+'</span></div>'+
     (view.stack?'<button class="discovery-link" data-discovery="all">Back to results</button>':'')+
@@ -349,6 +363,7 @@ function discoverySelect(row) {
     history.replaceState({...history.state,discovery:next},'');
     syncDiscoveryRoute();
   } else navigate(discoveryPinHref(row.id),false,{discovery:next});
+  discoveryPane('map');
   const title=view.page.querySelector('#discovery-record-heading');
   title?.focus({preventScroll:true});
   if (matchMedia('(max-width:760px)').matches) title?.scrollIntoView({block:'nearest'});

@@ -65,7 +65,7 @@ function renderGuides() {
     (resume ? resumeCard(resume) : '') +
     '<div class="library-toolbar"><label class="search-box">' +
     icon('search') +
-    '<input type="search" id="guide-search" aria-label="Search the companion" placeholder="Search guides, places, missions or stations…" value="' +
+    '<input type="search" id="guide-search" aria-label="Search the companion" maxlength="120" placeholder="Try a car, shop, card or song…" value="' +
     esc(guideSearch) +
     '"></label><div class="pills" aria-label="Library views">' +
     ['All', 'Walkthroughs', 'Mission index', 'Side missions', 'Saved', 'Completed', 'Coverage']
@@ -82,47 +82,6 @@ function renderGuides() {
       .join('') +
     '</div></div><div id="library-results"></div></div>';
   renderGuideResults();
-}
-function rankedSearch(query) {
-  const q = normalise(query);
-  const tokens = finderTerms(query);
-  if (!q) return [];
-  const matching = [];
-  for (const item of library) {
-    if (!allowed(item, state)) continue;
-    if (item.type === 'mission' && allowed(findItem('guide', item.guide), state)) continue;
-    const mission = item.type === 'guide' && findItem('mission', item.missionId);
-    const aliases = [...(item.aliases || []), ...(allowed(mission, state) ? [mission.title, ...(mission.aliases || [])] : [])].map(normalise);
-    const title = normalise(item.title);
-    const region = findItem('region', item.region)?.title;
-    const local = item.region === state.map.region || item.chapter === state.chapter;
-    const terms = normalise(
-      [
-        item.title,
-        ...aliases,
-        item.category,
-        item.game,
-        region,
-        chapterName(item.chapter),
-        item.summary,
-        item.encounter?.landmark,
-        ...(item.searchMetadata || []),
-        ...(allowed(mission,state) ? mission.searchMetadata || [] : []),
-        ...(item.steps || []).map((step) => [step.title, step.body].join(' ')),
-      ].join(' '),
-    );
-    let score;
-    if (title === q) score = 0;
-    else if (aliases.includes(q)) score = 1;
-    else if (title.startsWith(q) || (local && terms.includes(q))) score = local ? 2 : 3;
-    else if (q.split(' ').every((word) => terms.includes(word))) score = local ? 4 : 5;
-    else if (tokens.length && tokens.every(word=>terms.includes(word))) score = local ? 6 : 7;
-    else continue;
-    matching.push({ item, score });
-  }
-  return matching
-    .sort((a, b) => a.score - b.score || a.item.title.localeCompare(b.item.title))
-    .map((row) => row.item);
 }
 function resultRow(item, save = false) {
   const region = findItem('region', item.region);
@@ -176,7 +135,7 @@ function renderGuideResults() {
   const output = main.querySelector('#library-results');
   if (!output) return;
   if (normalise(guideSearch)) {
-    output.innerHTML = searchWithMap(guideSearch, true);
+    output.innerHTML = catalogGlobal(guideSearch, true);
     return;
   }
   const visibleGuides = companionGuides.filter((guide) => allowed(guide, state));
@@ -255,24 +214,6 @@ function renderGuideResults() {
     (rows.length
       ? rows.map((item) => resultRow(item, true)).join('')
       : emptyState('Nothing here yet', 'Saved and completed walkthroughs will appear here.'));
-}
-function searchWithMap(query, save = false) {
-  const items = rankedSearch(query);
-  const q = normalise(query);
-  const terms = finderTerms(query);
-  const places = q.length < 3 || !terms.length ? [] : discoveryRecords().rows.filter(row =>
-    (!state.spoilers || publicDiscoveryKinds.has(row.kind)) &&
-    terms.every(term => normalise([row.name, row.type, row.area].join(' ')).includes(term))
-  ).sort((a,b) => {
-    const rank = row => normalise(row.name) === q ? 0 : normalise(row.name).startsWith(q) ? 1 : 2;
-    return rank(a) - rank(b) || a.name.localeCompare(b.name);
-  }).slice(0,4);
-  const links = places.map(row => '<li><a href="' + discoveryPinHref(row.id) + '" data-action="discovery-search">' +
-    esc(row.name) + '</a> <small>' + esc([row.type,discoveryArea(row)].filter(Boolean).join(' · ')) + '</small></li>').join('');
-  const pins = links ? '<section class="map-search-matches"><h3>Matching map locations</h3><ul>' + links + '</ul></section>' : '';
-  const direct = finderLinks(terms);
-  const results = items.length || (!places.length && !direct) ? searchResults(items,save) : '';
-  return direct + pins + results + discoverySearchLink(terms.join(' ') || query);
 }
 function searchResults(matches, save = false) {
   return (
@@ -864,7 +805,7 @@ function openUtility(kind, data = null) {
     search: () =>
       '<label class="search-box">' +
       icon('search') +
-      '<input id="global-search" type="search" aria-label="Search guides, places, missions and stations" placeholder="Search guides, places, missions or stations…"></label>' +
+      '<input id="global-search" type="search" aria-label="Search guides, places, missions and stations" maxlength="120" placeholder="Try a car, shop, card or song…"></label>' +
       '<div id="global-results">' +
       (resumeItem() ? resumeCard(resumeItem()) : searchHint()) +
       '</div>',
@@ -964,6 +905,17 @@ function changeSpoilers() {
 }
 
 const clickActions = {
+  'save-plate': async (button,id)=>{
+    const plate=betaPlates.find(p=>p.id===id);
+    if(!plate) return;
+    button.disabled=true;
+    try {
+      const response=await fetch(catalogPlateFile(plate));
+      if(!response.ok) throw new Error();
+      await saveDocument(new Blob([await response.arrayBuffer()],{type:'image/webp'}),plate.id+'.webp');
+    } catch { notifyUser('Image unavailable. Reconnect and try again.'); }
+    finally { button.disabled=false; }
+  },
   'discovery-search': link => {
     closeUtility();
     navigate(link.hash);
@@ -1182,7 +1134,7 @@ document.addEventListener('input', (event) => {
   }
   if (input.id === 'global-search')
     utilityDialog.querySelector('#global-results').innerHTML = normalise(input.value)
-      ? searchWithMap(input.value)
+      ? catalogGlobal(input.value)
       : searchHint();
   if (input.id === 'map-query' || input.id === 'sheet-query') {
     state.map.query = input.value;
