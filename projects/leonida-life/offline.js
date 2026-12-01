@@ -1,6 +1,6 @@
-self.LEONIDA_SHOWCASE = {"revision": "fa5c7558e7d60b9f", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/discover.webp", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
+self.LEONIDA_SHOWCASE = {"revision": "36a83ad9e85454d4", "files": ["play.html", "showcase/site.js", "showcase/site.css", "showcase/discover.webp", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
 // Each edition installs its own shell; account responses never enter Cache Storage.
-const EDITION = 'll-field-8126de0c3872';
+const EDITION = 'll-field-d4e0a72d099d';
 const MAP_PACKS = 'leonida-map-rockstar-print-2026-11-crop1';
 const scopePath = new URL(self.registration.scope).pathname;
 const shellPrefix = scopePath === '/' ? 'll-field-' : 'll-project:' + scopePath + ':';
@@ -8,6 +8,10 @@ const shellName = shellPrefix + (self.LEONIDA_SHOWCASE?.revision || EDITION.slic
 const base = [
   ...(self.LEONIDA_SHOWCASE?.files || []),
   './',
+  'life/assets/discovery/street-network.js',
+  ...['bungee','unifrakturmaguntia','monoton'].map(f=>'life/assets/type/'+f+'.woff2'),
+  'life/assets/studio-style/cuban-anthracite.webp',
+  'life/assets/studio-style/long-slick-back.webp',
   'index.html',
   'manifest.webmanifest',
   'life/route-book.css',
@@ -33,7 +37,7 @@ const base = [
   'life/interface.css',
   'life/edition.css',
   ...[
-    'content','card-sets-data','card-guides','catalog-search','detail-catalogue-data','plates-data',
+    'preferences','narration','street-vectors','style-art','content','style-shopping','style-items-data','card-sets-data','card-guides','catalog-search','detail-catalogue-data','plates-data',
     'encounter-guides',
     'completion-guides',
     'finders',

@@ -273,6 +273,7 @@ function renderSession() {
     ) +
     (activeItem?.type === 'guide' && readProgress(activeItem).first ? resumeCard(activeItem) : '') +
     sessionDoorways() +
+    '<nav class="shop-browse" aria-label="My shopping collection"><a href="#catalog/owned/Clothes">My collected clothes</a><a href="#catalog/owned/Hairstyles">My tried hairstyles</a></nav>'+
     discoveryNotebook() +
     '<div class="section-line queue-heading"><h2>Session queue</h2><span class="kicker">' +
     completed +
@@ -714,7 +715,8 @@ function renderCredits() {
       'Barlow Condensed, Inter and IBM Plex Mono · SIL OFL',
     ) +
     '</li><li><a href="review/asset-provenance.json">Local asset provenance ↗</a></li><li><a href="#style" data-action="nav" data-id="style">Production style guide ↗</a></li></ul>' +
-    communityCredits() +
+    '<h2>Appearance and narration</h2><p>Game-inspired colour and type presets by ELPABLO Studios. Studio shopping illustrations are approximate. Voice performances in the original trailers are from Rockstar Games. Script narration uses the selected narrator.</p><p>Additional typefaces licensed under the SIL Open Font License: <a href="life/assets/type/bungee-OFL.txt">Bungee</a>, <a href="life/assets/type/monoton-OFL.txt">Monoton</a> and <a href="life/assets/type/unifrakturmaguntia-OFL.txt">UnifrakturMaguntia</a>.</p>' +
+    communityCredits() + '<p>GTA 6 hash database · NotHGM and contributors. <a href="life/assets/reference-data-notices.txt">Bundled data and licence notices</a></p>' +
     '<p>Walkthrough sources appear in each guide. Profiles can sync to the local account service. The Ocean Beach street survey and entrance illustration are studio interpretations of the cited map and storefront.</p>'+sourceLink(shopSource,'Ocean Beach storefront evidence')+'</div>';
 }
 function renderStyleGuide() {
@@ -777,6 +779,7 @@ function openUtility(kind, data = null) {
   if (!utilityDialog.open) utilityInvoker = document.activeElement;
   utilityKind = kind;
   const titles = {
+    palette:'Colour scheme',typeface:'Title font',narration:'Voice studio',
     menu: 'Studio menu',
     regions: 'Pick a postcard',
     search: 'Search Leonida Life',
@@ -794,6 +797,7 @@ function openUtility(kind, data = null) {
   const content = {
     flag: ()=>flagPanel(data),
     install: installationHelp,
+    palette:()=>appearancePanel('palette'),typeface:()=>appearancePanel('typeface'),narration:voicePanel,
     menu: studioDirectory,
     regions: () =>
       '<div class="postcard-grid picker-grid">' +
@@ -877,6 +881,7 @@ function openUtility(kind, data = null) {
   else utilityDialog.querySelector('[data-action="close-utility"]').focus({ preventScroll: true });
   if (kind === 'lightbox') updateLightbox();
   if (kind === 'hd') updateHdViewer();
+  if (kind === 'narration') mountVoicePanel();
 }
 function updateLightbox() {
   const [image, title] = gallery[galleryIndex];

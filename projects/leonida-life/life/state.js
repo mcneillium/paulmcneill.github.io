@@ -25,6 +25,7 @@ const freshState = () => ({
   version: 2,
   intro: false,
   lastView: 'atlas',
+  appearance:{palette:'studio',typeface:'studio'},
   discoveryFound: [],
   missionObjectives: {},
   vehicleScans: [],
@@ -41,7 +42,7 @@ const freshState = () => ({
   trips: [], activeTrip: '',
   legacy:{current:'gta',stamps:[]},
   archive: {},
-  mode:'story', identity:{name:'',region:'leonida-keys'}, looks:[], owned:[], mysteries:{}, milestones:{}, favourites:[], journal:[], followed:[], activeLook:'', goal:'Explore', minutes:30,
+  mode:'story', identity:{name:'',region:'leonida-keys'}, looks:[], owned:[], styleChecklist:{}, mysteries:{}, milestones:{}, favourites:[], journal:[], followed:[], activeLook:'', goal:'Explore', minutes:30,
   migrated: false,
   map: freshMap(),
   audio: { station: stations[0].id, radio: 0.62, cues: 0.24, effects: false, mute: false },
@@ -99,6 +100,9 @@ function loadState() {
       return {
         ...defaults,
         ...saved,
+        styleChecklist: plain(saved.styleChecklist) ? Object.fromEntries(
+          Object.entries(saved.styleChecklist).filter(([key,value])=>validStyleChecklist({[key]:value}))
+        ) : {},
         vehicleScans: Array.isArray(saved.vehicleScans) ? [...new Set(saved.vehicleScans.filter(id=>vehicleModels.has(id)))] : [],
         missionObjectives: validMissionObjectives(saved.missionObjectives) ? saved.missionObjectives : {},
         discoveryFound: Array.isArray(saved.discoveryFound) ? [...new Set(saved.discoveryFound.filter(id => typeof id === 'string'))] : [],

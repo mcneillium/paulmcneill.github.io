@@ -196,6 +196,7 @@ function renderWardrobe() {
       'Build a look in the Keys and Ocean Beach. Take the shopping list into the game.',
       ASSETS + (look.character === 'Jason' ? 'jason-duval' : 'lucia-caminos') + '.webp',
     ) +
+    '<nav class="shop-browse" aria-label="Shopping catalog"><a href="#catalog/group/Clothes">Shop clothes</a><a href="#catalog/group/Hairstyles">Shop hairstyles</a></nav>'+
     '<div class="studio-layout"><section class="edition-panel"><div class="section-line"><h2>Fitting room</h2>' +
     action('new-look', 'New look', 'compact') +
     '</div><div class="form-grid"><label>Character<select id="look-character">' +
@@ -734,6 +735,7 @@ function renderProfiles() {
       'Keep a separate map, wardrobe and checklist for each story.',
       ASSETS + 'vice-dusk-small.webp',
     ) +
+    '<nav class="shop-browse" aria-label="Shopping catalog"><a href="#catalog/group/Clothes">Shop clothes</a><a href="#catalog/group/Hairstyles">Shop hairstyles</a></nav>'+
     '<div class="studio-layout"><section class="edition-panel"><h2>' +
     esc(profile?.name || 'My story') +
     '</h2><label>Current playthrough<select id="select-profile">' +
@@ -1001,6 +1003,8 @@ document.addEventListener('change', (e) => {
       );
     });
     if (el.checked) state.owned.push(id);
+    const shopping=garmentStyles.get(id);
+    if(shopping) state.styleChecklist[styleProgressKey(shopping,item.character)]=el.checked;
     save();
     if (el.dataset.owned) {
       renderWardrobe();

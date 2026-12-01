@@ -295,9 +295,7 @@ function localArea(place) {
     nearby.length +
     '</small></summary><ul>' +
     communityRows(nearby) +
-    '</ul><p class="fine">' +
-    communityCredit() +
-    '</p></details>'
+    '</ul></details>'
   );
 }
 function communityCredit() {
@@ -436,7 +434,6 @@ function renderRouteBook() {
     '<details class="area-directory" id="community-directory"><summary>Community place directory <small>' +
     communityPlaces.length.toLocaleString('en-GB') +
     '</small></summary><label>Search places or real-world counterparts<input id="community-search" type="search"></label><div id="community-results"></div><p class="fine">' +
-    communityCredit() +
     '</p></details>' +
     '</section><aside class="trip-tools">' +
     (active

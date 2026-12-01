@@ -38,6 +38,10 @@ function catalogIndex() {
   for(const plate of betaPlates) register(plate.title,plate.group,
     plate.group==='Wardrobe'?plate.edition.replaceAll('-',' '):plate.variant,'#catalog/plate/'+plate.id,{plate},
     plate.group==='Wardrobe'?'clothes clothing looks hairstyle shops':plate.group==='Wallpapers'?'art artwork wallpaper background':'map poster');
+  for(const style of styleById.values())
+    register(styleTitle(style),styleGroup(style),style.who+' · '+styleQuote(style),
+      '#catalog/style/'+style.id,{style},[style.kind,styleGroup(style)==='Hairstyles'?'hair haircut barber salon':'clothes clothing outfit',
+      ...style.shops.map(([name,area])=>name+' '+area)].join(' '));
   for(const table of detailTables) for(const row of table.rows)
     register(row[1],table.group,table.group==='Radio tracks'?row.slice(2).filter(Boolean).join(' · '):'', '#catalog/record/'+row[0],{table,row},row.slice(2).join(' '));
   companionIndex={docs,terms,byPath,vocab:[...terms.keys()].sort(),cache:new Map()};
@@ -93,13 +97,15 @@ function catalogSearch(query,group='') {
   const phrase=words.join(' ');
   return [...scores].filter(([id])=>accepts(index.docs[id])).map(([id,score])=>{
     const doc=index.docs[id];
-    return [doc,score+(doc.name===phrase?180:doc.name.startsWith(phrase)?28:0)+(doc.data.table?0:3)];
+    const style=doc.data.style;
+    const shoppingDetail=style ? Number(Number.isFinite(style.price)) : 0;
+    return [doc,score+(doc.name===phrase?180:doc.name.startsWith(phrase)?28:0)+(doc.data.table?0:3)+shoppingDetail];
   }).sort((a,b)=>b[1]-a[1] || a[0].title.localeCompare(b[0].title)).map(pair=>pair[0]);
 }
 const catalogAnchor=(path,title,attrs='')=>'<a href="'+esc(path)+'" '+attrs+'>'+esc(title)+'</a>';
 const catalogPlateFile=(plate,thumb=false)=>ASSETS+'plates/'+plate.id+(thumb?'-thumb':'')+'.webp';
 function catalogRow(doc) {
-  return '<li>'+catalogAnchor(doc.path,doc.title,'data-action="discovery-search"')+' <small>'+esc([doc.group,doc.meta].filter(Boolean).join(' · '))+'</small></li>';
+  return '<li>'+(doc.data.style?picture(styleFile(doc.data.style),'','shop-match-thumb'):'')+catalogAnchor(doc.path,doc.title,'data-action="discovery-search"')+' <small>'+esc([doc.group,doc.meta].filter(Boolean).join(' · '))+'</small></li>';
 }
 function catalogGlobal(query,save) {
   const matches=catalogSearch(query);
@@ -109,7 +115,7 @@ function catalogGlobal(query,save) {
   const section=(title,docs)=>docs.length?'<section class="map-search-matches"><h3>'+title+'</h3><ul>'+docs.map(catalogRow).join('')+'</ul></section>':'';
   return finderLinks(finderTerms(query))+section('Catalog matches',detail)+section('Matching map locations',pins)+
     (items.length?items.map(item=>resultRow(item,save)).join(''):'')+
-    (matches.length?catalogAnchor('#catalog/search/'+encodeURIComponent(query),'See all '+matches.length.toLocaleString()+' results','class="button" data-action="discovery-search"'):'<p>No catalog matches. Try a name, district or shorter spelling.</p>')+
+    (matches.length?catalogAnchor('#catalog/search/'+encodeURIComponent(query),(matches.length===1?'See 1 result':'See all '+matches.length.toLocaleString()+' results'),'class="button" data-action="discovery-search"'):'<p>No catalog matches. Try a name, district or shorter spelling.</p>')+
     discoverySearchLink(finderTerms(query).join(' ')||query);
 }
 function catalogLocationLinks(doc) {
@@ -121,6 +127,7 @@ function catalogLocationLinks(doc) {
 }
 function catalogArticle(doc) {
   const {plate,set,number,source,table,row,district,county}=doc.data;
+  if(doc.data.style) return styleArticle(doc.data.style);
   if(plate) {
     const address=catalogPlateFile(plate);
     const shopPin = [['stock-305','clothing-001'],['sara-s','haircut-001'],['electric-fang','tattoo-001']].find(([prefix])=>plate.id.startsWith(prefix));
@@ -140,39 +147,59 @@ function catalogArticle(doc) {
   }
   return '<p>Community reference · '+esc(table.path.replaceAll('/',' / '))+'</p><dl>'+
     Object.entries(facts).filter(([,v])=>v).map(([k,v])=>'<dt>'+esc(k.replaceAll('_',' '))+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+related+
-    '<details><summary>Data source and licence</summary><p>NotHGM and contributors · GTA 6 hash database. Some names are inferred from save data. Confidence is shown where the source supplies it.</p><a href="life/assets/reference-data-notices.txt">Read the bundled notices</a></details>';
+    '<p class="fine">Some names are inferred from save data. Confidence is shown where the source supplies it.</p>';
 }
 function renderCatalog() {
   const parts=location.hash.slice(1).split('/');
   const decode=value=>{try{return decodeURIComponent(value||'').slice(0,160);}catch{return '';}};
-  if(['plate','card','record'].includes(parts[1])) {
+  if(['plate','card','record','style'].includes(parts[1])) {
     const doc=catalogIndex().byPath.get(location.hash);
     const available=doc && catalogVisible(doc);
-    main.innerHTML='<article class="page-shell catalog-page catalog-article">'+catalogAnchor('#catalog','Browse catalog')+
+    main.innerHTML='<article class="page-shell catalog-page catalog-article'+(available && doc.data.style?' shop-article':'')+'">'+catalogAnchor(available && doc.data.style?'#catalog/group/'+styleGroup(doc.data.style):'#catalog',available && doc.data.style?'Browse '+doc.group.toLowerCase():'Browse catalog')+
       pageHeading(available?doc.group:'Catalog',available?doc.title:'Record unavailable',available?doc.meta:'Check your spoiler settings or browse another collection.')+(available?catalogArticle(doc):'')+'</article>';
+    if(available && doc.data.style) main.querySelector('h1').scrollIntoView({block:'nearest'});
     return;
   }
-  const group=parts[1]==='group'?decode(parts[2]):'';
+  const group=['owned','group'].includes(parts[1])?decode(parts[2]):'';
   const query=parts[1]==='search'?decode(parts[2]):decode(parts[3]);
   const groups=[...new Set(catalogIndex().docs.filter(catalogVisible).map(d=>d.group))];
   main.innerHTML='<section class="page-shell catalog-page">'+pageHeading('ELPABLO STUDIOS · BETA','Field catalog','Find an item, a card, a place or an image from Leonida.')+
+    '<nav class="shop-browse" aria-label="Shopping catalog"><a href="#catalog/group/Clothes">Shop clothes</a><a href="#catalog/group/Hairstyles">Shop hairstyles</a></nav>'+
     '<nav class="catalog-shelves" aria-label="Visual collections">'+['Wardrobe','Wallpapers','Maps'].map(name=>{
       const plate=betaPlates.find(p=>p.group===name);
       return '<a href="#catalog/group/'+name+'">'+picture(catalogPlateFile(plate,true),'')+'<strong>'+name+'</strong></a>';
-    }).join('')+'</nav><div class="research-filters"><label>Search the catalog<input id="catalog-query" type="search" maxlength="120" value="'+esc(query)+'"></label><label>Collection<select id="catalog-group">'+choices([['','All collections'],...groups.map(g=>[g,g])],group)+'</select></label></div><div id="catalog-list"></div></section>';
+    }).join('')+'</nav><div class="research-filters"><label>Search the catalog<input id="catalog-query" type="search" maxlength="120" value="'+esc(query)+'"></label><label>Collection<select id="catalog-group">'+choices([['','All collections'],...groups.map(g=>[g,g])],group)+'</select></label></div><div id="shop-filters" class="research-filters"><label>Character<select id="shop-who"><option>Both characters</option><option>Jason</option><option>Lucia</option></select></label><label>Shopping checklist<select id="shop-status"><option>All items</option><option>Still to get</option><option>In collection</option></select></label><label class="shop-ready"><input id="shop-ready" type="checkbox"> With price and exact shop pin</label></div><div id="catalog-list"></div></section>';
   const search=main.querySelector('#catalog-query'),filter=main.querySelector('#catalog-group'),output=main.querySelector('#catalog-list');
+  const filters=main.querySelector('#shop-filters'),who=main.querySelector('#shop-who'),status=main.querySelector('#shop-status');
+  who.value=history.state?.shopWho || 'Both characters';status.value=parts[1]==='owned'?'In collection':history.state?.shopStatus || 'All items';
+  const ready=main.querySelector('#shop-ready');ready.checked=history.state?.shopReady===true;
   let limit=32;
   const draw=()=>{
-    const matches=catalogSearch(search.value,filter.value),shown=matches.slice(0,limit);
+    const shopping=['Clothes','Hairstyles'].includes(filter.value);
+    filters.hidden=!shopping;
+    main.querySelector('.catalog-shelves').hidden=shopping;
+    main.querySelector('.page-heading h1').textContent=shopping?filter.value:'Field catalog';
+    main.querySelector('.page-heading h1 + p').textContent=shopping?
+      (filter.value==='Clothes'?'Find a colourway, check its price and mark it collected at the shop.':'Find a cut for Jason or Lucia and keep a record of the styles you have tried.'):'Find an item, a card, a place or an image from Leonida.';
+    for(const link of main.querySelectorAll('.shop-browse a')) {
+      if(link.hash==='#catalog/group/'+filter.value) link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+    }
+    const matches=catalogSearch(search.value,filter.value).filter(doc=>{
+      if(!shopping) return true;
+      if(ready.checked && !styleComplete(doc.data.style)) return false;
+      const heroes=styleHeroes(doc.data.style).filter(h=>who.value==='Both characters' || who.value===h);
+      return heroes.some(h=>status.value==='All items' || styleOwned(doc.data.style,h)===(status.value==='In collection'));
+    });
+    const shown=matches.slice(0,limit);
     const visual=shown.length && shown.every(d=>d.data.plate);
-    const list=visual?'<div class="catalog-plates">'+shown.map(d=>'<a href="'+esc(d.path)+'">'+picture(catalogPlateFile(d.data.plate,true),'')+'<strong>'+esc(d.title)+'</strong><small>'+esc(d.meta)+'</small></a>').join('')+'</div>':'<ul class="catalog-hits">'+shown.map(catalogRow).join('')+'</ul>';
-    output.innerHTML='<p role="status">'+matches.length.toLocaleString()+' results</p>'+(matches.length?list:'<p>Try a shorter name or another collection.</p>')+(matches.length>limit?'<button type="button" class="button" id="catalog-more">Show more results</button>':'');
+    const list=shopping?'<div class="catalog-plates shop-tiles">'+shown.map(styleTile).join('')+'</div>':visual?'<div class="catalog-plates">'+shown.map(d=>'<a href="'+esc(d.path)+'">'+picture(catalogPlateFile(d.data.plate,true),'')+'<strong>'+esc(d.title)+'</strong><small>'+esc(d.meta)+'</small></a>').join('')+'</div>':'<ul class="catalog-hits">'+shown.map(catalogRow).join('')+'</ul>';
+    output.innerHTML='<p role="status">'+matches.length.toLocaleString()+(matches.length===1?' result':' results')+'</p>'+(matches.length?list:'<p>Try a shorter name or another collection.</p>')+(matches.length>limit?'<button type="button" class="button" id="catalog-more">Show more results</button>':'');
     const more=output.querySelector('#catalog-more');if(more) more.onclick=()=>{limit+=32;draw();};
   };
   const change=()=>{
     limit=32;
     const hash=filter.value?'#catalog/group/'+encodeURIComponent(filter.value)+(search.value?'/'+encodeURIComponent(search.value):''):search.value?'#catalog/search/'+encodeURIComponent(search.value):'#catalog';
-    history.replaceState(history.state,'',hash);draw();
+    history.replaceState({...history.state,shopWho:who.value,shopStatus:status.value,shopReady:ready.checked},'',hash);draw();
   };
-  search.oninput=change;filter.onchange=change;draw();
+  search.oninput=change;filter.onchange=change;who.onchange=change;status.onchange=change;ready.onchange=change;draw();
 }

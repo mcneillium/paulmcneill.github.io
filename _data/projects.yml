@@ -1,6 +1,6 @@
 - title: "Your GTA 6 companion app"
   category: "Web Engineering"
-  description: "Leonida Life Beta by ELPABLO Studios. Find a shop from its photo, search 6,857 mapped locations, track 480 collectible cards and compare progress with friends."
+  description: "Leonida Life Beta by ELPABLO Studios. Find clothes and haircuts by name, check prices, and track purchases at their map pins. Explore 6,857 mapped locations and compare progress with friends."
   image: "/projects/leonida-life/showcase/atlas.webp"
   tags: ["JavaScript", "Progressive web app", "Offline maps"]
   url: "/projects/leonida-life/"

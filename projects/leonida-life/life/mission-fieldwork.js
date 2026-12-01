@@ -233,7 +233,7 @@ document.addEventListener('toggle', event => {
 }, true);
 
 function menuLink(view, label) {
-  return '<a href="#' + view + '" data-action="nav" data-id="' + view + '">' + esc(label) + '</a>';
+  return '<a href="#' + view + '" data-action="nav" data-id="' + view + '">' + (view==='radio'?'<img class="directory-station" src="Studio-Kit/assets/radio/flash-fm.webp" alt="">':'') + esc(label) + '</a>';
 }
 
 function studioDirectory() {
@@ -244,7 +244,7 @@ function studioDirectory() {
   ];
   return '<nav class="studio-directory" aria-label="Studio directory">' + groups.map(([heading,links]) =>
     '<section><h3>' + heading + '</h3>' + links.map(([view,label]) => menuLink(view,label)).join('') + '</section>').join('') +
-    '<section><h3>Studio</h3>' + menuLink('credits','Credits') + menuLink('style','Production style guide') +
+    '<section><h3>Studio</h3>' + menuLink('style','Production style guide') +
     menuLink('welcome','Replay intro') + '<a href="life/privacy.html">Privacy</a></section></nav>' +
-    '<div class="directory-settings">' + action('sound','Sound settings') + action('spoilers','Spoiler settings') + installAction() + '</div>';
+    '<div class="directory-settings">' + "<button type='button' class='button' data-preferences='narration'>Voice studio</button>" + action('sound','Sound settings') + action('spoilers','Spoiler settings') + installAction() + '</div><footer class="directory-footer">' + menuLink('credits','Credits') + '</footer>';
 }

@@ -40,7 +40,12 @@ function openSourceRecord(button) {
   const film = broadcastCredits.find(row => row.watch === url.href && row.art);
   const legacy = legacyGames.find(game => game.source === url.href);
   const reference=communityReference.notices.findIndex((_,i)=>repositoryURL(i)===url.href);
-  if(reference>=0) {
+  const style=styleById.get(location.hash.split('/').at(-1));
+  if(style && [style.source,style.photoSource,...style.shops.map(s=>s[4])].includes(url.href)) {
+    body='<h3>'+esc(styleTitle(style))+'</h3><p>'+esc(style.who+' · '+style.kind)+'</p>'+
+      '<p>'+esc(style.shops.filter(s=>(s[4]||style.source)===url.href).map(s=>[s[0],s[1],s.length>3?stylePrice(s[3]):styleQuote(style)].filter(Boolean).join(' · ')).join(' / '))+'</p>'+
+      '<p class="source-address">'+esc(url.href)+'</p>';
+  } else if(reference>=0) {
     const item=communityReference.notices[reference];
     const [hash,title]=[['#garage','Open vehicle compendium'],['#guides','Open chapter guides'],['#classic-codes','Open San Andreas cheat book']][reference];
     body='<p>'+esc(item.repository)+'</p><p class="source-address">'+esc(item.revision)+'</p><a href="'+hash+'">'+title+'</a>'+
@@ -239,6 +244,7 @@ function applyRoute() {
   save();
 }
 function renderHeader() {
+  applyAppearance();
   const bar = document.querySelector('#topbar');
   const view = route.view;
   bar.innerHTML =
@@ -261,6 +267,8 @@ function renderHeader() {
       )
       .join('') +
     '</nav><div class="header-actions">' +
+    '<button type="button" class="header-button era-tool" data-preferences="palette" aria-label="Change colour scheme" title="Colour scheme" aria-haspopup="dialog"><span class="palette-wheel" aria-hidden="true"></span></button>'+
+    '<button type="button" class="header-button era-tool" data-preferences="typeface" aria-label="Change font" title="Font" aria-haspopup="dialog"><span class="font-symbol" aria-hidden="true">Aa</span></button>'+
     action('search', 'Search', 'header-button', '', 'search') +
     '<button class="header-button menu-button" data-action="menu" aria-haspopup="dialog" aria-label="Studio menu"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></button></div>';
   document.body.dataset.view = view;
@@ -706,6 +714,7 @@ function renderDetail(item, resume = false) {
         itemKey(item),
         'session',
       ) +
+      '<button type="button" class="button" data-preferences="narration">Read aloud</button>' +
       action('close-detail', atlas ? 'Back to map' : 'Back', '', '', 'atlas') +
       '</div>' +
       (item.prerequisite

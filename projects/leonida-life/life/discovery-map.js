@@ -1,9 +1,8 @@
 // In this view, one map unit is 32 game units. Source Y increases southward.
 const discoverySource = 'https://github.com/fbritoferreira/gta6/tree/' + discoveryData.rev;
 const discoveryCaptureBase = ASSETS + 'discovery/captures/';
-const discoveryThemes = ['day','night','field'];
+const discoveryThemes = ['day','night','field','street'];
 const discoveryIconNames = new Set(openMapData.icons);
-const discoveryMapCredit = () => sourceLink(discoverySource,'Open GTA 6 Map · credits');
 let discoveryIndex;
 let discoveryView = null;
 
@@ -67,7 +66,7 @@ function discoveryRoute() {
   if(kind==='view') {
     const p=new URLSearchParams(value),x=Number(p.get('x')),y=Number(p.get('y')),zoom=Number(p.get('z'));
     if(!value || value.length>1400 || ids || extra.length || !p.has('x') || !p.has('y') ||
-        !validDiscoveryPoint(x,y) || zoom<.75 || zoom>96 || !Number.isFinite(zoom)) return {invalidView:true};
+        !validDiscoveryPoint(x,y) || zoom<.75 || zoom>192 || !Number.isFinite(zoom)) return {invalidView:true};
     return {camera:{x,y,zoom,theme:p.get('style'),district:p.get('district') || '',layer:p.get('layer') || '',
       query:p.get('q') || '',photosOnly:p.has('photos'),hide:p.has('hide')},id:p.get('pin') || ''};
   }
@@ -90,7 +89,7 @@ function discoveryRoute() {
     try { return {query:decodeURIComponent(value || '').slice(0,120)}; }
     catch { return {query:''}; }
   }
-  return {id:kind || ''};
+  return {id:kind || '',style:value==='style' && !extra.length ? ids : ''};
 }
 
 const discoveryWorld = (() => {
@@ -150,10 +149,10 @@ function renderDiscoveryMap() {
     '</select></div><div class="discovery-switches"><label class="discovery-check"><input type="checkbox" id="discovery-photos"> With photo</label><label class="discovery-check"><input type="checkbox" id="discovery-hide"> Hide found locations</label></div>' +
     '<details class="coordinate-tool"><summary>Go to coordinates</summary><form id="discovery-coordinate-form"><label>Coordinate system<select name="system"><option value="map">Source map X / Y</option><option value="game">Game X / Y</option></select></label><div><label>X<input required type="number" step="any" name="x"></label><label>Y<input required type="number" step="any" name="y"></label></div><button type="submit">Show on map</button><small role="status"></small></form></details></details><div class="map-pane-switch" aria-label="Location display"><button type="button" data-pane-choice="map" aria-pressed="true">Map</button><button type="button" data-pane-choice="list" aria-pressed="false">Results</button></div></div>' +
     '<details class="map-in-view"><summary>In view</summary><ol></ol></details><div id="discovery-results"></div></aside><div class="discovery-map-column">' +
-    '<div class="discovery-stage"><canvas id="discovery-canvas" tabindex="0" role="region" aria-label="Discovery map. Drag to pan, pinch to zoom or use the arrow and plus or minus keys. Press Enter to inspect the centre. Every pin is also in the location index."></canvas>' +
+    '<div id="shop-map-context"></div><div class="discovery-stage"><canvas id="discovery-canvas" tabindex="0" role="region" aria-label="Discovery map. Drag to pan, pinch to zoom or use the arrow and plus or minus keys. Press Enter to inspect the centre. Every pin is also in the location index."></canvas>' +
     '<div class="discovery-map-buttons" aria-label="Map controls"><button type="button" data-discovery="in" aria-label="Zoom in">+</button><button type="button" data-discovery="out" aria-label="Zoom out">−</button><button type="button" data-discovery="fit" aria-label="Fit all matching locations">⛶</button></div>' +
-    '<label class="map-style"><span id="map-style-label">Map style</span><select id="discovery-theme" aria-labelledby="map-style-label"><option value="day">Daylight</option><option value="night">After dark</option><option value="field">Field atlas</option></select></label><span class="discovery-north" aria-hidden="true">↑ N</span><span class="discovery-scale" aria-hidden="true"></span></div>' +
-    '<div class="discovery-credit"><button type="button" class="discovery-link" data-discovery="copy-view">Copy this map view</button>'+discoveryMapCredit()+'</div>' +
+    '<label class="map-style"><span id="map-style-label">Map style</span><select id="discovery-theme" aria-labelledby="map-style-label"><option value="day">Daylight</option><option value="night">After dark</option><option value="street">Street and rail detail</option><option value="field">Field atlas</option></select></label><span class="discovery-north" aria-hidden="true">↑ N</span><span class="discovery-scale" aria-hidden="true"></span></div>' +
+    '<p id="street-legend" hidden>Gold · highways &nbsp; Teal · main roads &nbsp; Ivory · streets &nbsp; Dashed pink · rail</p><div class="discovery-credit"><button type="button" class="discovery-link" data-discovery="copy-view">Copy this map view</button></div>' +
     '<section id="discovery-trails" aria-label="Discovery itineraries"></section><details class="map-checklist"><summary>Share found checklist</summary><div></div></details><div id="discovery-detail"></div></div></div></section>';
   const page=main.querySelector('.discovery-page'), canvas=page.querySelector('canvas');
   const view = discoveryView = {...discoveryDefaults(),source,layers,page,canvas,ctx:canvas.getContext('2d'),active:null,
@@ -207,6 +206,7 @@ function renderDiscoveryMap() {
   });
   on(page.querySelector('#discovery-theme'),'change',event=>{
     view.theme=event.target.value;
+    page.querySelector('#street-legend').hidden=view.theme!=='street';
     rememberDiscovery();
     discoveryPaintSoon();
   });
@@ -296,6 +296,7 @@ function discoveryRefresh() {
   view.page.querySelector('#discovery-search').value=view.query;
   view.page.querySelector('#discovery-layer').value=view.layer;
   view.page.querySelector('#discovery-theme').value=view.theme;
+  view.page.querySelector('#street-legend').hidden=view.theme!=='street';
   view.page.querySelector('#discovery-district').value=view.district;
   view.page.querySelector('#discovery-hide').checked=view.hide;
   view.page.querySelector('#discovery-photos').checked=view.photosOnly;
@@ -437,6 +438,9 @@ async function exportDiscoveryReport(form) {
 
 function discoveryDetails() {
   const view=discoveryView,row=view.active,panel=view.page.querySelector('#discovery-detail');
+  const shopping=view.page.querySelector('#shop-map-context');
+  shopping.innerHTML=styleMapCard(view);
+  shopping.hidden=!shopping.firstElementChild;
   if (view.point) {
     const point=view.point, distance=row=>(row.x-point.x)**2+(row.y-point.y)**2;
     const nearest=view.source.rows.map(row=>({row,d:distance(row)})).sort((a,b)=>a.d-b.d).slice(0,5);
@@ -448,7 +452,7 @@ function discoveryDetails() {
   }
   if (!row) {
     panel.innerHTML='<p class="discovery-hint">Select a pin for its location notes, coordinates and source. Right-click or hold the map to inspect a point and record a find.</p>'+
-      '<p class="discovery-attribution">Map data from '+discoveryMapCredit()+', adapted for this atlas under CC BY 4.0. Game imagery belongs to its respective owners.</p>';
+      '<p class="discovery-attribution">Choose a pin to see its location details.</p>';
     return;
   }
   const found=view.found.has(row.id), direct=discoveryPinHref(row.id);
@@ -471,7 +475,7 @@ function discoveryDetails() {
     '<a href="'+esc(direct)+'" data-discovery="copy">Copy pin link</a>'+
     discoveryAddButton(row.id)+'</div>'+discoveryReportForm(false)+
     (nearby.length?'<details class="discovery-near"><summary>Nearby unfound locations in this layer</summary><ul>'+nearby.map(other=>'<li><a href="'+discoveryPinHref(other.id)+'" data-discovery="pin" data-pin="'+esc(other.id)+'">'+esc(other.name)+'</a><small>'+discoveryDirections(row,other)+'</small></li>').join('')+'</ul></details>':'')+
-    '<p class="discovery-attribution">Position and field notes from '+discoveryMapCredit()+', reformatted under CC BY 4.0. Check individual reports in game.</p></article>';
+    '<p class="discovery-attribution">Community-reported position. Check individual reports in game.</p></article>';
 }
 
 function activeDiscoveryTrail() {
@@ -673,7 +677,7 @@ function discoveryGeometry() {
 }
 function discoveryClamp() {
   const v=discoveryView;
-  v.zoom=clamp(v.zoom,.75,96); v.x=clamp(v.x,discoveryWorld.x,discoveryWorld.x+discoveryWorld.w); v.y=clamp(v.y,discoveryWorld.y,discoveryWorld.y+discoveryWorld.h);
+  v.zoom=clamp(v.zoom,.75,192); v.x=clamp(v.x,discoveryWorld.x,discoveryWorld.x+discoveryWorld.w); v.y=clamp(v.y,discoveryWorld.y,discoveryWorld.y+discoveryWorld.h);
 }
 function discoveryCameraChanged() {
   discoveryClamp(); discoveryPaintSoon();
@@ -684,7 +688,7 @@ function discoveryZoom(factor, pixel) {
   const v=discoveryView,g=discoveryGeometry();if (!g.scale) return;
   const [px,py]=pixel || [g.w/2,g.h/2];
   const gx=(px-g.left)/g.scale,gy=(py-g.top)/g.scale;
-  v.zoom=clamp(v.zoom*factor,.75,96);
+  v.zoom=clamp(v.zoom*factor,.75,192);
   const next=discoveryGeometry();
   v.x=gx-(px-g.w/2)/next.scale;v.y=gy-(py-g.h/2)/next.scale;discoveryCameraChanged();
 }
@@ -779,13 +783,14 @@ function drawDiscoveryRaster(view,ctx,g,dpr) {
   // The overview fills gaps while a zoomed-in tile is decoding.
   for(const z of new Set([-2,level])) {
     const size=256/2**z;
-    const [xmin,ymin,xmax,ymax]=openMapData.bounds[view.theme][z];
+    const base=view.theme==='street'?'day':view.theme;
+    const [xmin,ymin,xmax,ymax]=openMapData.bounds[base][z];
     const left=Math.max(xmin,Math.floor(-g.left/g.scale/size));
     const top=Math.max(ymin,Math.floor(-g.top/g.scale/size));
     const right=Math.min(xmax,Math.floor((g.w-g.left)/g.scale/size));
     const bottom=Math.min(ymax,Math.floor((g.h-g.top)/g.scale/size));
     for(let y=top;y<=bottom;y++) for(let x=left;x<=right;x++) {
-      const name=view.theme+'/'+z+'/'+[z,y,x].join(',')+'.webp';
+      const name=base+'/'+z+'/'+[z,y,x].join(',')+'.webp';
       visible.add(name);
       let image=view.rasters.get(name);
       if(!image) {
@@ -828,6 +833,7 @@ function paintDiscovery() {
     }
   }
   if(v.theme!=='field') drawDiscoveryRaster(v,c,g,dpr);
+  if(v.theme==='street')streetDetail(c,g);
   c.lineJoin='round';c.textAlign='center';c.textBaseline='middle';
   const labelBoxes=[];
   const annotate=(name,x,y,colour,font)=>{

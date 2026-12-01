@@ -24,8 +24,8 @@ function chapterReminders() {
       const guide=findItem('guide',findItem('mission',links[w.id])?.guide);
       return '<details><summary>'+esc(w.name)+'</summary><p><strong>'+esc(w.when)+'.</strong> '+esc(w.warning)+'</p>'+
         (guide && allowed(guide,state)?'<a href="#guides/guide/'+esc(guide.id)+'">Open '+esc(guide.title)+'</a>':'')+'</details>';
-    }).join(''):'<p>HintAtlas lists no reminders for this chapter in this edition.</p>')+
-    '<small>Community observations from HintAtlas.</small></details>';
+    }).join(''):'<p>There are no reminders for this chapter in this edition.</p>')+
+    '</details>';
 }
 
 function renderReferenceCollection(mode) {
@@ -44,8 +44,8 @@ function renderReferenceCollection(mode) {
     '<label>Category<select name="category"><option value="">All categories</option>'+categories.map(v=>'<option>'+esc(v)+'</option>').join('')+'</select></label>'+
     (garage?'<label class="reference-check"><input type="checkbox" name="remaining"> Unscanned only</label>':'')+
     '</div><p role="status" class="reference-count"></p><ul class="reference-list"></ul><button class="button" type="button" data-more>Show more</button>'+
-    '<p class="fine">'+(garage?'The page names and model IDs come from NotHGM’s story-save research. Scan marks are your own record.':
-      'Inputs from Th3ryks’ community catalogue. Game editions can differ.')+' <a href="#credits">Credits and licences</a></p></section>';
+    '<p class="fine">'+(garage?'Scan marks are saved to this playthrough.':
+      'Inputs can vary by game edition.')+'</p></section>';
   const page=main.querySelector('.reference-page'), filters=page.querySelector('.reference-filters');
   const search=filters.querySelector('[type=search]'), category=filters.querySelector('[name=category]');
   const platform=filters.querySelector('[name=platform]'), remaining=filters.querySelector('[name=remaining]');

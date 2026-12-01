@@ -97,6 +97,7 @@ function validatePlaythrough(input) {
   }
   if(!plain(s.legacy)||!legacyGames.some(g=>g.id===s.legacy.current)||!Array.isArray(s.legacy.stamps)||s.legacy.stamps.length>legacyGames.length||s.legacy.stamps.some(id=>!legacyGames.some(g=>g.id===id)))throw Error('Invalid legacy passport.');
   if (!validTripBook(s)) throw Error('Invalid saved routes.');
+  if (!validStyleChecklist(s.styleChecklist)) throw Error('Invalid shopping checklist.');
   if (!validVehicleScans(s.vehicleScans)) throw Error('Invalid vehicle scan checklist.');
   if (!validDiscoveryFound(s.discoveryFound)) throw Error('Invalid discovery checklist.');
   if (!validDiscoveryTrailBook(s.discoveryTrails)) throw Error('Invalid discovery itineraries.');
