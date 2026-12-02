@@ -352,16 +352,11 @@ entry(
 );
 for (const [title, sequence, verified] of storyCodes) {
   if (title.toLowerCase().includes('tuff bmx')) continue;
-  const arrows={Up:'↑',Right:'→',Down:'↓',Left:'←'};
-  const evidence=communityReference.unlocks.find(row=>row.d_pad===sequence.map(key=>arrows[key]).join(' '));
-  const disputed=title==='Raise heat level' && evidence?.name==='Lower / Escape Heat Level';
-  const unlock=evidence && !disputed?' HintAtlas lists this unlock requirement. '+evidence.unlock_requirement+'.':'';
   entry(
     'code-' + slug(title),
     title,
     'Story cheat',
-    (disputed?'Sources disagree on whether this sequence raises or lowers heat. Check its effect in Progress → Cheats.':
-      'After finishing the story, open Progress → Cheats.'+unlock)+' Save your game first. Using a cheat suspends saving and achievements for the session.',
+    storyCheatNote(title,sequence,communityReference.unlocks),
     'https://vicedex.app/gta-6-cheats/',
     {
       chapter: 5,

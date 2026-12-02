@@ -263,7 +263,7 @@ function renderView() {
     case 'routes': renderRouteBook(); break;
     case 'catalog': renderCatalog(); break;
     case 'database': researchView(); break;
-    case 'cheats': renderCheatCodes(); break;
+    case 'cheats': drawCheatBook(main,collection.filter(row=>row.sequence),row=>allowed(row,state)); break;
     case 'garage': case 'classic-codes': renderReferenceCollection(route.view); break;
     case 'legacy': renderLegacy(); break;
     case 'assistant': renderDispatch(); break;
