@@ -271,11 +271,6 @@ function renderWardrobe() {
     action('save-look', 'Save look', 'primary') +
     action('queue-look', 'Plan shopping stops') +
     '</div><p class="fine">Prices observed in store menus can vary with discounts. Character portraits show the protagonist.</p>' +
-    sourceLink(clothesSource, 'Clothing menu evidence') +
-    ' · ' +
-    sourceLink(salonSource, 'Salon survey') +
-    ' · ' +
-    sourceLink(hairLucia, 'Lucia’s salon options') +
     '</aside></div>' +
     shoppingMapDirectory() +
     '<section class="edition-panel"><h2>My looks</h2><p>My collection · ' +
@@ -389,7 +384,7 @@ function entryDetail(item) {
         esc(b.file) +
         '"></video>'
       : '') +
-    (b?.watch ? sourceLink(b.watch, 'Play official video') : '') +
+    (b?.watch ? sourceLink(b.watch, 'Watch film', 'media') : '') +
     (item.garment
       ? '<div class="studio-strip">' +
         action('try-piece', 'Try in wardrobe', 'primary', item.garment) +
@@ -484,7 +479,6 @@ function entryDetail(item) {
     '</div><p class="fine">Source checked ' +
     CHECKED +
     '</p>' +
-    (!item.mystery || level === 2 ? sourceLink(item.source, 'Source and evidence') : '') +
     '</div>'
   );
 }
@@ -784,7 +778,7 @@ function renderProfiles() {
           (verifyingEmail ? 'Verify code' : 'Send sign-in code') +
           '</button></form>' +
           (verifyingEmail
-            ? sourceLink('http://127.0.0.1:48763', 'Local test inbox address') +
+            ? sourceLink('http://127.0.0.1:48763', 'Open local test inbox', 'inbox') +
               ' ' +
               action('reset-code', 'Change email')
             : '')

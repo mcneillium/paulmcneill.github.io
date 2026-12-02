@@ -84,7 +84,7 @@ function retrieveDispatch(question, ids) {
       'First release: ' + g.year + '. Setting: ' + g.setting + '. Playable: ' + g.people + '. ' + g.story,
       g.source,
       3,
-      'characters protagonist',
+      'characters protagonist', '', '#legacy/game/'+g.id,
     );
   }
   if (ids.includes('vi')) {
@@ -135,7 +135,7 @@ function retrieveDispatch(question, ids) {
         [i.summary, i.encounter?.landmark, i.prerequisite, i.instructions, steps, i.caption].filter(Boolean).join(' ').slice(0, 1600),
         i.source,
         0,
-        i.category,
+        i.category, '', pathFor(({guide:'guides',mission:'guides',entry:'field',station:'radio',region:'atlas',place:'atlas'})[i.type],i,i.region),
       );
       if (i.broadcast) {
         const b = i.broadcast;
@@ -349,7 +349,7 @@ function dispatchBubble(t) {
         t.notes.length +
         '</summary>' +
         t.notes
-          .map((n) => '<p>' + sourceLink(n.url, n.title) + '<br>' + esc(n.text.slice(0, 550)) +
+          .map((n) => '<p>' + '<strong>' + esc(n.title) + '</strong>' + '<br>' + esc(n.text.slice(0, 550)) +
             (n.pinId ? '<br><a href="' + discoveryPinHref(n.pinId) + '">Open ' + esc(n.title) + ' on the discovery map</a>' : '') +
             (n.localPath ? '<br><a href="'+esc(n.localPath)+'">Open catalogue entry</a>' : '') + '</p>')
           .join('') +

@@ -104,8 +104,6 @@ function resultRow(item, save = false) {
     station: 'find-station',
     entry: 'entry',
   }[item.type];
-  const mission = item.type === 'guide' && findItem('mission', item.missionId);
-  const external = allowed(mission, state) ? mission.source : item.type === 'mission' ? item.source : null;
   return (
     '<article class="result-row"><button class="result-main" data-action="' +
     method +
@@ -118,7 +116,6 @@ function resultRow(item, save = false) {
     '</small><strong>' +
     esc(item.title) +
     '</strong></span><span class="result-arrow" aria-hidden="true">↗</span></button><div class="result-actions">' +
-    (external ? sourceLink(external, 'PowerPyx') : '') +
     (save && ['guide', 'mission'].includes(item.type)
       ? '<button class="icon-button" data-action="add" data-id="' +
         itemKey(item) +
@@ -571,7 +568,6 @@ function renderRadio() {
     esc(station.category) +
     '</p><div class="tuner-actions">' +
     action('tune', stationAction(), 'primary', station.id, radioPhase === 'playing' ? 'pause' : 'play') +
-    sourceLink(station.source, 'Station credits') +
     '</div><p class="radio-status" role="status">' +
     esc(stationStatus()) +
     '</p></div></section>' +
@@ -686,10 +682,11 @@ function renderGallery() {
       )
       .join('') +
     '</div><p>' +
-    sourceLink('https://www.rockstargames.com/VI/media/videos', 'Official trailers and videos') +
+    namedView('hd', 'Watch trailers in the film room') +
     '</p></div>';
 }
 function renderCredits() {
+  const credit = (url, label) => sourceLink(url, label, 'credits');
   main.innerHTML =
     '<div class="page-shell credits-page">' +
     pageHeading('STUDIO & SOURCES', 'Credits', 'Independent Grand Theft Auto VI player companion.') +
@@ -698,26 +695,85 @@ function renderCredits() {
     'studio-signature.svg" alt="ELPABLO Studios"><h2>Created by ELPABLO Studios</h2>' +
     '<p>Leonida Life’s interface, studio identity and companion glyphs are studio work. Grand Theft Auto VI, the map, game art and music assets belong to Rockstar Games / Take-Two and their respective rightsholders.</p>' +
     '<ul><li>' +
-    sourceLink(ART_SOURCE, 'Rockstar artwork and print map') +
-    '</li><li>' + communityCredit() +
-    '</li><li>' + sourceLink(discoverySource,'Open GTA 6 Map · fbritoferreira and contributors') + ' · ' +
-    sourceLink('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0') + '. Adapted map records, day and night artwork, vector layers, pin symbols and coordinates. Open a location on the discovery map for its capture and source notes.' +
-    '</li><li>' + sourceLink('https://github.com/google/fonts/tree/e77fdf0f4f6757f773feeea5603898e7d875dceb/apache/yellowtail','Yellowtail · Brian J. Bonislawsky / Astigmatic') + ' · <a href="life/assets/yellowtail-LICENSE.txt">Apache 2.0 licence</a>' +
+    credit(ART_SOURCE, 'Rockstar artwork and print map') +
+    '</li><li>' + communityCredit(credit) +
+    '</li><li>' + credit(discoverySource,'Open GTA 6 Map · fbritoferreira and contributors') + ' · ' +
+    credit('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0') + '. Adapted map records, day and night artwork, vector layers, pin symbols and coordinates. Individual location references are listed below.' +
+    '</li><li>' + credit('https://github.com/google/fonts/tree/e77fdf0f4f6757f773feeea5603898e7d875dceb/apache/yellowtail','Yellowtail · Brian J. Bonislawsky / Astigmatic') + ' · <a href="life/assets/yellowtail-LICENSE.txt">Apache 2.0 licence</a>' +
     '</li><li>' +
-    sourceLink('https://www.rockstargames.com/VI/media/screenshots', 'Rockstar screenshots') +
+    credit('https://www.rockstargames.com/VI/media/screenshots', 'Rockstar screenshots') +
     '</li><li>' +
-    sourceLink(MUSIC_SOURCE, 'Rockstar music and station previews') +
+    credit(MUSIC_SOURCE, 'Rockstar music and station previews') +
     '</li><li>' +
-    sourceLink('https://kenney.nl/assets/interface-sounds', 'Kenney Interface Sounds · CC0') +
+    credit('https://kenney.nl/assets/interface-sounds', 'Kenney Interface Sounds · CC0') +
     '</li><li>' +
-    sourceLink(
+    credit(
       'https://github.com/google/fonts/tree/main/ofl',
       'Barlow Condensed, Inter and IBM Plex Mono · SIL OFL',
     ) +
     '</li><li><a href="review/asset-provenance.json">Local asset provenance ↗</a></li><li><a href="#style" data-action="nav" data-id="style">Production style guide ↗</a></li></ul>' +
     '<h2>Appearance and narration</h2><p>Game-inspired colour and type presets by ELPABLO Studios. Studio shopping illustrations are approximate. Voice performances in the original trailers are from Rockstar Games. Script narration uses the selected narrator.</p><p>Additional typefaces licensed under the SIL Open Font License: <a href="life/assets/type/bungee-OFL.txt">Bungee</a>, <a href="life/assets/type/monoton-OFL.txt">Monoton</a> and <a href="life/assets/type/unifrakturmaguntia-OFL.txt">UnifrakturMaguntia</a>.</p>' +
     communityCredits() + '<p>GTA 6 hash database · NotHGM and contributors. <a href="life/assets/reference-data-notices.txt">Bundled data and licence notices</a></p>' +
-    '<p>Walkthrough sources appear in each guide. Profiles can sync to the local account service. The Ocean Beach street survey and entrance illustration are studio interpretations of the cited map and storefront.</p>'+sourceLink(shopSource,'Ocean Beach storefront evidence')+'</div>';
+    '<p>The Ocean Beach street survey and entrance illustration interpret the official print map and a storefront observation.</p>'+credit(shopSource,'Ocean Beach storefront evidence')+
+    '<h2>Source catalogue</h2><p>Find the research behind a guide, map record, wardrobe entry or photograph. Story credits follow your spoiler settings.</p>' +
+    '<label>Find a credit<input id="credit-query" type="search" maxlength="100" placeholder="Title or publisher"></label><p id="credit-count" role="status"></p><ul id="credit-list"></ul><button class="button" id="credit-more" type="button">Show more credits</button></div>';
+  const records = new Map();
+  function add(url, title) {
+    if (!url || !title || !url.startsWith('https://')) return;
+    if (!records.has(url)) records.set(url, new Set());
+    records.get(url).add(title);
+  }
+  for (const item of library.filter(item => allowed(item, state))) {
+    add(item.source, item.title);
+    for (const [title, url] of item.references || []) add(url, title);
+  }
+  for (const game of legacyGames) add(game.source, game.title);
+  for (const photo of hdPhotos) {
+    add(photo.source, photo.title);
+    add(photo.original, photo.title + ' · full resolution');
+  }
+  for (const row of broadcastCredits) add(row.watch, row.title);
+  for (const row of catalogPlates) add(row.source, row.title);
+  for (const study of carStudies) add('https://grindcoast.com/gta-6-vehicles/'+study.id,study.name+' · Grind Coast illustrations');
+  add('https://grindcoast.com/gta-6-vehicles-checklist','Vehicle profile illustrations · Grind Coast');
+  for (const control of consoleShortcuts) {
+    add(controlSources.grind,control.title+' · Grind Coast research');
+    for(const key of control.sources) add(controlSources[key],control.title+' · console input');
+  }
+  add('https://thoseawesomeguys.com/prompts/','Controller prompts · Nicolae Berbece and Paul Paun · CC0');
+  for (const place of floridaPlaces) add('https://mapheist.com/en/case/'+place.id+'/',place.name+' · Florida counterpart');
+  add('https://www.flickr.com/photos/southbeachcars/53633246122/','Kaseya Center · Florida photograph by Phillip Pessar · CC BY 2.0');
+  for (const [title, url] of cardSets) add(url, title);
+  for (const item of styleById.values()) {
+    add(item.source, item.name);
+    add(item.photoSource, item.name);
+    for (const [shop,,,, url] of item.shops) add(url, shop + ' · ' + item.name);
+  }
+  for (const row of discoveryRecords().rows) {
+    if (!state.spoilers || publicDiscoveryKinds.has(row.kind)) for (const url of row.sources) add(url, row.name);
+  }
+  for (const row of wildlifeResearch) {
+    add(row.source, row.name);
+    if (row.photo?.observation) add('https://www.inaturalist.org/observations/'+row.photo.observation, row.name+' · '+row.photo.credit+' · '+row.photo.license);
+  }
+  add('https://meowdb.com/gta6/vehicles','Vehicle records and tuning ratings');
+  add(clothesSource,'Clothing menus'); add(salonSource,'Salon survey'); add(hairLucia,'Lucia’s salon options');
+  const rows = [...records].map(([url, titles]) => ({url, titles:[...titles], query:normalise(url+' '+[...titles].join(' '))}));
+  const search = main.querySelector('#credit-query'), list = main.querySelector('#credit-list'), more = main.querySelector('#credit-more');
+  let limit = 20;
+  function update() {
+    const query = normalise(search.value);
+    const matches = rows.filter(row => row.query.includes(query));
+    main.querySelector('#credit-count').textContent = matches.length + (matches.length === 1 ? ' source' : ' sources');
+    list.innerHTML = matches.slice(0,limit).map(({url,titles}) => {
+      const title = (query && titles.find(value => normalise(value).includes(query))) || titles[0];
+      return '<li>'+credit(url,title)+' <small>'+esc(new URL(url).hostname)+'</small></li>';
+    }).join('');
+    more.hidden = matches.length <= limit;
+  }
+  search.oninput = () => { limit = 20; update(); };
+  more.onclick = () => { limit += 20; update(); };
+  update();
 }
 function renderStyleGuide() {
   main.innerHTML =
@@ -780,7 +836,7 @@ function openUtility(kind, data = null) {
   utilityKind = kind;
   const titles = {
     palette:'Colour scheme',typeface:'Title font',narration:'Voice studio',
-    menu: 'Studio menu',
+    menu: mobileNavigation.matches ? 'Leonida Life' : 'Studio menu',
     regions: 'Pick a postcard',
     search: 'Search Leonida Life',
     spoilers: 'Spoiler settings',
@@ -798,7 +854,7 @@ function openUtility(kind, data = null) {
     flag: ()=>flagPanel(data),
     install: installationHelp,
     palette:()=>appearancePanel('palette'),typeface:()=>appearancePanel('typeface'),narration:voicePanel,
-    menu: studioDirectory,
+    menu: () => mobileNavigation.matches ? mobileDirectory() : studioDirectory(),
     regions: () =>
       '<div class="postcard-grid picker-grid">' +
       regions.map(regionCard).join('') +
@@ -876,6 +932,7 @@ function openUtility(kind, data = null) {
     '</div>';
   if (restoreToast) utilityDialog.append(toast);
   if (!utilityDialog.open) utilityDialog.showModal();
+  if (kind==='menu' && mobileNavigation.matches && !drawerDrag?.opening) rememberDrawer();
   utilityDialog.scrollTop = 0;
   if (kind === 'search') utilityDialog.querySelector('input').focus();
   else utilityDialog.querySelector('[data-action="close-utility"]').focus({ preventScroll: true });
@@ -890,7 +947,7 @@ function updateLightbox() {
   const media = photoArchive[galleryIndex-featuredCount];
   const originals = (media?.originals || []).filter(([,url]) => hdPhotos.some(item => item.original === url));
   utilityDialog.querySelector('#official-formats').innerHTML = '<span>Rockstar Games · gallery photograph</span>' +
-    originals.map(([label,url])=>sourceLink(url,'Original JPEG · '+label)).join('');
+    originals.map(([label,url])=>sourceLink(url,'View full resolution · '+label,'media')).join('');
 }
 function closeUtility() {
   if (!utilityDialog.open) return;
@@ -910,8 +967,14 @@ function changeSpoilers() {
 }
 
 const clickActions = {
+  'drawer-link': link => {
+    closeUtility();
+    state.intro=true;
+    if (link.hash.includes('/')) navigate(link.hash);
+    else nav(link.hash.slice(1));
+  },
   'save-plate': async (button,id)=>{
-    const plate=betaPlates.find(p=>p.id===id);
+    const plate=catalogPlates.find(p=>p.id===id);
     if(!plate) return;
     button.disabled=true;
     try {
@@ -927,6 +990,14 @@ const clickActions = {
   },
   nav: (_, id) => {
     closeUtility();
+    if(route?.view==='welcome' && id==='discover' && document.startViewTransition && !reduced.matches){
+      const root=document.documentElement;
+      if(root.classList.contains('entering-atlas')) return;
+      root.classList.add('entering-atlas');
+      const transition=document.startViewTransition(()=>{if(route?.view==='welcome')nav(id);});
+      transition.finished.finally(()=>root.classList.remove('entering-atlas'));
+      return;
+    }
     nav(id);
   },
   skip: () => leaveWelcome(),

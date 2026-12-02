@@ -21,66 +21,47 @@ const action = (name, label, cls = '', id = '', symbol = '') =>
   (symbol ? icon(symbol) : '') +
   esc(label) +
   '</button>';
-function sourceLink(url, label) {
-  try {
-    const dest = new URL(url);
-    const testInbox = dest.origin === 'http://127.0.0.1:48763' && isHosted;
-    if ((dest.protocol === 'https:' || testInbox) && !dest.username && !dest.password) {
-      return '<button type="button" class="source-credit" data-source="' + esc(dest.href) + '">' + esc(label) + '</button>';
-    }
-  } catch { /* A missing catalogue URL still has a readable source label. */ }
-  return esc(label);
+function sourceLink(url, label, purpose = '') {
+  let id;
+  if (purpose === 'media') {
+    const photo = hdPhotos.find(item => item.original === url);
+    const movie = broadcastCredits.find(row => row.watch === url && row.art);
+    if (photo) id = 'photo:' + photo.id;
+    else if (movie) id = 'film:' + movie.art.split('/').pop();
+  } else if (purpose === 'credits') {
+    try {
+      const target = new URL(url);
+      if (target.protocol === 'https:' && !target.username && !target.password) id = target.href;
+    } catch { /* A source entry can omit its publisher address. */ }
+  } else if (purpose === 'inbox' && isHosted && url === 'http://127.0.0.1:48763') {
+    return '<a href="http://127.0.0.1:48763/" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>';
+  }
+  return id ? '<button type="button" class="source-credit" data-source="' + esc(id) + '">' + esc(label) + '</button>' : '';
 }
 const sourceDialog = document.querySelector('#source-dialog');
 function openSourceRecord(button) {
-  const url = new URL(button.dataset.source);
-  const label = button.textContent;
+  const id = button.dataset.source;
+  const photo = hdPhotos.find(item => id === 'photo:' + item.id);
+  const film = broadcastCredits.find(row => row.watch && row.art && id === 'film:' + row.art.split('/').pop());
   let body;
-  const bundled=hdPhotos.find(item=>item.original===url.href);
-  const film = broadcastCredits.find(row => row.watch === url.href && row.art);
-  const legacy = legacyGames.find(game => game.source === url.href);
-  const reference=communityReference.notices.findIndex((_,i)=>repositoryURL(i)===url.href);
-  const style=styleById.get(location.hash.split('/').at(-1));
-  if(style && [style.source,style.photoSource,...style.shops.map(s=>s[4])].includes(url.href)) {
-    body='<h3>'+esc(styleTitle(style))+'</h3><p>'+esc(style.who+' · '+style.kind)+'</p>'+
-      '<p>'+esc(style.shops.filter(s=>(s[4]||style.source)===url.href).map(s=>[s[0],s[1],s.length>3?stylePrice(s[3]):styleQuote(style)].filter(Boolean).join(' · ')).join(' / '))+'</p>'+
-      '<p class="source-address">'+esc(url.href)+'</p>';
-  } else if(reference>=0) {
-    const item=communityReference.notices[reference];
-    const [hash,title]=[['#garage','Open vehicle compendium'],['#guides','Open chapter guides'],['#classic-codes','Open San Andreas cheat book']][reference];
-    body='<p>'+esc(item.repository)+'</p><p class="source-address">'+esc(item.revision)+'</p><a href="'+hash+'">'+title+'</a>'+
-      '<details><summary>MIT licence</summary><pre>'+esc(item.license)+'</pre></details>';
-  } else if (url.href === discoverySource || url.href === 'https://github.com/fbritoferreira/gta6' ||
-      url.href === 'https://creativecommons.org/licenses/by/4.0/') {
-    body = '<p>Map research by fbritoferreira and Open GTA 6 Map contributors. Leonida Life adapts their coordinates, field notes, day and night tiles and pin symbols for its atlas and itineraries.</p>' +
-      '<p>Game artwork and captures belong to their respective owners. The community data and original work use CC BY 4.0.</p>' +
-      '<p class="source-address">'+esc(discoverySource)+'</p><details><summary>Map licence and attribution</summary><pre>'+esc(openMapData.license)+'</pre></details>'+
-      '<details><summary>Icon licence</summary><pre>'+esc(openMapData.iconLicense)+'</pre></details>';
-  } else if (film) {
+  if (film) {
     const file = film.art.split('/').pop().replace(/\.webp$/, '.mp4');
-    body = '<video controls playsinline preload="none" poster="'+esc(film.art)+'" src="'+esc(ASSETS+'films/'+file)+'"></video><p>Rockstar Games · '+(file.includes('extended-look')?'360p':'720p')+'</p>';
-  } else if (bundled) {
-    body = '<img class="source-image" src="'+esc(ASSETS+'hd/'+bundled.id+'-original.jpg')+'" alt="'+esc(bundled.title)+'">';
-  } else if (legacy) {
-    body = '<article><h3>'+esc(legacy.title)+'</h3><p>'+esc(legacy.year+' · '+legacy.setting)+'</p><p>'+esc(legacy.story)+'</p><p><strong>Playable</strong> '+esc(legacy.people)+'</p><a href="#legacy">Explore the GTA legacy</a></article>';
-  } else {
-      const records=library.filter(item => allowed(item,state) && (item.source===url.href ||
-        item.references?.some(ref=>ref[1]===url.href)));
-      const current=route?.detail;
-      if(current && records.includes(current)) records.unshift(records.splice(records.indexOf(current),1)[0]);
-      const entries = [...new Set(records.map(item=>item.type==='mission'?findItem('guide',item.guide)||item:item))].filter(item=>allowed(item,state));
-      body=entries.slice(0,6).map(item=>{
-          const view=({place:'atlas',region:'atlas',guide:'guides',mission:'guides',station:'radio',entry:'field'})[item.type];
-          const name=esc(item.title);
-          return '<article><h3>'+(view?'<a href="'+esc(pathFor(view,item,item.region))+'">'+name+'</a>':name)+'</h3><p>'+esc(item.summary || item.description || '')+'</p></article>';
-        }).join('') || '<p>'+esc(label)+' is credited in the Leonida Life catalogue.</p>';
-  }
+    body = '<video controls playsinline preload="none" poster="'+esc(film.art)+'" src="'+esc(ASSETS+'films/'+file)+'"></video>';
+  } else if (photo) {
+    body = '<img class="source-image" src="'+esc(ASSETS+'hd/'+photo.id+'-original.jpg')+'" alt="'+esc(photo.title)+'"><p>'+esc(photo.author)+'</p>';
+  } else if (button.closest('.credits-page') && id.startsWith('https://')) {
+    body = '<p class="source-address">'+esc(id)+'</p>';
+    if ([discoverySource,'https://github.com/fbritoferreira/gta6','https://creativecommons.org/licenses/by/4.0/'].includes(id)) {
+      body += '<details><summary>Map licence and attribution</summary><pre>'+esc(openMapData.license)+'</pre></details>'+
+        '<details><summary>Icon licence</summary><pre>'+esc(openMapData.iconLicense)+'</pre></details>';
+    }
+  } else return;
   sourceDialog.innerHTML='<div class="source-reader"><form method="dialog"><button class="button" autofocus>Close</button></form>'+
-    kicker(bundled?bundled.author:url.hostname)+'<h2 id="source-title">'+esc(label)+'</h2>'+body+'<p role="status"></p></div>';
+    kicker(film?'Film':photo?'Full resolution':'Source credit')+'<h2 id="source-title">'+esc(button.textContent)+'</h2>'+body+'<p role="status"></p></div>';
   const medium=sourceDialog.querySelector('video,img');
   if(medium) medium.addEventListener('error',()=>{const status=sourceDialog.querySelector('[role=status]');
     if(!status || !medium.isConnected) return;
-    status.textContent=bundled?'The full-resolution photo is unavailable on this device. Close this viewer to return to the gallery preview.':'The film is unavailable on this device. Reconnect and open it again.';});
+    status.textContent=photo?'The full-resolution photo is unavailable on this device. Close this viewer to return to the gallery preview.':'The film is unavailable on this device. Reconnect and open it again.';});
   sourceDialog.showModal();
 }
 document.addEventListener('click', event=>{
@@ -138,7 +119,8 @@ function readRoute() {
 }
 function navigate(hash, replace = false, meta = {}) {
   if (location.hash === hash && !replace) return;
-  const method = replace ? 'replaceState' : 'pushState';
+  const method = replace || history.state?.studioDrawer ? 'replaceState' : 'pushState';
+  if (history.state?.studioDrawer) drawerOrigin='';
   history[method]({ life: true, ...meta }, '', hash);
   applyRoute();
 }
@@ -166,10 +148,12 @@ function leaveWelcome(id, invoker) {
   if (id) selectRegion(id, invoker);
   else nav('atlas');
 }
+let finishOpening = null;
 function applyRoute() {
   const next = readRoute();
   const previous = route;
   if (previous?.view !== next.view) {
+    if (previous?.view === 'welcome') finishOpening?.();
     if(previous?.view==='assistant')stopDispatch();
     if (previous?.view === 'discover') unmountDiscoveryMap();
     if (previous) {
@@ -266,11 +250,11 @@ function renderHeader() {
           '</a>',
       )
       .join('') +
-    '</nav><div class="header-actions">' +
+    '<button type="button" class="dock-menu" data-action="menu" aria-label="More destinations" aria-haspopup="dialog" aria-controls="utility-dialog"><span class="dock-dots" aria-hidden="true">•••</span>More</button></nav><div class="header-actions">' +
     '<button type="button" class="header-button era-tool" data-preferences="palette" aria-label="Change colour scheme" title="Colour scheme" aria-haspopup="dialog"><span class="palette-wheel" aria-hidden="true"></span></button>'+
     '<button type="button" class="header-button era-tool" data-preferences="typeface" aria-label="Change font" title="Font" aria-haspopup="dialog"><span class="font-symbol" aria-hidden="true">Aa</span></button>'+
     action('search', 'Search', 'header-button', '', 'search') +
-    '<button class="header-button menu-button" data-action="menu" aria-haspopup="dialog" aria-label="Studio menu"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></button></div>';
+    '<button class="header-button menu-button" data-action="menu" aria-haspopup="dialog" aria-controls="utility-dialog" aria-label="Studio menu"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></button></div>';
   document.body.dataset.view = view;
 }
 function renderView() {
@@ -318,22 +302,24 @@ function renderView() {
 }
 function renderIntro() {
   main.innerHTML =
-    '<section class="opening" aria-label="Welcome to Your GTA 6 companion app">' +
-    '<picture class="opening-photo"><source media="(max-width: 820px)" srcset="' +
-    ASSETS +
-    'vice-dusk-small.webp">' +
-    picture(ASSETS + 'vice-dusk.webp', 'Vice City skyline at dusk', '', false) +
+    '<section class="opening cinematic-opening" aria-label="Welcome to Leonida Life">' +
+    '<picture class="opening-photo"><source media="(max-width: 700px) and (orientation: portrait)" srcset="' +
+    ASSETS + 'hd/jason-and-lucia-rooftop-portrait-screen.webp 607w, ' + ASSETS + 'hd/jason-and-lucia-rooftop-portrait-detail.webp 1440w" sizes="100vw">' +
+    '<img fetchpriority="high" decoding="async" src="'+ASSETS+'hd/jason-and-lucia-rooftop-landscape-screen.webp" srcset="'+
+    ASSETS+'hd/jason-and-lucia-rooftop-landscape-screen.webp 1080w, '+ASSETS+'hd/jason-and-lucia-rooftop-landscape-detail.webp 2560w" sizes="100vw" alt="Jason and Lucia on a rooftop above Vice City">' +
     '</picture><div class="opening-scrim"></div>' +
+    '<svg class="opening-aperture" aria-hidden="true" focusable="false" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">' +
+    '<path fill="#100e17" fill-rule="evenodd" d="M0 0H1200V760H0Z M381 246H463L519 430L595 246H680L556 517H472Z M700 246H779L719 517H640Z"/></svg>' +
     '<div class="opening-inner"><div class="opening-meta"><span>' +
     icon('waypoint') +
-    ' VICE CITY AT DUSK</span>' +
+    ' VICE CITY</span>' +
     action('skip', 'Skip intro', 'ghost') +
     '</div><div class="hero-copy">' +
     '<img class="studio-signature" src="' +
     ASSETS +
     'studio-signature.svg" alt="ELPABLO Studios">' +
-    '<h1 class="beta-name">Your GTA 6<br>companion app<span class="hero-period">.</span></h1>' +
-    '<p class="hero-deck">Leonida Life Beta · Maps, walkthroughs and your playthrough.</p>' +
+    '<h1 class="beta-name">Leonida<br><span>Life</span></h1>' +
+    '<p class="hero-deck">Your GTA 6 companion app</p>' +
     '<div class="hero-actions">' +
     action('nav', 'Open the map', 'primary', 'discover', 'atlas') +
     action('nav', 'Browse catalog', 'ghost', 'catalog') + installAction('ghost') +
@@ -348,6 +334,40 @@ function renderIntro() {
     '<div class="postcard-grid">' +
     regions.map((region) => regionCard(region)).join('') +
     '</div></section>';
+  animateOpening(main.querySelector('.cinematic-opening'));
+}
+
+function animateOpening(scene) {
+  finishOpening?.();
+  const aperture=scene.querySelector('.opening-aperture');
+  if(reduced.matches || !aperture.animate) return;
+  const duration=1700;
+  const zoom=aperture.animate([
+    {transform:'scale(1)',opacity:1,offset:0},
+    {transform:'scale(1.06)',opacity:1,offset:.20},
+    {transform:'scale(4.5)',opacity:1,offset:.67},
+    {transform:'scale(32)',opacity:0,offset:1},
+  ],{duration,easing:'cubic-bezier(.45,.04,.65,1)',fill:'both'});
+  // Scrolling advances the reveal without trapping the page or hijacking a swipe.
+  const firstScroll=scrollY;
+  const advance=()=>{
+    const fraction=Math.min(1,Math.max(0,scrollY-firstScroll)/Math.max(1,scene.clientHeight*.42));
+    if(fraction>0) zoom.currentTime=Math.max(zoom.currentTime || 0,duration*fraction);
+  };
+  const finish=()=>{
+    removeEventListener('scroll',advance);
+    reduced.removeEventListener('change',finish);
+    zoom.onfinish=null;
+    zoom.oncancel=null;
+    zoom.cancel();
+    aperture.remove();
+    finishOpening=null;
+  };
+  finishOpening=finish;
+  zoom.onfinish=finish;
+  zoom.oncancel=finish;
+  reduced.addEventListener('change',finish,{once:true});
+  addEventListener('scroll',advance,{passive:true});
 }
 function regionCard(region) {
   return (
@@ -683,16 +703,7 @@ function renderDetail(item, resume = false) {
     detailDialog.innerHTML = entryDetail(item);
   } else if (item.type === 'guide') {
     const { done, total } = readProgress(item);
-    const source = new URL(item.source).hostname.replace(/^www\./, '');
-    const sourceLabel = item.sourceLabel || 'Research · ' + (source === 'powerpyx.com' ? 'PowerPyx' : source);
-    const primarySource = sourceLink(item.source, sourceLabel);
-    const guideSources = item.references?.length
-      ? '<ul><li>' +
-        primarySource +
-        '</li>' +
-        item.references.map(([label, url]) => '<li>' + sourceLink(url, label) + '</li>').join('') +
-        '</ul>'
-      : primarySource;
+    const huntPin=item.huntPin && discoveryRecords().byId.get(item.huntPin);
     detailDialog.innerHTML =
       '<div class="dialog-top">' +
       kicker('FIELD GUIDE · ' + chapterName(item.chapter)) +
@@ -705,6 +716,9 @@ function renderDetail(item, resume = false) {
       esc(item.title) +
       '</h2>' +
       (item.summary ? '<p>' + esc(item.summary) + '</p>' : '') +
+      (huntPin?.shot?'<figure class="hunt-photo">'+picture(discoveryCaptureBase+encodeURIComponent(huntPin.shot),huntPin.name)+
+        '<figcaption>Gameplay capture at the recorded pin</figcaption></figure>':'')+
+      (item.id==='randys-wish-list'?catalogAnchor('#catalog/study/zorrusso','See five views of the Zorrusso','class="button"'):'')+
       '</div>' +
       '<div class="guide-actions">' +
       action(
@@ -753,7 +767,7 @@ function renderDetail(item, resume = false) {
               (item.stepPaths[index].startsWith('#discover/search/') ? 'Find locations in the atlas' :
                item.stepPaths[index].startsWith('#discover/') ? 'Open map location' :
                item.stepPaths[index].startsWith('#catalog/card/') ? 'Card details and sightings' :
-               item.stepPaths[index] === '#garage' ? 'Open vehicle compendium' : 'Open guide')+'</a>' : '')+'</li>',
+               item.stepPaths[index] === '#garage' ? 'Open vehicle compendium' : 'Open guide')+'</a>'+pinPreviewButton(item.stepPaths[index],step.title) : '')+'</li>',
         )
         .join('') +
       '</ol>' +
@@ -770,13 +784,7 @@ function renderDetail(item, resume = false) {
           '</ul></details>'
         : '') +
       missionReferencePanel(item) +
-      '<details class="source-box"><summary>Source and platform</summary><p>' +
-      esc(item.platform) +
-      '</p><p>' +
-      (item.checked ? 'Source checked ' + item.checked : 'Original handbook entry · source review pending') +
-      '</p>' +
-      guideSources +
-      '</details></div>';
+      (item.platform ? '<p class="fine">'+esc(item.platform)+'</p>' : '') + '</div>';
   } else {
     detailDialog.innerHTML =
       '<div class="dialog-top">' +
@@ -912,8 +920,9 @@ function initialise() {
   });
   detailDialog.addEventListener('close', restoreDetailFocus);
   utilityDialog.addEventListener('close', () => {
-    const fallback = document.querySelector('[data-action="menu"]');
-    (utilityInvoker?.isConnected ? utilityInvoker : fallback)?.focus({ preventScroll: true });
+    const fallback = document.querySelector('.menu-button');
+    if (!utilityDialog.open && (!utilityInvoker?.isConnected || document.activeElement===document.body || utilityInvoker===document.activeElement))
+      (utilityInvoker?.isConnected ? utilityInvoker : fallback)?.focus({ preventScroll: true });
     if (toast.parentElement === utilityDialog) document.body.append(toast);
   });
   document.addEventListener(

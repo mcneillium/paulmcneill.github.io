@@ -26,9 +26,14 @@ const styleCuts = [
   [/jacket|hood|sweatshirt|blazer|coat|long sleeve|jersey|sweater/i,'M52 34l17-12 21 1 19 11 13 10 17 79-19 4-13-46 3 57H50l3-57-13 46-19-4 17-79z','M68 28l12 18 13-18 M80 47v86 M57 112l14-10m19 0 13 10'],
   [/shirt|polo|tee|top|blouse|corset/i,'M50 34l17-10q13 6 26 0l17 10 26 30-19 18-12-9 3 58q-28 7-56 0l2-58-12 9-19-18z','M67 26q10 20 26 0 M51 124q27 6 55 0'],
 ];
-function studioStyleFile(item) {
+function studioStylePortrait(item) {
   if(item.name==='Cuban Shirt' && item.variant==='Anthracite Snakeskin') return ASSETS+'studio-style/cuban-anthracite.webp';
   if(item.name==='Long Slick Back' && item.who==='Jason') return ASSETS+'studio-style/long-slick-back.webp';
+  return '';
+}
+function studioStyleFile(item) {
+  const portrait=studioStylePortrait(item);
+  if(portrait) return portrait;
   const title=[item.kind,item.name,item.variant].join(' ');
   const ink=stylePalette.find(([pattern])=>pattern.test(item.variant||item.name))?.[1]||'#9c9387';
   const paper='#eee6d8', outline='#433e39';

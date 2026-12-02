@@ -36,8 +36,8 @@ function renderHdGallery() {
     '<section class="hd-orbit"><div><h2>Florida from space</h2><p>A real-world reference from NASA’s astronaut photography collection. Follow the light along the coast from Miami towards the Keys.</p></div>' +
     hdTiles(hdPhotos.slice(8)) +
     '</section>' +
-    '<section><h2>Rockstar film room</h2><p>Four trailers in 720p and the complete 26-minute extended look in 360p. Choose a film to play here.</p><div class="hd-links">' +
-    films.map(row => sourceLink(row.watch,row.title)).join('') +
+    '<section><h2>Film room</h2><p>Four trailers in 720p and the complete 26-minute extended look in 360p. Choose a film to play here.</p><div class="hd-links">' +
+    films.map(row => sourceLink(row.watch,row.title, 'media')).join('') +
     '</div></section>' +
     catalogAnchor('#catalog/group/Wallpapers','Browse wallpapers','class="button"') + ' ' + namedView('gallery', 'All gallery collections') +
     '</div>';
@@ -97,8 +97,7 @@ function updateHdViewer() {
     '</p><p class="fine">' +
     esc(item.author) +
     '</p><p class="hd-image-status" role="status"></p><div class="hd-links">' +
-    sourceLink(item.original, 'Original JPEG · ' + item.dimensions.join(' × ')) +
-    sourceLink(item.source, 'Photo credit') +
+    sourceLink(item.original, 'View full resolution · ' + item.dimensions.join(' × '), 'media') +
     '</div>';
 }
 function moveHd(step) {

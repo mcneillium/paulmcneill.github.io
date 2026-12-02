@@ -5,7 +5,8 @@ const friendStorage = () => 'leonida-friends-v1:'+STATE_KEY;
 const friendBook = key => JSON.parse(localStorage.getItem(key) || '{"contacts":[]}');
 const writeFriendBook = (key,book) => localStorage.setItem(key,JSON.stringify(book));
 const friendBytes = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-let friendSyncTimer,friendCatalogue;
+let friendCatalogue;
+const friendSyncTimers = new Map();
 const friendJobs = new Map();
 
 function catalogueForFriends() {
@@ -17,7 +18,7 @@ function catalogueForFriends() {
       groups.objectives.set(m.id+'/'+i,{label:m.title+' · '+obj.label,guard:m});
   }
   for(const g of companionGuides)for(const s of g.steps)
-    groups.steps.set(g.id+'/'+s.id,{label:g.title+' · '+s.title,guard:g});
+    groups.steps.set(g.id+'/'+s.id,{label:g.title+' · '+(s.title || s.body),guard:g});
   for(const p of discoveryRecords().rows)groups.finds.set(p.id,{label:p.name,mapKind:p.kind});
   for(const [id,name] of communityReference.vehicles)groups.scans.set(String(id),{label:typeof name==='string'?name:String(id)});
   friendCatalogue=groups;return groups;
@@ -52,13 +53,12 @@ function serializeFriendJob(key,fn) {
   job.finally(()=>{if(friendJobs.get(key)===job)friendJobs.delete(key);}).catch(()=>{});
   return job;
 }
-function publishFriendCard(key,force=false) {
+function publishFriendCard(key,owner,card) {
   return serializeFriendJob(key,async()=>{
-    if(key!==friendStorage())return;
-    const book=friendBook(key);if(!book.sharing)return;
-    const card=myFriendCard(book.sharing.name);
+    const book=friendBook(key);
+    if(book.sharing?.owner!==owner)return;
     const digest=friendBytes(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(card)))));
-    if(!force && digest===book.sharing.digest && Date.now()-book.sharing.sent<86400000)return;
+    if(digest===book.sharing.digest && Date.now()-book.sharing.sent<86400000)return;
     const revision=Math.max(Date.now(),(book.sharing.sent || 0)+1);
     await friendRequest('PUT',book.sharing.owner,{...card,revision});
     const fresh=friendBook(key);
@@ -68,12 +68,19 @@ function publishFriendCard(key,force=false) {
   });
 }
 function scheduleFriendSync(){
-  clearTimeout(friendSyncTimer);
-  const key=friendStorage();if(!friendBook(key).sharing)return;
-  friendSyncTimer=setTimeout(()=>publishFriendCard(key).catch(()=>{}),900);
+  const key=friendStorage(),sharing=friendBook(key).sharing;
+  if(!sharing)return;
+  // A player can leave this playthrough before the delayed write runs.
+  const card=myFriendCard(sharing.name);
+  clearTimeout(friendSyncTimers.get(key));
+  friendSyncTimers.set(key,setTimeout(()=>{
+    friendSyncTimers.delete(key);
+    publishFriendCard(key,sharing.owner,card).catch(()=>{});
+  },900));
 }
 document.addEventListener('life-saved',scheduleFriendSync);
 window.addEventListener('online',scheduleFriendSync);
+window.addEventListener('pageshow',scheduleFriendSync);
 
 function renderFriends() {
   const key=friendStorage(),book=friendBook(key),sharing=book.sharing;
@@ -112,7 +119,7 @@ function renderFriends() {
         const owner=friendBytes(crypto.getRandomValues(new Uint8Array(32)));
         const code=friendBytes(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(owner))));
         const current=friendBook(key);current.sharing={name,owner,code};writeFriendBook(key,current);
-        try{await publishFriendCard(key,true);}catch(e){const latest=friendBook(key);if(latest.sharing?.owner===owner){delete latest.sharing;writeFriendBook(key,latest);}throw e;}
+        try{await publishFriendCard(key,owner,myFriendCard(name));}catch(e){const latest=friendBook(key);if(latest.sharing?.owner===owner){delete latest.sharing;writeFriendBook(key,latest);}throw e;}
         repaint('Your progress is ready to share.');
       }else{
         let code=form.elements.invite.value.trim();

@@ -111,15 +111,15 @@ function styleBranches(shop,area) {
   return candidates.filter(p=>[p.name,p.area,p.district].some(v=>normalise(v).includes(district)));
 }
 function styleShopRows(item) {
-  return item.shops.map(([shop,area,who,price,source])=>{
+  return item.shops.map(([shop,area,who,price])=>{
     const pins=styleBranches(shop,area);
     const approx=Boolean(area.includes('(') || pins.length>1);
     const href=pin=>discoveryPinHref(pin.id)+'/style/'+item.id;
     return '<li><strong>'+esc(shop)+'</strong><small>'+esc([area,who && who[0].toUpperCase()+who.slice(1),price!==undefined?stylePrice(price):styleQuote(item)].filter(Boolean).join(' · '))+'</small>'+
       (approx && pins.length?'<p>Mapped branches'+(area?' in this district':'')+'. Exact branch for this offer is unconfirmed.</p>':'')+
-      (pins.length?pins.map(p=>catalogAnchor(href(p),pins.length===1 && !approx?'Show shop on map · '+(discoveryArea(p)||p.name):p.name,'class="shop-map-link"')).join(''):
+      (pins.length?pins.map(p=>catalogAnchor(href(p),pins.length===1 && !approx?'Show shop on map · '+(discoveryArea(p)||p.name):p.name,'class="shop-map-link"')+pinPreviewButton(href(p),p.name)).join(''):
         '<p>Pin unconfirmed for this seller'+(area?' in '+esc(area):'')+'.</p>')+
-      (source && source!==item.source?sourceLink(source,new URL(source).hostname+' · menu observation'):'')+'</li>';
+      '</li>';
   }).join('');
 }
 function styleComplete(item) {
@@ -136,17 +136,23 @@ function styleVariants(item) {
 document.addEventListener('change',event=>{
   if(event.target.id==='shop-variant' && styleById.has(event.target.value)) navigate('#catalog/style/'+event.target.value);
 });
-function styleQuickMap(item) {
-  if(!item.shops.length) return '';
+function styleShopTargets(item) {
   const pins=new Map();
   for(const [shop,area] of item.shops) {
     const matches=styleBranches(shop,area);
-    if(matches.length!==1 || area.includes('(')) return '<button type="button" class="button shop-jump">View sellers and map pins</button>';
+    if(matches.length!==1 || area.includes('(')) return null;
     pins.set(matches[0].id,matches[0]);
   }
+  return pins;
+}
+function styleQuickMap(item) {
+  if(!item.shops.length) return '';
+  const pins=styleShopTargets(item);
+  if(!pins) return '<button type="button" class="button shop-jump">View sellers and map pins</button>';
   if(pins.size!==1) return '<button type="button" class="button shop-jump">Choose a shop on the map</button>';
   const [pin]=pins.values();
-  return catalogAnchor(discoveryPinHref(pin.id)+'/style/'+item.id,'Map · '+pin.name,'class="button primary shop-direct"');
+  const path=discoveryPinHref(pin.id)+'/style/'+item.id;
+  return catalogAnchor(path,'Map · '+pin.name,'class="button primary shop-direct"')+pinPreviewButton(path,pin.name);
 }
 document.addEventListener('click',event=>{
   if(event.target.closest('.shop-jump')) document.querySelector('#shop-sellers-title')?.focus();
@@ -159,16 +165,26 @@ function styleArticle(item) {
     styleVariants(item)+(item.note?'<p>'+esc(item.note)+'</p>':'')+
     '<div class="shop-collection">'+styleHeroes(item).map(who=>styleToggle(item,who)).join('')+'</div>'+
     '<h2 tabindex="-1" id="shop-sellers-title">Where to get it</h2>'+(shopRows?'<ul class="shop-sellers">'+shopRows+'</ul>':'<p>No retail seller is recorded for this item.</p>')+
-    '<details><summary>Sources and prices</summary><p>Prices are in-game menu observations. A discount, character or colour can change what you see.</p>'+
-    sourceLink(item.source,'Menu record · '+new URL(item.source).hostname)+'</details></div></div>';
+    '<details><summary>About prices</summary><p>Prices are in-game menu observations. A discount, character or colour can change what you see.</p></details></div></div>';
+}
+function styleOfferAtPin(item,pin) {
+  if(!item || !pin) return null;
+  const quotes=new Set();
+  let precise=false;
+  for(const [shop,area,,price] of item.shops) {
+    const branches=styleBranches(shop,area);
+    if(!branches.some(branch=>branch.id===pin.id)) continue;
+    quotes.add(price===undefined?styleQuote(item):stylePrice(price));
+    if(branches.length===1 && !area.includes('(')) precise=true;
+  }
+  return quotes.size?{price:[...quotes].join(' / '),precise}:null;
 }
 function styleMapCard(view) {
   const parsed=discoveryRoute(),item=styleById.get(parsed.style);
-  if(!item || !view.active || !item.shops.some(([shop,area])=>styleBranches(shop,area).some(p=>p.id===view.active.id))) return '';
-  const quotes=item.shops.filter(([shop,area])=>styleBranches(shop,area).some(p=>p.id===view.active.id))
-    .map((offer)=>offer.length>3?stylePrice(offer[3]):styleQuote(item));
+  const offer=styleOfferAtPin(item,view.active);
+  if(!offer) return '';
   return '<section class="shop-map-card" aria-label="Shopping checklist">'+picture(styleFile(item),'')+
-    '<div><small>Shopping for · '+esc([...new Set(quotes)].join(' / '))+'</small>'+
+    '<div><small>Shopping for · '+esc(offer.price)+(offer.precise?'':' · Availability at this branch unconfirmed')+'</small>'+
     catalogAnchor('#catalog/style/'+item.id,styleTitle(item))+'<div>'+styleHeroes(item).map(who=>styleToggle(item,who)).join('')+'</div></div></section>';
 }
 function styleTile(doc) {

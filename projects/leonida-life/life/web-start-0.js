@@ -1988,7 +1988,7 @@ function renderReferenceCollection(mode) {
       'Find a model by its game identifier and record the vehicles you have scanned in this playthrough.':
       'Look up an effect or input for the classic game. Keep a separate save before experimenting with cheats.',
       garage?'Studio-Kit/assets/screenshots/vice-city-24.webp':ASSETS+'legacy-1.webp')+
-    (garage?'<a href="#field/entry/vehicle-scan">How to scan a vehicle</a> · <a href="#database/vehicles">Vehicle photos and tuning ratings</a>':'<a href="#legacy">The GTA legacy</a>')+
+    (garage?'<nav class="vehicle-links" aria-label="Vehicle guides"><a href="#catalog/group/Vehicle%20studies">Illustrated vehicle studies</a><a href="#guides/guide/randys-wish-list">Randy’s car locations</a><a href="#field/entry/vehicle-scan">How to scan a vehicle</a><a href="#database/vehicles">Vehicle photos and tuning ratings</a></nav>':'<a href="#legacy">The GTA legacy</a>')+
     '<div class="reference-filters"><label>Search '+(garage?'models':'cheats')+'<input type="search" maxlength="100" autocomplete="off"></label>'+
     (!garage?'<label>Platform<select name="platform"><option>PC keyboard</option><option>PlayStation</option></select></label>':'')+
     '<label>Category<select name="category"><option value="">All categories</option>'+categories.map(v=>'<option>'+esc(v)+'</option>').join('')+'</select></label>'+
@@ -4325,6 +4325,13 @@ const vehiclePhotos = {
   'Shitzu Squalo':'shitzu-squalo-01.webp',
 };
 const ratingLabels = ['Speed','Acceleration','Asphalt handling','Off-road handling','Strength'];
+function vehicleCatalogImage(name) {
+  if(vehiclePhotos[name]) return ['Studio-Kit/assets/ultimate-edition/'+vehiclePhotos[name],'Rockstar Games · game artwork'];
+  const study=carStudies.find(item=>item.name===name);
+  if(study) return [studyFile(study.id,'thumb'),'Grind Coast · fan illustration'];
+  if(vehicleProfiles[name]) return [ASSETS+'vehicle-profiles/'+vehicleProfiles[name]+'.webp','Grind Coast · fan illustration'];
+  return null;
+}
 
 function researchView() {
   const section = ['vehicles','wildlife','locations'].includes(location.hash.split('/')[1])
@@ -4342,9 +4349,12 @@ function researchView() {
   const records = vehicles ? vehicleResearch.map(([name,maker,group,stats])=>{
     const locations = byVehicle.get(normalise(name)) || [];
     const capture = locations.find(p=>p.shot);
-    const image = vehiclePhotos[name] ? 'Studio-Kit/assets/ultimate-edition/'+vehiclePhotos[name] :
-      capture ? discoveryCaptureBase+encodeURIComponent(capture.shot) : '';
-    return {name,group,info:maker,stats,image,credit:vehiclePhotos[name]?'Rockstar Games · game artwork':'Community map capture',locations};
+    const study=carStudies.find(item=>item.name===name);
+    const media=vehicleCatalogImage(name);
+    const useCapture=capture && !vehiclePhotos[name];
+    const image=useCapture?discoveryCaptureBase+encodeURIComponent(capture.shot):media?.[0] || '';
+    const credit=useCapture?'Community map capture':media?.[1] || '';
+    return {name,group,info:maker,stats,image,credit,locations,study};
   }) : wildlife ? wildlifeResearch.map(row=>({...row,info:row.photo?.species || '',
     image:row.photo?ASSETS+'wildlife/'+row.photo.file:'',credit:row.photo?'Real-world species · '+row.photo.credit+' / iNaturalist · CC0':''})) :
     visiblePins.map(p=>({name:p.name,group:p.type,info:discoveryArea(p),image:p.shot?discoveryCaptureBase+encodeURIComponent(p.shot):'',
@@ -4357,11 +4367,11 @@ function researchView() {
       '<a href="#database/'+id+'" '+(section===id?'aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav>'+
     '<p>'+ (vehicles?'The five tuning-menu ratings use a ten-point scale. Entries include named variants and vehicles identified in footage.' :
       wildlife?'Study wildlife with binoculars. In water, swim near the animal for the study prompt. Species photographs are real-world identification references.' :
-      'Location photographs, coordinates and source notes open in the discovery map. Your spoiler settings apply here.')+'</p>'+
+      'Location photographs and coordinates open in the discovery map. Your spoiler settings apply here.')+'</p>'+
     '<div class="research-filters"><label>Search records<input type="search" maxlength="100"></label><label>Category<select>'+
     choices([['','All categories'],...groups.map(g=>[g,g])],'')+'</select></label><label><input class="photos-only" type="checkbox"> With pictures</label></div>'+
     '<p class="research-count" role="status"></p><ul class="research-grid"></ul><button class="button research-more">Show more</button>'+
-    '<p class="fine">'+(vehicles?'Vehicle records and ratings · NiaMeowDB, 1 December 2026.':wildlife?'Checklist research · PowerPyx. Each photograph has its own credit.':'Coordinates and captures · Open GTA 6 Map contributors.')+'</p></section>';
+    '</section>';
   const page=main.querySelector('.research-page'),search=page.querySelector('[type=search]'),category=page.querySelector('select');
   const photos=page.querySelector('.photos-only'),more=page.querySelector('.research-more'),list=page.querySelector('ul');
   const params=new URLSearchParams(location.hash.split('/')[2] || '');
@@ -4380,6 +4390,7 @@ function researchView() {
       (r.image?'<figure><img loading="lazy" src="'+esc(r.image)+'" alt="'+esc((wildlife?'Real-world photograph of ':'')+r.name)+'"><figcaption>'+esc(r.credit)+'</figcaption></figure>':'')+
       '<div><small>'+esc(r.group)+'</small><h2>'+esc(r.name)+'</h2>'+(r.info?'<p>'+esc(r.info)+'</p>':'')+
       (r.stats?'<dl>'+r.stats.map((v,i)=>'<div><dt>'+ratingLabels[i]+'</dt><dd>'+v.toFixed(1)+'</dd></div>').join('')+'</dl>':'')+
+      (r.study?catalogAnchor('#catalog/study/'+r.study.id,'View all five illustrations'):'')+
       (r.locations || []).map(p=>'<a href="'+discoveryPinHref(p.id)+'">Open map location'+(r.locations.length>1?' · '+esc(discoveryArea(p)):'')+'</a>').join('')+
       '</div></li>').join('');
     if(!found.length) list.innerHTML='<li><p>No matching records. Try a different name or category.</p></li>';
@@ -4975,17 +4986,17 @@ for (const piece of garments) {
     {
       id: "enc-missing-tourists",
       title: "Gellhorn’s three missing tourists",
-      chapter: 2,
+      chapter: 1,
       region: "port-gellhorn",
       placeId: null,
       landmark: "Port Gellhorn warehouse → Wild Hog Point inlet, junkyard and trailer park",
       precision: "Pins identify the locker and two discoveries. Use the water tower and trailer capture for Patrick.",
-      prerequisite: "Read a missing-person poster. One is at the Starlet Motel.",
+      prerequisite: "In Chapter 1, Jason can start at the abandoned warehouse. In Chapter 2, the missing-person posters in the Starlet Motel lobby also lead there. The case finale requires Chapter 2.",
       summary: "Match three photographs to the people they depict and report each discovery to the county tip line.",
       aliases: ["missing persons", "donald", "patrick", "susanne", "tip line"],
       source: "https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/",
       steps: [
-        ["Open the photo locker", "Visit the warehouse north of Moses’ auto shop and investigate the locker. Look at each photograph before heading out."],
+        ["Inspect the photo lockers", "At the warehouse north of Moses’ auto shop, crawl through the opening in the side wall. Turn right at the far end into the red-lit room. Inspect the three lockers and the wall posters. The photos appear in your phone gallery."],
         ["Donald · the inlet", "Find the curved inlet southeast of the Wild Hog Point hangar. Search underwater for the car and inspect the person inside."],
         ["Susanne · the junkyard", "Across from the drive-in, find the junkyard by Pay ’n’ Spray on Gellhorn Avenue. Check the pink car with the PRTYGRL plate and inspect its trunk."],
         ["Patrick · the blue trailer", "Head west of Hank’s Waffles to the trailer park by the water tower. Inside the blue trailer, look at the loose floorboards."],
@@ -5008,7 +5019,7 @@ for (const piece of garments) {
       placeId: null,
       landmark: "Port Gellhorn photo warehouse → Kalaga Reservoir mine on the solo branch",
       precision: "The discovery pin marks the warehouse. The mine appears as an objective on the solo branch.",
-      prerequisite: "Report all three missing tourists and wait for the invitation to return.",
+      prerequisite: "In Chapter 2, both Jason and Lucia must be available. Report all three missing tourists and wait for the invitation to return. You can arrive together or alone.",
       summary: "Your choice of company changes what happens behind the fourth locker.",
       aliases: ["alvan west", "missing person", "serial killer", "kalaga mine"],
       source: "https://www.powerpyx.com/gta-6-missing-person-return-to-the-trophy-room-walkthrough/",
@@ -5359,7 +5370,7 @@ for (const piece of garments) {
     ['Scan 100 WAiNK locations','Sculptures are one of the five scan categories.','#guides/guide/sculpture-scans'],
     ['Find 33 underwater discoveries','Record each discovery in the game and check the full collection.'],
     ['Find 30 magazines, books or comics','The game counts publications and book swaps towards this goal.',map('Magazine')],
-    ['Complete 15 meditation spots','Choose fifteen of the eighteen spots.',map('Meditation spot')],
+    ['Complete 15 meditations','There are 18 meditation credits across 10 locations. Most sites count once for Jason and once for Lucia. Check Progress → Collections → Exploration → Meditations for your total.',map('Meditation spot')],
     ['Break 100 collectible flamingos','Look for the black-and-white beak. There are 125 collectible figures.','#guides/guide/flamingo-keys'],
     ['Unlock both playlists','Visit the five poster locations in Vice City.','#guides/guide/playlist-posters'],
     ['Discover 70 styles','Magazine styles, tattoos and luxury watches contribute to the total of 79.',map('Luxury Watch')],
@@ -5401,6 +5412,58 @@ for (const piece of garments) {
   register('sculpture-scans','Scan all 23 sculptures','Open a pin, scan the sculpture with WAiNK and tick it here. The order matches Collections → WAiNK Locations → Sculptures.',sculptures.map(([id,name,district])=>[
     name,district,'#discover/waink-sculpture-'+String(id).padStart(3,'0')
   ]),sculptureSource);
+})();
+
+;
+// The pin and photograph come from the same local atlas record as the walk.
+(() => {
+  const base='https://grindcoast.com/';
+  const hunts=[
+    {
+      id:'belville-photo-house',title:'Find the San Andreas photograph house',region:'',
+      pin:'hidden-package-123',aliases:['Belville mystery house','Lil Probe Inn','GTA San Andreas easter egg'],
+      summary:'Compare a house in Belville with the photo that appeared in the Definitive Edition of San Andreas.',
+      steps:[['Visit the Belville pin','Open the pin and use its location photo to recognise the house from the street.'],
+        ['Match the view','Look at the roofline and palms from across the road. The older photo appeared on the wall of the Lil’ Probe’Inn in Bone County.']],
+      source:'gta-6-news/gta-6-san-andreas-mystery-house-found',
+      evidence:['VGC','https://www.videogameschronicle.com/news/gta-6-players-discover-our-real-first-look-at-the-game-was-likely-hidden-in-a-2021-remaster/'],
+    },
+    {
+      id:'key-lento-liberty-memoir',title:'Read the Liberty City memoir',region:'leonida-keys',
+      pin:'magazine-041',aliases:['Lethal by Design','GTA IV book','Jason house table'],
+      summary:'During Chapter 1, read Lethal by Design at Jason’s house in Key Lento.',
+      steps:[['Find the round table','Enter the house on Peach Palm Drive and look near the back door. The pin shows the Chapter 1 copy.'],
+        ['Open the book','Read the memoir and look for its reference to Liberty City in 2008. Check your reading collection in the in-game Progress menu.']],
+      source:'gta-6-secrets/gta-6-liberty-city-memoir-book',
+      evidence:['Push Square','https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations'],
+    },
+    {
+      id:'vespucci-film-car',title:'Find the green Penumbra FF',region:'vice-city',
+      pin:'standout-vehicle-086',aliases:['Paul Walker car','Fast and Furious Eclipse','green tuner','Vespucci Island garage'],
+      summary:'Look for the movie tribute in a villa garage on Vespucci Island, west of Vice Beach.',
+      steps:[['Locate the villa garage','Start at the recorded vehicle pin on Vespucci Island. Use the attached capture to identify the car.'],
+        ['Identify the special finish','Look for the bright green body, side graphics and rear wing. Mark this find once you have seen the tribute car.']],
+      source:'gta-6-secrets/gta-6-paul-walker-eclipse-location',
+      evidence:['Vice Keys','https://getvicekeys.com/guides/gta-6-paul-walker-car-location'],
+    },
+    {
+      id:'trinity-apartments',title:'Visit Dexter’s apartment building',region:'vice-city',
+      pin:'easter-egg-003',aliases:['Trinity Apartments','Dexter Morgan','Washington Island'],
+      summary:'Visit the waterfront apartment block on Washington Island that recreates the setting of Dexter.',
+      steps:[['Identify Trinity Apartments','In eastern Vice City, look near Vice Beach Top Fun Drones for the light-blue building with a rounded stairwell.'],
+        ['Check the exterior','The apartment door is locked. Explore the rooftop and look along the dock for the references to the show.']],
+      source:'gta-6-secrets/gta-6-dexter-apartment-location',
+      evidence:['Dexerto','https://www.dexerto.com/gta/gta-6-players-find-dexters-apartment-serial-killer-kit-and-can-even-steal-his-boat-3429888/'],
+    },
+  ];
+  for (const hunt of hunts) {
+    const guide=addGuide(hunt.id,hunt.title,'Easter eggs',1,hunt.summary,hunt.steps,{
+      region:hunt.region, aliases:hunt.aliases, source:base+hunt.source, sourceLabel:'Grind Coast', references:[hunt.evidence],
+      checked:'2026-12-02', stepPaths:['#discover/'+hunt.pin], huntPin:hunt.pin,
+    });
+    companionGuides.push(guide);
+    library.push(guide);
+  }
 })();
 
 ;
@@ -5459,9 +5522,18 @@ function finderTerms(query) {
 function finderLinks(terms) {
   let links=[];
   function add(title,path,note) {links.push('<li><a data-action="discovery-search" href="'+esc(path)+'">'+esc(title)+'</a><small>'+esc(note)+'</small></li>');}
-  const wish=findItem('guide','randys-wish-list'), related=wish.steps.find(step=>terms.length && terms.every(t=>normalise(step.title).includes(t)));
+  const wish=findItem('guide','randys-wish-list');
+  const carTerms=terms.filter(term=>!['randy','car','request','requests','wish','list'].includes(term));
+  const related=carTerms.length && wish.steps.find(step=>carTerms.every(t=>normalise(step.title).includes(t)));
   if(terms.includes('randy') || related) add(wish.title,'#guides/guide/'+wish.id,
     allowed(wish,state)?(related?.body || '18 requests · start, pickup areas and showroom'):'Chapter 3 · open to review spoiler settings');
+  if(allowed(wish,state) && (related || (terms.includes('randy') && !carTerms.length))) {
+    const step=related || wish.steps[0],path=wish.stepPaths[wish.steps.indexOf(step)];
+    if(path?.startsWith('#discover/vehicle-request-')) {
+      const label=step.title+(related?'':' · first delivery');
+      links.push('<li><span>'+esc(label)+'</span>'+pinPreviewButton(path,step.title)+'</li>');
+    }
+  }
   if(terms.some(t=>['glitch','bug','bugs','stuck'].includes(t))) add('Glitches and stuck objectives','#guides/guide/glitch-help','Patch status and community workarounds');
   if(terms.includes('easter') || terms.includes('secret')) add('Easter egg locations','#discover/search/Easter%20Egg','Open the map’s Easter egg collection · contains spoilers');
   if(terms.length) {
@@ -8706,7 +8778,7 @@ function pinDirections(mission, item) {
     return district ? '<p><a href="#discover/search/' + encodeURIComponent(district) + '">Explore locations in ' + esc(district) + '</a><small>Area search from the published starting location.</small></p>' : '';
   }
   return '<h4>On the discovery map</h4><ul>' + stops.map(([id,label]) =>
-    '<li><a href="#discover/' + encodeURIComponent(id) + '">' + esc(label) + '</a></li>').join('') + '</ul>';
+    '<li><a href="#discover/' + encodeURIComponent(id) + '">' + esc(label) + '</a>'+pinPreviewButton(discoveryPinHref(id),label)+'</li>').join('') + '</ul>';
 }
 
 function localLocationPanel(item,mission) {
@@ -8747,7 +8819,7 @@ function encounterDirections(item) {
   return '<section class="mission-field"><h3>Find the start</h3><p>' + esc(e.landmark) + '</p>' +
     (e.precision ? '<small>' + esc(e.precision) + '</small>' : '') +
     (area ? '<a href="' + pathFor('atlas',area,area.region) + '">Open ' + esc(area.title) + ' on the print map</a>' : '') +
-    (e.discoveryStops || []).map(pin => '<a href="#discover/' + encodeURIComponent(pin.id) + '">' + icon('waypoint') + esc(pin.label) + '</a>').join('') +
+    (e.discoveryStops || []).map(pin => '<a href="#discover/' + encodeURIComponent(pin.id) + '">' + icon('waypoint') + esc(pin.label) + '</a>'+pinPreviewButton(discoveryPinHref(pin.id),pin.label)).join('') +
     (missionForGuide(item) ? '' : localLocationPanel(item,null)) + '</section>';
 }
 

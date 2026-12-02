@@ -425,3 +425,36 @@ list (https://sixstarmods.com/wiki/vehicles/), which reads them from the game fi
 Used in: data/community-gpl (viper), from commit 4d25e17: the timecycle variable, modifier and XML root element
 names in .agents/skills/viper-modding/references/timecycle-variables.md (names only). GNU General Public License
 v3.0 or later.
+
+Florida landmark comparisons
+Data: mapheist.com (CC BY 4.0), https://mapheist.com/en/data/
+License: https://creativecommons.org/licenses/by/4.0/
+Export updated 2026-12-01. ELPABLO Studios adapted all 111 export records and connected six to existing game pins. Real-world coordinates and confidence labels come from the Mapheist export. The license for this data does not extend to Rockstar artwork.
+
+Kaseya Center Downtown Miami FL, 5 April 2024
+Photograph by Phillip Pessar, CC BY 2.0.
+Original: https://www.flickr.com/photos/southbeachcars/53633246122/
+License: https://creativecommons.org/licenses/by/2.0/
+Wikimedia Commons file: https://commons.wikimedia.org/wiki/File:Kaseya_Center_Downtown_Miami_FL,_5_April_2024.jpg
+ELPABLO Studios used a resized version and converted it to WebP.
+
+Vehicle studies by Grind Coast
+Thirty original fan illustrations for six vehicles. Reproduced under permission reported by ELPABLO Studios on 2 December 2026. The gallery preserves the supplied artwork and produces smaller cover thumbnails. The illustrations interpret the vehicles and are separate from gameplay captures. Individual study addresses are available by title in Credits.
+https://grindcoast.com/gta-6-vehicles-checklist
+
+Controller artwork by Nicolae (XELU) Berbece, updated by Paul Paun (2021).
+Xelu’s FREE Controller Prompts, CC0. Sixteen PS5 and Xbox Series icons converted to lossless WebP.
+https://thoseawesomeguys.com/prompts/
+https://creativecommons.org/publicdomain/zero/1.0/
+Asset mirror revision e71969dc7ac7f35ed7ad47d38b0524d099d4aa61: https://github.com/DJLink/Xelu_Free_Controller-Key_Prompts
+
+Yanis V15 Gains and Losses, August 2026. GTADB.ORG and contributors, CC BY 4.0.
+GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/rolux/gtadb.org/blob/ab8ea601dbdd5ff508eabf9d54e5f336aa244d00/files/LeonidaV15GainsAndLosses.png
+The 4,000 × 4,000 source was converted to lossless WebP; the smaller gallery thumbnail was resized.
+
+Twelve additional side-view illustrations by Grind Coast, reproduced with permission reported by ELPABLO Studios. Original 480-pixel WebP files, matched by exact catalog name.
+https://grindcoast.com/gta-6-vehicles-checklist
+
+Terrain profiles of GTA IV, GTA V, GTA VI and their comparison. GTADB.ORG and contributors, CC BY 4.0. Original PNG data converted to lossless WebP with smaller previews. Each record in Credits identifies its source file. https://github.com/rolux/gtadb.org · https://creativecommons.org/licenses/by/4.0/

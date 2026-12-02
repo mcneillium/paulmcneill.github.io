@@ -32,7 +32,7 @@
     ['Scan 100 WAiNK locations','Sculptures are one of the five scan categories.','#guides/guide/sculpture-scans'],
     ['Find 33 underwater discoveries','Record each discovery in the game and check the full collection.'],
     ['Find 30 magazines, books or comics','The game counts publications and book swaps towards this goal.',map('Magazine')],
-    ['Complete 15 meditation spots','Choose fifteen of the eighteen spots.',map('Meditation spot')],
+    ['Complete 15 meditations','There are 18 meditation credits across 10 locations. Most sites count once for Jason and once for Lucia. Check Progress → Collections → Exploration → Meditations for your total.',map('Meditation spot')],
     ['Break 100 collectible flamingos','Look for the black-and-white beak. There are 125 collectible figures.','#guides/guide/flamingo-keys'],
     ['Unlock both playlists','Visit the five poster locations in Vice City.','#guides/guide/playlist-posters'],
     ['Discover 70 styles','Magazine styles, tattoos and luxury watches contribute to the total of 79.',map('Luxury Watch')],

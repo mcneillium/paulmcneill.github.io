@@ -298,11 +298,11 @@ function localArea(place) {
     '</ul></details>'
   );
 }
-function communityCredit() {
+function communityCredit(credit) {
   return (
-    sourceLink('https://github.com/fbritoferreira/gta6', 'Open GTA 6 Map · fbritoferreira') +
+    credit('https://github.com/fbritoferreira/gta6', 'Open GTA 6 Map · fbritoferreira') +
     ' · ' +
-    sourceLink('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0') +
+    credit('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0') +
     ' · Selected fields grouped by area.'
   );
 }

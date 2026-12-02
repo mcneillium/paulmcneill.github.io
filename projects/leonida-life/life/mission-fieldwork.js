@@ -139,7 +139,7 @@ function pinDirections(mission, item) {
     return district ? '<p><a href="#discover/search/' + encodeURIComponent(district) + '">Explore locations in ' + esc(district) + '</a><small>Area search from the published starting location.</small></p>' : '';
   }
   return '<h4>On the discovery map</h4><ul>' + stops.map(([id,label]) =>
-    '<li><a href="#discover/' + encodeURIComponent(id) + '">' + esc(label) + '</a></li>').join('') + '</ul>';
+    '<li><a href="#discover/' + encodeURIComponent(id) + '">' + esc(label) + '</a>'+pinPreviewButton(discoveryPinHref(id),label)+'</li>').join('') + '</ul>';
 }
 
 function localLocationPanel(item,mission) {
@@ -180,7 +180,7 @@ function encounterDirections(item) {
   return '<section class="mission-field"><h3>Find the start</h3><p>' + esc(e.landmark) + '</p>' +
     (e.precision ? '<small>' + esc(e.precision) + '</small>' : '') +
     (area ? '<a href="' + pathFor('atlas',area,area.region) + '">Open ' + esc(area.title) + ' on the print map</a>' : '') +
-    (e.discoveryStops || []).map(pin => '<a href="#discover/' + encodeURIComponent(pin.id) + '">' + icon('waypoint') + esc(pin.label) + '</a>').join('') +
+    (e.discoveryStops || []).map(pin => '<a href="#discover/' + encodeURIComponent(pin.id) + '">' + icon('waypoint') + esc(pin.label) + '</a>'+pinPreviewButton(discoveryPinHref(pin.id),pin.label)).join('') +
     (missionForGuide(item) ? '' : localLocationPanel(item,null)) + '</section>';
 }
 

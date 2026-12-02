@@ -53,9 +53,18 @@ function finderTerms(query) {
 function finderLinks(terms) {
   let links=[];
   function add(title,path,note) {links.push('<li><a data-action="discovery-search" href="'+esc(path)+'">'+esc(title)+'</a><small>'+esc(note)+'</small></li>');}
-  const wish=findItem('guide','randys-wish-list'), related=wish.steps.find(step=>terms.length && terms.every(t=>normalise(step.title).includes(t)));
+  const wish=findItem('guide','randys-wish-list');
+  const carTerms=terms.filter(term=>!['randy','car','request','requests','wish','list'].includes(term));
+  const related=carTerms.length && wish.steps.find(step=>carTerms.every(t=>normalise(step.title).includes(t)));
   if(terms.includes('randy') || related) add(wish.title,'#guides/guide/'+wish.id,
     allowed(wish,state)?(related?.body || '18 requests · start, pickup areas and showroom'):'Chapter 3 · open to review spoiler settings');
+  if(allowed(wish,state) && (related || (terms.includes('randy') && !carTerms.length))) {
+    const step=related || wish.steps[0],path=wish.stepPaths[wish.steps.indexOf(step)];
+    if(path?.startsWith('#discover/vehicle-request-')) {
+      const label=step.title+(related?'':' · first delivery');
+      links.push('<li><span>'+esc(label)+'</span>'+pinPreviewButton(path,step.title)+'</li>');
+    }
+  }
   if(terms.some(t=>['glitch','bug','bugs','stuck'].includes(t))) add('Glitches and stuck objectives','#guides/guide/glitch-help','Patch status and community workarounds');
   if(terms.includes('easter') || terms.includes('secret')) add('Easter egg locations','#discover/search/Easter%20Egg','Open the map’s Easter egg collection · contains spoilers');
   if(terms.length) {

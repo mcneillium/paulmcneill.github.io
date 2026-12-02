@@ -224,6 +224,8 @@ function renderDiscoveryMap() {
   });
   on(canvas,'pointerdown',discoveryDown); on(canvas,'pointermove',discoveryMove);
   on(canvas,'pointerup',discoveryUp);
+  // Pointer handlers select the marker. A second, synthetic tap can land on a newly opened result.
+  on(canvas,'touchend',event=>event.preventDefault(),{passive:false});
   for(const event of ['pointercancel','lostpointercapture']) on(canvas,event,e=>{clearTimeout(view.pressTimer);view.pointers.delete(e.pointerId);});
   on(canvas,'contextmenu',e=>{e.preventDefault();clearTimeout(view.pressTimer);discoveryInspect(discoveryPixel(e));});
   on(canvas,'wheel',e=>{e.preventDefault();discoveryZoom(Math.exp(-Math.sign(e.deltaY)*.21),discoveryPixel(e));},{passive:false});
@@ -241,6 +243,7 @@ function renderDiscoveryMap() {
 function syncDiscoveryRoute() {
   const view = discoveryView;
   if (!view) return;
+  view.pendingFit=null;
   const route = discoveryRoute();
   const stored = history.state?.discovery;
   const baseline = discoveryDefaults();
@@ -269,7 +272,7 @@ function syncDiscoveryRoute() {
     view.query=''; view.layer=discoveryLayer(view.active); view.hide=false;
     view.x=view.active.x; view.y=view.active.y; view.zoom=13;
   }
-  discoveryPane(view.active || view.point || !view.query?'map':'list');
+  discoveryPane(route.camera || view.active || view.point || !view.query?'map':'list');
   view.stack=null;
   if (view.previewTrail) { view.layer='';view.query='';view.hide=false;view.photosOnly=false; }
   discoveryRefresh();
@@ -282,7 +285,7 @@ function syncDiscoveryRoute() {
 
 function discoveryFilterChanged() {
   const view=discoveryView;
-  view.limit=28; view.stack=null; view.active=null;
+  view.limit=28; view.stack=null; view.active=null;view.pendingFit=null;
   view.previewTrail=null;view.invalidTrail=false;view.point=null;
   view.sharedChecklist=undefined;
   history.replaceState({...history.state},'',view.query ? '#discover/search/'+encodeURIComponent(view.query) : view.district?'#discover/district/'+encodeURIComponent(view.district):'#discover');
@@ -331,7 +334,10 @@ function discoveryPane(pane) {
   page.dataset.pane=pane;
   for(const button of page.querySelectorAll('[data-pane-choice]'))
     button.setAttribute('aria-pressed',String(button.dataset.paneChoice===pane));
-  if(pane==='map') discoveryPaintSoon();
+  if(pane==='map') {
+    if(discoveryView.pendingFit) discoveryFit(discoveryView.pendingFit);
+    discoveryPaintSoon();
+  }
 }
 function discoveryResults() {
   const view=discoveryView, rows=view.stack || view.matches;
@@ -471,7 +477,7 @@ function discoveryDetails() {
     discoveryReference(row)+
     '<div class="discovery-facts"><span><small>Source map X / Y</small>'+row.x+' / '+row.y+'</span>'+
     '<span><small>Game X / Y · converted</small>'+discoveryNumber(row.x*32-16384)+' / '+discoveryNumber(16384-row.y*32)+'</span></div>'+
-    '<div class="discovery-sources">'+row.sources.map(url=>sourceLink(url,'Evidence source')).join('')+
+    '<div class="discovery-sources">'+
     '<a href="'+esc(direct)+'" data-discovery="copy">Copy pin link</a>'+
     discoveryAddButton(row.id)+'</div>'+discoveryReportForm(false)+
     (nearby.length?'<details class="discovery-near"><summary>Nearby unfound locations in this layer</summary><ul>'+nearby.map(other=>'<li><a href="'+discoveryPinHref(other.id)+'" data-discovery="pin" data-pin="'+esc(other.id)+'">'+esc(other.name)+'</a><small>'+discoveryDirections(row,other)+'</small></li>').join('')+'</ul></details>':'')+
@@ -694,11 +700,17 @@ function discoveryZoom(factor, pixel) {
 }
 function discoveryFit(rows) {
   const v=discoveryView;
+  const {w,h,scale}=discoveryGeometry();
+  if (!scale) {
+    // The phone's results pane hides the canvas until the player switches back to Map.
+    v.pendingFit=rows;
+    return;
+  }
+  v.pendingFit=null;
   if (!rows.length) {const d=discoveryDefaults();v.x=d.x;v.y=d.y;v.zoom=d.zoom;}
   else {
     const xs=rows.map(r=>r.x),ys=rows.map(r=>r.y);
     const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
-    const {w,h,scale}=discoveryGeometry();
     v.x=(left+right)/2;v.y=(top+bottom)/2;
     v.zoom=clamp(Math.min(w*.82/Math.max(1,right-left),h*.82/Math.max(1,bottom-top))/(scale/v.zoom),.75,64);
   }
@@ -748,7 +760,7 @@ function discoveryUp(e) {
   if(hit.rows.length===1) return discoverySelect(hit.rows[0]);
   const same=hit.rows.every(row=>Math.hypot(row.x-hit.rows[0].x,row.y-hit.rows[0].y)<.07);
   if (same || v.zoom>=80) {
-    v.stack=hit.rows;v.limit=28;discoveryResults();
+    v.stack=hit.rows;v.limit=28;discoveryResults();discoveryPane('list');
     v.page.querySelector('#discovery-results .discovery-result')?.focus();
   } else {
     const g=discoveryGeometry();v.x=(hit.px-g.left)/g.scale;v.y=(hit.py-g.top)/g.scale;v.zoom*=2.8;discoveryCameraChanged();
@@ -777,7 +789,10 @@ function discoveryImage(name) {
   img.src=ASSETS+'discovery/'+name;v.images.set(name,img);return img;
 }
 
-function drawDiscoveryRaster(view,ctx,g,dpr) {
+function mapPixelRatio(width,height) {
+  return Math.min(window.devicePixelRatio || 1,Math.sqrt(8_000_000/Math.max(1,width*height)));
+}
+function drawDiscoveryRaster(view,ctx,g,dpr,requestPaint) {
   const level=clamp(Math.ceil(Math.log2(g.scale*dpr/4)),-2,5);
   const visible=new Set();
   // The overview fills gaps while a zoomed-in tile is decoding.
@@ -795,7 +810,7 @@ function drawDiscoveryRaster(view,ctx,g,dpr) {
       let image=view.rasters.get(name);
       if(!image) {
         image=new Image();
-        image.onload=()=>{if(discoveryView===view) discoveryPaintSoon();};
+        image.onload=requestPaint;
         image.src=ASSETS+'discovery/raster/'+name;
         view.rasters.set(name,image);
       }
@@ -814,11 +829,11 @@ function drawDiscoveryRaster(view,ctx,g,dpr) {
 
 function paintDiscovery() {
   const v=discoveryView,c=v.ctx,g=discoveryGeometry();if(!g.scale||!c)return;
-  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const dpr=mapPixelRatio(g.w,g.h);
   if(v.canvas.width!==Math.round(g.w*dpr)||v.canvas.height!==Math.round(g.h*dpr)) {
     v.canvas.width=Math.round(g.w*dpr);v.canvas.height=Math.round(g.h*dpr);
   }
-  c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#10222c';c.fillRect(0,0,g.w,g.h);
+  c.setTransform(dpr,0,0,dpr,0,0);c.imageSmoothingQuality='high';c.fillStyle='#10222c';c.fillRect(0,0,g.w,g.h);
   const px=x=>g.left+x*g.scale,py=y=>g.top+y*g.scale;
   const overview=discoveryImage('overview.webp');
   if(overview.complete && overview.naturalWidth) c.drawImage(overview,px(discoveryWorld.x),py(discoveryWorld.y),discoveryWorld.w*g.scale,discoveryWorld.h*g.scale);
@@ -832,7 +847,7 @@ function paintDiscovery() {
       }
     }
   }
-  if(v.theme!=='field') drawDiscoveryRaster(v,c,g,dpr);
+  if(v.theme!=='field') drawDiscoveryRaster(v,c,g,dpr,()=>{if(discoveryView===v) discoveryPaintSoon();});
   if(v.theme==='street')streetDetail(c,g);
   c.lineJoin='round';c.textAlign='center';c.textBaseline='middle';
   const labelBoxes=[];

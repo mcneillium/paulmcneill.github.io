@@ -29,10 +29,16 @@ function moveMuseum(id) {
   if (!game) return;
   state.legacy.current = id;
   save();
+  if (location.hash.startsWith('#legacy/game/')) history.replaceState(history.state, '', '#legacy/game/'+id);
   renderLegacy();
   document.querySelector('#museum-title').focus({ preventScroll: true });
 }
 function renderLegacy() {
+  const [, kind, id] = location.hash.slice(1).split('/');
+  if (kind === 'game' && legacyGames.some(game => game.id === id) && state.legacy.current !== id) {
+    state.legacy.current = id;
+    save();
+  }
   const game = museumGame(),
     i = legacyGames.indexOf(game),
     seen = state.legacy.stamps.includes(game.id);
@@ -77,7 +83,6 @@ function renderLegacy() {
     '</p><p class="museum-cast">' +
     esc(game.people) +
     '</p>' +
-    sourceLink(game.source, 'Release reference') +
     '</div></article>' +
     '<div class="museum-challenge"><div>' +
     kicker('ON YOUR NEXT PLAYTHROUGH') +

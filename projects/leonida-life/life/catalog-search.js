@@ -1,5 +1,73 @@
 /* A single local index serves the header search, guide search and browsable collections. */
 let companionIndex;
+const catalogPlates=[...betaPlates,{
+  id:'gtadb-leonida-v15',title:'Leonida coastline revisions · Yanis V15',group:'Maps',variant:'Community map comparison',
+  edition:'August 2026',author:'GTADB.ORG and contributors',size:[4000,4000],
+  source:'https://github.com/rolux/gtadb.org/blob/ab8ea601dbdd5ff508eabf9d54e5f336aa244d00/files/LeonidaV15GainsAndLosses.png',
+  note:'This August 2026 study highlights changes to the community’s outline of Leonida. For a present-day game location, open the interactive map.',
+}];
+catalogPlates.push(...[
+  {
+    "id": "gtadb-gta4relief",
+    "title": "GTA IV terrain profile",
+    "group": "Maps",
+    "variant": "Terrain profile",
+    "edition": "Community cartography",
+    "author": "GTADB.ORG and contributors",
+    "size": [
+      5190,
+      420
+    ],
+    "source": "https://github.com/rolux/gtadb.org/blob/ab8ea601dbdd5ff508eabf9d54e5f336aa244d00/files/GTA4Relief.png",
+    "note": "Swipe or scroll across the elevation profile to compare the terrain.",
+    "panorama": true
+  },
+  {
+    "id": "gtadb-gta5relief",
+    "title": "GTA V terrain profile",
+    "group": "Maps",
+    "variant": "Terrain profile",
+    "edition": "Community cartography",
+    "author": "GTADB.ORG and contributors",
+    "size": [
+      7625,
+      804
+    ],
+    "source": "https://github.com/rolux/gtadb.org/blob/ab8ea601dbdd5ff508eabf9d54e5f336aa244d00/files/GTA5Relief.png",
+    "note": "Swipe or scroll across the elevation profile to compare the terrain.",
+    "panorama": true
+  },
+  {
+    "id": "gtadb-gta6relief",
+    "title": "GTA VI terrain profile",
+    "group": "Maps",
+    "variant": "Terrain profile",
+    "edition": "Community cartography",
+    "author": "GTADB.ORG and contributors",
+    "size": [
+      11960,
+      405
+    ],
+    "source": "https://github.com/rolux/gtadb.org/blob/ab8ea601dbdd5ff508eabf9d54e5f336aa244d00/files/GTA6Relief.png",
+    "note": "Swipe or scroll across the elevation profile to compare the terrain.",
+    "panorama": true
+  },
+  {
+    "id": "gtadb-gta456relief",
+    "title": "GTA IV, V and VI terrain profile",
+    "group": "Maps",
+    "variant": "Terrain profile",
+    "edition": "Community cartography",
+    "author": "GTADB.ORG and contributors",
+    "size": [
+      11960,
+      804
+    ],
+    "source": "https://github.com/rolux/gtadb.org/blob/ab8ea601dbdd5ff508eabf9d54e5f336aa244d00/files/GTA456Relief.png",
+    "note": "Swipe or scroll across the elevation profile to compare the terrain.",
+    "panorama": true
+  }
+]);
 const detailGroups = new Set(['Gang operations','Recorded tasks']);
 const catalogFold = value => normalise(value).replace(/\b(cars|automobiles?|vehicles)\b/g,'vehicle').replace(/\bclothes\b/g,'clothing');
 function catalogIndex() {
@@ -27,15 +95,27 @@ function catalogIndex() {
   }
   for(const pin of discoveryRecords().rows)
     register(pin.name,'Map locations',[pin.type,discoveryArea(pin)].filter(Boolean).join(' · '),discoveryPinHref(pin.id),{pin},pin.description);
+  for(const place of floridaPlaces) {
+    const region=findItem('region',place.region);
+    register(place.name,place.sighting?'Leonida sightings':'Florida counterparts',region.title,'#catalog/florida/'+place.id,{florida:place},
+      place.place+' real world inspiration comparison '+place.confidence);
+  }
   for(const [section, rows] of [['Vehicles',vehicleResearch],['Wildlife',wildlifeResearch]]) {
     for(const row of rows) {
       const [name,meta] = section==='Vehicles'?[row[0],row.slice(1,3).join(' · ')]:[row.name,row.group];
-      register(name,section,meta,'#database/'+section.toLowerCase()+'/q='+encodeURIComponent(name),{});
+      const media=section==='Wildlife' && row.photo ? [ASSETS+'wildlife/'+row.photo.file,'Real-world species photograph'] :
+        section==='Vehicles'?vehicleCatalogImage(name):null;
+      register(name,section,meta,'#database/'+section.toLowerCase()+'/q='+encodeURIComponent(name),{media});
     }
   }
   for(const [set,source,cards] of cardSets) for(const [name,county,district,number] of cards)
     register(name,'Trading cards',set+' · '+district+' · '+county,'#catalog/card/'+cardRecordId(set,number),{set,source,number,county,district});
-  for(const plate of betaPlates) register(plate.title,plate.group,
+  for(const study of carStudies)
+    register(study.name,'Vehicle studies','Five illustrated views','#catalog/study/'+study.id,{study},'car vehicle image angles '+(study.aliases || ''));
+  for(const control of consoleShortcuts)
+    register(control.title,'Console controls',control.context,'#catalog/control/'+control.id,{control},
+      control.tags+' controller buttons PS5 Xbox '+control.inputs.flatMap(([,id])=>controlButtons[id]).join(' '));
+  for(const plate of catalogPlates) register(plate.title,plate.group,
     plate.group==='Wardrobe'?plate.edition.replaceAll('-',' '):plate.variant,'#catalog/plate/'+plate.id,{plate},
     plate.group==='Wardrobe'?'clothes clothing looks hairstyle shops':plate.group==='Wallpapers'?'art artwork wallpaper background':'map poster');
   for(const style of styleById.values())
@@ -77,8 +157,9 @@ function catalogWords(term,index) {
 function catalogSearch(query,group='') {
   const index=catalogIndex();
   const accepts=d=>catalogVisible(d) && (!group || d.group===group);
-  if(!query.trim()) return index.docs.filter(accepts);
-  const words=[...new Set(finderTerms(catalogFold(query)))].filter(Boolean).slice(0,14);
+  const queryText=catalogFold(query).replace(/\b(?:grand theft auto|gta)\s*(?:vi|6)\b/g,'').trim();
+  if(!queryText) return index.docs.filter(accepts);
+  const words=[...new Set(finderTerms(queryText))].filter(Boolean).slice(0,14);
   if(!words.length) return [];
   let scores;
   for(const term of words) {
@@ -105,7 +186,15 @@ function catalogSearch(query,group='') {
 const catalogAnchor=(path,title,attrs='')=>'<a href="'+esc(path)+'" '+attrs+'>'+esc(title)+'</a>';
 const catalogPlateFile=(plate,thumb=false)=>ASSETS+'plates/'+plate.id+(thumb?'-thumb':'')+'.webp';
 function catalogRow(doc) {
-  return '<li>'+(doc.data.style?picture(styleFile(doc.data.style),'','shop-match-thumb'):'')+catalogAnchor(doc.path,doc.title,'data-action="discovery-search"')+' <small>'+esc([doc.group,doc.meta].filter(Boolean).join(' · '))+'</small></li>';
+  let preview=doc.data.pin?pinPreviewButton(doc.path,doc.title):'';
+  if(doc.data.style) {
+    const pins=styleShopTargets(doc.data.style);
+    if(pins?.size===1) {
+      const [pin]=pins.values();
+      preview=pinPreviewButton(discoveryPinHref(pin.id)+'/style/'+doc.data.style.id,pin.name);
+    }
+  }
+  return '<li>'+(doc.data.style?picture(styleFile(doc.data.style),'','shop-match-thumb'):'')+catalogAnchor(doc.path,doc.title,'data-action="discovery-search"')+' <small>'+esc([doc.group,doc.meta].filter(Boolean).join(' · '))+'</small>'+preview+'</li>';
 }
 function catalogGlobal(query,save) {
   const matches=catalogSearch(query);
@@ -127,18 +216,43 @@ function catalogLocationLinks(doc) {
 }
 function catalogArticle(doc) {
   const {plate,set,number,source,table,row,district,county}=doc.data;
+  if(doc.data.control) return controllerArticle(doc.data.control);
+  if(doc.data.study) return carStudyArticle(doc.data.study);
   if(doc.data.style) return styleArticle(doc.data.style);
+  if(doc.data.florida) {
+    const place=doc.data.florida;
+    const region=findItem('region',place.region);
+    const pin=discoveryRecords().byId.get(place.pin);
+    // The motel's game record describes a chapter change. Other matched sites are public venues.
+    const gameMap=pin && (!state.spoilers || pin.kind!=='safehouse')
+      ? pinPreviewButton(discoveryPinHref(pin.id),pin.name)+' '+catalogAnchor(discoveryPinHref(pin.id),'Open full game map','class="button"')
+      : catalogAnchor('#atlas/'+region.id,'Explore '+region.title,'class="button"');
+    const photo=place.photo?'<figure class="catalog-figure">'+picture(ASSETS+'florida/'+place.photo+'.webp','Exterior of the Kaseya Center in Miami')+
+      '<figcaption>Kaseya Center, Miami · Photograph by Phillip Pessar</figcaption></figure>':'';
+    const gameImage=place.frame?KIT+'screenshots/'+place.frame+'.webp':
+      pin?.shot?discoveryCaptureBase+encodeURIComponent(pin.shot):'';
+    const frame=gameImage?'<figure class="catalog-figure">'+picture(gameImage,place.name+' in GTA VI')+
+      '<figcaption>'+esc(place.name)+(place.frame?' · GTA VI regional still, Rockstar Games':' · Gameplay photograph at the recorded pin')+'</figcaption></figure>':'';
+    const coordinates=Number.isFinite(place.latitude) && Number.isFinite(place.longitude)?
+      '<dt>Real-world coordinates</dt><dd>'+esc(place.latitude.toFixed(5)+'°, '+place.longitude.toFixed(5)+'°')+'</dd>':'';
+    const confidence={press:'Press reporting',community:'Community identification',official:'Official material cited by Mapheist',unverified:'Unverified identification'};
+    return '<h2>'+(place.sighting?'Leonida sighting':'Florida counterpart')+'</h2><p>'+esc(place.place || 'A Florida counterpart has yet to be identified.')+'</p><dl>'+coordinates+'<dt>Source classification</dt><dd>'+
+      esc(confidence[place.confidence] || place.confidence)+'</dd></dl>'+gameMap+
+      (frame || photo?'<div class="landmark-images">'+frame+photo+'</div>':'')+
+      (coordinates?'<p class="fine">Game pins use the Leonida atlas. The coordinates above locate the Florida site.</p>':'');
+  }
   if(plate) {
     const address=catalogPlateFile(plate);
     const shopPin = [['stock-305','clothing-001'],['sara-s','haircut-001'],['electric-fang','tattoo-001']].find(([prefix])=>plate.id.startsWith(prefix));
-    return '<figure class="catalog-figure">'+picture(address,plate.title)+'<figcaption>Rockstar Games · '+esc(plate.edition.replaceAll('-',' '))+' · '+plate.size.join(' × ')+'</figcaption></figure>'+
+    return '<figure class="catalog-figure">'+(plate.panorama?'<div tabindex="0" aria-label="Scrollable terrain profile" class="relief-scroll">'+picture(address,plate.title)+'</div>':picture(address,plate.title))+'<figcaption>'+esc(plate.author || 'Rockstar Games')+' · '+esc(plate.edition.replaceAll('-',' '))+' · '+plate.size.join(' × ')+'</figcaption></figure>'+
+      (plate.note?'<p>'+esc(plate.note)+'</p>':'')+
       (doc.group==='Maps'?catalogAnchor('#discover','Explore the interactive map','class="button primary"'):
-       shopPin?catalogAnchor(discoveryPinHref(shopPin[1]),'Show shop on map','class="button primary"'):'')+
-      (doc.group==='Wallpapers' || doc.group==='Maps'?' '+action('save-plate','Save image','',plate.id):'')+
-      ' '+sourceLink(plate.source,'Publisher credit');
+       shopPin?catalogAnchor(discoveryPinHref(shopPin[1]),'Show shop on map','class="button primary"')+
+         pinPreviewButton(discoveryPinHref(shopPin[1]),doc.title):'')+
+      (doc.group==='Wallpapers' || doc.group==='Maps'?' '+action('save-plate','Save image','',plate.id):'');
   }
   if(set) return '<p>Card '+number+' in '+esc(set)+'.</p><dl><dt>District</dt><dd>'+esc(district)+'</dd><dt>County</dt><dd>'+esc(county)+'</dd></dl>'+
-    catalogAnchor('#guides/guide/'+cardGuideId(set),'Open set checklist','class="button primary"')+catalogLocationLinks(doc)+'<p>'+sourceLink(source,'PowerPyx · card set locations')+'</p>';
+    catalogAnchor('#guides/guide/'+cardGuideId(set),'Open set checklist','class="button primary"')+catalogLocationLinks(doc);
   const facts=Object.fromEntries(table.fields.map((k,i)=>[k,row[i+2]]));
   let related='';
   if(table.group==='Traffic areas' && facts.world_x && facts.world_y) {
@@ -149,26 +263,84 @@ function catalogArticle(doc) {
     Object.entries(facts).filter(([,v])=>v).map(([k,v])=>'<dt>'+esc(k.replaceAll('_',' '))+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+related+
     '<p class="fine">Some names are inferred from save data. Confidence is shown where the source supplies it.</p>';
 }
-function renderCatalog() {
-  const parts=location.hash.slice(1).split('/');
-  const decode=value=>{try{return decodeURIComponent(value||'').slice(0,160);}catch{return '';}};
-  if(['plate','card','record','style'].includes(parts[1])) {
-    const doc=catalogIndex().byPath.get(location.hash);
-    const available=doc && catalogVisible(doc);
-    main.innerHTML='<article class="page-shell catalog-page catalog-article'+(available && doc.data.style?' shop-article':'')+'">'+catalogAnchor(available && doc.data.style?'#catalog/group/'+styleGroup(doc.data.style):'#catalog',available && doc.data.style?'Browse '+doc.group.toLowerCase():'Browse catalog')+
-      pageHeading(available?doc.group:'Catalog',available?doc.title:'Record unavailable',available?doc.meta:'Check your spoiler settings or browse another collection.')+(available?catalogArticle(doc):'')+'</article>';
-    if(available && doc.data.style) main.querySelector('h1').scrollIntoView({block:'nearest'});
+function catalogImage(doc) {
+  const {pin,study,plate,media,style,florida}=doc.data;
+  if(media) return media;
+  if(pin?.shot) return [discoveryCaptureBase+encodeURIComponent(pin.shot),'Gameplay location'];
+  if(study) return [studyFile(study.id,'thumb'),'Vehicle illustration'];
+  if(plate) return [catalogPlateFile(plate,true),plate.variant || plate.group];
+  if(style) {
+    const sketch=studioStylePortrait(style);
+    if(sketch) return [sketch,'Studio illustration'];
+  }
+  if(florida?.frame) return [KIT+'screenshots/'+florida.frame+'.webp','Regional still'];
+  if(florida?.photo) return [ASSETS+'florida/'+florida.photo+'.webp','Florida landmark photograph'];
+  return null;
+}
+async function renderMediaIndex() {
+  main.innerHTML='<section class="page-shell catalog-page">'+catalogAnchor('#catalog','Field catalog')+
+    pageHeading('FIELD CATALOG','Media archive','Search the files included in this edition. Open a row to preview its original artwork or recording.')+
+    '<div class="research-filters"><label>Find a file<input id="media-query" type="search" maxlength="120"></label><label>Media type<select id="media-kind" aria-label="Media type">'+
+    choices([['','All media'],...['Image','Audio','Video','Font'].map(k=>[k,k])],'')+'</select></label></div>'+
+    '<p id="media-count" role="status">Opening archive…</p><div id="media-files"></div><button class="button" id="media-more" hidden>Show more files</button></section>';
+  const list=main.querySelector('#media-files'),count=main.querySelector('#media-count'),more=main.querySelector('#media-more');
+  const search=main.querySelector('#media-query'),kind=main.querySelector('#media-kind');
+  let files;
+  try {
+    const response=await fetch(ASSETS+'media-index.json');
+    if(!response.ok) throw new Error('Media index unavailable');
+    files=(await response.json()).files;
+  } catch {
+    count.textContent='The media archive could not load. Reopen it when your connection is available.';
     return;
   }
-  const group=['owned','group'].includes(parts[1])?decode(parts[2]):'';
+  if(!list.isConnected) return;
+  let limit=30;
+  const draw=()=>{
+    const words=normalise(search.value).split(' ').filter(Boolean);
+    const found=files.filter(([path,type])=>(!kind.value || type===kind.value) &&
+      (!words.length || words.every(word=>normalise(path).includes(word))));
+    count.textContent=found.length.toLocaleString()+' of '+files.length.toLocaleString()+' files';
+    list.innerHTML=found.slice(0,limit).map(([path,type,size])=>'<details class="media-file"><summary><strong>'+esc(path.split('/').pop())+
+      '</strong><small>'+esc(type)+' · '+Math.max(1,Math.round(size/1024)).toLocaleString()+' KB</small></summary><div><small>'+esc(path)+'</small></div></details>').join('');
+    more.hidden=limit>=found.length;
+    [...list.children].forEach((row,index)=>row.ontoggle=()=>{
+      const [path,type]=found[index],body=row.lastElementChild;
+      if(!row.open) {body.querySelector('img,video,audio')?.remove();return;}
+      if(body.childElementCount>1 || type==='Font') return;
+      const node=document.createElement({Image:'img',Audio:'audio',Video:'video'}[type]);
+      if(type==='Image') node.alt=path.split('/').pop();else {node.controls=true;node.preload='metadata';}
+      node.src=path;body.append(node);
+    });
+  };
+  search.oninput=kind.onchange=()=>{limit=30;draw();};
+  more.onclick=()=>{limit+=30;draw();};
+  draw();
+}
+function renderCatalog() {
+  const parts=location.hash.slice(1).split('/');
+  if(parts[1]==='assets') return renderMediaIndex();
+  const decode=value=>{try{return decodeURIComponent(value||'').slice(0,160);}catch{return '';}};
+  if(['plate','card','record','style','florida','study','control'].includes(parts[1])) {
+    const doc=catalogIndex().byPath.get(location.hash);
+    const available=doc && catalogVisible(doc);
+    const parentGroup=available && (doc.data.style || doc.data.study || doc.data.control || doc.data.florida) ? doc.group : '';
+    main.innerHTML='<article class="page-shell catalog-page catalog-article'+(available && doc.data.style?' shop-article':'')+'">'+catalogAnchor(parentGroup?'#catalog/group/'+encodeURIComponent(parentGroup):'#catalog',parentGroup?'Browse '+parentGroup.toLowerCase():'Browse catalog')+
+      pageHeading(available?doc.group:'Catalog',available?doc.title:'Record unavailable',available?doc.meta:'Check your spoiler settings or browse another collection.')+(available?catalogArticle(doc):'')+'</article>';
+    if(available && doc.data.style) main.querySelector('h1').scrollIntoView({block:'nearest'});
+    if(available && doc.data.study) mountCarStudy();
+    return;
+  }
+  const photos=parts[1]==='photos';
+  const group=['owned','group','photos'].includes(parts[1])?decode(parts[2]):'';
   const query=parts[1]==='search'?decode(parts[2]):decode(parts[3]);
   const groups=[...new Set(catalogIndex().docs.filter(catalogVisible).map(d=>d.group))];
   main.innerHTML='<section class="page-shell catalog-page">'+pageHeading('ELPABLO STUDIOS · BETA','Field catalog','Find an item, a card, a place or an image from Leonida.')+
-    '<nav class="shop-browse" aria-label="Shopping catalog"><a href="#catalog/group/Clothes">Shop clothes</a><a href="#catalog/group/Hairstyles">Shop hairstyles</a></nav>'+
+    '<nav class="shop-browse" aria-label="Catalog collections"><a href="'+(photos?'#catalog':'#catalog/photos')+'">'+(photos?'All catalog records':'Browse by picture')+'</a><a href="#catalog/assets">Media archive</a><a href="#catalog/group/Clothes">Shop clothes</a><a href="#catalog/group/Hairstyles">Shop hairstyles</a><a href="#catalog/group/Vehicle%20studies">Vehicle studies</a><a href="#catalog/group/Console%20controls">Console controls</a><a href="#catalog/group/Florida%20counterparts">Florida counterparts</a></nav>'+
     '<nav class="catalog-shelves" aria-label="Visual collections">'+['Wardrobe','Wallpapers','Maps'].map(name=>{
-      const plate=betaPlates.find(p=>p.group===name);
+      const plate=catalogPlates.find(p=>p.group===name);
       return '<a href="#catalog/group/'+name+'">'+picture(catalogPlateFile(plate,true),'')+'<strong>'+name+'</strong></a>';
-    }).join('')+'</nav><div class="research-filters"><label>Search the catalog<input id="catalog-query" type="search" maxlength="120" value="'+esc(query)+'"></label><label>Collection<select id="catalog-group">'+choices([['','All collections'],...groups.map(g=>[g,g])],group)+'</select></label></div><div id="shop-filters" class="research-filters"><label>Character<select id="shop-who"><option>Both characters</option><option>Jason</option><option>Lucia</option></select></label><label>Shopping checklist<select id="shop-status"><option>All items</option><option>Still to get</option><option>In collection</option></select></label><label class="shop-ready"><input id="shop-ready" type="checkbox"> With price and exact shop pin</label></div><div id="catalog-list"></div></section>';
+    }).join('')+'</nav><div class="research-filters"><label>Search the catalog<input id="catalog-query" type="search" maxlength="120" value="'+esc(query)+'"></label><label>Collection<select id="catalog-group" aria-label="Collection">'+choices([['','All collections'],...groups.map(g=>[g,g])],group)+'</select></label></div><div id="shop-filters" class="research-filters"><label>Character<select id="shop-who"><option>Both characters</option><option>Jason</option><option>Lucia</option></select></label><label>Shopping checklist<select id="shop-status"><option>All items</option><option>Still to get</option><option>In collection</option></select></label><label class="shop-ready"><input id="shop-ready" type="checkbox"> With price and exact shop pin</label></div><div id="catalog-list"></div></section>';
   const search=main.querySelector('#catalog-query'),filter=main.querySelector('#catalog-group'),output=main.querySelector('#catalog-list');
   const filters=main.querySelector('#shop-filters'),who=main.querySelector('#shop-who'),status=main.querySelector('#shop-status');
   who.value=history.state?.shopWho || 'Both characters';status.value=parts[1]==='owned'?'In collection':history.state?.shopStatus || 'All items';
@@ -176,15 +348,24 @@ function renderCatalog() {
   let limit=32;
   const draw=()=>{
     const shopping=['Clothes','Hairstyles'].includes(filter.value);
+    const florida=filter.value==='Florida counterparts';
     filters.hidden=!shopping;
-    main.querySelector('.catalog-shelves').hidden=shopping;
-    main.querySelector('.page-heading h1').textContent=shopping?filter.value:'Field catalog';
-    main.querySelector('.page-heading h1 + p').textContent=shopping?
+    const controls=filter.value==='Console controls',studies=filter.value==='Vehicle studies';
+    main.querySelector('.catalog-shelves').hidden=shopping || florida || controls || studies;
+    main.querySelector('.page-heading h1').textContent=shopping || florida || controls || studies?filter.value:'Field catalog';
+    main.querySelector('.page-heading h1 + p').textContent=studies?'Inspect each car from five angles, then look up its recorded locations.':
+      controls?'Find a shortcut for PlayStation 5 or Xbox Series X|S.':florida?'Look up a Leonida landmark by its in-game name or its Florida counterpart.':shopping?
       (filter.value==='Clothes'?'Find a colourway, check its price and mark it collected at the shop.':'Find a cut for Jason or Lucia and keep a record of the styles you have tried.'):'Find an item, a card, a place or an image from Leonida.';
+    if(photos) {
+      main.querySelector('.catalog-shelves').hidden=true;
+      main.querySelector('.page-heading h1').textContent='Picture catalog';
+      main.querySelector('.page-heading h1 + p').textContent='Open a photo or illustration to see its record. Location photos take you straight to their map pin.';
+    }
     for(const link of main.querySelectorAll('.shop-browse a')) {
-      if(link.hash==='#catalog/group/'+filter.value) link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+      if(link.hash==='#catalog/group/'+encodeURIComponent(filter.value)) link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
     }
     const matches=catalogSearch(search.value,filter.value).filter(doc=>{
+      if(photos && !catalogImage(doc)) return false;
       if(!shopping) return true;
       if(ready.checked && !styleComplete(doc.data.style)) return false;
       const heroes=styleHeroes(doc.data.style).filter(h=>who.value==='Both characters' || who.value===h);
@@ -192,13 +373,22 @@ function renderCatalog() {
     });
     const shown=matches.slice(0,limit);
     const visual=shown.length && shown.every(d=>d.data.plate);
-    const list=shopping?'<div class="catalog-plates shop-tiles">'+shown.map(styleTile).join('')+'</div>':visual?'<div class="catalog-plates">'+shown.map(d=>'<a href="'+esc(d.path)+'">'+picture(catalogPlateFile(d.data.plate,true),'')+'<strong>'+esc(d.title)+'</strong><small>'+esc(d.meta)+'</small></a>').join('')+'</div>':'<ul class="catalog-hits">'+shown.map(catalogRow).join('')+'</ul>';
+    if(studies && !photos) {
+      output.innerHTML='<p role="status">'+matches.length+' studies</p><div class="catalog-plates">'+shown.map(d=>'<a href="'+esc(d.path)+'">'+
+        picture(studyFile(d.data.study.id,'thumb'),'')+'<strong>'+esc(d.title)+'</strong></a>').join('')+'</div>';
+      if(!shown.length) output.insertAdjacentHTML('beforeend','<p>Try another model name.</p>');
+      return;
+    }
+    const list=photos?'<div class="catalog-plates photo-index">'+shown.map(doc=>{
+      const [src,kind]=catalogImage(doc);
+      return '<a href="'+esc(doc.path)+'">'+picture(src,'')+'<small>'+esc(kind)+'</small><strong>'+esc(doc.title)+'</strong><small>'+esc(doc.meta)+'</small></a>';
+    }).join('')+'</div>':shopping?'<div class="catalog-plates shop-tiles">'+shown.map(styleTile).join('')+'</div>':visual?'<div class="catalog-plates">'+shown.map(d=>'<a href="'+esc(d.path)+'">'+picture(catalogPlateFile(d.data.plate,true),'')+'<strong>'+esc(d.title)+'</strong><small>'+esc(d.meta)+'</small></a>').join('')+'</div>':'<ul class="catalog-hits">'+shown.map(catalogRow).join('')+'</ul>';
     output.innerHTML='<p role="status">'+matches.length.toLocaleString()+(matches.length===1?' result':' results')+'</p>'+(matches.length?list:'<p>Try a shorter name or another collection.</p>')+(matches.length>limit?'<button type="button" class="button" id="catalog-more">Show more results</button>':'');
     const more=output.querySelector('#catalog-more');if(more) more.onclick=()=>{limit+=32;draw();};
   };
   const change=()=>{
     limit=32;
-    const hash=filter.value?'#catalog/group/'+encodeURIComponent(filter.value)+(search.value?'/'+encodeURIComponent(search.value):''):search.value?'#catalog/search/'+encodeURIComponent(search.value):'#catalog';
+    const hash=photos?'#catalog/photos/'+encodeURIComponent(filter.value)+'/'+encodeURIComponent(search.value):filter.value?'#catalog/group/'+encodeURIComponent(filter.value)+(search.value?'/'+encodeURIComponent(search.value):''):search.value?'#catalog/search/'+encodeURIComponent(search.value):'#catalog';
     history.replaceState({...history.state,shopWho:who.value,shopStatus:status.value,shopReady:ready.checked},'',hash);draw();
   };
   search.oninput=change;filter.onchange=change;who.onchange=change;status.onchange=change;ready.onchange=change;draw();

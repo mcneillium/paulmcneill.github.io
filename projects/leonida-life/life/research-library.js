@@ -6,6 +6,13 @@ const vehiclePhotos = {
   'Shitzu Squalo':'shitzu-squalo-01.webp',
 };
 const ratingLabels = ['Speed','Acceleration','Asphalt handling','Off-road handling','Strength'];
+function vehicleCatalogImage(name) {
+  if(vehiclePhotos[name]) return ['Studio-Kit/assets/ultimate-edition/'+vehiclePhotos[name],'Rockstar Games · game artwork'];
+  const study=carStudies.find(item=>item.name===name);
+  if(study) return [studyFile(study.id,'thumb'),'Grind Coast · fan illustration'];
+  if(vehicleProfiles[name]) return [ASSETS+'vehicle-profiles/'+vehicleProfiles[name]+'.webp','Grind Coast · fan illustration'];
+  return null;
+}
 
 function researchView() {
   const section = ['vehicles','wildlife','locations'].includes(location.hash.split('/')[1])
@@ -23,9 +30,12 @@ function researchView() {
   const records = vehicles ? vehicleResearch.map(([name,maker,group,stats])=>{
     const locations = byVehicle.get(normalise(name)) || [];
     const capture = locations.find(p=>p.shot);
-    const image = vehiclePhotos[name] ? 'Studio-Kit/assets/ultimate-edition/'+vehiclePhotos[name] :
-      capture ? discoveryCaptureBase+encodeURIComponent(capture.shot) : '';
-    return {name,group,info:maker,stats,image,credit:vehiclePhotos[name]?'Rockstar Games · game artwork':'Community map capture',locations};
+    const study=carStudies.find(item=>item.name===name);
+    const media=vehicleCatalogImage(name);
+    const useCapture=capture && !vehiclePhotos[name];
+    const image=useCapture?discoveryCaptureBase+encodeURIComponent(capture.shot):media?.[0] || '';
+    const credit=useCapture?'Community map capture':media?.[1] || '';
+    return {name,group,info:maker,stats,image,credit,locations,study};
   }) : wildlife ? wildlifeResearch.map(row=>({...row,info:row.photo?.species || '',
     image:row.photo?ASSETS+'wildlife/'+row.photo.file:'',credit:row.photo?'Real-world species · '+row.photo.credit+' / iNaturalist · CC0':''})) :
     visiblePins.map(p=>({name:p.name,group:p.type,info:discoveryArea(p),image:p.shot?discoveryCaptureBase+encodeURIComponent(p.shot):'',
@@ -38,11 +48,11 @@ function researchView() {
       '<a href="#database/'+id+'" '+(section===id?'aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav>'+
     '<p>'+ (vehicles?'The five tuning-menu ratings use a ten-point scale. Entries include named variants and vehicles identified in footage.' :
       wildlife?'Study wildlife with binoculars. In water, swim near the animal for the study prompt. Species photographs are real-world identification references.' :
-      'Location photographs, coordinates and source notes open in the discovery map. Your spoiler settings apply here.')+'</p>'+
+      'Location photographs and coordinates open in the discovery map. Your spoiler settings apply here.')+'</p>'+
     '<div class="research-filters"><label>Search records<input type="search" maxlength="100"></label><label>Category<select>'+
     choices([['','All categories'],...groups.map(g=>[g,g])],'')+'</select></label><label><input class="photos-only" type="checkbox"> With pictures</label></div>'+
     '<p class="research-count" role="status"></p><ul class="research-grid"></ul><button class="button research-more">Show more</button>'+
-    '<p class="fine">'+(vehicles?'Vehicle records and ratings · NiaMeowDB, 1 December 2026.':wildlife?'Checklist research · PowerPyx. Each photograph has its own credit.':'Coordinates and captures · Open GTA 6 Map contributors.')+'</p></section>';
+    '</section>';
   const page=main.querySelector('.research-page'),search=page.querySelector('[type=search]'),category=page.querySelector('select');
   const photos=page.querySelector('.photos-only'),more=page.querySelector('.research-more'),list=page.querySelector('ul');
   const params=new URLSearchParams(location.hash.split('/')[2] || '');
@@ -61,6 +71,7 @@ function researchView() {
       (r.image?'<figure><img loading="lazy" src="'+esc(r.image)+'" alt="'+esc((wildlife?'Real-world photograph of ':'')+r.name)+'"><figcaption>'+esc(r.credit)+'</figcaption></figure>':'')+
       '<div><small>'+esc(r.group)+'</small><h2>'+esc(r.name)+'</h2>'+(r.info?'<p>'+esc(r.info)+'</p>':'')+
       (r.stats?'<dl>'+r.stats.map((v,i)=>'<div><dt>'+ratingLabels[i]+'</dt><dd>'+v.toFixed(1)+'</dd></div>').join('')+'</dl>':'')+
+      (r.study?catalogAnchor('#catalog/study/'+r.study.id,'View all five illustrations'):'')+
       (r.locations || []).map(p=>'<a href="'+discoveryPinHref(p.id)+'">Open map location'+(r.locations.length>1?' · '+esc(discoveryArea(p)):'')+'</a>').join('')+
       '</div></li>').join('');
     if(!found.length) list.innerHTML='<li><p>No matching records. Try a different name or category.</p></li>';
