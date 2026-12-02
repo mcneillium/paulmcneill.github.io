@@ -5,19 +5,49 @@ const shopAliases = {
   whswehaveshoes:'whs', portgellhornyardsale:'yardsalearthurmorganhat',
 };
 const sellerKey = name => shopAliases[shopKey(name)] || shopKey(name);
-const styleById=new Map(styleItems.map(item=>[item.id,item]));
+const styleById=new Map([...styleItems,...meowStyleItems].map(item=>[item.id,item]));
+for(const [id,offers] of Object.entries(meowStyleOffers)) {
+  const item=styleById.get(id);
+  for(const offer of offers) {
+    const [shop,area,who,price,,note]=offer;
+    const exists=item.shops.some(([s,a,w,p,,n])=>sellerKey(s)===sellerKey(shop) && a===area &&
+      normalise(w||item.who)===normalise(who||item.who) && (p===undefined?item.price:p)===price && (n||'')===(note||''));
+    if(!exists) item.shops.push(offer);
+  }
+}
 const styleGroup=item=>item.kind==='Hairstyle'?'Hairstyles':'Clothes';
-const styleHeroes=item=>item.who==='Both'?['Jason','Lucia']:[item.who];
+const styleHeroes=item=>item.who==='Both'?['Jason','Lucia']:['Jason','Lucia'].includes(item.who)?[item.who]:[];
+const styleCharacter=item=>item.who==='Unrecorded'?'Character unrecorded':item.who;
 const styleTitle=item=>[item.name,item.variant].filter(Boolean).join(' · ');
-const styleFile=studioStyleFile;
+const stylePhotoFile=photo=>ASSETS+'meowdb-style/'+photo.file;
+function styleCapture(item,who) {
+  const photos=meowStylePhotos[item.id];
+  if(!photos?.length) return null;
+  if(!['Jason','Lucia'].includes(who)) return photos[0];
+  return photos.find(p=>p.who===who) || photos.find(p=>!p.who) || null;
+}
+function styleFile(item,who) {
+  const photo=styleCapture(item,who);
+  return photo?stylePhotoFile(photo):studioStyleFile(item);
+}
 const stylePrice=value=>Number.isFinite(value)?'$'+value.toLocaleString('en-US'):'Price unrecorded';
-const styleQuote=item=>item.priceRange?.length>1?item.priceRange.map(stylePrice).join(' – '):stylePrice(item.price);
+const styleBaseQuote=item=>item.priceRange?.length>1?item.priceRange.map(stylePrice).join(' – '):stylePrice(item.price);
+const styleQuotes=new Map();
+function styleQuote(item) {
+  if(!styleQuotes.has(item.id)) {
+    const prices=[item.price,...(item.priceRange||[]),...item.shops.map(row=>row[3])].filter(Number.isFinite);
+    const low=Math.min(...prices),high=Math.max(...prices);
+    const quote=low<high?stylePrice(low)+' – '+stylePrice(high):stylePrice(low);
+    styleQuotes.set(item.id,quote);
+  }
+  return styleQuotes.get(item.id);
+}
 const styleProgressKey=(item,who)=>item.id+':'+who;
 const linkedGarments=new Map();
 const garmentStyles=new Map();
 function linkPilotStyles() {
   const byName=new Map();
-  for(const item of styleItems) {
+  for(const item of styleById.values()) {
     const key=shopKey(item.name);
     if(!byName.has(key)) byName.set(key,[]);
     byName.get(key).push(item);
@@ -111,13 +141,21 @@ function styleBranches(shop,area) {
   return candidates.filter(p=>[p.name,p.area,p.district].some(v=>normalise(v).includes(district)));
 }
 function styleShopRows(item) {
-  return item.shops.map(([shop,area,who,price])=>{
-    const pins=styleBranches(shop,area);
-    const approx=Boolean(area.includes('(') || pins.length>1);
+  const mapped=new Set();
+  const offers=item.shops.map(offer=>{
+    const [shop,area]=offer,pins=styleBranches(shop,area);
+    return {offer,pins,approx:area.includes('(') || pins.length>1};
+  });
+  // Show a confirmed branch before a general chain offer that also lists that pin.
+  offers.sort((a,b)=>Number(a.approx)-Number(b.approx));
+  return offers.map(({offer,pins,approx})=>{
+    const [shop,area,who,price,,note]=offer;
     const href=pin=>discoveryPinHref(pin.id)+'/style/'+item.id;
-    return '<li><strong>'+esc(shop)+'</strong><small>'+esc([area,who && who[0].toUpperCase()+who.slice(1),price!==undefined?stylePrice(price):styleQuote(item)].filter(Boolean).join(' · '))+'</small>'+
+    const links=pins.filter(pin=>!mapped.has(pin.id));
+    for(const pin of links) mapped.add(pin.id);
+    return '<li><strong>'+esc(shop)+'</strong><small>'+esc([area,who && who[0].toUpperCase()+who.slice(1),price!==undefined?stylePrice(price):styleBaseQuote(item),note].filter(Boolean).join(' · '))+'</small>'+
       (approx && pins.length?'<p>Mapped branches'+(area?' in this district':'')+'. Exact branch for this offer is unconfirmed.</p>':'')+
-      (pins.length?pins.map(p=>catalogAnchor(href(p),pins.length===1 && !approx?'Show shop on map · '+(discoveryArea(p)||p.name):p.name,'class="shop-map-link"')+pinPreviewButton(href(p),p.name)).join(''):
+      (pins.length?links.map(p=>catalogAnchor(href(p),pins.length===1 && !approx?'Show shop on map · '+(discoveryArea(p)||p.name):p.name,'class="shop-map-link"')+pinPreviewButton(href(p),p.name)).join(''):
         '<p>Pin unconfirmed for this seller'+(area?' in '+esc(area):'')+'.</p>')+
       '</li>';
   }).join('');
@@ -129,7 +167,7 @@ function styleComplete(item) {
 function styleVariants(item) {
   if(!item.variant) return '';
   const options=[...styleById.values()].filter(other=>other.variant && shopKey(other.name)===shopKey(item.name) &&
-    styleHeroes(item).some(h=>styleHeroes(other).includes(h)));
+    (item.who===other.who || styleHeroes(item).some(h=>styleHeroes(other).includes(h))));
   if(options.length<2) return '';
   return '<label class="shop-variant">Colourway<select id="shop-variant">'+choices(options.map(r=>[r.id,r.variant+' · '+r.who]),item.id)+'</select></label>';
 }
@@ -157,11 +195,27 @@ function styleQuickMap(item) {
 document.addEventListener('click',event=>{
   if(event.target.closest('.shop-jump')) document.querySelector('#shop-sellers-title')?.focus();
 });
-function styleArticle(item) {
-  const photo='<figure class="shop-photo">'+picture(styleFile(item),'Studio illustration for '+styleTitle(item),'',false)+
+function styleGallery(item) {
+  const photos=meowStylePhotos[item.id]||[],references=meowGarmentPhotos[item.id]||[];
+  const figure=(p,lazy,reference=false)=>{
+    const description=reference?item.name:styleTitle(item);
+    const caption=[reference?'Garment reference · Colour unconfirmed':'Gameplay capture',p.who,p.shop].filter(Boolean).join(' · ');
+    return '<figure class="'+(reference?'shop-garment-reference':'shop-photo')+'">'+
+      picture(stylePhotoFile(p),[description,caption].join(' · '),'',lazy)+'<figcaption>'+esc(caption)+'</figcaption></figure>';
+  };
+  const primary=photos.length?figure(photos[0],false):'<figure class="shop-photo">'+
+    picture(studioStyleFile(item),'Studio illustration for '+styleTitle(item),'',false)+
     '<figcaption>Studio illustration · ELPABLO Studios · Appearance approximate</figcaption></figure>';
+  const additional=photos.length>1?'<details><summary>More captures ('+(photos.length-1)+')</summary>'+
+    photos.slice(1).map(p=>figure(p,true)).join('')+'</details>':'';
+  const garment=references.length?'<details class="garment-views"><summary>Garment photos · colour unconfirmed</summary>'+
+    references.map(p=>figure(p,true,true)).join('')+'</details>':'';
+  return '<div class="shop-gallery">'+primary+additional+garment+'</div>';
+}
+function styleArticle(item) {
+  const photo=styleGallery(item);
   const shopRows=styleShopRows(item);
-  return '<div class="shop-quick">'+styleQuickMap(item)+' <button type="button" class="button" data-preferences="narration">Read aloud</button></div><div class="shop-detail">'+photo+'<div><p class="kicker">'+esc(item.kind||'Clothing')+' · '+esc(item.who)+'</p><p class="shop-price">'+esc(styleQuote(item))+'</p>'+
+  return '<div class="shop-quick">'+styleQuickMap(item)+' <button type="button" class="button" data-preferences="narration">Read aloud</button></div><div class="shop-detail">'+photo+'<div><p class="kicker">'+esc(item.kind||'Clothing')+' · '+esc(styleCharacter(item))+'</p><p class="shop-price">'+esc(styleQuote(item))+'</p>'+
     styleVariants(item)+(item.note?'<p>'+esc(item.note)+'</p>':'')+
     '<div class="shop-collection">'+styleHeroes(item).map(who=>styleToggle(item,who)).join('')+'</div>'+
     '<h2 tabindex="-1" id="shop-sellers-title">Where to get it</h2>'+(shopRows?'<ul class="shop-sellers">'+shopRows+'</ul>':'<p>No retail seller is recorded for this item.</p>')+
@@ -169,15 +223,15 @@ function styleArticle(item) {
 }
 function styleOfferAtPin(item,pin) {
   if(!item || !pin) return null;
-  const quotes=new Set();
-  let precise=false;
+  const exactQuotes=new Set(),chainQuotes=new Set();
   for(const [shop,area,,price] of item.shops) {
     const branches=styleBranches(shop,area);
     if(!branches.some(branch=>branch.id===pin.id)) continue;
-    quotes.add(price===undefined?styleQuote(item):stylePrice(price));
-    if(branches.length===1 && !area.includes('(')) precise=true;
+    const quotes=branches.length===1 && !area.includes('(')?exactQuotes:chainQuotes;
+    quotes.add(price===undefined?styleBaseQuote(item):stylePrice(price));
   }
-  return quotes.size?{price:[...quotes].join(' / '),precise}:null;
+  const quotes=exactQuotes.size?exactQuotes:chainQuotes;
+  return quotes.size?{price:[...quotes].join(' / '),precise:exactQuotes.size>0}:null;
 }
 function styleMapCard(view) {
   const parsed=discoveryRoute(),item=styleById.get(parsed.style);
@@ -187,9 +241,9 @@ function styleMapCard(view) {
     '<div><small>Shopping for · '+esc(offer.price)+(offer.precise?'':' · Availability at this branch unconfirmed')+'</small>'+
     catalogAnchor('#catalog/style/'+item.id,styleTitle(item))+'<div>'+styleHeroes(item).map(who=>styleToggle(item,who)).join('')+'</div></div></section>';
 }
-function styleTile(doc) {
+function styleTile(doc,who) {
   const item=doc.data.style;
-  return '<a href="'+esc(doc.path)+'">'+picture(styleFile(item),'')+
-    '<strong>'+esc(doc.title)+'</strong><small>'+esc(item.who+' · '+styleQuote(item))+
+  return '<a href="'+esc(doc.path)+'">'+picture(styleFile(item,who),'')+
+    '<strong>'+esc(doc.title)+'</strong><small>'+esc(styleCharacter(item)+' · '+styleQuote(item))+
     (styleHeroes(item).some(w=>styleOwned(item,w))?' · ✓ In collection':'')+'</small></a>';
 }

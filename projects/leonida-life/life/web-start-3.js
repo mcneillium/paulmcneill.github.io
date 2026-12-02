@@ -119,7 +119,7 @@ function catalogIndex() {
     plate.group==='Wardrobe'?plate.edition.replaceAll('-',' '):plate.variant,'#catalog/plate/'+plate.id,{plate},
     plate.group==='Wardrobe'?'clothes clothing looks hairstyle shops':plate.group==='Wallpapers'?'art artwork wallpaper background':'map poster');
   for(const style of styleById.values())
-    register(styleTitle(style),styleGroup(style),style.who+' · '+styleQuote(style),
+    register(styleTitle(style),styleGroup(style),styleCharacter(style)+' · '+styleQuote(style),
       '#catalog/style/'+style.id,{style},[style.kind,styleGroup(style)==='Hairstyles'?'hair haircut barber salon':'clothes clothing outfit',
       ...style.shops.map(([name,area])=>name+' '+area)].join(' '));
   for(const table of detailTables) for(const row of table.rows)
@@ -158,7 +158,13 @@ function catalogSearch(query,group='') {
   const index=catalogIndex();
   const accepts=d=>catalogVisible(d) && (!group || d.group===group);
   const queryText=catalogFold(query).replace(/\b(?:grand theft auto|gta)\s*(?:vi|6)\b/g,'').trim();
-  if(!queryText) return index.docs.filter(accepts);
+  if(!queryText) {
+    const matches=index.docs.filter(accepts);
+    if(group==='Clothes' || group==='Hairstyles') matches.sort((a,b)=>
+      Number(Boolean(meowStylePhotos[b.data.style.id]))-Number(Boolean(meowStylePhotos[a.data.style.id])) ||
+      a.title.localeCompare(b.title));
+    return matches;
+  }
   const words=[...new Set(finderTerms(queryText))].filter(Boolean).slice(0,14);
   if(!words.length) return [];
   let scores;
@@ -179,7 +185,7 @@ function catalogSearch(query,group='') {
   return [...scores].filter(([id])=>accepts(index.docs[id])).map(([id,score])=>{
     const doc=index.docs[id];
     const style=doc.data.style;
-    const shoppingDetail=style ? Number(Number.isFinite(style.price)) : 0;
+    const shoppingDetail=style ? Number(Number.isFinite(style.price))+Number(Boolean(meowStylePhotos[style.id])) : 0;
     return [doc,score+(doc.name===phrase?180:doc.name.startsWith(phrase)?28:0)+(doc.data.table?0:3)+shoppingDetail];
   }).sort((a,b)=>b[1]-a[1] || a[0].title.localeCompare(b[0].title)).map(pair=>pair[0]);
 }
@@ -263,13 +269,15 @@ function catalogArticle(doc) {
     Object.entries(facts).filter(([,v])=>v).map(([k,v])=>'<dt>'+esc(k.replaceAll('_',' '))+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+related+
     '<p class="fine">Some names are inferred from save data. Confidence is shown where the source supplies it.</p>';
 }
-function catalogImage(doc) {
+function catalogImage(doc,who) {
   const {pin,study,plate,media,style,florida}=doc.data;
   if(media) return media;
   if(pin?.shot) return [discoveryCaptureBase+encodeURIComponent(pin.shot),'Gameplay location'];
   if(study) return [studyFile(study.id,'thumb'),'Vehicle illustration'];
   if(plate) return [catalogPlateFile(plate,true),plate.variant || plate.group];
   if(style) {
+    const photo=styleCapture(style,who);
+    if(photo) return [stylePhotoFile(photo),['Gameplay capture',photo.who].filter(Boolean).join(' · ')];
     const sketch=studioStylePortrait(style);
     if(sketch) return [sketch,'Studio illustration'];
   }
@@ -327,7 +335,7 @@ function renderCatalog() {
     const parentGroup=available && (doc.data.style || doc.data.study || doc.data.control || doc.data.florida) ? doc.group : '';
     main.innerHTML='<article class="page-shell catalog-page catalog-article'+(available && doc.data.style?' shop-article':'')+'">'+catalogAnchor(parentGroup?'#catalog/group/'+encodeURIComponent(parentGroup):'#catalog',parentGroup?'Browse '+parentGroup.toLowerCase():'Browse catalog')+
       pageHeading(available?doc.group:'Catalog',available?doc.title:'Record unavailable',available?doc.meta:'Check your spoiler settings or browse another collection.')+(available?catalogArticle(doc):'')+'</article>';
-    if(available && doc.data.style) main.querySelector('h1').scrollIntoView({block:'nearest'});
+    if(available && doc.data.style) scrollTo(0,0);
     if(available && doc.data.study) mountCarStudy();
     return;
   }
@@ -336,7 +344,7 @@ function renderCatalog() {
   const query=parts[1]==='search'?decode(parts[2]):decode(parts[3]);
   const groups=[...new Set(catalogIndex().docs.filter(catalogVisible).map(d=>d.group))];
   main.innerHTML='<section class="page-shell catalog-page">'+pageHeading('ELPABLO STUDIOS · BETA','Field catalog','Find an item, a card, a place or an image from Leonida.')+
-    '<nav class="shop-browse" aria-label="Catalog collections"><a href="'+(photos?'#catalog':'#catalog/photos')+'">'+(photos?'All catalog records':'Browse by picture')+'</a><a href="#catalog/assets">Media archive</a><a href="#catalog/group/Clothes">Shop clothes</a><a href="#catalog/group/Hairstyles">Shop hairstyles</a><a href="#catalog/group/Vehicle%20studies">Vehicle studies</a><a href="#catalog/group/Console%20controls">Console controls</a><a href="#catalog/group/Florida%20counterparts">Florida counterparts</a></nav>'+
+    '<nav class="shop-browse" aria-label="Catalog collections"><a id="catalog-picture-link" href="'+(photos?'#catalog':'#catalog/photos')+'">'+(photos?'All catalog records':'Browse by picture')+'</a><a href="#catalog/assets">Media archive</a><a href="#catalog/group/Clothes">Shop clothes</a><a href="#catalog/group/Hairstyles">Shop hairstyles</a><a href="#catalog/group/Vehicle%20studies">Vehicle studies</a><a href="#catalog/group/Console%20controls">Console controls</a><a href="#catalog/group/Florida%20counterparts">Florida counterparts</a></nav>'+
     '<nav class="catalog-shelves" aria-label="Visual collections">'+['Wardrobe','Wallpapers','Maps'].map(name=>{
       const plate=catalogPlates.find(p=>p.group===name);
       return '<a href="#catalog/group/'+name+'">'+picture(catalogPlateFile(plate,true),'')+'<strong>'+name+'</strong></a>';
@@ -350,6 +358,10 @@ function renderCatalog() {
     const shopping=['Clothes','Hairstyles'].includes(filter.value);
     const florida=filter.value==='Florida counterparts';
     filters.hidden=!shopping;
+    const queryPart=encodeURIComponent(search.value),groupPart=encodeURIComponent(filter.value);
+    main.querySelector('#catalog-picture-link').href=photos?
+      (groupPart?'#catalog/group/'+groupPart+'/'+queryPart:queryPart?'#catalog/search/'+queryPart:'#catalog'):
+      '#catalog/photos/'+groupPart+'/'+queryPart;
     const controls=filter.value==='Console controls',studies=filter.value==='Vehicle studies';
     main.querySelector('.catalog-shelves').hidden=shopping || florida || controls || studies;
     main.querySelector('.page-heading h1').textContent=shopping || florida || controls || studies?filter.value:'Field catalog';
@@ -365,9 +377,10 @@ function renderCatalog() {
       if(link.hash==='#catalog/group/'+encodeURIComponent(filter.value)) link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
     }
     const matches=catalogSearch(search.value,filter.value).filter(doc=>{
-      if(photos && !catalogImage(doc)) return false;
+      if(photos && !catalogImage(doc,who.value)) return false;
       if(!shopping) return true;
       if(ready.checked && !styleComplete(doc.data.style)) return false;
+      if(who.value==='Both characters' && status.value==='All items') return true;
       const heroes=styleHeroes(doc.data.style).filter(h=>who.value==='Both characters' || who.value===h);
       return heroes.some(h=>status.value==='All items' || styleOwned(doc.data.style,h)===(status.value==='In collection'));
     });
@@ -380,9 +393,9 @@ function renderCatalog() {
       return;
     }
     const list=photos?'<div class="catalog-plates photo-index">'+shown.map(doc=>{
-      const [src,kind]=catalogImage(doc);
+      const [src,kind]=catalogImage(doc,who.value);
       return '<a href="'+esc(doc.path)+'">'+picture(src,'')+'<small>'+esc(kind)+'</small><strong>'+esc(doc.title)+'</strong><small>'+esc(doc.meta)+'</small></a>';
-    }).join('')+'</div>':shopping?'<div class="catalog-plates shop-tiles">'+shown.map(styleTile).join('')+'</div>':visual?'<div class="catalog-plates">'+shown.map(d=>'<a href="'+esc(d.path)+'">'+picture(catalogPlateFile(d.data.plate,true),'')+'<strong>'+esc(d.title)+'</strong><small>'+esc(d.meta)+'</small></a>').join('')+'</div>':'<ul class="catalog-hits">'+shown.map(catalogRow).join('')+'</ul>';
+    }).join('')+'</div>':shopping?'<div class="catalog-plates shop-tiles">'+shown.map(d=>styleTile(d,who.value)).join('')+'</div>':visual?'<div class="catalog-plates">'+shown.map(d=>'<a href="'+esc(d.path)+'">'+picture(catalogPlateFile(d.data.plate,true),'')+'<strong>'+esc(d.title)+'</strong><small>'+esc(d.meta)+'</small></a>').join('')+'</div>':'<ul class="catalog-hits">'+shown.map(catalogRow).join('')+'</ul>';
     output.innerHTML='<p role="status">'+matches.length.toLocaleString()+(matches.length===1?' result':' results')+'</p>'+(matches.length?list:'<p>Try a shorter name or another collection.</p>')+(matches.length>limit?'<button type="button" class="button" id="catalog-more">Show more results</button>':'');
     const more=output.querySelector('#catalog-more');if(more) more.onclick=()=>{limit+=32;draw();};
   };
@@ -1247,6 +1260,8 @@ function renderCredits() {
     credit('https://www.rockstargames.com/VI/media/screenshots', 'Rockstar screenshots') +
     '</li><li>' +
     credit(MUSIC_SOURCE, 'Rockstar music and station previews') +
+    '</li><li>NiaDB / MeowDB · '+credit('https://meowdb.com/gta6/clothes','Clothing captures and shop menus')+' · '+
+    credit('https://meowdb.com/gta6/barbers','Hairstyle captures and salon menus')+
     '</li><li>' +
     credit('https://kenney.nl/assets/interface-sounds', 'Kenney Interface Sounds · CC0') +
     '</li><li>' +
@@ -1300,6 +1315,8 @@ function renderCredits() {
     if (row.photo?.observation) add('https://www.inaturalist.org/observations/'+row.photo.observation, row.name+' · '+row.photo.credit+' · '+row.photo.license);
   }
   add('https://meowdb.com/gta6/vehicles','Vehicle records and tuning ratings');
+  add('https://meowdb.com/gta6/clothes','NiaDB / MeowDB · Clothing captures and shop menus');
+  add('https://meowdb.com/gta6/barbers','NiaDB / MeowDB · Hairstyle captures and salon menus');
   add(clothesSource,'Clothing menus'); add(salonSource,'Salon survey'); add(hairLucia,'Lucia’s salon options');
   const rows = [...records].map(([url, titles]) => ({url, titles:[...titles], query:normalise(url+' '+[...titles].join(' '))}));
   const search = main.querySelector('#credit-query'), list = main.querySelector('#credit-list'), more = main.querySelector('#credit-more');

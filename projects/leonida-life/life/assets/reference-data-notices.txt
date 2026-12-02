@@ -458,3 +458,7 @@ Twelve additional side-view illustrations by Grind Coast, reproduced with permis
 https://grindcoast.com/gta-6-vehicles-checklist
 
 Terrain profiles of GTA IV, GTA V, GTA VI and their comparison. GTADB.ORG and contributors, CC BY 4.0. Original PNG data converted to lossless WebP with smaller previews. Each record in Credits identifies its source file. https://github.com/rolux/gtadb.org · https://creativecommons.org/licenses/by/4.0/
+
+Wardrobe and salon gameplay captures and shop-menu observations by NiaDB / MeowDB, used with permission reported by ELPABLO Studios. The game artwork depicted belongs to its respective rightsholders.
+Clothing catalog — https://meowdb.com/gta6/clothes
+Barber catalog — https://meowdb.com/gta6/barbers

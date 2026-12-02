@@ -82,8 +82,10 @@
 .shop-browse {display:flex;gap:1.2rem;flex-wrap:wrap;margin-block:1rem}.shop-browse a,.shop-map-link {color:var(--ll-bone);text-decoration:underline;text-decoration-color:var(--ll-signal);text-underline-offset:.3em;padding-block:.5rem;font-weight:650}
 #shop-filters[hidden],#shop-map-context[hidden] {display:none}
 .shop-detail {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:start}
-.shop-photo {margin:0}.shop-photo img {display:block;width:100%;max-height:64svh;object-fit:contain;background:var(--ll-asphalt)}
-.shop-photo figcaption,.shop-map-card small,.shop-sellers small {display:block;color:var(--ll-muted);font-size:.85rem;line-height:1.5;margin:.35rem 0}
+.shop-gallery figure {margin:0}.shop-gallery img {display:block;width:100%;max-height:64svh;object-fit:contain;background:var(--ll-asphalt)}
+.shop-gallery figcaption,.shop-map-card small,.shop-sellers small {display:block;color:var(--ll-muted);font-size:.85rem;line-height:1.5;margin:.35rem 0}
+.shop-gallery details {margin-block:.75rem}
+.shop-gallery summary {cursor:pointer;padding-block:.75rem}
 .shop-price {font:700 clamp(1.8rem,4vw,3rem)/1.1 var(--ll-display);margin:.5rem 0}
 .shop-collection {display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
 .shop-tick {display:inline-flex;align-items:center;gap:.5rem;min-height:44px;cursor:pointer}
@@ -96,7 +98,7 @@
 .shop-no-photo,.shop-photo-missing {padding:1rem;background:var(--ll-asphalt);color:var(--ll-muted)}
 .shop-tiles {grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
 .shop-tiles img,.shop-photo-missing {aspect-ratio:1;object-fit:contain;width:100%}.shop-photo-missing {display:grid;place-content:center}
-@media(max-width:760px){.shop-detail {grid-template-columns:minmax(0,1fr)}.shop-photo img {max-height:38svh}.shop-tiles {grid-template-columns:repeat(2,minmax(0,1fr))}.discovery-page[data-pane=list] #shop-map-context {display:none}.shop-map-card {gap:.5rem}.shop-map-card img {width:52px;height:59px}}
+@media(max-width:760px){.shop-detail {grid-template-columns:minmax(0,1fr)}.shop-gallery img {max-height:38svh}.shop-tiles {grid-template-columns:repeat(2,minmax(0,1fr))}.discovery-page[data-pane=list] #shop-map-context {display:none}.shop-map-card {gap:.5rem}.shop-map-card img {width:52px;height:59px}}
 .catalog-shelves[hidden]{display:none}
 .shop-browse a[aria-current=page]{color:var(--ll-signal)}
 .shop-match-thumb {width:40px;height:40px;object-fit:cover;float:left;margin-right:.7rem;border-radius:3px}

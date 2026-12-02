@@ -704,6 +704,8 @@ function renderCredits() {
     credit('https://www.rockstargames.com/VI/media/screenshots', 'Rockstar screenshots') +
     '</li><li>' +
     credit(MUSIC_SOURCE, 'Rockstar music and station previews') +
+    '</li><li>NiaDB / MeowDB · '+credit('https://meowdb.com/gta6/clothes','Clothing captures and shop menus')+' · '+
+    credit('https://meowdb.com/gta6/barbers','Hairstyle captures and salon menus')+
     '</li><li>' +
     credit('https://kenney.nl/assets/interface-sounds', 'Kenney Interface Sounds · CC0') +
     '</li><li>' +
@@ -757,6 +759,8 @@ function renderCredits() {
     if (row.photo?.observation) add('https://www.inaturalist.org/observations/'+row.photo.observation, row.name+' · '+row.photo.credit+' · '+row.photo.license);
   }
   add('https://meowdb.com/gta6/vehicles','Vehicle records and tuning ratings');
+  add('https://meowdb.com/gta6/clothes','NiaDB / MeowDB · Clothing captures and shop menus');
+  add('https://meowdb.com/gta6/barbers','NiaDB / MeowDB · Hairstyle captures and salon menus');
   add(clothesSource,'Clothing menus'); add(salonSource,'Salon survey'); add(hairLucia,'Lucia’s salon options');
   const rows = [...records].map(([url, titles]) => ({url, titles:[...titles], query:normalise(url+' '+[...titles].join(' '))}));
   const search = main.querySelector('#credit-query'), list = main.querySelector('#credit-list'), more = main.querySelector('#credit-more');

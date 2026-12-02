@@ -189,7 +189,7 @@ function applyRoute() {
     renderHeader();
     renderView();
     if (atlas) atlas.index.scrollTop = atlasIndexScroll;
-    scrollTo(0, oldScroll[next.view] || 0);
+    scrollTo(0, location.hash.startsWith('#catalog/style/')?0:oldScroll[next.view] || 0);
   }
   if (next.view === 'atlas' && (regionChanged || resetRegion)) {
     renderAtlasPanels();
