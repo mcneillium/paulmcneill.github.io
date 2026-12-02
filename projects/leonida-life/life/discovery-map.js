@@ -850,7 +850,8 @@ function paintDiscovery() {
   c.setTransform(dpr,0,0,dpr,0,0);c.imageSmoothingQuality='high';c.fillStyle='#10222c';c.fillRect(0,0,g.w,g.h);
   const px=x=>g.left+x*g.scale,py=y=>g.top+y*g.scale;
   const overview=discoveryImage('overview.webp');
-  if(overview.complete && overview.naturalWidth) c.drawImage(overview,px(discoveryWorld.x),py(discoveryWorld.y),discoveryWorld.w*g.scale,discoveryWorld.h*g.scale);
+  const baseImage=overview.naturalWidth ? overview : window.leonidaAtlasOverview;
+  if(baseImage?.naturalWidth) c.drawImage(baseImage,px(discoveryWorld.x),py(discoveryWorld.y),discoveryWorld.w*g.scale,discoveryWorld.h*g.scale);
   if(v.theme==='field') drawFieldAtlasTiles(c,g,discoveryImage);
   else drawDiscoveryRaster(v,c,g,dpr,()=>{if(discoveryView===v) discoveryPaintSoon();});
   if(v.theme==='street')streetDetail(c,g);

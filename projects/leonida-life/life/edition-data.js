@@ -365,6 +365,7 @@ for (const [title, sequence, verified] of storyCodes) {
     'https://vicedex.app/gta-6-cheats/',
     {
       chapter: 5,
+      sequence,
       instructions:
         'PS5 and Xbox Series X|S · Open the phone with D-pad Up. Hold L1 and press R1 (LB then RB while held on Xbox). Enter ' +
         sequence.join(' → ') +

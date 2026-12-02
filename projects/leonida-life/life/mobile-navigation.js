@@ -1,7 +1,7 @@
 const mobileNavigation = matchMedia('(max-width: 820px), (pointer: coarse) and (max-width: 1024px) and (max-height: 540px)');
 const drawerSections = [
   ['Map & guides','atlas',[
-    ['discover','Discovery map'],['atlas','Regional atlas'],['guides','Walkthroughs'],
+    ['discover','Discovery map'],['cheats','Cheat codes'],['atlas','Regional atlas'],['guides','Walkthroughs'],
     ['catalog','Field catalog'],['field','Field encyclopedia'],['database','Leonida database']]],
   ['My playthrough','session',[
     ['session','My Session'],['friends','Friends'],['profiles','Profiles and playthroughs'],
@@ -64,12 +64,12 @@ utilityDialog.addEventListener('close',()=>{
   if (history.state?.studioDrawer && drawerOrigin===location.href) history.back();
   else drawerOrigin='';
 });
-document.addEventListener('DOMContentLoaded',()=>{
+function restoreMobileDrawer() {
   if (history.state?.studioDrawer) {
     drawerOrigin=location.href;
     openUtility('menu');
   }
-});
+}
 mobileNavigation.addEventListener('change',()=>{
   if (utilityDialog.open && utilityKind==='menu') openUtility('menu');
 });

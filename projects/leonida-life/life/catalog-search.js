@@ -87,6 +87,7 @@ function catalogIndex() {
       terms.get(word).push(id,weight);
     }
   };
+  register('Cheat codes','App destinations','Controller inputs','#cheats',{},'cheats PS5 Xbox D-pad directions story codes');
   register('GTA Online','App destinations','Expansion preview','#online',{},
     'GTA 6 online multiplayer roadmap online map crew progress planned features');
   const views={guide:'guides',mission:'guides',entry:'field',region:'atlas',place:'atlas',station:'radio'};

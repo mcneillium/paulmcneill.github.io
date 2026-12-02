@@ -407,6 +407,7 @@ function entryDetail(item) {
       : '') +
     (item.id==='vehicle-scan'?'<p><a href="#garage">Open my vehicle scan checklist</a></p>':'')+
     (item.instructions ? '<p>' + esc(item.instructions) + '</p>' : '') +
+    (item.sequence ? cheatSequence(item.sequence,'ps5') + '<a href="#cheats">Open controller cheat book</a>' : '') +
     (item.tracker ? storyTracker() : '') +
     (store
       ? '<p><a class="atlas-crosslink" href="' + discoveryPinHref(store.discoveryPin) + '">Locate ' + esc(store.title) + ' on the discovery map</a></p><div class="studio-strip">' +

@@ -1344,5 +1344,10 @@ for (const dialog of [detailDialog, utilityDialog])
     }
   });
 Object.assign(clickActions,editionActions,tripActions,museumActions,dispatchActions,flagActions,hdActions);
-initialise();
-initEdition();
+function startCompanion() {
+  initialise();
+  initEdition();
+  restoreMobileDrawer();
+}
+if (window.leonidaStartCompanion) window.leonidaStartCompanion(startCompanion);
+else startCompanion();

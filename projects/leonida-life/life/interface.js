@@ -89,7 +89,7 @@ const primaryViews = {
   session: ['My Session', 'session'],
 
 };
-const entryViews = new Set(['welcome','atlas','radio', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database','friends','online']);
+const entryViews = new Set(['welcome','atlas','radio', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database','friends','online','cheats']);
 let route = null;
 const detailInvokers = new Map();
 let dismissedItem = null;
@@ -263,6 +263,7 @@ function renderView() {
     case 'routes': renderRouteBook(); break;
     case 'catalog': renderCatalog(); break;
     case 'database': researchView(); break;
+    case 'cheats': renderCheatCodes(); break;
     case 'garage': case 'classic-codes': renderReferenceCollection(route.view); break;
     case 'legacy': renderLegacy(); break;
     case 'assistant': renderDispatch(); break;
