@@ -35,7 +35,7 @@ function mobileDirectory() {
     rows.map(([path,label])=>link(path,label)).join('')+
     (title==='Studio'?'<a href="life/privacy.html">Privacy</a>':'')+'</details>').join('');
   return '<nav class="drawer-shortcuts" aria-label="Quick destinations">'+shortcuts.map(row=>link(...row)).join('')+
-    '</nav><nav class="drawer-directory" aria-label="All destinations">'+groups+'</nav>'+
+    '</nav>'+onlineMenuLink()+'<nav class="drawer-directory" aria-label="All destinations">'+groups+'</nav>'+
     '<div class="drawer-tools">'+action('search','Search','', '', 'search')+
     action('spoilers','Spoiler settings','','','spoiler-lock')+action('sound','Sound settings','','','volume')+
     '<button class="button" type="button" data-preferences="narration">'+icon('radio')+'Voice studio</button>'+

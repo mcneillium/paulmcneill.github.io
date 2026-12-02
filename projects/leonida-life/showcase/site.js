@@ -28,12 +28,18 @@ const native = document.querySelector('#native-install');
 const steps = document.querySelector('#install-steps');
 let pendingInstall = null;
 const secure = isSecureContext && ['https:', 'http:'].includes(location.protocol);
-if (secure && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./offline.js').catch(() => {
+let offlineSetup;
+function prepareOffline() {
+  if (!secure || !('serviceWorker' in navigator) || offlineSetup) return;
+  offlineSetup = navigator.serviceWorker.register('./offline.js').catch(() => {
+    offlineSetup = null;
     document.querySelector('#offline-note').textContent =
       'Offline setup failed. Open the companion while connected and reload to try again.';
   });
 }
+// A first visit often goes straight into the app. Give that navigation the
+// connection before downloading the map, fonts and offline catalog in the background.
+window.addEventListener('load', () => setTimeout(prepareOffline, 8000), {once:true});
 
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault();
@@ -59,6 +65,7 @@ function showHelp() {
   if (!help.open) help.showModal();
 }
 async function installApp() {
+  prepareOffline();
   if (!pendingInstall) return showHelp();
   const prompt = pendingInstall;
   pendingInstall = null;

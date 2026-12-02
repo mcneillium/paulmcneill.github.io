@@ -1,5 +1,5 @@
 (() => {
-  const source = 'https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/';
+  const source = 'research-gta-6-randys-wish-list-car-locations-walkthrough';
   const other = 'https://allthings.how/gta-6-randys-wish-list-car-locations/';
   // A vehicle request pin identifies a community sighting. A district search is a broader reference.
   const requests = [

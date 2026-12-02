@@ -3,7 +3,7 @@
   const routes = [
     {
       id: "story-ch5-bird-in-the-hand",
-      source: "https://www.powerpyx.com/gta-6-bird-in-the-hand-walkthrough/",
+      source: "research-gta-6-bird-in-the-hand-walkthrough",
       region: "vice-city",
       placeId: null,
       landmark: "Tequesta Retreat penthouse → coast guard base → Key Lento → hangar",
@@ -23,7 +23,7 @@
     },
     {
       id: "story-ch5-taking-liberties",
-      source: "https://www.powerpyx.com/gta-6-taking-liberties-walkthrough/",
+      source: "research-gta-6-taking-liberties-walkthrough",
       region: "vice-city",
       placeId: null,
       landmark: "Tequesta Retreat penthouse, spa beside the gym → Giorgio’s office",
@@ -40,7 +40,7 @@
     },
     {
       id: "story-ch5-doggie-bag",
-      source: "https://www.powerpyx.com/gta-6-doggie-bag-meet-vinny-walkthrough/",
+      source: "research-gta-6-doggie-bag-meet-vinny-walkthrough",
       region: "vice-city",
       placeId: null,
       landmark: "Tequesta Retreat pool balcony → ship’s upper deck → southeast helipad",
@@ -59,7 +59,7 @@
     },
     {
       id: "story-ch5-vc-baby",
-      source: "https://www.powerpyx.com/gta-6-vc-baby-talk-to-mattia-walkthrough/",
+      source: "research-gta-6-vc-baby-talk-to-mattia-walkthrough",
       region: "vice-city",
       placeId: null,
       landmark: "Tequesta Retreat penthouse → garage lift → hospital northeast of the building",
@@ -79,7 +79,7 @@
     },
     {
       id: "story-ch5-operation-savage-glory",
-      source: "https://www.powerpyx.com/gta-6-operation-savage-glory-walkthrough/",
+      source: "research-gta-6-operation-savage-glory-walkthrough",
       region: "vice-city",
       placeId: null,
       landmark: "Tequesta Retreat penthouse → marked bridge → cargo ship → National Coast Guard offices",
@@ -99,7 +99,7 @@
     },
     {
       id: "story-ch5-honest-abe",
-      source: "https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough/",
+      source: "research-gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough",
       region: "vice-city",
       placeId: null,
       landmark: "Pegassi Residences exit → Abe’s office in Downtown Vice City",
@@ -116,7 +116,7 @@
     },
     {
       id: "story-ch5-unfinished-business",
-      source: "https://www.powerpyx.com/gta-6-unfinished-business-walkthrough/",
+      source: "research-gta-6-unfinished-business-walkthrough",
       region: "vice-city",
       placeId: null,
       landmark: "Story list and phone → Lucretia Law Firm, Downtown Vice City",
@@ -134,7 +134,7 @@
     },
     {
       id: "story-ch5-pay-abes-fee",
-      source: "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough-chapter-5/",
+      source: "research-gta-6-pay-abes-fee-walkthrough-chapter-5",
       region: "vice-city",
       placeId: null,
       landmark: "BuckMe on the in-game phone, after the Downtown law office meeting",
@@ -151,7 +151,7 @@
     },
     {
       id: "story-ch5-protective-custody",
-      source: "https://www.powerpyx.com/gta-6-protective-custody-walkthrough/",
+      source: "research-gta-6-protective-custody-walkthrough",
       region: "vice-city",
       placeId: null,
       landmark: "Abe’s Downtown office → Pegassi penthouse → southeast Panos Plaza → Hamlet precinct and warehouse",
@@ -172,7 +172,7 @@
     },
     {
       id: "story-ch5-the-end-of-the-road",
-      source: "https://www.powerpyx.com/gta-6-the-end-of-the-road-walkthrough/",
+      source: "research-gta-6-the-end-of-the-road-walkthrough",
       region: "leonida-keys",
       placeId: "key-lento",
       landmark: "Brian’s hangar in Key Lento → Tequesta Retreat → Cal’s house → Fleming Key",

@@ -34,7 +34,7 @@ function pinPreviewButton(path,title) {
       c.fillStyle='#19333e';c.fillRect(0,0,g.w,g.h);
       if(v.overview.naturalWidth) c.drawImage(v.overview,g.left+discoveryWorld.x*g.scale,g.top+discoveryWorld.y*g.scale,
         discoveryWorld.w*g.scale,discoveryWorld.h*g.scale);
-      drawDiscoveryRaster(v,c,g,dpr,()=>{if(view===v)requestPaint();});
+      drawFieldAtlasTiles(c,g,name=>loadDiscoveryImage(v.images,name,()=>{if(view===v)requestPaint();}));
       const x=g.left+v.pin.x*g.scale,y=g.top+v.pin.y*g.scale;
       c.save();c.translate(x,y);
       c.strokeStyle='#fff5df';c.fillStyle='#d3511a';c.lineWidth=2.5;
@@ -49,7 +49,7 @@ function pinPreviewButton(path,title) {
   }
 
   function maxScale() {
-    // The highest bundled level supplies 128 image pixels per source unit.
+    // Bound magnification on mobile devices with high pixel density.
     const {w,h}=geometry(view);
     return Math.max(20,128/mapPixelRatio(w,h));
   }
@@ -121,7 +121,7 @@ function pinPreviewButton(path,title) {
       '<a class="button" href="'+esc(path)+'" data-pin-atlas>Open full map '+icon('waypoint')+'</a></section></div>';
     const canvas=dialog.querySelector('canvas'),previous=positions.get(pin.id);
     const v=view={pin,path,button,url:location.href,canvas,ctx:canvas.getContext('2d'),abort:new AbortController(),
-      x:previous?.x??pin.x,y:previous?.y??pin.y,scale:previous?.scale??20,theme:'day',rasters:new Map(),overview:new Image(),frame:0};
+      x:previous?.x??pin.x,y:previous?.y??pin.y,scale:previous?.scale??20,images:new Map(),overview:new Image(),frame:0};
     if(push) history.pushState({...history.state,companionPin:path},'',location.href);
     dialog.showModal();wire(v);
     v.resize=new ResizeObserver(requestPaint);v.resize.observe(canvas);

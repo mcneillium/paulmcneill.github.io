@@ -14,7 +14,7 @@ const guides = [
     "title": "Gone Fishing · Bring Donnie home",
     "category": "Story missions",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/",
+    "source": "research-gta-6-gone-fishing-walkthrough",
     "steps": [
       "Steer Jason’s boat alongside each floating package. Ease off the throttle so Cal can collect it.",
       "Follow the route into the swamp. Equip binoculars and look at the meeting on the docks.",
@@ -37,7 +37,7 @@ const guides = [
     "title": "Find your next mission",
     "category": "Getting started",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/",
+    "source": "research-gta-6-full-walkthrough-all-missions",
     "steps": [
       "Open the map and look for black initials on a pink marker to continue the main story.",
       "For optional missions, look for pink initials on a black marker. An hourglass marks a time-sensitive opportunity.",
@@ -48,7 +48,7 @@ const guides = [
     "title": "Set up BuckMe with Lucia",
     "category": "Money",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough/",
+    "source": "research-gta-6-buck-me-set-up-bank-account-walkthrough",
     "steps": [
       "After Coming Home, wait for Lucia’s call. Meet her at the Fleeca branch in Key Lento as Jason.",
       "Ask about opening an account and speak with the manager.",
@@ -59,7 +59,7 @@ const guides = [
     "title": "Find an ATM and deposit cash",
     "category": "Money",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-deposit-cash-into-buckme-walkthrough/",
+    "source": "research-gta-6-deposit-cash-into-buckme-walkthrough",
     "steps": [
       "Complete the bank account setup with Lucia. Open the BuckMe app on the in-game phone.",
       "Select ATM Finder and set the destination. Travel to the marked machine and interact with it.",
@@ -92,7 +92,7 @@ const guides = [
     "title": "Study wildlife with binoculars",
     "category": "Exploration",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/",
+    "source": "research-gta-6-gone-fishing-walkthrough",
     "steps": [
       "Equip binoculars from the lower-right slot of the equipment wheel.",
       "Look through them at an animal and centre it in the view.",
@@ -103,7 +103,7 @@ const guides = [
     "title": "Catch and grill fish with Cal",
     "category": "Activities",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/",
+    "source": "research-gta-6-recalibration-talk-to-lucia-walkthrough",
     "steps": [
       "During Recalibration, pick up the six-pack and find Cal behind his house. Take his boat to the fishing marker.",
       "Cast with L2 and R2 on PS5 or LT and RT on Xbox. Rotate the right stick clockwise and tap the right trigger when a fish bites.",
@@ -115,7 +115,7 @@ const guides = [
     "title": "Repair Jason’s Ganado",
     "category": "Vehicles",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-just-a-scratch-fix-your-car-walkthrough/",
+    "source": "research-gta-6-just-a-scratch-fix-your-car-walkthrough",
     "steps": [
       "After Gone Fishing, collect the ’70 Ganado outside Jason’s house in Key Lento. Drive it to Coastal Auto Care.",
       "Talk to Joey outside, then drive the car into the garage and choose Full Engine for the free repair.",
@@ -126,7 +126,7 @@ const guides = [
     "title": "Pipework · Fix Mandy’s sink",
     "category": "Story missions",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-pipework-collect-mandys-rent-walkthrough/",
+    "source": "research-gta-6-pipework-collect-mandys-rent-walkthrough",
     "steps": [
       "When Brian’s rent marker appears in Key Lento, speak to Mandy outside her house as Jason.",
       "Follow her inside. The plunger is on the bathroom floor across from the bedroom.",
@@ -137,7 +137,7 @@ const guides = [
     "title": "Run Shirley’s errand before Tourist Trap",
     "category": "Activities",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-get-shirleys-rum-walkthrough/",
+    "source": "research-gta-6-get-shirleys-rum-walkthrough",
     "steps": [
       "As Jason, listen for your neighbour Shirley in Key Lento once Pipework becomes available. Accept her request before starting Tourist Trap.",
       "Visit Three Sheets Liquor south of her house. Focus on the clerk and ask specifically for Shirley’s rum.",
@@ -148,7 +148,7 @@ const guides = [
     "title": "Bring groceries home for Lucia",
     "category": "Activities",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-pick-up-groceries-walkthrough/",
+    "source": "research-gta-6-pick-up-groceries-walkthrough",
     "steps": [
       "After Feng Shui, take Jason to the marked grocery in Key Lento. Pick three items with pink shelf markers.",
       "Load the bag into the boot of the car, shut it and drive home.",
@@ -159,7 +159,7 @@ const guides = [
     "title": "Send flowers to Jason’s house",
     "category": "Activities",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-buy-flowers-walkthrough/",
+    "source": "research-gta-6-buy-flowers-walkthrough",
     "steps": [
       "Complete Feng Shui, then take Jason to the flower stand in southern Key Lento.",
       "Speak to the vendor. Choose the $10 bouquet or $25 roses to place the order.",
@@ -170,7 +170,7 @@ const guides = [
     "title": "Buy Lucia’s engraved necklace",
     "category": "Activities",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-buy-lucia-a-necklace-walkthrough/",
+    "source": "research-gta-6-buy-lucia-a-necklace-walkthrough",
     "steps": [
       "During the errands after Feng Shui, visit The Siren’s Chest beside the Key Lento barber.",
       "Talk to the clerk as Jason and purchase the chain engraved with Tommy’s name.",
@@ -181,7 +181,7 @@ const guides = [
     "title": "Get the Chop · Visit the barber",
     "category": "Activities",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-get-the-chop-walkthrough/",
+    "source": "research-gta-6-get-the-chop-walkthrough",
     "steps": [
       "Once Feng Shui is complete, look for Barnacle Beauties beside the jewellery shop in Key Lento.",
       "Talk to the stylist as Jason and select a new haircut. Check the price before confirming.",
@@ -192,7 +192,7 @@ const guides = [
     "title": "Pick up Lucia’s clothes from Andy",
     "category": "Activities",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-get-lucias-clothes-walkthrough/",
+    "source": "research-gta-6-get-lucias-clothes-walkthrough",
     "steps": [
       "After Feng Shui, answer the unknown caller as Jason. Meet Andy at Manatee’s Rest in northern Key Lento.",
       "Ask the bartender for Andy, then speak to the woman clearing tables and follow her outside.",
@@ -203,7 +203,7 @@ const guides = [
     "title": "Grow your family savings",
     "category": "Money",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-save-for-the-future-walkthrough/",
+    "source": "research-gta-6-save-for-the-future-walkthrough",
     "steps": [
       "After Buck Me, open the story list on the map and highlight Save for the Future to see the current target.",
       "Open BuckMe on the phone. Move funds from checking into Family Savings, aiming for $5,000 on the first tier.",
@@ -214,7 +214,7 @@ const guides = [
     "title": "Clock Out · Give Lucia a lift",
     "category": "Activities",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-clock-out-walkthrough/",
+    "source": "research-gta-6-clock-out-walkthrough",
     "steps": [
       "After Day Release, watch for a daytime call from Lucia. Accept the ride request during the call.",
       "Take a car to Key Lento Community Center before 4 pm on the game clock. Walking there leaves you without a ride for her.",
@@ -225,7 +225,7 @@ const guides = [
     "title": "Building a Life · Assemble the coffee table",
     "category": "Story missions",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-building-a-life-walkthrough/",
+    "source": "research-gta-6-building-a-life-walkthrough",
     "steps": [
       "After Clear Skies, wait for the conversation in Jason’s house to finish. Approach the left side of the half-built table.",
       "Use the screw prompts, then undo the assembly when Jason notices the pieces are reversed.",
@@ -236,7 +236,7 @@ const guides = [
     "title": "Play Nurse · Check on Jason",
     "category": "Story missions",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-take-care-of-jason-walkthrough/",
+    "source": "research-gta-6-take-care-of-jason-walkthrough",
     "steps": [
       "After What’s in the Bag?, check the Chapter 2 story list for Take Care of Jason. The objective spans several days.",
       "While playing Lucia, stop at the Starlet Motel between the other jobs. Go into the room when its marker turns pink.",
@@ -247,7 +247,7 @@ const guides = [
     "title": "Reveal Port Gellhorn at the motel",
     "category": "Exploration",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough/",
+    "source": "research-gta-6-overnight-charges-see-linda-the-manager-walkthrough",
     "steps": [
       "After What’s in the Bag?, leave Lucia’s Starlet Motel room. Enter the reception on the left.",
       "Speak to Linda at the counter for Overnight Charges. If Jason bought the necklace, Lucia can cover the bill with it temporarily.",
@@ -258,7 +258,7 @@ const guides = [
     "title": "Just Moved In · Find all eight supplies",
     "category": "Story missions",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-just-moved-in-walkthrough/",
+    "source": "research-gta-6-just-moved-in-walkthrough",
     "steps": [
       "From the Starlet Motel, cross the street to the Alpha store at the petrol station.",
       "Pick up soda, protein bars, fruit and soup. Look for the other four shelf markers for gauze, bandanas, clippers and makeup.",
@@ -269,7 +269,7 @@ const guides = [
     "title": "Put together Lucia’s new outfit",
     "category": "Activities",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-how-do-i-look-walkthrough/",
+    "source": "research-gta-6-how-do-i-look-walkthrough",
     "steps": [
       "Follow the Chapter 2 clothing objective to Bargain World in southern Port Gellhorn.",
       "Use the displays to buy a new top and a pair of trousers or shorts. Pick whichever styles you like.",
@@ -280,7 +280,7 @@ const guides = [
     "title": "Coffee Break · Unlock the partner menu",
     "category": "Story missions",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-coffee-break-walkthrough/",
+    "source": "research-gta-6-coffee-break-walkthrough",
     "steps": [
       "After Breakfast Run, walk across the Starlet Motel courtyard with Lucia to the kitchen in the southern corner.",
       "Use the coffee machine to buy the $2 coffee. Let the conversation play and pick a job when asked.",
@@ -291,7 +291,7 @@ const guides = [
     "title": "Save enough to move to Vice City",
     "category": "Money",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-prepare-for-vice-city-walkthrough/",
+    "source": "research-gta-6-prepare-for-vice-city-walkthrough",
     "steps": [
       "Near the end of Chapter 2, open the map’s story list and select Prepare for Vice City. The target is $15,000.",
       "Work through the available partner jobs and any outstanding main missions while building that balance.",
@@ -302,7 +302,7 @@ const guides = [
     "title": "Welcome to Vice City · Find the apartment",
     "category": "Story missions",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-welcome-to-vice-city-walkthrough/",
+    "source": "research-gta-6-welcome-to-vice-city-walkthrough",
     "steps": [
       "On the drive into Vice City after Checking Out, follow Dre’Quan’s call to the Jack of Hearts. Speak to the bouncer, then go around to the other entrance.",
       "Follow Dre’Quan inside. If you accept his cash, finish the dance-floor interaction, then meet him by the stairs.",
@@ -313,7 +313,7 @@ const guides = [
     "title": "Get Your Wheels · Recover a personal car",
     "category": "Vehicles",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-get-your-wheels-walkthrough/",
+    "source": "research-gta-6-get-your-wheels-walkthrough",
     "steps": [
       "Once you reach the Bayside apartment in Chapter 3, open the Scooter Bros app and find an impounded personal vehicle.",
       "Pay its retrieval and delivery charge to return one car. The amount depends on the vehicle.",
@@ -324,7 +324,7 @@ const guides = [
     "title": "Start Yago’s street race series",
     "category": "Activities",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-join-a-street-race-walkthrough/",
+    "source": "research-gta-6-join-a-street-race-walkthrough",
     "steps": [
       "After Dealer’s Choice, wait for Manuel’s group text, then travel to the new race marker.",
       "At the start, rent one of the three available cars. The listed rentals range from $600 to $900.",
@@ -335,7 +335,7 @@ const guides = [
     "title": "Transfer money to Lorena",
     "category": "Money",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-send-money-to-lorena-walkthrough/",
+    "source": "research-gta-6-send-money-to-lorena-walkthrough",
     "steps": [
       "Complete Mami Knows Best as Lucia and answer Lorena’s call. Her request appears in the story list without a destination marker.",
       "Make sure Lucia has $5,000 in checking, then open BuckMe on her phone.",
@@ -346,7 +346,7 @@ const guides = [
     "title": "Finish Lorena’s second transfer",
     "category": "Money",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-send-more-money-to-lorena-walkthrough/",
+    "source": "research-gta-6-send-more-money-to-lorena-walkthrough",
     "steps": [
       "After sending Lorena the first payment, allow a few in-game days to pass and check Lucia’s messages for photos of Tommy.",
       "Open the map’s story list and look for Send More Money to Lorena.",
@@ -357,7 +357,7 @@ const guides = [
     "title": "Ocean Beach · Check in at the Y Hotel",
     "category": "Story missions",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-ocean-beach-walkthrough/",
+    "source": "research-gta-6-ocean-beach-walkthrough",
     "steps": [
       "After The Cartel Heist, go back to the Bayside apartment, then take the pair to the Y Hotel on Vice Beach.",
       "In the lobby, meet Valentina on the right. Follow her to the lift and take it to floor seven. Room 701 is down the left hallway.",
@@ -368,7 +368,7 @@ const guides = [
     "title": "Another Life · Comfort Tomás",
     "category": "Story missions",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-another-life-walkthrough/",
+    "source": "research-gta-6-another-life-walkthrough",
     "steps": [
       "During Lucia’s flashback after Ocean Beach, collect the phone from the table. Walk down the hall to the nursery.",
       "Pick Tomás up from the crib. Carry him into the living room and try the marked objects to soothe him.",
@@ -379,7 +379,7 @@ const guides = [
     "title": "Pool Day · Finish the poolside conversation",
     "category": "Activities",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-pool-day-walkthrough/",
+    "source": "research-gta-6-pool-day-walkthrough",
     "steps": [
       "After Another Life, meet Lucia on the suite balcony as Jason and agree to go down to the pool.",
       "Get Lucia a Tequila Sunrise from the bar to the right of the pool. Return to her cabana and hand it over.",
@@ -390,7 +390,7 @@ const guides = [
     "title": "Choose two cars from the dealership",
     "category": "Vehicles",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-company-cars-speak-to-the-concierge-walkthrough/",
+    "source": "research-gta-6-company-cars-speak-to-the-concierge-walkthrough",
     "steps": [
       "After Pool Day, talk to Santino in the Y Hotel lobby. Choose to leave now for a ride to the showroom.",
       "Talk to Rob near the red car and follow him to the selection. Sit in your choice for Jason, confirm it, then choose a second car for Lucia.",
@@ -401,7 +401,7 @@ const guides = [
     "title": "Lawyer Up · Meet Abe Gonzalez",
     "category": "Story missions",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough/",
+    "source": "research-gta-6-lawyer-up-meet-abe-gonzalez-walkthrough",
     "steps": [
       "After Pool Day, follow Valentina’s introduction to Abe’s office downtown.",
       "Speak to reception, then head to the back of the office to speak with Sandy.",
@@ -412,7 +412,7 @@ const guides = [
     "title": "Pay Abe’s Chapter 4 fee",
     "category": "Money",
     "mode": "GTA VI",
-    "source": "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough/",
+    "source": "research-gta-6-pay-abes-fee-walkthrough",
     "steps": [
       "After Party Hard, select the storybook icon on the map and look for Pay Abe’s Fee. It has no destination pin.",
       "Build the $75,000 needed for this Chapter 4 payment and open BuckMe on the phone.",

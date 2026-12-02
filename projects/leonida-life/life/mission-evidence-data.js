@@ -1,5 +1,5 @@
 const missionEvidence = {
- "https://www.powerpyx.com/gta-6-prologue-walkthrough/": {
+ "research-gta-6-prologue-walkthrough": {
   "start": "Hamlet Prison",
   "giver": "Lucia",
   "character": "Lucia",
@@ -13,13 +13,13 @@ const missionEvidence = {
    "Lose the cops"
   ]
  },
- "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/": {
+ "research-gta-6-gone-fishing-walkthrough": {
   "start": "Mariana County",
   "giver": "Cal",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-prologue-walkthrough"
+   "research-gta-6-prologue-walkthrough"
   ],
   "requirement": "starts immediately after Prologue",
   "reward": "Jason’s House in Key Lento",
@@ -32,13 +32,13 @@ const missionEvidence = {
    "Fly back to Brian’s Marina"
   ]
  },
- "https://www.powerpyx.com/gta-6-gear-up-pick-up-another-gun-walkthrough/": {
+ "research-gta-6-gear-up-pick-up-another-gun-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Jason",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough"
+   "research-gta-6-gone-fishing-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Gone Fishing”.",
   "reward": "Longarm Weapon of your choice",
@@ -46,13 +46,13 @@ const missionEvidence = {
    "Approach Andrew and purchase a Longarm"
   ]
  },
- "https://www.powerpyx.com/gta-6-lab-fees-collect-brians-rent-walkthrough/": {
+ "research-gta-6-lab-fees-collect-brians-rent-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Jason",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough"
+   "research-gta-6-gone-fishing-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Gone Fishing”.",
   "reward": "$600",
@@ -63,13 +63,13 @@ const missionEvidence = {
    "Stash the acid in Brian’s lockup"
   ]
  },
- "https://www.powerpyx.com/gta-6-just-a-scratch-fix-your-car-walkthrough/": {
+ "research-gta-6-just-a-scratch-fix-your-car-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Jason",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough"
+   "research-gta-6-gone-fishing-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Gone Fishing”.",
   "reward": "free engine repair & repaint for your car",
@@ -78,13 +78,13 @@ const missionEvidence = {
    "Restore the Engine and get a respray"
   ]
  },
- "https://www.powerpyx.com/gta-6-unwanted-attention-go-see-cal-walkthrough/": {
+ "research-gta-6-unwanted-attention-go-see-cal-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Cal",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough"
+   "research-gta-6-gone-fishing-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Gone Fishing”.",
   "reward": "Police radio scanner + $150 (at car dropoff)",
@@ -99,16 +99,16 @@ const missionEvidence = {
    "Buy an outfit at the gun store"
   ]
  },
- "https://www.powerpyx.com/gta-6-pipework-collect-mandys-rent-walkthrough/": {
+ "research-gta-6-pipework-collect-mandys-rent-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Brian, Mandy",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-gear-up-pick-up-another-gun-walkthrough",
-   "https://www.powerpyx.com/gta-6-lab-fees-collect-brians-rent-walkthrough",
-   "https://www.powerpyx.com/gta-6-just-a-scratch-fix-your-car-walkthrough",
-   "https://www.powerpyx.com/gta-6-unwanted-attention-go-see-cal-walkthrough"
+   "research-gta-6-gear-up-pick-up-another-gun-walkthrough",
+   "research-gta-6-lab-fees-collect-brians-rent-walkthrough",
+   "research-gta-6-just-a-scratch-fix-your-car-walkthrough",
+   "research-gta-6-unwanted-attention-go-see-cal-walkthrough"
   ],
   "requirement": "Finished Chapter 1 main quests – Gear Up, Lab Fees, Just a Scratch, Unwanted Attention.",
   "reward": "Macizo Cigar (if you pick it up from the floor when Mandy throws it out)",
@@ -118,18 +118,18 @@ const missionEvidence = {
    "Fix the sink"
   ]
  },
- "https://www.powerpyx.com/gta-6-get-shirleys-rum-walkthrough/": {
+ "research-gta-6-get-shirleys-rum-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Shirley",
   "character": "Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-gear-up-pick-up-another-gun-walkthrough",
-   "https://www.powerpyx.com/gta-6-lab-fees-collect-brians-rent-walkthrough",
-   "https://www.powerpyx.com/gta-6-just-a-scratch-fix-your-car-walkthrough",
-   "https://www.powerpyx.com/gta-6-unwanted-attention-go-see-cal-walkthrough",
-   "https://www.powerpyx.com/gta-6-pipework-collect-mandys-rent-walkthrough",
-   "https://www.powerpyx.com/gta-6-tourist-trap-take-up-mattias-offer-walkthrough"
+   "research-gta-6-gear-up-pick-up-another-gun-walkthrough",
+   "research-gta-6-lab-fees-collect-brians-rent-walkthrough",
+   "research-gta-6-just-a-scratch-fix-your-car-walkthrough",
+   "research-gta-6-unwanted-attention-go-see-cal-walkthrough",
+   "research-gta-6-pipework-collect-mandys-rent-walkthrough",
+   "research-gta-6-tourist-trap-take-up-mattias-offer-walkthrough"
   ],
   "requirement": "Finish Gear Up, Lab Fees, Just a Scratch and Unwanted Attention. Listen for Shirley on the way to Pipework. Starting Tourist Trap closes this opportunity. Trophies and completion do not depend on it.",
   "reward": "Focus Increase, Professional Criminal Rating Increase",
@@ -138,14 +138,14 @@ const missionEvidence = {
    "Ask the clerk for Shirley’s Rum"
   ]
  },
- "https://www.powerpyx.com/gta-6-steal-the-scooter-walkthrough/": {
+ "research-gta-6-steal-the-scooter-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Shirley",
   "character": "Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-get-shirleys-rum-walkthrough",
-   "https://www.powerpyx.com/gta-6-tourist-trap-take-up-mattias-offer-walkthrough"
+   "research-gta-6-get-shirleys-rum-walkthrough",
+   "research-gta-6-tourist-trap-take-up-mattias-offer-walkthrough"
   ],
   "requirement": "Complete Get Shirley’s Rum before starting Tourist Trap. This optional errand has no trophy or completion requirement.",
   "reward": "None",
@@ -156,13 +156,13 @@ const missionEvidence = {
    "Park the scooter inside Shirley’s house"
   ]
  },
- "https://www.powerpyx.com/gta-6-hey-arnold-meet-brian-walkthrough/": {
+ "research-gta-6-hey-arnold-meet-brian-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Brian",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-pipework-collect-mandys-rent-walkthrough"
+   "research-gta-6-pipework-collect-mandys-rent-walkthrough"
   ],
   "requirement": "After Pipework, give Brian a few minutes to call. His call adds the marker.",
   "reward": "None",
@@ -174,13 +174,13 @@ const missionEvidence = {
    "Choose what to do with Arnold"
   ]
  },
- "https://www.powerpyx.com/gta-6-island-dreams-work-for-kenton-walkthrough/": {
+ "research-gta-6-island-dreams-work-for-kenton-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Kenton Rees",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-hey-arnold-meet-brian-walkthrough"
+   "research-gta-6-hey-arnold-meet-brian-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Hey Arnold! (Meet Brian)”",
   "reward": "$400",
@@ -193,13 +193,13 @@ const missionEvidence = {
    "Escort the bachelor party to the boat"
   ]
  },
- "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough/": {
+ "research-gta-6-feng-shui-meet-cal-walkthrough": {
   "start": "Mariana County > Key Lento > Jason’s House",
   "giver": "Cal (via phone message)",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-island-dreams-work-for-kenton-walkthrough"
+   "research-gta-6-island-dreams-work-for-kenton-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Island Dreams (Work for Kenton)”.",
   "reward": "None",
@@ -210,13 +210,13 @@ const missionEvidence = {
    "Play Street Trash III"
   ]
  },
- "https://www.powerpyx.com/gta-6-pick-up-groceries-walkthrough/": {
+ "research-gta-6-pick-up-groceries-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Lucia",
   "character": "Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough"
+   "research-gta-6-feng-shui-meet-cal-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Feng Shui (Meet Cal)”",
   "reward": "love increase with Lucia",
@@ -224,13 +224,13 @@ const missionEvidence = {
    "Buy some groceries"
   ]
  },
- "https://www.powerpyx.com/gta-6-buy-flowers-walkthrough/": {
+ "research-gta-6-buy-flowers-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Lucia",
   "character": "Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough"
+   "research-gta-6-feng-shui-meet-cal-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Feng Shui (Meet Cal)”",
   "reward": "love increase with Lucia",
@@ -238,13 +238,13 @@ const missionEvidence = {
    "Buy Flowers"
   ]
  },
- "https://www.powerpyx.com/gta-6-buy-lucia-a-necklace-walkthrough/": {
+ "research-gta-6-buy-lucia-a-necklace-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Lucia",
   "character": "Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough"
+   "research-gta-6-feng-shui-meet-cal-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Feng Shui (Meet Cal)”",
   "reward": "love increase with Lucia",
@@ -252,13 +252,13 @@ const missionEvidence = {
    "Buy a Necklace"
   ]
  },
- "https://www.powerpyx.com/gta-6-get-the-chop-walkthrough/": {
+ "research-gta-6-get-the-chop-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Lucia",
   "character": "Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough"
+   "research-gta-6-feng-shui-meet-cal-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Feng Shui (Meet Cal)”",
   "reward": "love increase with Lucia",
@@ -266,13 +266,13 @@ const missionEvidence = {
    "Get a new Haircut"
   ]
  },
- "https://www.powerpyx.com/gta-6-get-lucias-clothes-walkthrough/": {
+ "research-gta-6-get-lucias-clothes-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Lucia",
   "character": "Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough"
+   "research-gta-6-feng-shui-meet-cal-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Feng Shui (Meet Cal)”",
   "reward": "love increase with Lucia",
@@ -282,13 +282,13 @@ const missionEvidence = {
    "Collect Lucia’s clothes"
   ]
  },
- "https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough/": {
+ "research-gta-6-coming-home-lucias-release-walkthrough": {
   "start": "Vice Dale County > Hamlet",
   "giver": "Lucia",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough"
+   "research-gta-6-feng-shui-meet-cal-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Feng Shui (Meet Cal)”",
   "reward": "None, but Lucia is released from prison and lives at Jason’s house",
@@ -310,13 +310,13 @@ const missionEvidence = {
    "Follow Lucia"
   ]
  },
- "https://www.powerpyx.com/gta-6-clean-up-after-donnie-donnies-drop-walkthrough/": {
+ "research-gta-6-clean-up-after-donnie-donnies-drop-walkthrough": {
   "start": "Vice Dale County > Hamlet",
   "giver": "Donnie (via phone call)",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough"
+   "research-gta-6-coming-home-lucias-release-walkthrough"
   ],
   "requirement": "Answer Donnie the morning after Coming Home. Look for his marker in Hamlet.",
   "reward": "$600",
@@ -327,13 +327,13 @@ const missionEvidence = {
    "Deliver the cocaine to Donnie’s trailer"
   ]
  },
- "https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough/": {
+ "research-gta-6-buck-me-set-up-bank-account-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Lucia (via phone call)",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough"
+   "research-gta-6-coming-home-lucias-release-walkthrough"
   ],
   "requirement": "Allow about half an in-game day after Coming Home. Lucia calls to arrange a bank visit.",
   "reward": "BuckMe App (bank account)",
@@ -344,14 +344,14 @@ const missionEvidence = {
    "Move Money into Family Savings account"
   ]
  },
- "https://www.powerpyx.com/gta-6-down-to-earth-walkthrough/": {
+ "research-gta-6-down-to-earth-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Brian",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-clean-up-after-donnie-donnies-drop-walkthrough",
-   "https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough"
+   "research-gta-6-clean-up-after-donnie-donnies-drop-walkthrough",
+   "research-gta-6-buck-me-set-up-bank-account-walkthrough"
   ],
   "requirement": "Complete Clean Up After Donnie and Buck Me in Chapter 1.",
   "reward": "None",
@@ -366,13 +366,13 @@ const missionEvidence = {
    "Support Lucia"
   ]
  },
- "https://www.powerpyx.com/gta-6-deposit-cash-into-buckme-walkthrough/": {
+ "research-gta-6-deposit-cash-into-buckme-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "BuckMe App (Banking App)",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough"
+   "research-gta-6-buck-me-set-up-bank-account-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Buck Me (Set Up Bank Account)”",
   "reward": "None",
@@ -380,24 +380,24 @@ const missionEvidence = {
    "Use the index or BuckMe to find nearby ATMs."
   ]
  },
- "https://www.powerpyx.com/gta-6-save-for-the-future-walkthrough/": {
+ "research-gta-6-save-for-the-future-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "BuckMe App (Banking App)",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough"
+   "research-gta-6-buck-me-set-up-bank-account-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Buck Me (Set Up Bank Account)”",
   "reward": "Each family savings tier raises your BuckMe checking limit or adds shopping discounts."
  },
- "https://www.powerpyx.com/gta-6-find-the-lost-drugs-walkthrough/": {
+ "research-gta-6-find-the-lost-drugs-walkthrough": {
   "start": "Mariana County",
   "giver": "Donnie / Brian (via phone call)",
   "character": "Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-down-to-earth-walkthrough"
+   "research-gta-6-down-to-earth-walkthrough"
   ],
   "requirement": "Starts via call after Chapter 1 “Down to Earth”",
   "reward": "No direct reward, but can sell the lost drugs for money to a fence",
@@ -408,13 +408,13 @@ const missionEvidence = {
    "Search Thorpe Adventures"
   ]
  },
- "https://www.powerpyx.com/gta-6-day-release-meet-mattia-kat-walkthrough/": {
+ "research-gta-6-day-release-meet-mattia-kat-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Mattia",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-down-to-earth-walkthrough"
+   "research-gta-6-down-to-earth-walkthrough"
   ],
   "requirement": "Starts via call after Chapter 1 “Down to Earth”",
   "reward": "None",
@@ -430,13 +430,13 @@ const missionEvidence = {
    "Find Jason"
   ]
  },
- "https://www.powerpyx.com/gta-6-clock-out-walkthrough/": {
+ "research-gta-6-clock-out-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Lucia",
   "character": "Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-day-release-meet-mattia-kat-walkthrough"
+   "research-gta-6-day-release-meet-mattia-kat-walkthrough"
   ],
   "requirement": "After Day Release, answer Lucia’s daytime call and accept the pickup. Collect her before 4 p.m. Declining skips this outing.",
   "reward": "builds love with Lucia",
@@ -444,13 +444,13 @@ const missionEvidence = {
    "Pick up Lucia before 4pm"
   ]
  },
- "https://www.powerpyx.com/gta-6-clear-skies-join-donnie-on-a-job-walkthrough/": {
+ "research-gta-6-clear-skies-join-donnie-on-a-job-walkthrough": {
   "start": "Mariana County > Southwind",
   "giver": "Brian (via phone call), then Donnie in person",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-down-to-earth-walkthrough"
+   "research-gta-6-down-to-earth-walkthrough"
   ],
   "requirement": "Starts via call after Chapter 1 “Down to Earth”",
   "reward": "None",
@@ -467,13 +467,13 @@ const missionEvidence = {
    "Grab a Bike and catch up with Donnie / Get in the Plane"
   ]
  },
- "https://www.powerpyx.com/gta-6-building-a-life-walkthrough/": {
+ "research-gta-6-building-a-life-walkthrough": {
   "start": "starts immediately after “Clear Skies” at Jason’s House",
   "giver": "Jason/Lucia",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-clear-skies-join-donnie-on-a-job-walkthrough"
+   "research-gta-6-clear-skies-join-donnie-on-a-job-walkthrough"
   ],
   "requirement": "automatically starts immediately after Chapter 1 “Clear Skies”",
   "reward": "None",
@@ -482,15 +482,15 @@ const missionEvidence = {
    "Pick up the glass top"
   ]
  },
- "https://www.powerpyx.com/gta-6-swamped-walkthrough/": {
+ "research-gta-6-swamped-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Brian",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-day-release-meet-mattia-kat-walkthrough",
-   "https://www.powerpyx.com/gta-6-clear-skies-join-donnie-on-a-job-walkthrough",
-   "https://www.powerpyx.com/gta-6-building-a-life-walkthrough"
+   "research-gta-6-day-release-meet-mattia-kat-walkthrough",
+   "research-gta-6-clear-skies-join-donnie-on-a-job-walkthrough",
+   "research-gta-6-building-a-life-walkthrough"
   ],
   "requirement": "Complete Day Release, Clear Skies and Building a Life.",
   "reward": "None",
@@ -501,13 +501,13 @@ const missionEvidence = {
    "Rescue Lori"
   ]
  },
- "https://www.powerpyx.com/gta-6-don-gone-head-to-donnies-trailer-walkthrough/": {
+ "research-gta-6-don-gone-head-to-donnies-trailer-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Brian",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-swamped-walkthrough"
+   "research-gta-6-swamped-walkthrough"
   ],
   "requirement": "automatically starts immediately after Chapter 1 “Swamped”",
   "reward": "Optional pickup in Donnie’s trunk: Donnie’s H&L.38. Collect it before the car is destroyed.",
@@ -518,13 +518,13 @@ const missionEvidence = {
    "Destroy Donnie’s Car"
   ]
  },
- "https://www.powerpyx.com/gta-6-donnies-lost-drugs-walkthrough/": {
+ "research-gta-6-donnies-lost-drugs-walkthrough": {
   "start": "Leonida Straits Ocean in north-east of Mariana County",
   "giver": "Brian",
   "character": "Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-swamped-walkthrough"
+   "research-gta-6-swamped-walkthrough"
   ],
   "requirement": "automatically starts immediately after Chapter 1 “Swamped”",
   "reward": "$1200 if fencing the lost drugs to Brian",
@@ -532,14 +532,14 @@ const missionEvidence = {
    "Search underwater for the cocaine"
   ]
  },
- "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/": {
+ "research-gta-6-recalibration-talk-to-lucia-walkthrough": {
   "start": "Mariana County > Key Lento > Jason’s House",
   "giver": "Lucia",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-don-gone-head-to-donnies-trailer-walkthrough",
-   "https://www.powerpyx.com/gta-6-donnies-lost-drugs-walkthrough"
+   "research-gta-6-don-gone-head-to-donnies-trailer-walkthrough",
+   "research-gta-6-donnies-lost-drugs-walkthrough"
   ],
   "requirement": "Watch for Lucia’s call around Don Gone and Donnie’s Lost Drugs. Return home after the call to begin.",
   "reward": "None",
@@ -554,13 +554,13 @@ const missionEvidence = {
    "Follow Lucia / Return to your house with Lucia"
   ]
  },
- "https://www.powerpyx.com/gta-6-tourist-trap-take-up-mattias-offer-walkthrough/": {
+ "research-gta-6-tourist-trap-take-up-mattias-offer-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Lucia, Mattia",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough"
+   "research-gta-6-recalibration-talk-to-lucia-walkthrough"
   ],
   "requirement": "automatically starts immediately after “Recalibration”.",
   "reward": "None",
@@ -574,13 +574,13 @@ const missionEvidence = {
    "Go to Cal’s house"
   ]
  },
- "https://www.powerpyx.com/gta-6-home-sweet-home-walkthrough/": {
+ "research-gta-6-home-sweet-home-walkthrough": {
   "start": "Mariana County > Key Lento > Jason’s House",
   "giver": "Lucia",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-tourist-trap-take-up-mattias-offer-walkthrough"
+   "research-gta-6-tourist-trap-take-up-mattias-offer-walkthrough"
   ],
   "requirement": "automatically starts immediately after “Tourist Trap (Take Up Mattia’s Offer)”",
   "reward": "None",
@@ -589,13 +589,13 @@ const missionEvidence = {
    "Escape the area"
   ]
  },
- "https://www.powerpyx.com/gta-6-discharge-time-walkthrough/": {
+ "research-gta-6-discharge-time-walkthrough": {
   "start": "Vice City Hospital",
   "giver": "Lucia",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-home-sweet-home-walkthrough"
+   "research-gta-6-home-sweet-home-walkthrough"
   ],
   "requirement": "automatically starts immediately after “Home Sweet Home” (direct mission transition)",
   "reward": "None",
@@ -606,13 +606,13 @@ const missionEvidence = {
    "Defend the ambulance"
   ]
  },
- "https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough/": {
+ "research-gta-6-whats-in-the-bag-walkthrough": {
   "start": "Kelly County > Starlet Motel",
   "giver": "Lucia",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-discharge-time-walkthrough"
+   "research-gta-6-discharge-time-walkthrough"
   ],
   "requirement": "Finished Chapter 1 “Discharge Time”",
   "reward": "trophy/achievement Paradise Lost, and can now play as Lucia in the open world",
@@ -620,13 +620,13 @@ const missionEvidence = {
    "Read the note"
   ]
  },
- "https://www.powerpyx.com/gta-6-take-care-of-jason-walkthrough/": {
+ "research-gta-6-take-care-of-jason-walkthrough": {
   "start": "Kelly County > Starlet Motel",
   "giver": "Jason",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough"
+   "research-gta-6-whats-in-the-bag-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “What’s in the Bag?”.",
   "reward": "Relationship Increase",
@@ -634,13 +634,13 @@ const missionEvidence = {
    "Check in regularly"
   ]
  },
- "https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough/": {
+ "research-gta-6-overnight-charges-see-linda-the-manager-walkthrough": {
   "start": "Kelly County > Starlet Motel",
   "giver": "Linda",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough"
+   "research-gta-6-whats-in-the-bag-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “What’s in the Bag?”.",
   "reward": "None",
@@ -648,13 +648,13 @@ const missionEvidence = {
    "See Linda, The Manager"
   ]
  },
- "https://www.powerpyx.com/gta-6-just-moved-in-walkthrough/": {
+ "research-gta-6-just-moved-in-walkthrough": {
   "start": "Kelly County > Starlet Motel",
   "giver": "Lucia/Jason",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough"
+   "research-gta-6-whats-in-the-bag-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “What’s in the Bag?”.",
   "reward": "Relationship Increase",
@@ -662,14 +662,14 @@ const missionEvidence = {
    "Buy supplies"
   ]
  },
- "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough/": {
+ "research-gta-6-girls-trip-find-painkillers-walkthrough": {
   "start": "Kelly County > Starlet Motel",
   "giver": "Vicki",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough",
-   "https://www.powerpyx.com/gta-6-just-moved-in-walkthrough"
+   "research-gta-6-overnight-charges-see-linda-the-manager-walkthrough",
+   "research-gta-6-just-moved-in-walkthrough"
   ],
   "requirement": "Complete Chapter 2 Main Missions “Overnight Charges (See Linda, The Manager)” &“Just Moved In”.",
   "reward": "$50 via BuckMe, Vicki pays you back the money for the pills.",
@@ -692,13 +692,13 @@ const missionEvidence = {
    "Get in Vicki’s car / Go to Dunk’s trailer"
   ]
  },
- "https://www.powerpyx.com/gta-6-pick-up-a-gun-walkthrough/": {
+ "research-gta-6-pick-up-a-gun-walkthrough": {
   "start": "Kelly County > Port Gellhorn > Gellhorn Outfitters (Ammu-Nation Gun Shop)",
   "giver": "Lucia",
   "character": "Lucia",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough"
+   "research-gta-6-girls-trip-find-painkillers-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “Girl’s Trip (Find Painkillers)”",
   "reward": "Gun",
@@ -706,13 +706,13 @@ const missionEvidence = {
    "Optional – Pick up a Gun"
   ]
  },
- "https://www.powerpyx.com/gta-6-moses-take-a-vehicle-to-moses-walkthrough/": {
+ "research-gta-6-moses-take-a-vehicle-to-moses-walkthrough": {
   "start": "Kelly County > Port Gellhorn",
   "giver": "Moses",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough"
+   "research-gta-6-girls-trip-find-painkillers-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “Girl’s Trip (Find Painkillers)”",
   "reward": "Unlock the Slim Jim, Scooter Bros vehicle delivery and vehicle registration at Moses’ garage. Lucia receives a registered car. Moses also buys cars without trackers.",
@@ -726,13 +726,13 @@ const missionEvidence = {
    "Register your new personal vehicle"
   ]
  },
- "https://www.powerpyx.com/gta-6-new-look-walkthrough/": {
+ "research-gta-6-new-look-walkthrough": {
   "start": "Kelly County > Port Gellhorn",
   "giver": "Lucia",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough"
+   "research-gta-6-girls-trip-find-painkillers-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “Girl’s Trip (Find Painkillers)”",
   "reward": "None",
@@ -740,13 +740,13 @@ const missionEvidence = {
    "Speak to the clerk"
   ]
  },
- "https://www.powerpyx.com/gta-6-how-do-i-look-walkthrough/": {
+ "research-gta-6-how-do-i-look-walkthrough": {
   "start": "Kelly County > Port Gellhorn",
   "giver": "Lucia",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough"
+   "research-gta-6-girls-trip-find-painkillers-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “Girl’s Trip (Find Painkillers)”",
   "reward": "None",
@@ -754,13 +754,13 @@ const missionEvidence = {
    "Buy a new outfit (Top & Pants)"
   ]
  },
- "https://www.powerpyx.com/gta-6-painkiller-supplier-walkthrough/": {
+ "research-gta-6-painkiller-supplier-walkthrough": {
   "start": "Kelly County > Port Gellhorn",
   "giver": "Dunk",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough"
+   "research-gta-6-girls-trip-find-painkillers-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “Girl’s Trip (Find Painkillers)”",
   "reward": "None – but starts the next mission Slam Dunk (Find Painkillers)",
@@ -768,13 +768,13 @@ const missionEvidence = {
    "Wait for a call"
   ]
  },
- "https://www.powerpyx.com/gta-6-ambulance-chaser-move-the-ambulance-walkthrough/": {
+ "research-gta-6-ambulance-chaser-move-the-ambulance-walkthrough": {
   "start": "Kelly County > Starlet Motel",
   "giver": "Lucia",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough"
+   "research-gta-6-whats-in-the-bag-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “What’s in the Bag?”.",
   "reward": "None",
@@ -783,7 +783,7 @@ const missionEvidence = {
    "Destroy the ambulance"
   ]
  },
- "https://www.powerpyx.com/gta-6-check-out-mckittrick-farm-walkthrough/": {
+ "research-gta-6-check-out-mckittrick-farm-walkthrough": {
   "start": "Read Kyle’s flyer outside Starlet Motel in Kelly County",
   "giver": "Kyle via one of his flyers",
   "character": "Lucia/Jason",
@@ -799,13 +799,13 @@ const missionEvidence = {
    "Speak to Kyle"
   ]
  },
- "https://www.powerpyx.com/gta-6-behind-on-payments-walkthrough/": {
+ "research-gta-6-behind-on-payments-walkthrough": {
   "start": "Kelly County > Starlet Motel",
   "giver": "Linda",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough"
+   "research-gta-6-overnight-charges-see-linda-the-manager-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “Overnight Charges”",
   "reward": "None",
@@ -813,13 +813,13 @@ const missionEvidence = {
    "Pay Linda for your motel room"
   ]
  },
- "https://www.powerpyx.com/gta-6-slam-dunk-walkthrough/": {
+ "research-gta-6-slam-dunk-walkthrough": {
   "start": "Kelly County > Port Gellhorn > Dunk’s Trailer",
   "giver": "Dunk",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-painkiller-supplier-walkthrough"
+   "research-gta-6-painkiller-supplier-walkthrough"
   ],
   "requirement": "Finish the earlier Chapter 2 main missions and answer Dunk’s Painkiller Supplier call.",
   "reward": "Jason receives painkillers and can use Dunk as a fence. The following day brings a $1,700 BuckMe payment and two robbery tips. Bill can carry about $1,000.",
@@ -835,13 +835,13 @@ const missionEvidence = {
    "Take Dunk to his trailer"
   ]
  },
- "https://www.powerpyx.com/gta-6-collect-chemicals-for-kyle-walkthrough/": {
+ "research-gta-6-collect-chemicals-for-kyle-walkthrough": {
   "start": "Leonard County",
   "giver": "Kyle",
   "character": "Lucia/Jason",
   "kind": "Strangers and Freaks",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-check-out-mckittrick-farm-walkthrough"
+   "research-gta-6-check-out-mckittrick-farm-walkthrough"
   ],
   "requirement": "Finished Kyle’s 1st side quest Check Out McKittrick Farm and wait until Kyle sends a phone message",
   "reward": "$1000 & can eat mutated strawberries at Kyle’s Farm",
@@ -852,13 +852,13 @@ const missionEvidence = {
    "Deliver the can to Kyle / (Escape the Final Chapter *if you didn’t pay them)"
   ]
  },
- "https://www.powerpyx.com/gta-6-daily-driver-steal-the-crawler-for-moses-walkthrough/": {
+ "research-gta-6-daily-driver-steal-the-crawler-for-moses-walkthrough": {
   "start": "Kelly County > Port Gellhorn",
   "giver": "Moses",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-moses-take-a-vehicle-to-moses-walkthrough"
+   "research-gta-6-moses-take-a-vehicle-to-moses-walkthrough"
   ],
   "requirement": "Finished Chapter 2 Main Mission “Moses (Take A Vehicle to Moses)”",
   "reward": "$1,250 for delivery, plus $500 for good condition. Moses’ follow-up text grants the Port Gellhorn Garage and opens garage purchases through Vice City Real Estate.",
@@ -867,13 +867,13 @@ const missionEvidence = {
    "Deliver the ’82 Crawler to Moses"
   ]
  },
- "https://www.powerpyx.com/gta-6-breakfast-run-check-on-jason-walkthrough/": {
+ "research-gta-6-breakfast-run-check-on-jason-walkthrough": {
   "start": "Kelly County > Starlet Motel",
   "giver": "Jason/Lucia",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-slam-dunk-walkthrough"
+   "research-gta-6-slam-dunk-walkthrough"
   ],
   "requirement": "Completed Chapter 2 “Slam Dunk” and wait for call from Jason",
   "reward": "Trust trophy/achievement & both Jason and Lucia now have a personal vehicle.",
@@ -886,13 +886,13 @@ const missionEvidence = {
    "Lose the cops"
   ]
  },
- "https://www.powerpyx.com/gta-6-coffee-break-walkthrough/": {
+ "research-gta-6-coffee-break-walkthrough": {
   "start": "Kelly County > Starlet Motel",
   "giver": "Jason/Lucia",
   "character": "Jason & Lucia together",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-breakfast-run-check-on-jason-walkthrough"
+   "research-gta-6-breakfast-run-check-on-jason-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “Breakfast Run”.",
   "reward": "can now freely switch between playing Lucia or Jason",
@@ -903,13 +903,13 @@ const missionEvidence = {
    "Hold to interact with your partner"
   ]
  },
- "https://www.powerpyx.com/gta-6-thrillbillies-check-out-the-mud-club-walkthrough/": {
+ "research-gta-6-thrillbillies-check-out-the-mud-club-walkthrough": {
   "start": "Kelly County > Thrillbilly Mud Club",
   "giver": "Billy via Wyman",
   "character": "Lucia/Jason",
   "kind": "Strangers and Freaks",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-coffee-break-walkthrough"
+   "research-gta-6-coffee-break-walkthrough"
   ],
   "requirement": "Automatically marked on map after Chapter 2 Main Mission “Coffee Break”",
   "reward": "Varying amount of money depending on your placement in the race (up to $2500 for 1st place)",
@@ -921,13 +921,13 @@ const missionEvidence = {
    "Beat a member of Billy’s crew"
   ]
  },
- "https://www.powerpyx.com/gta-6-twist-wrist-smash-grab-join-billy-on-a-job-walkthrough/": {
+ "research-gta-6-twist-wrist-smash-grab-join-billy-on-a-job-walkthrough": {
   "start": "Kelly County > Port Gellhorn",
   "giver": "Billy",
   "character": "Lucia/Jason",
   "kind": "Strangers and Freaks",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-thrillbillies-check-out-the-mud-club-walkthrough"
+   "research-gta-6-thrillbillies-check-out-the-mud-club-walkthrough"
   ],
   "requirement": "Complete Thrillbillies at the mud club, then wait for Billy’s message.",
   "reward": "$2000",
@@ -940,13 +940,13 @@ const missionEvidence = {
    "Follow Billy"
   ]
  },
- "https://www.powerpyx.com/gta-6-hit-avery-pawn-walkthrough/": {
+ "research-gta-6-hit-avery-pawn-walkthrough": {
   "start": "Kelly County > Port Gellhorn",
   "giver": "Lucia",
   "character": "Lucia/Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-coffee-break-walkthrough"
+   "research-gta-6-coffee-break-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “Coffee Break”.",
   "reward": "Varying amount of money depending on the amount you steal",
@@ -956,13 +956,13 @@ const missionEvidence = {
    "(Fence Stolen Goods)"
   ]
  },
- "https://www.powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough/": {
+ "research-gta-6-hit-kingpin-bowling-walkthrough": {
   "start": "Kelly County > Port Gellhorn",
   "giver": "Lucia",
   "character": "Lucia/Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-coffee-break-walkthrough"
+   "research-gta-6-coffee-break-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “Coffee Break”.",
   "reward": "Fence proceeds depend on the haul. The alley also holds a collectible luxury watch and the unique Gutterball Moreland 850.",
@@ -971,13 +971,13 @@ const missionEvidence = {
    "Flee the compound"
   ]
  },
- "https://www.powerpyx.com/gta-6-impounded-vehicle-walkthrough/": {
+ "research-gta-6-impounded-vehicle-walkthrough": {
   "start": "Kelly County > Port Gellhorn",
   "giver": "Lucia",
   "character": "Lucia/Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-coffee-break-walkthrough"
+   "research-gta-6-coffee-break-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “Coffee Break”.",
   "reward": "Regain access to Lucia’s personal vehicle.",
@@ -985,13 +985,13 @@ const missionEvidence = {
    "Steal Lucia’s personal vehicle from the impound"
   ]
  },
- "https://www.powerpyx.com/gta-6-prepare-for-vice-city-walkthrough/": {
+ "research-gta-6-prepare-for-vice-city-walkthrough": {
   "start": "Kelly County > Coffee room of Starlet Motel",
   "giver": "Lucia",
   "character": "Lucia & Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-coffee-break-walkthrough"
+   "research-gta-6-coffee-break-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “Coffee Break”",
   "reward": "No direct reward but is needed to get the main mission Checking Out (Move to Vice City).",
@@ -999,14 +999,14 @@ const missionEvidence = {
    "Earn more money by partnering up (at least $15,000)"
   ]
  },
- "https://www.powerpyx.com/gta-6-veteran-hunted-meet-bret-walkthrough/": {
+ "research-gta-6-veteran-hunted-meet-bret-walkthrough": {
   "start": "Lummox County",
   "giver": "Bret Vogel",
   "character": "Jason Only",
   "kind": "Strangers and Freaks",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-coffee-break-walkthrough",
-   "https://www.powerpyx.com/gta-6-prepare-for-vice-city-walkthrough"
+   "research-gta-6-coffee-break-walkthrough",
+   "research-gta-6-prepare-for-vice-city-walkthrough"
   ],
   "requirement": "Play as Jason after Coffee Break. While saving $15,000 for Prepare for Vice City, watch for Bret Vogel’s text and map marker.",
   "reward": "$500 from Bret via BuckMe + Unique Weapon Variant “Killtelligence SM-69”.",
@@ -1022,13 +1022,13 @@ const missionEvidence = {
    "Unload the deer from Bret’s truck / Drop the deer in the processing area"
   ]
  },
- "https://www.powerpyx.com/gta-6-afternoon-delight-rob-vickis-boss-walkthrough/": {
+ "research-gta-6-afternoon-delight-rob-vickis-boss-walkthrough": {
   "start": "Kelly County > Port Gellhorn",
   "giver": "Vicki",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-coffee-break-walkthrough"
+   "research-gta-6-coffee-break-walkthrough"
   ],
   "requirement": "Finished Chapter 2 “Coffee Break”, clean up other pending main quests and wait for call from Vicki",
   "reward": "$10,000 the next day via BuckMe from Vicki",
@@ -1040,7 +1040,7 @@ const missionEvidence = {
    "Escape the bikers"
   ]
  },
- "https://www.powerpyx.com/gta-6-checking-out-move-to-vice-city-walkthrough/": {
+ "research-gta-6-checking-out-move-to-vice-city-walkthrough": {
   "start": "Kelly County > Scarlet Motel",
   "giver": "Lucia & Jason",
   "character": "Lucia & Jason",
@@ -1055,13 +1055,13 @@ const missionEvidence = {
    "Escape with Jason"
   ]
  },
- "https://www.powerpyx.com/gta-6-welcome-to-vice-city-walkthrough/": {
+ "research-gta-6-welcome-to-vice-city-walkthrough": {
   "start": "Automatically started after previous mission",
   "giver": "Automatically started after previous mission",
   "character": "Automatically started after previous mission",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-checking-out-move-to-vice-city-walkthrough"
+   "research-gta-6-checking-out-move-to-vice-city-walkthrough"
   ],
   "requirement": "Complete Chapter 2 “Checking Out”",
   "reward": "Move into Bayside Apartments 201. Moses texts about registering and selling standard-tracker cars at Pay ’n’ Sprays. The chapter also awards the T**s Ass Drug Money achievement.",
@@ -1076,13 +1076,13 @@ const missionEvidence = {
    "Go to the apartment"
   ]
  },
- "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough/": {
+ "research-gta-6-dealers-choice-go-see-drequan-walkthrough": {
   "start": "Vice City > Crosstown",
   "giver": "Dre’Quen",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-welcome-to-vice-city-walkthrough"
+   "research-gta-6-welcome-to-vice-city-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Welcome to Vice City”",
   "reward": "$1,500 (for selling Pure product)",
@@ -1095,24 +1095,24 @@ const missionEvidence = {
    "Take Dre’Quan to Southside"
   ]
  },
- "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/": {
+ "research-gta-6-dubious-provenance-visit-the-antique-store-walkthrough": {
   "start": "Vice City > Bayside (Part 1), Mariana County > Capri (Parts 2 & 3)",
   "giver": "Jason/Lucia",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough"
+   "research-gta-6-dealers-choice-go-see-drequan-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Dealer’s Choice”",
   "reward": "Part 1: Halifax offers the Crowex Octaine “Bobby Ambrose” watch for the statue. Part 2 has no payout. The final storage container holds roughly $2,500 in cash and jewellery."
  },
- "https://www.powerpyx.com/gta-6-mami-knows-best-catch-up-with-mia-walkthrough/": {
+ "research-gta-6-mami-knows-best-catch-up-with-mia-walkthrough": {
   "start": "Vice City > Peacock Bay",
   "giver": "Mia Caminos",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough"
+   "research-gta-6-dealers-choice-go-see-drequan-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Dealer’s Choice”",
   "reward": "None",
@@ -1131,13 +1131,13 @@ const missionEvidence = {
    "Drive to Mia’s office"
   ]
  },
- "https://www.powerpyx.com/gta-6-get-your-wheels-walkthrough/": {
+ "research-gta-6-get-your-wheels-walkthrough": {
   "start": "Vice City",
   "giver": "Yourself",
   "character": "Lucia/Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough"
+   "research-gta-6-dealers-choice-go-see-drequan-walkthrough"
   ],
   "requirement": "After Dealer’s Choice, select the story icon on the map to see the task. You can complete it anywhere.",
   "reward": "Get a personal vehicle for Chapter 3",
@@ -1145,13 +1145,13 @@ const missionEvidence = {
    "Register a vehicle at a Pay ‘n’ Spray / Recover an impounded vehicle"
   ]
  },
- "https://www.powerpyx.com/gta-6-join-a-street-race-walkthrough/": {
+ "research-gta-6-join-a-street-race-walkthrough": {
   "start": "Vice City > Salton",
   "giver": "Yago via Manuel’s phone message",
   "character": "Jason",
   "kind": "Strangers and Freaks",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough"
+   "research-gta-6-dealers-choice-go-see-drequan-walkthrough"
   ],
   "requirement": "Finished Chapter 3 main mission “Dealer’s Choice (Go See Dre’Quan)”",
   "reward": "Varying amount depending on your placement in the race ($3000 for 1st place)",
@@ -1160,13 +1160,13 @@ const missionEvidence = {
    "Finish the race"
   ]
  },
- "https://www.powerpyx.com/gta-6-here-kitty-kitty-speak-with-tyrone-walkthrough/": {
+ "research-gta-6-here-kitty-kitty-speak-with-tyrone-walkthrough": {
   "start": "Vice City > La Perle",
   "giver": "Tyrone",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough"
+   "research-gta-6-dubious-provenance-visit-the-antique-store-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Dubious Provenance” Part 1",
   "reward": "Tyrone unlocked as a Drop Off – Goods",
@@ -1179,13 +1179,13 @@ const missionEvidence = {
    "Search Charles’ body"
   ]
  },
- "https://www.powerpyx.com/gta-6-send-money-to-lorena-walkthrough/": {
+ "research-gta-6-send-money-to-lorena-walkthrough": {
   "start": "Anywhere",
   "giver": "Lorena",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-mami-knows-best-catch-up-with-mia-walkthrough"
+   "research-gta-6-mami-knows-best-catch-up-with-mia-walkthrough"
   ],
   "requirement": "Play as Lucia after Mami Knows Best and take Lorena’s call. On the map, press D-pad Right on the storybook icon to find the objective.",
   "reward": "None",
@@ -1193,14 +1193,14 @@ const missionEvidence = {
    "Send Money to Lorena"
   ]
  },
- "https://www.powerpyx.com/gta-6-encrypted-hard-drive-walkthrough/": {
+ "research-gta-6-encrypted-hard-drive-walkthrough": {
   "start": "Vice City",
   "giver": "Cal/Brian",
   "character": "Jason only",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough",
-   "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough"
+   "research-gta-6-dealers-choice-go-see-drequan-walkthrough",
+   "research-gta-6-dubious-provenance-visit-the-antique-store-walkthrough"
   ],
   "requirement": "Return to Bayside and meet Cal after Dealer’s Choice or Dubious Provenance. Use D-pad Right on the map’s storybook icon to read the task.",
   "reward": "None",
@@ -1208,13 +1208,13 @@ const missionEvidence = {
    "Wait for a call from Brian"
   ]
  },
- "https://www.powerpyx.com/gta-6-boobie-time-talk-to-boobie-walkthrough/": {
+ "research-gta-6-boobie-time-talk-to-boobie-walkthrough": {
   "start": "Vice City > Crosstown",
   "giver": "Boobie",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough"
+   "research-gta-6-dubious-provenance-visit-the-antique-store-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Dubious Provenance (Part 1)”",
   "reward": "Yasmani unlocked as a Drop Off – Goods",
@@ -1229,13 +1229,13 @@ const missionEvidence = {
    "Enter the smoke shop"
   ]
  },
- "https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/": {
+ "research-gta-6-buddy-check-on-kyle-walkthrough": {
   "start": "Kelly County > McKittrick Farm",
   "giver": "Kyle",
   "character": "Lucia/Jason",
   "kind": "Strangers and Freaks",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-collect-chemicals-for-kyle-walkthrough"
+   "research-gta-6-collect-chemicals-for-kyle-walkthrough"
   ],
   "requirement": "Finish Collect Chemicals for Kyle. His next message adds the meeting to the map.",
   "reward": "Helping the police pays $5,000. Siding with Kyle pays nothing. Both outcomes count towards Strangers and Freaks.",
@@ -1245,13 +1245,13 @@ const missionEvidence = {
    "Ending 2 (Talk to Police and defeat Kyle) Follow the Mutandis agent Equip a hazmat suit Enter the barn"
   ]
  },
- "https://www.powerpyx.com/gta-6-meet-the-heders-walkthrough/": {
+ "research-gta-6-meet-the-heders-walkthrough": {
   "start": "Vice City > Bayside",
   "giver": "Brian",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough"
+   "research-gta-6-dealers-choice-go-see-drequan-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Dealer’s Choice”",
   "reward": "Cut-off Tool (to open orange SCOOP containers)",
@@ -1269,13 +1269,13 @@ const missionEvidence = {
    "Drive to the lockup"
   ]
  },
- "https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/": {
+ "research-gta-6-yasmanis-jewelry-jobs-walkthrough": {
   "start": "Vice City/Ocean Beach Banks",
   "giver": "Yasmani",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-boobie-time-talk-to-boobie-walkthrough"
+   "research-gta-6-boobie-time-talk-to-boobie-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Boobie Time”",
   "reward": "The requested items pay $20,000. Extra loot increases the take. Unlock the Snap Gun for quiet entry and Yasmani pickup at garage drop-offs.",
@@ -1285,13 +1285,13 @@ const missionEvidence = {
    "Hit Donovan Banks & Co."
   ]
  },
- "https://www.powerpyx.com/gta-6-bumper-to-bumper-mentor-yago-walkthrough/": {
+ "research-gta-6-bumper-to-bumper-mentor-yago-walkthrough": {
   "start": "Vice City > Little Cuba",
   "giver": "Yago",
   "character": "Jason only",
   "kind": "Strangers and Freaks",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-join-a-street-race-walkthrough"
+   "research-gta-6-join-a-street-race-walkthrough"
   ],
   "requirement": "Complete Join a Street Race. Yago’s next marker may take several in-game days to appear.",
   "reward": "$500",
@@ -1307,13 +1307,13 @@ const missionEvidence = {
    "Drive to the meetup"
   ]
  },
- "https://www.powerpyx.com/gta-6-car-service-steal-the-car-for-raul-walkthrough/": {
+ "research-gta-6-car-service-steal-the-car-for-raul-walkthrough": {
   "start": "Vice City > Salton",
   "giver": "Raul",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-meet-the-heders-walkthrough"
+   "research-gta-6-meet-the-heders-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Meet the Heders”",
   "reward": "Earn $3,000 and unlock Randy as a vehicle drop-off. Port Gellhorn and Key Lento lose their wanted areas.",
@@ -1324,13 +1324,13 @@ const missionEvidence = {
    "Deliver the car to Leonida Auto World"
   ]
  },
- "https://www.powerpyx.com/gta-6-send-more-money-to-lorena-walkthrough/": {
+ "research-gta-6-send-more-money-to-lorena-walkthrough": {
   "start": "Anywhere",
   "giver": "Lorena",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-send-money-to-lorena-walkthrough"
+   "research-gta-6-send-money-to-lorena-walkthrough"
   ],
   "requirement": "Finish Send Money to Lorena. Her photo of Tommy adds the next payment to the map’s story list.",
   "reward": "None",
@@ -1338,13 +1338,13 @@ const missionEvidence = {
    "Send More Money to Lorena"
   ]
  },
- "https://www.powerpyx.com/gta-6-top-billing-watch-the-real-dimez-walkthrough/": {
+ "research-gta-6-top-billing-watch-the-real-dimez-walkthrough": {
   "start": "Vice City > Crosstown",
   "giver": "Dre’Quan",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-car-service-steal-the-car-for-raul-walkthrough"
+   "research-gta-6-car-service-steal-the-car-for-raul-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Car Service (Steal The Car for Raul)”",
   "reward": "None",
@@ -1365,13 +1365,13 @@ const missionEvidence = {
    "Follow Roxy"
   ]
  },
- "https://www.powerpyx.com/gta-6-first-impressions-meeting-with-raul-walkthrough/": {
+ "research-gta-6-first-impressions-meeting-with-raul-walkthrough": {
   "start": "Vice Beach > Waxman Island",
   "giver": "Raul",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-car-service-steal-the-car-for-raul-walkthrough"
+   "research-gta-6-car-service-steal-the-car-for-raul-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Car Service (Steal The Car for Raul)”",
   "reward": "$3,000",
@@ -1386,13 +1386,13 @@ const missionEvidence = {
    "Drive Raul to the drop-off"
   ]
  },
- "https://www.powerpyx.com/gta-6-crosstown-traffic-meet-raul-walkthrough/": {
+ "research-gta-6-crosstown-traffic-meet-raul-walkthrough": {
   "start": "Lucia – Vice City > Stockyard / Jason – Vice City > La Perle",
   "giver": "Raul",
   "character": "Lucia/Jason (start point is different for each character)",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-car-service-steal-the-car-for-raul-walkthrough"
+   "research-gta-6-car-service-steal-the-car-for-raul-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Car Service (Steal The Car for Raul)”",
   "reward": "$3,000",
@@ -1406,13 +1406,13 @@ const missionEvidence = {
    "Defend the boat"
   ]
  },
- "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough/": {
+ "research-gta-6-credit-check-meet-rauls-crew-walkthrough": {
   "start": "Vice City > Crosstown",
   "giver": "Raul",
   "character": "Lucia + Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-crosstown-traffic-meet-raul-walkthrough"
+   "research-gta-6-crosstown-traffic-meet-raul-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Crosstown Traffic”",
   "reward": "Earn $6,000 and the Dye Pack Jammer for marked bills. Green map icons now identify bank jobs, big bank jobs and payday lenders.",
@@ -1444,13 +1444,13 @@ const missionEvidence = {
    "Answer the door"
   ]
  },
- "https://www.powerpyx.com/gta-6-clonin-keys-makin-gs-steal-the-zorrusso-for-randy-walkthrough/": {
+ "research-gta-6-clonin-keys-makin-gs-steal-the-zorrusso-for-randy-walkthrough": {
   "start": "Vice Beach > Ocean Beach",
   "giver": "Randy",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-crosstown-traffic-meet-raul-walkthrough"
+   "research-gta-6-crosstown-traffic-meet-raul-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Crosstown Traffic”",
   "reward": "Base pay is $21,250, with $10,000 extra for an undamaged delivery. The Key Cloner opens high-end vehicle sales to Randy and his optional wish list.",
@@ -1462,13 +1462,13 @@ const missionEvidence = {
    "Follow Randy"
   ]
  },
- "https://www.powerpyx.com/gta-6-ride-or-die-meet-drequan-walkthrough/": {
+ "research-gta-6-ride-or-die-meet-drequan-walkthrough": {
   "start": "Vice City > Crosstown",
   "giver": "Dre’Quan",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough"
+   "research-gta-6-credit-check-meet-rauls-crew-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Credit Check”",
   "reward": "None",
@@ -1488,13 +1488,13 @@ const missionEvidence = {
    "Escape with DWNPLY’s car"
   ]
  },
- "https://www.powerpyx.com/gta-6-rauls-next-job-walkthrough/": {
+ "research-gta-6-rauls-next-job-walkthrough": {
   "start": "Vice City",
   "giver": "Raul",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough"
+   "research-gta-6-credit-check-meet-rauls-crew-walkthrough"
   ],
   "requirement": "After Credit Check, wait for Raul’s text. It usually arrives within one in-game day.",
   "reward": "None, but can start “The Cartel Heist” story questline after Raul reaches out to you.",
@@ -1502,13 +1502,13 @@ const missionEvidence = {
    "Wait for Raul to reach out (waiting objective)"
   ]
  },
- "https://www.powerpyx.com/gta-6-race-against-yago-walkthrough/": {
+ "research-gta-6-race-against-yago-walkthrough": {
   "start": "Vice City > Salton",
   "giver": "Yago",
   "character": "Jason",
   "kind": "Strangers and Freaks",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-bumper-to-bumper-mentor-yago-walkthrough"
+   "research-gta-6-bumper-to-bumper-mentor-yago-walkthrough"
   ],
   "requirement": "Complete Bumper to Bumper. Several in-game days can pass before Yago sends the race invitation.",
   "reward": "Varying amount depending on placement in race ($3800 for 1st place)",
@@ -1516,13 +1516,13 @@ const missionEvidence = {
    "Finish the race"
   ]
  },
- "https://www.powerpyx.com/gta-6-sinfrontera-national-bank-scope-out-the-bank-walkthrough/": {
+ "research-gta-6-sinfrontera-national-bank-scope-out-the-bank-walkthrough": {
   "start": "Vice City > Tequesta",
   "giver": "Raul",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough"
+   "research-gta-6-credit-check-meet-rauls-crew-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Credit Check”",
   "reward": "None",
@@ -1533,13 +1533,13 @@ const missionEvidence = {
    "Join Raul"
   ]
  },
- "https://www.powerpyx.com/gta-6-security-expert-walkthrough/": {
+ "research-gta-6-security-expert-walkthrough": {
   "start": "Leonard County > Waning Sands",
   "giver": "Raul",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-sinfrontera-national-bank-scope-out-the-bank-walkthrough"
+   "research-gta-6-sinfrontera-national-bank-scope-out-the-bank-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Sinfrontera National Bank”",
   "reward": "None",
@@ -1553,14 +1553,14 @@ const missionEvidence = {
    "Take Nicole to the planning room"
   ]
  },
- "https://www.powerpyx.com/gta-6-caught-slipping-walkthrough/": {
+ "research-gta-6-caught-slipping-walkthrough": {
   "start": "Vice City > Bayside",
   "giver": "Jason/Lucia",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-boobie-time-talk-to-boobie-walkthrough",
-   "https://www.powerpyx.com/gta-6-first-impressions-meeting-with-raul-walkthrough"
+   "research-gta-6-boobie-time-talk-to-boobie-walkthrough",
+   "research-gta-6-first-impressions-meeting-with-raul-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Boobie Time” & “First Impressions”",
   "reward": "None",
@@ -1573,13 +1573,13 @@ const missionEvidence = {
    "Follow Jason"
   ]
  },
- "https://www.powerpyx.com/gta-6-heist-planning-walkthrough/": {
+ "research-gta-6-heist-planning-walkthrough": {
   "start": "Vice City",
   "giver": "Raul",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-security-expert-walkthrough"
+   "research-gta-6-security-expert-walkthrough"
   ],
   "requirement": "automatically gets added to map’s mission list after Chapter 3 “Security Expert”",
   "reward": "None, but can do The Cartel Heist to finish Chapter 3.",
@@ -1587,13 +1587,13 @@ const missionEvidence = {
    "Complete prep work"
   ]
  },
- "https://www.powerpyx.com/gta-6-company-property-walkthrough/": {
+ "research-gta-6-company-property-walkthrough": {
   "start": "Vice-Dale County > Hamlet",
   "giver": "Brian",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-security-expert-walkthrough"
+   "research-gta-6-security-expert-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Security Expert”",
   "reward": "Outcome determines how many explosives you have available in “Hidden Charges”",
@@ -1609,13 +1609,13 @@ const missionEvidence = {
    "Land the plane"
   ]
  },
- "https://www.powerpyx.com/gta-6-safe-word-steal-the-practice-safe-walkthrough/": {
+ "research-gta-6-safe-word-steal-the-practice-safe-walkthrough": {
   "start": "Vice City > Stockyard",
   "giver": "Nicole",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-company-property-walkthrough"
+   "research-gta-6-company-property-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Company Property”",
   "reward": "Finish the optional safe practice to receive $1,500 and Gil’s Kalinga.50 Pistol.",
@@ -1640,13 +1640,13 @@ const missionEvidence = {
    "Practice on the safe"
   ]
  },
- "https://www.powerpyx.com/gta-6-the-missing-link-meet-andrea-walkthrough/": {
+ "research-gta-6-the-missing-link-meet-andrea-walkthrough": {
   "start": "Mariana County > Watson Bay",
   "giver": "Andrea",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-company-property-walkthrough"
+   "research-gta-6-company-property-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Company Property”",
   "reward": "If picked up during the mission – Monty’s 1992 Pistol weapon",
@@ -1671,13 +1671,13 @@ const missionEvidence = {
    "Deal with Monty"
   ]
  },
- "https://www.powerpyx.com/gta-6-mall-rats-walkthrough/": {
+ "research-gta-6-mall-rats-walkthrough": {
   "start": "Vice City > Ocean Beach",
   "giver": "Billy",
   "character": "Lucia/Jason (Solo Only)",
   "kind": "Strangers and Freaks",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-twist-wrist-smash-grab-join-billy-on-a-job-walkthrough"
+   "research-gta-6-twist-wrist-smash-grab-join-billy-on-a-job-walkthrough"
   ],
   "requirement": "Finish Billy’s Twist Wrist, Smash, Grab job. He contacts you again during Chapter 3.",
   "reward": "$12,000",
@@ -1688,7 +1688,7 @@ const missionEvidence = {
    "Get in the back of the van"
   ]
  },
- "https://www.powerpyx.com/gta-6-brother-to-brother-back-up-yago-walkthrough/": {
+ "research-gta-6-brother-to-brother-back-up-yago-walkthrough": {
   "start": "Vice City > Little Cuba",
   "giver": "Yago",
   "character": "Jason only",
@@ -1706,7 +1706,7 @@ const missionEvidence = {
    "Go to Yago"
   ]
  },
- "https://www.powerpyx.com/gta-6-cooties-shoot-the-music-video-walkthrough/": {
+ "research-gta-6-cooties-shoot-the-music-video-walkthrough": {
   "start": "Vice City > Crosstown",
   "giver": "Dre’Quan",
   "character": "Lucia/Jason",
@@ -1719,14 +1719,14 @@ const missionEvidence = {
    "Drive to the studio"
   ]
  },
- "https://www.powerpyx.com/gta-6-hidden-charges-walkthrough/": {
+ "research-gta-6-hidden-charges-walkthrough": {
   "start": "Vice City > Stockyard",
   "giver": "Karim",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-company-property-walkthrough",
-   "https://www.powerpyx.com/gta-6-cooties-shoot-the-music-video-walkthrough"
+   "research-gta-6-company-property-walkthrough",
+   "research-gta-6-cooties-shoot-the-music-video-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “Company Property” & “Cooties”",
   "reward": "Increased time limit in “The Cartel Heist” depending on how many bombs are placed",
@@ -1739,7 +1739,7 @@ const missionEvidence = {
    "Plant the charge at West Cell Tower"
   ]
  },
- "https://www.powerpyx.com/gta-6-bricked-up-return-to-the-apartment-walkthrough/": {
+ "research-gta-6-bricked-up-return-to-the-apartment-walkthrough": {
   "start": "Vice City > Bayside",
   "giver": "Boobie",
   "character": "Lucia/Jason",
@@ -1758,7 +1758,7 @@ const missionEvidence = {
    "Go to the Jack of Hearts"
   ]
  },
- "https://www.powerpyx.com/gta-6-south-leonida-real-estate-meet-mia-walkthrough/": {
+ "research-gta-6-south-leonida-real-estate-meet-mia-walkthrough": {
   "start": "Mariana County > Hamlet",
   "giver": "Mia",
   "character": "Lucia",
@@ -1779,7 +1779,7 @@ const missionEvidence = {
    "Get back to Mia"
   ]
  },
- "https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough/": {
+ "research-gta-6-the-cartel-heist-walkthrough": {
   "start": "Vice City > Stockyard",
   "giver": "Raul",
   "character": "Lucia/Jason",
@@ -1819,13 +1819,13 @@ const missionEvidence = {
    "Escape on the freeway"
   ]
  },
- "https://www.powerpyx.com/gta-6-ocean-beach-walkthrough/": {
+ "research-gta-6-ocean-beach-walkthrough": {
   "start": "Vice City > Bayside",
   "giver": "Jason/Lucia",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough"
+   "research-gta-6-the-cartel-heist-walkthrough"
   ],
   "requirement": "Complete Chapter 3 “The Cartel Heist”",
   "reward": "Room 701 at Y Hotel",
@@ -1841,13 +1841,13 @@ const missionEvidence = {
    "Join Lucia on the balcony"
   ]
  },
- "https://www.powerpyx.com/gta-6-another-life-walkthrough/": {
+ "research-gta-6-another-life-walkthrough": {
   "start": "Vice Beach > Washington Beach",
   "giver": "Lucia",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-ocean-beach-walkthrough"
+   "research-gta-6-ocean-beach-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Ocean Beach”",
   "reward": "Buckme Black Account ($2,000,000 account limit) + Vice City, baby! trophy/achievement",
@@ -1860,13 +1860,13 @@ const missionEvidence = {
    "Dance with Tomás"
   ]
  },
- "https://www.powerpyx.com/gta-6-pool-day-walkthrough/": {
+ "research-gta-6-pool-day-walkthrough": {
   "start": "Vice Beach > Washington Beach",
   "giver": "Lucia/Jason",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-another-life-walkthrough"
+   "research-gta-6-another-life-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Another Life”",
   "reward": "None",
@@ -1876,13 +1876,13 @@ const missionEvidence = {
    "Walk with Lucia"
   ]
  },
- "https://www.powerpyx.com/gta-6-company-cars-speak-to-the-concierge-walkthrough/": {
+ "research-gta-6-company-cars-speak-to-the-concierge-walkthrough": {
   "start": "Vice Beach > Washington Beach",
   "giver": "Santino",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-pool-day-walkthrough"
+   "research-gta-6-pool-day-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Pool Day”",
   "reward": "New cars for Jason and Lucia",
@@ -1895,13 +1895,13 @@ const missionEvidence = {
    "Race to the Y Hotel"
   ]
  },
- "https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough/": {
+ "research-gta-6-lawyer-up-meet-abe-gonzalez-walkthrough": {
   "start": "Vice City > Downtown",
   "giver": "Valentina",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-pool-day-walkthrough"
+   "research-gta-6-pool-day-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Pool Day”",
   "reward": "None",
@@ -1910,13 +1910,13 @@ const missionEvidence = {
    "Go to Abe"
   ]
  },
- "https://www.powerpyx.com/gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough/": {
+ "research-gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough": {
   "start": "Vice City > Crosstown",
   "giver": "Raul",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough"
+   "research-gta-6-lawyer-up-meet-abe-gonzalez-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Lawyer Up”",
   "reward": "None",
@@ -1947,13 +1947,13 @@ const missionEvidence = {
    "Take the elevator to the roof"
   ]
  },
- "https://www.powerpyx.com/gta-6-its-a-date-walkthrough/": {
+ "research-gta-6-its-a-date-walkthrough": {
   "start": "Vice City",
   "giver": "Yourself",
   "character": "Lucia + Jason (together)",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough"
+   "research-gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough"
   ],
   "requirement": "The marker appears when Heavy Lifting ends in Chapter 4.",
   "reward": "Relationship increase",
@@ -1961,13 +1961,13 @@ const missionEvidence = {
    "Buy a drink in Courtyard Bar"
   ]
  },
- "https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough/": {
+ "research-gta-6-party-hard-work-personal-security-walkthrough": {
   "start": "Vice-Dale County > VCIA",
   "giver": "Valentina",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough"
+   "research-gta-6-lawyer-up-meet-abe-gonzalez-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Lawyer Up”",
   "reward": "None",
@@ -1986,13 +1986,13 @@ const missionEvidence = {
    "Land on the helipad"
   ]
  },
- "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough/": {
+ "research-gta-6-pay-abes-fee-walkthrough": {
   "start": "Vice City",
   "giver": "Abe Gonzalez",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough"
+   "research-gta-6-party-hard-work-personal-security-walkthrough"
   ],
   "requirement": "Finish Party Hard. Lureatia Law Group texts a $75,000 payment request for Abe Gonzalez.",
   "reward": "You lose -$75,000, no reward but it’s mandatory to pay the fee to advance the story",
@@ -2000,13 +2000,13 @@ const missionEvidence = {
    "Pay Abe’s $75,000 Fee"
   ]
  },
- "https://www.powerpyx.com/gta-6-photoshoot-shoot-a-promo-walkthrough/": {
+ "research-gta-6-photoshoot-shoot-a-promo-walkthrough": {
   "start": "Vice City > Tequesta",
   "giver": "Dre’Quan",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough"
+   "research-gta-6-party-hard-work-personal-security-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Party Hard”",
   "reward": "$6,000 + Roxy’s W-10 SMG weapon variant + Bae-Luxe’s W-10 weapon variant",
@@ -2016,14 +2016,14 @@ const missionEvidence = {
    "Rescue Dre’Quan"
   ]
  },
- "https://www.powerpyx.com/gta-6-bad-driver-find-felipe-walkthrough/": {
+ "research-gta-6-bad-driver-find-felipe-walkthrough": {
   "start": "Lummox County > Millport",
   "giver": "Andrea",
   "character": "Lucia/Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough",
-   "https://www.powerpyx.com/gta-6-power-play-walkthrough"
+   "research-gta-6-party-hard-work-personal-security-walkthrough",
+   "research-gta-6-power-play-walkthrough"
   ],
   "requirement": "Available between Party Hard and Power Play in Chapter 4. Finish it before completing Power Play.",
   "reward": "Killing Felipe pays $20,000. Sparing him unlocks Collect Felipe’s Gift and his vehicle.",
@@ -2033,13 +2033,13 @@ const missionEvidence = {
    "Deal with Felipe"
   ]
  },
- "https://www.powerpyx.com/gta-6-attend-eddie-acostas-party-walkthrough/": {
+ "research-gta-6-attend-eddie-acostas-party-walkthrough": {
   "start": "Vice City > Ocean Beach > Y Hotel",
   "giver": "Eddie Acosta",
   "character": "Lucia or Jason, but Solo only (not together)",
   "kind": "Strangers and Freaks",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-pool-day-walkthrough"
+   "research-gta-6-pool-day-walkthrough"
   ],
   "requirement": "During Chapter 4 main mission “Pool Day”.",
   "reward": "None if you refuse to pay Eddie or -$50,000 loss if you choose to pay him",
@@ -2048,13 +2048,13 @@ const missionEvidence = {
    "Meet Eddie Acosta at the Elevator"
   ]
  },
- "https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/": {
+ "research-gta-6-drequans-gift-walkthrough": {
   "start": "Vice City > La Perle",
   "giver": "Dre’Quan",
   "character": "Lucia/Jason",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-photoshoot-shoot-a-promo-walkthrough"
+   "research-gta-6-photoshoot-shoot-a-promo-walkthrough"
   ],
   "requirement": "Complete Photo/Shoot. Allow a few in-game days for Dre’Quan to send the location.",
   "reward": "KD’s SFB 1000 race bike",
@@ -2062,13 +2062,13 @@ const missionEvidence = {
    "Collect Dre’Quan’s gift"
   ]
  },
- "https://www.powerpyx.com/gta-6-making-gainz-walkthrough/": {
+ "research-gta-6-making-gainz-walkthrough": {
   "start": "Vice City > Stockyard",
   "giver": "Raul",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough"
+   "research-gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Heavy Lifting”",
   "reward": "None",
@@ -2084,13 +2084,13 @@ const missionEvidence = {
    "Enter the planning room"
   ]
  },
- "https://www.powerpyx.com/gta-6-blood-sweat-and-gear-work-out-walkthrough/": {
+ "research-gta-6-blood-sweat-and-gear-work-out-walkthrough": {
   "start": "Vice Beach > Washington Beach (Oldby Island)",
   "giver": "Nate",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-making-gainz-walkthrough"
+   "research-gta-6-making-gainz-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Making Gainz”",
   "reward": "None",
@@ -2103,13 +2103,13 @@ const missionEvidence = {
    "Leave the gym when ready"
   ]
  },
- "https://www.powerpyx.com/gta-6-too-much-baggage-scope-out-the-airport-walkthrough/": {
+ "research-gta-6-too-much-baggage-scope-out-the-airport-walkthrough": {
   "start": "Vice-Dale County > VCIA",
   "giver": "Andrea",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-making-gainz-walkthrough"
+   "research-gta-6-making-gainz-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Making Gainz”",
   "reward": "None",
@@ -2129,13 +2129,13 @@ const missionEvidence = {
    "Talk to Omar"
   ]
  },
- "https://www.powerpyx.com/gta-6-watch-it-walkthrough/": {
+ "research-gta-6-watch-it-walkthrough": {
   "start": "Vice Beach > Washington Beach (Washington Island)",
   "giver": "Dre’Quan",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-making-gainz-walkthrough"
+   "research-gta-6-making-gainz-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Making Gainz”",
   "reward": "None",
@@ -2151,13 +2151,13 @@ const missionEvidence = {
    "Follow Dre’Quan"
   ]
  },
- "https://www.powerpyx.com/gta-6-amateur-hour-walkthrough/": {
+ "research-gta-6-amateur-hour-walkthrough": {
   "start": "Vice Beach > Washington Beach (Oldby Island)",
   "giver": "Francisco",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-blood-sweat-and-gear-work-out-walkthrough"
+   "research-gta-6-blood-sweat-and-gear-work-out-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Blood Sweat and Gear”",
   "reward": "$1,000",
@@ -2174,13 +2174,13 @@ const missionEvidence = {
    "Park Francisco’s car at his spot"
   ]
  },
- "https://www.powerpyx.com/gta-6-call-nate-walkthrough/": {
+ "research-gta-6-call-nate-walkthrough": {
   "start": "Anywhere (via phone call)",
   "giver": "Nate",
   "character": "Lucia only (not available as Jason)",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-amateur-hour-walkthrough"
+   "research-gta-6-amateur-hour-walkthrough"
   ],
   "requirement": "Finished Chapter 4 “Amateur Hour (Workout)”",
   "reward": "None, but marks the next main mission “Cash Injections (Hang Out With Nate)”.",
@@ -2188,14 +2188,14 @@ const missionEvidence = {
    "Call Nate"
   ]
  },
- "https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough/": {
+ "research-gta-6-cash-injections-hang-out-with-nate-walkthrough": {
   "start": "Vice Beach > Ocean Beach",
   "giver": "Nate",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-amateur-hour-walkthrough",
-   "https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough"
+   "research-gta-6-amateur-hour-walkthrough",
+   "research-gta-6-cash-injections-hang-out-with-nate-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Amateur Hour” then “Call Nate”",
   "reward": "None",
@@ -2212,14 +2212,14 @@ const missionEvidence = {
    "Go to the ice cream parlor"
   ]
  },
- "https://www.powerpyx.com/gta-6-dirty-work-deal-with-raina-walkthrough/": {
+ "research-gta-6-dirty-work-deal-with-raina-walkthrough": {
   "start": "Vice City > Stockyard",
   "giver": "Andrea",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-too-much-baggage-scope-out-the-airport-walkthrough",
-   "https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough"
+   "research-gta-6-too-much-baggage-scope-out-the-airport-walkthrough",
+   "research-gta-6-cash-injections-hang-out-with-nate-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Too Much Baggage” & “Cash Injections”",
   "reward": "None",
@@ -2233,13 +2233,13 @@ const missionEvidence = {
    "Speak to Nate"
   ]
  },
- "https://www.powerpyx.com/gta-6-nate-will-be-in-touch-walkthrough/": {
+ "research-gta-6-nate-will-be-in-touch-walkthrough": {
   "start": "Anywhere (via Phone Call)",
   "giver": "Nate",
   "character": "Lucia only",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-dirty-work-deal-with-raina-walkthrough"
+   "research-gta-6-dirty-work-deal-with-raina-walkthrough"
   ],
   "requirement": "Finish Dirty Work in Chapter 4 to add the task to the map list.",
   "reward": "None, but starts the next main mission “Power Play (Help Kordell’s Crew)”.",
@@ -2247,13 +2247,13 @@ const missionEvidence = {
    "Wait for a call"
   ]
  },
- "https://www.powerpyx.com/gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough/": {
+ "research-gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough": {
   "start": "Vice Beach > Starfish Island",
   "giver": "Andrés",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-making-gainz-walkthrough"
+   "research-gta-6-making-gainz-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Making Gainz”",
   "reward": "None",
@@ -2280,13 +2280,13 @@ const missionEvidence = {
    "Defend Andrés"
   ]
  },
- "https://www.powerpyx.com/gta-6-rafas-kidnapping-walkthrough/": {
+ "research-gta-6-rafas-kidnapping-walkthrough": {
   "start": "Anywhere (via Phone Call)",
   "giver": "Andrés & Abe Gonzalez",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough"
+   "research-gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough"
   ],
   "requirement": "Finished Chapter 4 “Adventures in Babysitting (Work Security for Andrés)”.",
   "reward": "None, but marks the next main mission “Child’s Play (Rescue Rafa from Kidnappers)”.",
@@ -2294,14 +2294,14 @@ const missionEvidence = {
    "Wait for a call"
   ]
  },
- "https://www.powerpyx.com/gta-6-fresh-evidence-walkthrough/": {
+ "research-gta-6-fresh-evidence-walkthrough": {
   "start": "Vice City > Crosstown",
   "giver": "Dre’Quan",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-watch-it-walkthrough",
-   "https://www.powerpyx.com/gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough"
+   "research-gta-6-watch-it-walkthrough",
+   "research-gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Watch It” & “Adventures in Babysitting”",
   "reward": "$10,000",
@@ -2327,7 +2327,7 @@ const missionEvidence = {
    "Lose the cops"
   ]
  },
- "https://www.powerpyx.com/gta-6-childs-play-rescue-rafa-from-kidnappers-walkthrough/": {
+ "research-gta-6-childs-play-rescue-rafa-from-kidnappers-walkthrough": {
   "start": "Vice City > Downtown",
   "giver": "Andrés",
   "character": "Lucia/Jason",
@@ -2351,13 +2351,13 @@ const missionEvidence = {
    "Deal with Gustavo"
   ]
  },
- "https://www.powerpyx.com/gta-6-this-is-a-free-call-from-pick-up-shayna-walkthrough/": {
+ "research-gta-6-this-is-a-free-call-from-pick-up-shayna-walkthrough": {
   "start": "Vice-Dale County > Hamlet",
   "giver": "Shayna",
   "character": "Lucia",
   "kind": "Side mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough"
+   "research-gta-6-lawyer-up-meet-abe-gonzalez-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Lawyer Up”",
   "reward": "Taking all the valuables after defeating the gang can net about $6,500 at a fence.",
@@ -2367,13 +2367,13 @@ const missionEvidence = {
    "Split the bag with Shayna"
   ]
  },
- "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough/": {
+ "research-gta-6-power-play-help-kordells-crew-walkthrough": {
   "start": "Vice City > Salton",
   "giver": "Kordell",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-childs-play-rescue-rafa-from-kidnappers-walkthrough"
+   "research-gta-6-childs-play-rescue-rafa-from-kidnappers-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Child’s Play”",
   "reward": "$40,000",
@@ -2392,13 +2392,13 @@ const missionEvidence = {
    "Lose the cops"
   ]
  },
- "https://www.powerpyx.com/gta-6-close-surveillance-spy-on-the-bodybuilders-walkthrough/": {
+ "research-gta-6-close-surveillance-spy-on-the-bodybuilders-walkthrough": {
   "start": "Vice Beach > Ocean Beach",
   "giver": "Karim",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough"
+   "research-gta-6-power-play-help-kordells-crew-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Power Play”",
   "reward": "None",
@@ -2418,13 +2418,13 @@ const missionEvidence = {
    "Drop Lucia in the alley"
   ]
  },
- "https://www.powerpyx.com/gta-6-delivery-method-help-andrea-walkthrough/": {
+ "research-gta-6-delivery-method-help-andrea-walkthrough": {
   "start": "Vice City > Crosstown",
   "giver": "Andrea",
   "character": "Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough"
+   "research-gta-6-power-play-help-kordells-crew-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Power Play”",
   "reward": "None",
@@ -2442,13 +2442,13 @@ const missionEvidence = {
    "Leave the area"
   ]
  },
- "https://www.powerpyx.com/gta-6-team-building-meet-kordell-walkthrough/": {
+ "research-gta-6-team-building-meet-kordell-walkthrough": {
   "start": "Vice Beach > Washington Beach (Oldby Island)",
   "giver": "Kordell",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough"
+   "research-gta-6-power-play-help-kordells-crew-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Power Play”",
   "reward": "None",
@@ -2461,13 +2461,13 @@ const missionEvidence = {
    "Follow Kordell"
   ]
  },
- "https://www.powerpyx.com/gta-6-fully-catered-steal-a-catering-truck-walkthrough/": {
+ "research-gta-6-fully-catered-steal-a-catering-truck-walkthrough": {
   "start": "Vice-Dale County > VCIA",
   "giver": "Raul",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough"
+   "research-gta-6-power-play-help-kordells-crew-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Power Play”",
   "reward": "None",
@@ -2477,13 +2477,13 @@ const missionEvidence = {
    "Pick up the cash/Put the cash in the bag"
   ]
  },
- "https://www.powerpyx.com/gta-6-heist-plans-in-place-walkthrough/": {
+ "research-gta-6-heist-plans-in-place-walkthrough": {
   "start": "Anywhere (via Phone Call)",
   "giver": "Raul",
   "character": "Lucia",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-fully-catered-steal-a-catering-truck-walkthrough"
+   "research-gta-6-fully-catered-steal-a-catering-truck-walkthrough"
   ],
   "requirement": "Finish Fully Catered and the rest of the VCIA Takedown preparations.",
   "reward": "None, but starts the next main mission “VCIA Takedown (Start the Airport Heist)”.",
@@ -2491,13 +2491,13 @@ const missionEvidence = {
    "Wait for a call"
   ]
  },
- "https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/": {
+ "research-gta-6-headliners-help-with-the-launch-party-walkthrough": {
   "start": "Vice Beach > Washington Beach",
   "giver": "Dre’Quan",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough"
+   "research-gta-6-vcia-takedown-walkthrough"
   ],
   "requirement": "Complete all other Chapter 4 main missions prior to “VCIA Takedown”.",
   "reward": "The outcome sets your payout, up to about $50,000. Also awards Brass Knuckles and the DWNFALL achievement.",
@@ -2517,13 +2517,13 @@ const missionEvidence = {
    "Watch the show"
   ]
  },
- "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough/": {
+ "research-gta-6-vcia-takedown-walkthrough": {
   "start": "Vice City > Stockyard",
   "giver": "Raul",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough"
+   "research-gta-6-headliners-help-with-the-launch-party-walkthrough"
   ],
   "requirement": "Complete all VCIA Takedown preparation quests and complete Dre’Quan’s quest “Headliners”",
   "reward": "Earn $250,000 and Hi-Jacked. Francisco’s LMG-6 is an optional pickup during the mission.",
@@ -2557,13 +2557,13 @@ const missionEvidence = {
    "Get in the van"
   ]
  },
- "https://www.powerpyx.com/gta-6-tie-up-loose-ends-walkthrough/": {
+ "research-gta-6-tie-up-loose-ends-walkthrough": {
   "start": "Anywhere",
   "giver": "Jason/Lucia",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough"
+   "research-gta-6-vcia-takedown-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “VCIA Takedown”",
   "reward": "None",
@@ -2571,7 +2571,7 @@ const missionEvidence = {
    "Wait for a message"
   ]
  },
- "https://www.powerpyx.com/gta-6-thats-where-the-money-is-wait-at-the-cafe-walkthrough/": {
+ "research-gta-6-thats-where-the-money-is-wait-at-the-cafe-walkthrough": {
   "start": "Vice Beach > Ocean Beach",
   "giver": "Yasmani",
   "character": "Lucia/Jason",
@@ -2585,13 +2585,13 @@ const missionEvidence = {
    "Lose the cops"
   ]
  },
- "https://www.powerpyx.com/gta-6-call-valentina-back-walkthrough/": {
+ "research-gta-6-call-valentina-back-walkthrough": {
   "start": "Anywhere",
   "giver": "Valentina",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough"
+   "research-gta-6-vcia-takedown-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “VCIA Takedown”",
   "reward": "None",
@@ -2599,13 +2599,13 @@ const missionEvidence = {
    "Call Valentina Back"
   ]
  },
- "https://www.powerpyx.com/gta-6-sunset-stop-by-the-front-desk-walkthrough/": {
+ "research-gta-6-sunset-stop-by-the-front-desk-walkthrough": {
   "start": "Vice Beach > Washington Beach",
   "giver": "Jason/Lucia",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough"
+   "research-gta-6-vcia-takedown-walkthrough"
   ],
   "requirement": "Complete “VCIA Takedown”",
   "reward": "None",
@@ -2618,13 +2618,13 @@ const missionEvidence = {
    "Defend the boat"
   ]
  },
- "https://www.powerpyx.com/gta-6-starting-from-zero-walkthrough/": {
+ "research-gta-6-starting-from-zero-walkthrough": {
   "start": "Vice City > Southside",
   "giver": "Jason/Lucia",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-sunset-stop-by-the-front-desk-walkthrough"
+   "research-gta-6-sunset-stop-by-the-front-desk-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Sunset”",
   "reward": "Top of the World, Ma trophy/achievement",
@@ -2639,13 +2639,13 @@ const missionEvidence = {
    "Follow Dardan"
   ]
  },
- "https://www.powerpyx.com/gta-6-bird-in-the-hand-walkthrough/": {
+ "research-gta-6-bird-in-the-hand-walkthrough": {
   "start": "Vice City > Tequesta Retreat",
   "giver": "Giorgio",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-starting-from-zero-walkthrough"
+   "research-gta-6-starting-from-zero-walkthrough"
   ],
   "requirement": "Complete Chapter 4 “Starting from Zero”",
   "reward": "None",
@@ -2669,13 +2669,13 @@ const missionEvidence = {
    "Defend the helicopter"
   ]
  },
- "https://www.powerpyx.com/gta-6-taking-liberties-walkthrough/": {
+ "research-gta-6-taking-liberties-walkthrough": {
   "start": "Vice City > Tequesta Retreat",
   "giver": "Giorgio",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-bird-in-the-hand-walkthrough"
+   "research-gta-6-bird-in-the-hand-walkthrough"
   ],
   "requirement": "Complete Chapter 5 “Bird in the Hand”",
   "reward": "None",
@@ -2683,13 +2683,13 @@ const missionEvidence = {
    "Meet with Giorgio"
   ]
  },
- "https://www.powerpyx.com/gta-6-doggie-bag-meet-vinny-walkthrough/": {
+ "research-gta-6-doggie-bag-meet-vinny-walkthrough": {
   "start": "Vice City > Tequesta Retreat",
   "giver": "Vinny",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-taking-liberties-walkthrough"
+   "research-gta-6-taking-liberties-walkthrough"
   ],
   "requirement": "Complete Chapter 5 “Taking Liberties”",
   "reward": "None",
@@ -2703,13 +2703,13 @@ const missionEvidence = {
    "Get in the helicopter"
   ]
  },
- "https://www.powerpyx.com/gta-6-vc-baby-talk-to-mattia-walkthrough/": {
+ "research-gta-6-vc-baby-talk-to-mattia-walkthrough": {
   "start": "Vice City > Tequesta Retreat",
   "giver": "Mattia",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-taking-liberties-walkthrough"
+   "research-gta-6-taking-liberties-walkthrough"
   ],
   "requirement": "Complete Chapter 5 “Taking Liberties”",
   "reward": "None",
@@ -2723,14 +2723,14 @@ const missionEvidence = {
    "Follow Mattia"
   ]
  },
- "https://www.powerpyx.com/gta-6-operation-savage-glory-walkthrough/": {
+ "research-gta-6-operation-savage-glory-walkthrough": {
   "start": "Vice City > Tequesta Retreat",
   "giver": "Vinny",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-doggie-bag-meet-vinny-walkthrough",
-   "https://www.powerpyx.com/gta-6-vc-baby-talk-to-mattia-walkthrough"
+   "research-gta-6-doggie-bag-meet-vinny-walkthrough",
+   "research-gta-6-vc-baby-talk-to-mattia-walkthrough"
   ],
   "requirement": "Complete Chapter 5 “Doggie Bag” & “VC Baby”",
   "reward": "Receive $50,000, the Pegassi Residences penthouse and Snow Storm. Your equipment, outfits and weapons become available again.",
@@ -2762,13 +2762,13 @@ const missionEvidence = {
    "Leave the penthouse when ready"
   ]
  },
- "https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough/": {
+ "research-gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough": {
   "start": "Vice City > Tequesta Retreat",
   "giver": "Abe",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-operation-savage-glory-walkthrough"
+   "research-gta-6-operation-savage-glory-walkthrough"
   ],
   "requirement": "Complete Chapter 5 “Operation Savage Glory”",
   "reward": "None",
@@ -2776,13 +2776,13 @@ const missionEvidence = {
    "Meet Abe in his office"
   ]
  },
- "https://www.powerpyx.com/gta-6-unfinished-business-walkthrough/": {
+ "research-gta-6-unfinished-business-walkthrough": {
   "start": "Vice City > Lucretia Law Firm (Abe Gonzalez)",
   "giver": "Lucia + Jason",
   "character": "Lucia + Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough"
+   "research-gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough"
   ],
   "requirement": "Finished Chapter 5 “Honest Abe (Negotiate a Deal with Abe)”",
   "reward": "None",
@@ -2790,13 +2790,13 @@ const missionEvidence = {
    "Use the time to tie up loose ends"
   ]
  },
- "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough-chapter-5/": {
+ "research-gta-6-pay-abes-fee-walkthrough-chapter-5": {
   "start": "Vice City > Lucretia Law Firm (Abe Gonzalez)",
   "giver": "Abe Gonzalez",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough"
+   "research-gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough"
   ],
   "requirement": "Finished Chapter 5 “Honest Abe (Negotiate a Deal with Abe)”",
   "reward": "None, you lose -$150,000 but it’s needed to trigger the ending",
@@ -2804,13 +2804,13 @@ const missionEvidence = {
    "Pay $150,000 to Lucretia Law Group"
   ]
  },
- "https://www.powerpyx.com/gta-6-protective-custody-walkthrough/": {
+ "research-gta-6-protective-custody-walkthrough": {
   "start": "Vice City > Downtown",
   "giver": "Abe",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough-chapter-5"
+   "research-gta-6-pay-abes-fee-walkthrough-chapter-5"
   ],
   "requirement": "Complete Chapter 5 “Pay Abe’s Fee”",
   "reward": "None",
@@ -2836,13 +2836,13 @@ const missionEvidence = {
    "Take out Méndez’ task force"
   ]
  },
- "https://www.powerpyx.com/gta-6-the-end-of-the-road-walkthrough/": {
+ "research-gta-6-the-end-of-the-road-walkthrough": {
   "start": "Mariana County > Key Lento",
   "giver": "Jason/Lucia",
   "character": "Lucia/Jason",
   "kind": "Story mission",
   "priorSources": [
-   "https://www.powerpyx.com/gta-6-protective-custody-walkthrough"
+   "research-gta-6-protective-custody-walkthrough"
   ],
   "requirement": "Complete Chapter 5 “Protective Custody”",
   "reward": "100% Checklist unlocked + You Gott Know When to Get Off trophy/achievement",

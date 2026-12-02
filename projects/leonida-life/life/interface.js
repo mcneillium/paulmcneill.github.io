@@ -89,7 +89,7 @@ const primaryViews = {
   session: ['My Session', 'session'],
 
 };
-const entryViews = new Set(['welcome','atlas','radio', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database','friends']);
+const entryViews = new Set(['welcome','atlas','radio', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database','friends','online']);
 let route = null;
 const detailInvokers = new Map();
 let dismissedItem = null;
@@ -232,8 +232,8 @@ function renderHeader() {
   const bar = document.querySelector('#topbar');
   const view = route.view;
   bar.innerHTML =
-    '<a class="brand" href="#discover" data-action="nav" data-id="discover" aria-label="Your GTA 6 companion app · Map">' +
-    '<img class="brand-emblem" src="life/assets/studio-mark.svg" alt=""><span>Your GTA 6 companion app<small>ELPABLO Studios · Beta</small></span></a>' +
+    '<a class="brand" href="#discover" data-action="nav" data-id="discover" aria-label="GTA VI Companion App · Map">' +
+    '<img class="brand-emblem" src="life/assets/studio-mark.svg" alt=""><span>GTA VI Companion App<small>ELPABLO Studios · Beta</small></span></a>' +
     '<nav class="primary-nav" aria-label="Main navigation">' +
     Object.entries(primaryViews)
       .map(
@@ -279,6 +279,7 @@ function renderView() {
     case 'guides':
       renderGuides();
       break;
+    case 'online': renderOnline(); break;
     case 'friends': renderFriends(); break;
     case 'session':
       renderSession();
@@ -319,7 +320,7 @@ function renderIntro() {
     ASSETS +
     'studio-signature.svg" alt="ELPABLO Studios">' +
     '<h1 class="beta-name">Leonida<br><span>Life</span></h1>' +
-    '<p class="hero-deck">Your GTA 6 companion app</p>' +
+    '<p class="hero-deck">GTA VI Companion App</p>' +
     '<div class="hero-actions">' +
     action('nav', 'Open the map', 'primary', 'discover', 'atlas') +
     action('nav', 'Browse catalog', 'ghost', 'catalog') + installAction('ghost') +
@@ -328,7 +329,7 @@ function renderIntro() {
     KIT +
     'artwork/game-logo.webp" alt="Grand Theft Auto VI">' +
     '</div></section><nav class="field-doors" aria-label="Explore the companion">' +
-    menuLink('routes','Plan a route') + menuLink('guides','Mission library') + menuLink('legacy','Explore the GTA legacy') + menuLink('assistant','Ask Dispatch') +
+    menuLink('routes','Plan a route') + menuLink('guides','Mission library') + menuLink('legacy','Explore the GTA legacy') + menuLink('assistant','Ask Dispatch') + menuLink('online','GTA Online preview') +
     '</nav><section class="postcard-section" aria-labelledby="postcards-title"><div class="section-line"><div>' +
     '<h2 id="postcards-title">Pick a postcard</h2></div><span class="kicker">SIX REGIONS</span></div>' +
     '<div class="postcard-grid">' +

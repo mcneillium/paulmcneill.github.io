@@ -87,6 +87,8 @@ function catalogIndex() {
       terms.get(word).push(id,weight);
     }
   };
+  register('GTA Online','App destinations','Expansion preview','#online',{},
+    'GTA 6 online multiplayer roadmap online map crew progress planned features');
   const views={guide:'guides',mission:'guides',entry:'field',region:'atlas',place:'atlas',station:'radio'};
   for(const item of library) {
     const path=item.type==='region'?'#atlas/'+item.id:pathFor(views[item.type],item,item.region || '');
@@ -445,7 +447,7 @@ function mobileDirectory() {
     rows.map(([path,label])=>link(path,label)).join('')+
     (title==='Studio'?'<a href="life/privacy.html">Privacy</a>':'')+'</details>').join('');
   return '<nav class="drawer-shortcuts" aria-label="Quick destinations">'+shortcuts.map(row=>link(...row)).join('')+
-    '</nav><nav class="drawer-directory" aria-label="All destinations">'+groups+'</nav>'+
+    '</nav>'+onlineMenuLink()+'<nav class="drawer-directory" aria-label="All destinations">'+groups+'</nav>'+
     '<div class="drawer-tools">'+action('search','Search','', '', 'search')+
     action('spoilers','Spoiler settings','','','spoiler-lock')+action('sound','Sound settings','','','volume')+
     '<button class="button" type="button" data-preferences="narration">'+icon('radio')+'Voice studio</button>'+
@@ -573,6 +575,16 @@ function pageHeading(label, title, description, extra = '') {
     '</header>'
   );
 }
+function onlineMenuLink() {
+  return '<a class="online-menu-link" href="#online" data-action="drawer-link"'+
+    (route?.view==='online'?' aria-current="page"':'')+'>'+icon('waypoint')+
+    '<strong>GTA Online</strong><span>Expansion preview</span></a>';
+}
+
+function renderOnline() {
+  main.replaceChildren(document.querySelector('#online-template').content.cloneNode(true));
+}
+
 function resumeItem() {
   const guide = [
     state.lastGuide,
@@ -1276,10 +1288,10 @@ function renderCredits() {
     '<h2>Source catalogue</h2><p>Find the research behind a guide, map record, wardrobe entry or photograph. Story credits follow your spoiler settings.</p>' +
     '<label>Find a credit<input id="credit-query" type="search" maxlength="100" placeholder="Title or publisher"></label><p id="credit-count" role="status"></p><ul id="credit-list"></ul><button class="button" id="credit-more" type="button">Show more credits</button></div>';
   const records = new Map();
-  function add(url, title) {
-    if (!url || !title || !url.startsWith('https://')) return;
-    if (!records.has(url)) records.set(url, new Set());
-    records.get(url).add(title);
+  function add(source, title) {
+    if (!source || !title || !(source.startsWith('https://') || source.startsWith('research-gta-6-'))) return;
+    if (!records.has(source)) records.set(source, new Set());
+    records.get(source).add(title);
   }
   for (const item of library.filter(item => allowed(item, state))) {
     add(item.source, item.title);
@@ -1318,16 +1330,21 @@ function renderCredits() {
   add('https://meowdb.com/gta6/clothes','NiaDB / MeowDB · Clothing captures and shop menus');
   add('https://meowdb.com/gta6/barbers','NiaDB / MeowDB · Hairstyle captures and salon menus');
   add(clothesSource,'Clothing menus'); add(salonSource,'Salon survey'); add(hairLucia,'Lucia’s salon options');
-  const rows = [...records].map(([url, titles]) => ({url, titles:[...titles], query:normalise(url+' '+[...titles].join(' '))}));
+  const rows = [...records].map(([source, names]) => {
+    const url = source.startsWith('https://') ? source : '';
+    const publisher = url ? new URL(url).hostname : 'PowerPyx';
+    const titles = [...names];
+    return {url, publisher, titles, query:normalise([publisher,source,...titles].join(' '))};
+  });
   const search = main.querySelector('#credit-query'), list = main.querySelector('#credit-list'), more = main.querySelector('#credit-more');
   let limit = 20;
   function update() {
     const query = normalise(search.value);
     const matches = rows.filter(row => row.query.includes(query));
     main.querySelector('#credit-count').textContent = matches.length + (matches.length === 1 ? ' source' : ' sources');
-    list.innerHTML = matches.slice(0,limit).map(({url,titles}) => {
+    list.innerHTML = matches.slice(0,limit).map(({url,publisher,titles}) => {
       const title = (query && titles.find(value => normalise(value).includes(query))) || titles[0];
-      return '<li>'+credit(url,title)+' <small>'+esc(new URL(url).hostname)+'</small></li>';
+      return '<li>'+(url ? credit(url,title) : esc(title))+' <small>'+esc(publisher)+'</small></li>';
     }).join('');
     more.hidden = matches.length <= limit;
   }

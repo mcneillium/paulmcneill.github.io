@@ -391,7 +391,7 @@ const companionGuides = guides.map((guide) => {
   };
 });
 
-const TIPS = 'https://www.powerpyx.com/gta-6-tips-tricks';
+const TIPS = 'research-gta-6-tips-tricks';
 const addGuide = (id, title, category, chapter, summary, steps, settings = {}) => ({
   id,
   title,
@@ -433,7 +433,7 @@ companionGuides.push(
       region: keys,
       prerequisite: 'Finish Gone Fishing.',
       missionId: 'ch1-lab-fees',
-      source: 'https://www.powerpyx.com/gta-6-lab-fees-collect-brians-rent-walkthrough/',
+      source: 'research-gta-6-lab-fees-collect-brians-rent-walkthrough',
     },
   ),
   addGuide(
@@ -456,7 +456,7 @@ companionGuides.push(
         'Use the atlas for orientation. Confirm the actual marker and approach in the game before departing.',
       ],
     ],
-    { source: 'https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/' },
+    { source: 'research-gta-6-full-walkthrough-all-missions' },
   ),
   addGuide(
     'map-legend',
@@ -494,7 +494,7 @@ companionGuides.push(
       region: keys,
       repeatable: true,
       prerequisite: 'Complete Lab Fees.',
-      source: 'https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/',
+      source: 'research-gta-6-all-fence-locations-how-to-fence-stolen-goods',
     },
   ),
   addGuide(
@@ -547,7 +547,7 @@ companionGuides.push(
         'Mark this step after collecting it. The world map does not place a persistent completion marker for this pickup.',
       ],
     ],
-    { region: keys, source: 'https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/' },
+    { region: keys, source: 'research-gta-6-all-cocaine-flamingo-locations' },
   ),
   addGuide(
     'chapter-5-reentry',
@@ -581,16 +581,16 @@ companionGuides.push(
           'At the Protective Custody confirmation, choose Postpone if you want more time in free roam. Continuing starts the last two missions in sequence.',
         ],
       },
-      source: 'https://www.powerpyx.com/gta-6-bird-in-the-hand-walkthrough/',
+      source: 'research-gta-6-bird-in-the-hand-walkthrough',
       sourceLabel: 'Bird in the Hand · PowerPyx',
       references: [
-        ['Taking Liberties · PowerPyx', 'https://www.powerpyx.com/gta-6-taking-liberties-walkthrough/'],
+        ['Taking Liberties · PowerPyx', 'research-gta-6-taking-liberties-walkthrough'],
         [
           'Mission list and map icons · PowerPyx',
-          'https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/',
+          'research-gta-6-full-walkthrough-all-missions',
         ],
-        ['Unfinished Business · PowerPyx', 'https://www.powerpyx.com/gta-6-unfinished-business-walkthrough/'],
-        ['Final confirmation · PowerPyx', 'https://www.powerpyx.com/gta-6-protective-custody-walkthrough/'],
+        ['Unfinished Business · PowerPyx', 'research-gta-6-unfinished-business-walkthrough'],
+        ['Final confirmation · PowerPyx', 'research-gta-6-protective-custody-walkthrough'],
       ],
     },
   ),
@@ -624,11 +624,11 @@ companionGuides.push(
       aliases: ['grassrivers wildlife', 'watson bay binoculars', 'wetland survey'],
       prerequisite:
         'Bring binoculars and visit the Grassrivers in free roam. You use binoculars during Gone Fishing in Chapter 1.',
-      source: 'https://www.powerpyx.com/gta-6-how-to-study-animals-scan-vehicles',
+      source: 'research-gta-6-how-to-study-animals-scan-vehicles',
       sourceLabel: 'Binoculars and animal studies · PowerPyx',
       references: [
-        ['Animals in the Progress menu · PowerPyx', 'https://www.powerpyx.com/gta-6-all-hunting-animals'],
-        ['Chapter 1 binoculars · PowerPyx', 'https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/'],
+        ['Animals in the Progress menu · PowerPyx', 'research-gta-6-all-hunting-animals'],
+        ['Chapter 1 binoculars · PowerPyx', 'research-gta-6-gone-fishing-walkthrough'],
         ['Official Leonida print map · Rockstar Games', ART_SOURCE],
       ],
     },
@@ -658,7 +658,7 @@ companionGuides.push(
       aliases: ['ambrosia raceway', 'first visit to ambrosia', 'lake leonida racing'],
       prerequisite:
         'Visit Ambrosia in free roam and bring enough in-game money for entry and vehicle rental.',
-      source: 'https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities',
+      source: 'research-gta-6-all-unique-race-locations-racing-activities',
       sourceLabel: 'Ambrosia Raceway and race unlocks · PowerPyx',
       references: [['Official Leonida print map · Rockstar Games', ART_SOURCE]],
     },

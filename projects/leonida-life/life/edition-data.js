@@ -204,7 +204,7 @@ entry(
   'What counts towards 100%?',
   'Game systems',
   'Open the in-game Progress Database and check the requirements for each category. Completing story requirements and collecting every listed item are separate goals.',
-  'https://www.powerpyx.com/gta-6-collectible-guide-progress-database/',
+  'research-gta-6-collectible-guide-progress-database',
 );
 const wardrobeItem = (id) => garments.find((g) => g.id === id);
 const milestones = [
@@ -249,7 +249,7 @@ entry(
   'Story 100% checklist',
   'Game systems',
   'Copy the counters from Progress → Stats → 100% Completion after the story. Each counter below is one requirement. Your completed-requirements total is independent of the percentage displayed by the game.',
-  'https://www.powerpyx.com/gta-6-100-completion-checklist-guide/',
+  'research-gta-6-100-completion-checklist-guide',
   { chapter: 5, tracker: true },
 );
 entry(
@@ -257,14 +257,14 @@ entry(
   'Scan a base model vehicle',
   'Vehicles',
   'Hold D-pad Up to bring out the WAiNK app. Aim at the vehicle and scan with R1 on PS5 or RB on Xbox. Check Progress → Vehicles for the registered model. Boats and aircraft count.',
-  'https://www.powerpyx.com/gta-6-how-to-study-animals-scan-vehicles',
+  'research-gta-6-how-to-study-animals-scan-vehicles',
 );
 entry(
   'field-study',
   'Record an animal study',
   'Wildlife',
   'Equip binoculars, press D-pad Up to look through them, then hold R1 on PS5 or RB on Xbox to study the animal. Check Progress → Animals after the scan.',
-  'https://www.powerpyx.com/gta-6-how-to-study-animals-scan-vehicles',
+  'research-gta-6-how-to-study-animals-scan-vehicles',
   { region: 'grassrivers' },
 );
 entry(
@@ -272,7 +272,7 @@ entry(
   'Race entry fees',
   'Economy',
   'Check the entry and vehicle rental costs before joining. Winning pays out, and a distinct race win can count towards the completion checklist.',
-  'https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/',
+  'research-gta-6-all-unique-race-locations-racing-activities',
   { region: 'ambrosia' },
 );
 entry(

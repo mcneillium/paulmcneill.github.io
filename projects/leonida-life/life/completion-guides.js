@@ -1,8 +1,8 @@
 // Completion targets use the game's progress menu. Pins come from the bundled atlas.
 (() => {
-  const checklist = 'https://www.powerpyx.com/gta-6-100-completion-checklist-guide/';
-  const playlistSource = 'https://www.powerpyx.com/gta-6-all-unique-playlist-collectible-locations/';
-  const sculptureSource = 'https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/';
+  const checklist = 'research-gta-6-100-completion-checklist-guide';
+  const playlistSource = 'research-gta-6-all-unique-playlist-collectible-locations';
+  const sculptureSource = 'research-gta-6-all-sculptures-scan-locations';
   function register(id,title,summary,rows,source) {
     const guide = addGuide(id,title,'Collectibles',1,summary,rows.map(([name,body])=>[name,body]),{
       source, sourceLabel:'Completion research · PowerPyx', checked:'2026-12-01',

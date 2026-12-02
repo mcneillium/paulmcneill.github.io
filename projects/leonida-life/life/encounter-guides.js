@@ -12,7 +12,7 @@
       prerequisite: "Start alone as Jason or Lucia.",
       summary: "Follow a restroom poster to a secret dinner meeting and a permanent stamina upgrade.",
       aliases: ["no flushers", "merle", "stamina", "franks waffles"],
-      source: "https://www.powerpyx.com/gta-6-the-final-flush-meet-at-franks-waffles-walkthrough/",
+      source: "research-gta-6-the-final-flush-meet-at-franks-waffles-walkthrough",
       steps: [
         ["Scan the restroom poster", "Open WAiNK at the No Flusher poster in the men’s restroom on Corsair Key. The campground east of Watson Bay has another poster. Reply TRUTH to the message."],
         ["Give the password at Frank’s", "Go to Frank’s Waffles in Tequesta. Approach the man in blue on the right, use the password from your phone and sit down."],
@@ -38,7 +38,7 @@
       prerequisite: "Read a skunk ape flyer and call Kirk. The search takes place at night.",
       summary: "Use Kirk’s drone and two ground clues to pick up Mr. Mangrove’s trail.",
       aliases: ["skunk apeology 101", "sasquatch", "bigfoot", "mr mangrove"],
-      source: "https://www.powerpyx.com/gta-6-search-for-the-skunk-ape-walkthrough/",
+      source: "research-gta-6-search-for-the-skunk-ape-walkthrough",
       steps: [
         ["Call the flyer number", "Read the flyer outside Skeeter’s in Hamlet. Call Kirk from Contacts, then meet him at his truck in the swamps at night."],
         ["Follow the drone", "Stay with Kirk’s drone until you hear a noise. At the centre of the search circle inspect the feeding site. Look a little farther east for the damaged tree."],
@@ -64,7 +64,7 @@
       prerequisite: "Finish Kirk’s first skunk ape hunt, then wait for him to text.",
       summary: "Track each carved tree separately and send all three locations to Kirk.",
       aliases: ["effigies", "bigfoot", "kirk", "mr mangrove"],
-      source: "https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/",
+      source: "research-gta-6-search-for-tree-effigies-locations-walkthrough",
       steps: [
         ["Wait for the search area", "Open Kirk’s message. The game marks a large patch of Pelican Valley. Use the three discovery pins to narrow your search."],
         ["Inspect the northwest carving", "At the northwest pin, look around the tree trunks for a carved face. Move close and follow the inspection and sharing prompts."],
@@ -91,7 +91,7 @@
       prerequisite: "Send Kirk all three effigy locations. Return at night as the same protagonist after his next text.",
       summary: "Follow the helicopter search, play through the swamp sequence and choose how Kirk’s hunt ends.",
       aliases: ["advanced skunk apeonomics", "bigfoot", "frog", "sasquatch"],
-      source: "https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/",
+      source: "research-gta-6-help-kirk-find-mr-mangrove-walkthrough",
       steps: [
         ["Board the helicopter", "Meet Kirk at the lake. Watch the patch of swamp lit by the helicopter. When Kirk spots the creature, follow it with your view until the helicopter lands."],
         ["Check the shack", "Search the right-hand shack for Mr. Mangrove. Approach and use the interaction when he collapses."],
@@ -116,7 +116,7 @@
       prerequisite: "As Jason, finish Get Shirley’s Rum. Complete this errand before starting Tourist Trap.",
       summary: "Bring Peggy’s scooter back to the one spot on Shirley’s porch that completes the errand.",
       aliases: ["steal the scooter", "peggy", "shirley", "missable"],
-      source: "https://www.powerpyx.com/gta-6-steal-the-scooter-walkthrough/",
+      source: "research-gta-6-steal-the-scooter-walkthrough",
       steps: [
         ["Return to Shirley", "Let roughly a game day pass after the rum errand. Speak to Shirley again by her house and accept the job."],
         ["Find Peggy’s driveway", "Look across the water from Shirley’s. Approach Peggy’s house and check the driveway beside the outside steps for the scooter."],
@@ -139,7 +139,7 @@
       prerequisite: "Finish Feng Shui as Jason and open Cal’s fishing message.",
       summary: "Beat Cal’s catch and collect the Focus increase and Baited My Tackle achievement.",
       aliases: ["baited my tackle", "fishing", "stoplight parrotfish", "cal"],
-      source: "https://www.powerpyx.com/gta-6-catch-a-bigger-fish-walkthrough/",
+      source: "research-gta-6-catch-a-bigger-fish-walkthrough",
       steps: [
         ["Take a boat from the docks", "Start at the Rusty Anchor docks and head into Gambit Bay. Stop your boat inside the marked fishing area."],
         ["Drop anchor and rig the rod", "Open the vehicle menu and lower the anchor. Select the fishing rod from the bottom-right inventory slot and equip a Small Saltwater Lure."],
@@ -162,7 +162,7 @@
       prerequisite: "In Chapter 1, Jason can start at the abandoned warehouse. In Chapter 2, the missing-person posters in the Starlet Motel lobby also lead there. The case finale requires Chapter 2.",
       summary: "Match three photographs to the people they depict and report each discovery to the county tip line.",
       aliases: ["missing persons", "donald", "patrick", "susanne", "tip line"],
-      source: "https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/",
+      source: "research-gta-6-gellhorns-missing-tourists-walkthrough",
       steps: [
         ["Inspect the photo lockers", "At the warehouse north of Moses’ auto shop, crawl through the opening in the side wall. Turn right at the far end into the red-lit room. Inspect the three lockers and the wall posters. The photos appear in your phone gallery."],
         ["Donald · the inlet", "Find the curved inlet southeast of the Wild Hog Point hangar. Search underwater for the car and inspect the person inside."],
@@ -190,7 +190,7 @@
       prerequisite: "In Chapter 2, both Jason and Lucia must be available. Report all three missing tourists and wait for the invitation to return. You can arrive together or alone.",
       summary: "Your choice of company changes what happens behind the fourth locker.",
       aliases: ["alvan west", "missing person", "serial killer", "kalaga mine"],
-      source: "https://www.powerpyx.com/gta-6-missing-person-return-to-the-trophy-room-walkthrough/",
+      source: "research-gta-6-missing-person-return-to-the-trophy-room-walkthrough",
       steps: [
         ["Choose who returns", "Bring both protagonists for the short resolution, or arrive alone to play the mine rescue. Both routes begin at the original photo warehouse."],
         ["Inspect the fourth locker", "Enter through the opening on the northeast side and examine the newly available locker. With both characters present, your partner interrupts the encounter here."],
@@ -214,7 +214,7 @@
       prerequisite: "Read Kyle’s job flyer outside the Starlet Motel reception.",
       summary: "Meet the pilot after he lands and finish one crop-dusting run over Kyle’s marked field.",
       aliases: ["pilot", "crop dusting", "cropduster", "mckittrick", "kyle"],
-      source: "https://www.powerpyx.com/gta-6-check-out-mckittrick-farm-walkthrough/",
+      source: "research-gta-6-check-out-mckittrick-farm-walkthrough",
       steps: [
         ["Read the notice at reception", "Look on the outside wall of the Starlet Motel reception. Inspect the flyer and follow the new marker east to the farm."],
         ["Wait beside the runway", "Let Kyle land and climb out of the plane. Talk to him and accept the job, then get into the crop duster."],
@@ -239,7 +239,7 @@
       prerequisite: "Finish Coffee Break and follow Wyman’s introduction to the mud club.",
       summary: "Get both characters dressed for the club and finish ahead of someone in Billy’s crew.",
       aliases: ["billy", "roostere", "motocross", "mud club"],
-      source: "https://www.powerpyx.com/gta-6-thrillbillies-check-out-the-mud-club-walkthrough/",
+      source: "research-gta-6-thrillbillies-check-out-the-mud-club-walkthrough",
       steps: [
         ["Visit the merchandise stall", "At the club, go to the merch tent and buy the required outfits for both protagonists. Leave the shop to advance the objective."],
         ["Rent a dirt bike", "Find Roostere’s Rentals. Choose a Sanchez or Manchez and take it to the marked race organiser."],
@@ -263,7 +263,7 @@
       prerequisite: "Reach Chapter 3. Look for a production notice or visit the crew at the beachfront park.",
       summary: "Help Papa Audacity’s film crew and give the engineer your details to open the next trial.",
       aliases: ["the unknown stuntman", "audacity", "engineer", "stunt crew"],
-      source: "https://www.powerpyx.com/gta-6-the-unknown-stuntman-walkthrough/",
+      source: "research-gta-6-the-unknown-stuntman-walkthrough",
       steps: [
         ["Find the production", "The noticeboard at Bayside Apartments points to the shoot. Go to the southern end of Ocean Beach and find Papa Audacity in the white suit."],
         ["Use the ramp interaction", "Speak to the crew. Follow the marker to the side of the ramp and interact with the canister, then return to the bike."],
@@ -286,7 +286,7 @@
       prerequisite: "Finish The Unknown Stuntman and return as the protagonist who gave the engineer their details.",
       summary: "Clear the two garage trials and finish Papa Audacity’s rooftop stunt.",
       aliases: ["papa audacity", "dirt bike", "50x", "la perle", "stuntman"],
-      source: "https://www.powerpyx.com/gta-6-trial-by-tire-meet-the-audacity-engineer-walkthrough/",
+      source: "research-gta-6-trial-by-tire-meet-the-audacity-engineer-walkthrough",
       steps: [
         ["Meet the engineer", "After the invitation arrives, visit the garage in La Perle and take the dirt bike beside the crew."],
         ["Ride the marked course", "Follow the arrows on the lower deck and steer around the pink boxes. Loop back to the engineer when the course ends."],
@@ -309,7 +309,7 @@
       prerequisite: "As Jason, finish Dealer’s Choice and wait for Manuel to add you to the group chat.",
       summary: "Meet Yago at the Salton race and see what first place pays before picking a rental.",
       aliases: ["yago", "hit n run", "manuel", "street races"],
-      source: "https://www.powerpyx.com/gta-6-join-a-street-race-walkthrough/",
+      source: "research-gta-6-join-a-street-race-walkthrough",
       steps: [
         ["Find Manuel’s meetup", "Open the new group message and head to the marked location in Salton as Jason. Bring at least $600 for a rental."],
         ["Pick a car", "Choose from the three cars at the start. Rentals cost $600–$900. Compare the handling and speed shown on the selection screen."],
@@ -331,7 +331,7 @@
       prerequisite: "As Lucia, answer Andy’s call in Chapter 3 and wait for her new home address.",
       summary: "Keep track of three separate handoffs, including the optional magazine beside the final package.",
       aliases: ["mlm", "andy", "cellerica", "waning sands", "magazine"],
-      source: "https://www.powerpyx.com/gta-6-climbing-the-cellerichain-walkthrough/",
+      source: "research-gta-6-climbing-the-cellerichain-walkthrough",
       steps: [
         ["Pick up the kit in Belville", "Visit Andy at her new house. Open the essentials kit on the kitchen counter and pick up the first package."],
         ["Waning Sands · backyard table", "Go to the recipient’s home. Carry the parcel into the yard and put it on the table. Return to Andy when she calls."],
@@ -411,7 +411,7 @@
       prerequisite: "Ultimate Edition. Complete Collect the Dominator Buggy and wait for Wyman’s call. The Wild Hog container needs the tool from Meet the Heders in Chapter 3.",
       summary: "Scan fifteen wrecks with WAiNK across four rebuilds. Wyman offers a fifth car after the last set.",
       aliases: ["car builds", "find cars for wyman", "wreck scans", "riata", "transgressor", "mamba gt", "reynolds", "deviant"],
-      source: "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+      source: "research-gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations",
       steps: [
         ["Transgressor · Tanglewood Lane", "Inside the trailer park northwest of Dunk’s trailer, look for the paved patch in the pig field. Scan the wreck."],
         ["Transgressor · Gellhorn Avenue", "At the blue house with sunflowers, follow the right-hand side to the rear garage."],
@@ -461,7 +461,7 @@
       prerequisite: "As Jason, complete the first three sets of dive-site finds for Kenton.",
       summary: "Return to Kenton between batches of dive sites to unlock the next three markers.",
       aliases: ["diving", "dive sites", "kenton sets", "treasure hunting"],
-      source: "https://www.powerpyx.com/gta-6-check-in-with-kenton-walkthrough/",
+      source: "research-gta-6-check-in-with-kenton-walkthrough",
       steps: [
         ["Finish Kenton’s first three sets", "Check off all three dive sites he supplied. Wait for Kenton to ask Jason back to the shop."],
         ["Visit the shop in Key Lento", "Follow the shop pin and enter as Jason. Watch the conversation with Kenton and Todd."],

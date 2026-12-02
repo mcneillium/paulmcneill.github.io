@@ -2,12 +2,12 @@ const wildlifeResearch = [
  {
   "name": "Albino American Alligator",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "American Alligator",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "768279106.webp",
    "species": "Alligator mississippiensis",
@@ -19,12 +19,12 @@ const wildlifeResearch = [
  {
   "name": "Albino Spectacled Caiman",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "American Black Bear",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "770020268.webp",
    "species": "Ursus americanus",
@@ -36,7 +36,7 @@ const wildlifeResearch = [
  {
   "name": "American Crocodile",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "767277127.webp",
    "species": "Crocodylus acutus",
@@ -48,27 +48,27 @@ const wildlifeResearch = [
  {
   "name": "American Red Fox",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Black Fox",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Blue Axanthic Iguana",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Box Turtle",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Canada Goose",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "770134669.webp",
    "species": "Branta canadensis",
@@ -80,7 +80,7 @@ const wildlifeResearch = [
  {
   "name": "Cane Toad",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "769228539.webp",
    "species": "Rhinella marina",
@@ -92,22 +92,22 @@ const wildlifeResearch = [
  {
   "name": "Corn Snake",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Eastern Coral Snake",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Eastern Cottontail Rabbit",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Eastern Diamondback Rattlesnake",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "751384791.webp",
    "species": "Crotalus adamanteus",
@@ -119,7 +119,7 @@ const wildlifeResearch = [
  {
   "name": "Eastern Gray Squirrel",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "770028431.webp",
    "species": "Sciurus carolinensis",
@@ -131,22 +131,22 @@ const wildlifeResearch = [
  {
   "name": "Eastern Spotted Skunk",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Gloriana Opossum",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Golden Fox",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Gray Fox",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "769203082.webp",
    "species": "Urocyon cinereoargenteus",
@@ -158,7 +158,7 @@ const wildlifeResearch = [
  {
   "name": "Green Iguana",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "769529275.webp",
    "species": "Iguana iguana",
@@ -170,7 +170,7 @@ const wildlifeResearch = [
  {
   "name": "Gulf Coast Box Turtle",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "759673888.webp",
    "species": "Terrapene carolina major",
@@ -182,47 +182,47 @@ const wildlifeResearch = [
  {
   "name": "Leonida Black Bobcat",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Leonida Bobcat",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Leonida Black Panther",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Leonida Cottonmouth",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Leonida Kingsnake",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Leonida Panther",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Leonida Wild Turkey",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Leonida Wild White Tom",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Marsh Rabbit",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "756853234.webp",
    "species": "Sylvilagus palustris",
@@ -234,12 +234,12 @@ const wildlifeResearch = [
  {
   "name": "Mosaic Mottled Duck",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Mottled Duck",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "761328898.webp",
    "species": "Anas fulvigula",
@@ -251,7 +251,7 @@ const wildlifeResearch = [
  {
   "name": "Nile Monitor",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "764304022.webp",
    "species": "Varanus niloticus",
@@ -263,12 +263,12 @@ const wildlifeResearch = [
  {
   "name": "Nine-Banded Armadillo",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "North American River Otter",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "765336853.webp",
    "species": "Lontra canadensis",
@@ -280,42 +280,42 @@ const wildlifeResearch = [
  {
   "name": "Northern Albino Raccoon",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Northern Black Coyote",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Northern Coyote",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Northern Raccoon",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Northern Silver Coyote",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Nutria",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Piebald Whitetail Buck",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Round-Tailed Muskrat",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "740377418.webp",
    "species": "Neofiber alleni",
@@ -327,22 +327,22 @@ const wildlifeResearch = [
  {
   "name": "Snapping Turtle",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Softshell Turtle",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Soot-Spotted Cottontail Rabbit",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Spectacled Caiman",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "768764632.webp",
    "species": "Caiman crocodilus",
@@ -354,27 +354,27 @@ const wildlifeResearch = [
  {
   "name": "Spotted Wild Boar",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Super Red Iguana",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "White River Otter",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Whitetail Deer",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Wild Boar",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+  "source": "research-gta-6-all-hunting-animals",
   "photo": {
    "file": "769825430.webp",
    "species": "Sus scrofa",
@@ -386,47 +386,47 @@ const wildlifeResearch = [
  {
   "name": "Unique Swamp Alligator",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Unique Black Bear",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Unique Wild Boar",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Unique Coyote",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Unique Crocodile",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Unique Buck",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Unique White Fox",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "Unique Panther",
   "group": "Hunting",
-  "source": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  "source": "research-gta-6-all-hunting-animals"
  },
  {
   "name": "American Eel",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "707647648.webp",
    "species": "Anguilla rostrata",
@@ -438,7 +438,7 @@ const wildlifeResearch = [
  {
   "name": "Atlantic Spadefish",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "738319900.webp",
    "species": "Chaetodipterus faber",
@@ -450,7 +450,7 @@ const wildlifeResearch = [
  {
   "name": "Atlantic Spanish Mackerel",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "684310148.webp",
    "species": "Scomberomorus maculatus",
@@ -462,7 +462,7 @@ const wildlifeResearch = [
  {
   "name": "Atlantic Tarpon",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "761833459.webp",
    "species": "Megalops atlanticus",
@@ -474,7 +474,7 @@ const wildlifeResearch = [
  {
   "name": "Atlantic Thread Herring",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "706679147.webp",
    "species": "Opisthonema oglinum",
@@ -486,7 +486,7 @@ const wildlifeResearch = [
  {
   "name": "Black Drum",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "675130305.webp",
    "species": "Pogonias cromis",
@@ -498,7 +498,7 @@ const wildlifeResearch = [
  {
   "name": "Black Grouper",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "412891944.webp",
    "species": "Mycteroperca bonaci",
@@ -510,7 +510,7 @@ const wildlifeResearch = [
  {
   "name": "Bluegill",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "764064757.webp",
    "species": "Lepomis macrochirus",
@@ -522,7 +522,7 @@ const wildlifeResearch = [
  {
   "name": "Bluestriped Grunt",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "684966866.webp",
    "species": "Haemulon sciurus",
@@ -534,12 +534,12 @@ const wildlifeResearch = [
  {
   "name": "Candy Fish",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/"
+  "source": "research-gta-6-all-fish-fishing"
  },
  {
   "name": "Channel Catfish",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "762129309.webp",
    "species": "Ictalurus punctatus",
@@ -551,7 +551,7 @@ const wildlifeResearch = [
  {
   "name": "Cobia",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "600654401.webp",
    "species": "Rachycentron canadum",
@@ -563,7 +563,7 @@ const wildlifeResearch = [
  {
   "name": "Common Snook",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "617796831.webp",
    "species": "Centropomus undecimalis",
@@ -575,7 +575,7 @@ const wildlifeResearch = [
  {
   "name": "Great Barracuda",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "750558397.webp",
    "species": "Sphyraena barracuda",
@@ -587,7 +587,7 @@ const wildlifeResearch = [
  {
   "name": "Greater Amberjack",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "707779198.webp",
    "species": "Seriola dumerili",
@@ -599,17 +599,17 @@ const wildlifeResearch = [
  {
   "name": "Green Moray Eel",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/"
+  "source": "research-gta-6-all-fish-fishing"
  },
  {
   "name": "Hogfish",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/"
+  "source": "research-gta-6-all-fish-fishing"
  },
  {
   "name": "Lake Chubsucker",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "601100625.webp",
    "species": "Erimyzon sucetta",
@@ -621,7 +621,7 @@ const wildlifeResearch = [
  {
   "name": "Largemouth Bass",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "755619282.webp",
    "species": "Micropterus nigricans",
@@ -633,22 +633,22 @@ const wildlifeResearch = [
  {
   "name": "Leonida Gar",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/"
+  "source": "research-gta-6-all-fish-fishing"
  },
  {
   "name": "Littlehead Porgy",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/"
+  "source": "research-gta-6-all-fish-fishing"
  },
  {
   "name": "Mahi-Mahi",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/"
+  "source": "research-gta-6-all-fish-fishing"
  },
  {
   "name": "Northern Red Snapper",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "524669193.webp",
    "species": "Lutjanus campechanus",
@@ -660,7 +660,7 @@ const wildlifeResearch = [
  {
   "name": "Permit",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "762051824.webp",
    "species": "Trachinotus falcatus",
@@ -672,12 +672,12 @@ const wildlifeResearch = [
  {
   "name": "Red Lionfish",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/"
+  "source": "research-gta-6-all-fish-fishing"
  },
  {
   "name": "Redbreast Sunfish",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "768660081.webp",
    "species": "Lepomis auritus",
@@ -689,7 +689,7 @@ const wildlifeResearch = [
  {
   "name": "Redfin Pickerel",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "375646621.webp",
    "species": "Esox americanus americanus",
@@ -701,22 +701,22 @@ const wildlifeResearch = [
  {
   "name": "Rock Sea Bass",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/"
+  "source": "research-gta-6-all-fish-fishing"
  },
  {
   "name": "Salt Fish",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/"
+  "source": "research-gta-6-all-fish-fishing"
  },
  {
   "name": "Spotted Moray Eel",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/"
+  "source": "research-gta-6-all-fish-fishing"
  },
  {
   "name": "Stoplight Parrotfish",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "734625040.webp",
    "species": "Sparisoma viride",
@@ -728,7 +728,7 @@ const wildlifeResearch = [
  {
   "name": "Striped Bass",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "767357953.webp",
    "species": "Morone saxatilis",
@@ -740,7 +740,7 @@ const wildlifeResearch = [
  {
   "name": "Tiger Grouper",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "72980093.webp",
    "species": "Mycteroperca tigris",
@@ -752,7 +752,7 @@ const wildlifeResearch = [
  {
   "name": "Yellowfin Tuna",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "707243741.webp",
    "species": "Thunnus albacares",
@@ -764,7 +764,7 @@ const wildlifeResearch = [
  {
   "name": "Yellowtail Snapper",
   "group": "Fish",
-  "source": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+  "source": "research-gta-6-all-fish-fishing",
   "photo": {
    "file": "767876095.webp",
    "species": "Ocyurus chrysurus",
@@ -776,17 +776,17 @@ const wildlifeResearch = [
  {
   "name": "Alpine Goat",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/"
+  "source": "research-gta-6-all-mammals"
  },
  {
   "name": "American Quarter Horse",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/"
+  "source": "research-gta-6-all-mammals"
  },
  {
   "name": "Bengal Tiger",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/",
+  "source": "research-gta-6-all-mammals",
   "photo": {
    "file": "702579943.webp",
    "species": "Panthera tigris tigris",
@@ -798,7 +798,7 @@ const wildlifeResearch = [
  {
   "name": "Big Brown Bat",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/",
+  "source": "research-gta-6-all-mammals",
   "photo": {
    "file": "724500100.webp",
    "species": "Eptesicus fuscus",
@@ -810,12 +810,12 @@ const wildlifeResearch = [
  {
   "name": "Bottlenose Dolphin",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/"
+  "source": "research-gta-6-all-mammals"
  },
  {
   "name": "Brown Rat",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/",
+  "source": "research-gta-6-all-mammals",
   "photo": {
    "file": "768493643.webp",
    "species": "Rattus norvegicus",
@@ -827,22 +827,22 @@ const wildlifeResearch = [
  {
   "name": "Chimpanzee",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/"
+  "source": "research-gta-6-all-mammals"
  },
  {
   "name": "Gulf Coast Sheep",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/"
+  "source": "research-gta-6-all-mammals"
  },
  {
   "name": "Holstein Cattle",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/"
+  "source": "research-gta-6-all-mammals"
  },
  {
   "name": "House Mouse",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/",
+  "source": "research-gta-6-all-mammals",
   "photo": {
    "file": "767309660.webp",
    "species": "Mus musculus",
@@ -854,7 +854,7 @@ const wildlifeResearch = [
  {
   "name": "Humpback Whale",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/",
+  "source": "research-gta-6-all-mammals",
   "photo": {
    "file": "769670972.webp",
    "species": "Megaptera novaeangliae",
@@ -866,12 +866,12 @@ const wildlifeResearch = [
  {
   "name": "Leonida Manatee",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/"
+  "source": "research-gta-6-all-mammals"
  },
  {
   "name": "Orca",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/",
+  "source": "research-gta-6-all-mammals",
   "photo": {
    "file": "769370133.webp",
    "species": "Orcinus orca",
@@ -883,12 +883,12 @@ const wildlifeResearch = [
  {
   "name": "American Yorkshire Pig",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/"
+  "source": "research-gta-6-all-mammals"
  },
  {
   "name": "Rhesus Macaque",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/",
+  "source": "research-gta-6-all-mammals",
   "photo": {
    "file": "764236145.webp",
    "species": "Macaca mulatta",
@@ -900,12 +900,12 @@ const wildlifeResearch = [
  {
   "name": "Short-Beaked Common Dolphin",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/"
+  "source": "research-gta-6-all-mammals"
  },
  {
   "name": "Sperm Whale",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/",
+  "source": "research-gta-6-all-mammals",
   "photo": {
    "file": "764868155.webp",
    "species": "Physeter macrocephalus",
@@ -917,182 +917,182 @@ const wildlifeResearch = [
  {
   "name": "White-Headed Capuchin",
   "group": "Mammals",
-  "source": "https://www.powerpyx.com/gta-6-all-mammals/"
+  "source": "research-gta-6-all-mammals"
  },
  {
   "name": "American Shorthair",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Balinse",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Bengal",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Blotched Tabby",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Bombay",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Bullworth Longhair",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Calico",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Chocolate Longhair",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Cream Longhair",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Ginger Longhair",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Ginger Tabby",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Mackerel Tabby",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Persian",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Ragdoll",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Red Tabby",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Russian Blue",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Striped Tabby",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "American Pit Bull Terrier",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "American Foxhound",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Australian SHepherd",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Belgian Malinois",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Border Collie",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Boxer",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Catahoula Cur",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Chihuahua",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Doberman Pinscher",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "French Bulldog",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "German Shepherd",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Gloriana Dog",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Labrador Retriever",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Maltese Dog",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Rottweiler",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Standard Poodle",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "Yorkshire Terrier",
   "group": "Cats & Dogs",
-  "source": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  "source": "research-gta-6-all-cats-dogs"
  },
  {
   "name": "American Bullfrog",
   "group": "Reptiles & Amphibians",
-  "source": "https://www.powerpyx.com/gta-6-all-reptiles-amphibians/",
+  "source": "research-gta-6-all-reptiles-amphibians",
   "photo": {
    "file": "767286324.webp",
    "species": "Lithobates catesbeianus",
@@ -1104,7 +1104,7 @@ const wildlifeResearch = [
  {
   "name": "Gopher Tortoise",
   "group": "Reptiles & Amphibians",
-  "source": "https://www.powerpyx.com/gta-6-all-reptiles-amphibians/",
+  "source": "research-gta-6-all-reptiles-amphibians",
   "photo": {
    "file": "767668465.webp",
    "species": "Gopherus polyphemus",
@@ -1116,7 +1116,7 @@ const wildlifeResearch = [
  {
   "name": "Green Tree Frog",
   "group": "Reptiles & Amphibians",
-  "source": "https://www.powerpyx.com/gta-6-all-reptiles-amphibians/",
+  "source": "research-gta-6-all-reptiles-amphibians",
   "photo": {
    "file": "768671730.webp",
    "species": "Pelodryas caerulea",
@@ -1128,7 +1128,7 @@ const wildlifeResearch = [
  {
   "name": "Green Sea Turtle",
   "group": "Reptiles & Amphibians",
-  "source": "https://www.powerpyx.com/gta-6-all-reptiles-amphibians/",
+  "source": "research-gta-6-all-reptiles-amphibians",
   "photo": {
    "file": "769138782.webp",
    "species": "Chelonia mydas",
@@ -1140,7 +1140,7 @@ const wildlifeResearch = [
  {
   "name": "Southern Leopard Frog",
   "group": "Reptiles & Amphibians",
-  "source": "https://www.powerpyx.com/gta-6-all-reptiles-amphibians/",
+  "source": "research-gta-6-all-reptiles-amphibians",
   "photo": {
    "file": "767298878.webp",
    "species": "Lithobates sphenocephalus",
@@ -1152,7 +1152,7 @@ const wildlifeResearch = [
  {
   "name": "Southern Toad",
   "group": "Reptiles & Amphibians",
-  "source": "https://www.powerpyx.com/gta-6-all-reptiles-amphibians/",
+  "source": "research-gta-6-all-reptiles-amphibians",
   "photo": {
    "file": "767942665.webp",
    "species": "Anaxyrus terrestris",
@@ -1164,12 +1164,12 @@ const wildlifeResearch = [
  {
   "name": "American Anhinga",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/"
+  "source": "research-gta-6-all-birds"
  },
  {
   "name": "American Barn Owl",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "767187127.webp",
    "species": "Tyto furcata",
@@ -1181,7 +1181,7 @@ const wildlifeResearch = [
  {
   "name": "American Crow",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "770136697.webp",
    "species": "Corvus brachyrhynchos",
@@ -1193,7 +1193,7 @@ const wildlifeResearch = [
  {
   "name": "American Flamingo",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769838165.webp",
    "species": "Phoenicopterus ruber",
@@ -1205,7 +1205,7 @@ const wildlifeResearch = [
  {
   "name": "American Goldfinch",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769012835.webp",
    "species": "Spinus tristis",
@@ -1217,12 +1217,12 @@ const wildlifeResearch = [
  {
   "name": "American Pekin Duck",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/"
+  "source": "research-gta-6-all-birds"
  },
  {
   "name": "American Robin",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769104544.webp",
    "species": "Turdus migratorius",
@@ -1234,12 +1234,12 @@ const wildlifeResearch = [
  {
   "name": "American White Ibis",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/"
+  "source": "research-gta-6-all-birds"
  },
  {
   "name": "American White Pelican",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769948050.webp",
    "species": "Pelecanus erythrorhynchos",
@@ -1251,7 +1251,7 @@ const wildlifeResearch = [
  {
   "name": "Bald Eagle",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "770046948.webp",
    "species": "Haliaeetus leucocephalus",
@@ -1263,7 +1263,7 @@ const wildlifeResearch = [
  {
   "name": "Black-Capped Chickadee",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "770127453.webp",
    "species": "Poecile atricapillus",
@@ -1275,7 +1275,7 @@ const wildlifeResearch = [
  {
   "name": "Black Vulture",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769940116.webp",
    "species": "Coragyps atratus",
@@ -1287,7 +1287,7 @@ const wildlifeResearch = [
  {
   "name": "Blue Jay",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769007421.webp",
    "species": "Cyanocitta cristata",
@@ -1299,7 +1299,7 @@ const wildlifeResearch = [
  {
   "name": "Blue-and-Yellow Macaw",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "751095267.webp",
    "species": "Ara ararauna",
@@ -1311,7 +1311,7 @@ const wildlifeResearch = [
  {
   "name": "Caspian Tern",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769308377.webp",
    "species": "Hydroprogne caspia",
@@ -1323,7 +1323,7 @@ const wildlifeResearch = [
  {
   "name": "Common Loon",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769649276.webp",
    "species": "Gavia immer",
@@ -1335,7 +1335,7 @@ const wildlifeResearch = [
  {
   "name": "Crested Caracara",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769066577.webp",
    "species": "Caracara plancus",
@@ -1347,12 +1347,12 @@ const wildlifeResearch = [
  {
   "name": "Cubalaya Chicken",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/"
+  "source": "research-gta-6-all-birds"
  },
  {
   "name": "Double-Crested Cormorant",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769948068.webp",
    "species": "Nannopterum auritum",
@@ -1364,7 +1364,7 @@ const wildlifeResearch = [
  {
   "name": "Eastern Brown Pelican",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "749064708.webp",
    "species": "Pelecanus occidentalis carolinensis",
@@ -1376,12 +1376,12 @@ const wildlifeResearch = [
  {
   "name": "Eastern Great Horned Owl",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/"
+  "source": "research-gta-6-all-birds"
  },
  {
   "name": "Glossy Ibis",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "768968418.webp",
    "species": "Plegadis falcinellus",
@@ -1393,7 +1393,7 @@ const wildlifeResearch = [
  {
   "name": "Golden Eagle",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "767577529.webp",
    "species": "Aquila chrysaetos",
@@ -1405,7 +1405,7 @@ const wildlifeResearch = [
  {
   "name": "Great Blue Heron",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769968226.webp",
    "species": "Ardea herodias",
@@ -1417,7 +1417,7 @@ const wildlifeResearch = [
  {
   "name": "Great Egret",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "770090919.webp",
    "species": "Ardea alba",
@@ -1429,12 +1429,12 @@ const wildlifeResearch = [
  {
   "name": "Herring Gull",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/"
+  "source": "research-gta-6-all-birds"
  },
  {
   "name": "House Finch",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "770127817.webp",
    "species": "Haemorhous mexicanus",
@@ -1446,7 +1446,7 @@ const wildlifeResearch = [
  {
   "name": "House Sparrow",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "770138519.webp",
    "species": "Passer domesticus",
@@ -1458,12 +1458,12 @@ const wildlifeResearch = [
  {
   "name": "Indian Peacock",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/"
+  "source": "research-gta-6-all-birds"
  },
  {
   "name": "Killdeer",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769566323.webp",
    "species": "Charadrius vociferus",
@@ -1475,7 +1475,7 @@ const wildlifeResearch = [
  {
   "name": "Laughing Gull",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "768300021.webp",
    "species": "Leucophaeus atricilla",
@@ -1487,12 +1487,12 @@ const wildlifeResearch = [
  {
   "name": "Leghorn Chicken",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/"
+  "source": "research-gta-6-all-birds"
  },
  {
   "name": "Magnificent Frigatebird",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "768770683.webp",
    "species": "Fregata magnificens",
@@ -1504,7 +1504,7 @@ const wildlifeResearch = [
  {
   "name": "Monk Parakeet",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "766667423.webp",
    "species": "Myiopsitta monachus",
@@ -1516,12 +1516,12 @@ const wildlifeResearch = [
  {
   "name": "New World Oriole",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/"
+  "source": "research-gta-6-all-birds"
  },
  {
   "name": "Northern Cardinal",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "770180280.webp",
    "species": "Cardinalis cardinalis",
@@ -1533,7 +1533,7 @@ const wildlifeResearch = [
  {
   "name": "Northern Gannet",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769875192.webp",
    "species": "Morus bassanus",
@@ -1545,7 +1545,7 @@ const wildlifeResearch = [
  {
   "name": "Northern Mockingbird",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769486685.webp",
    "species": "Mimus polyglottos",
@@ -1557,7 +1557,7 @@ const wildlifeResearch = [
  {
   "name": "Orchard Oriole",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "765961593.webp",
    "species": "Icterus spurius",
@@ -1569,7 +1569,7 @@ const wildlifeResearch = [
  {
   "name": "Peregrine Falcon",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "768896243.webp",
    "species": "Falco peregrinus",
@@ -1581,7 +1581,7 @@ const wildlifeResearch = [
  {
   "name": "Purple Gallinule",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "767561187.webp",
    "species": "Porphyrio martinica",
@@ -1593,7 +1593,7 @@ const wildlifeResearch = [
  {
   "name": "Red-Bellied Woodpecker",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769561265.webp",
    "species": "Melanerpes carolinus",
@@ -1605,7 +1605,7 @@ const wildlifeResearch = [
  {
   "name": "Red-Cockaded Woodpecker",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769034611.webp",
    "species": "Leuconotopicus borealis",
@@ -1617,12 +1617,12 @@ const wildlifeResearch = [
  {
   "name": "Red-Crowned Parrot",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/"
+  "source": "research-gta-6-all-birds"
  },
  {
   "name": "Red-Shouldered Hawk",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769907294.webp",
    "species": "Buteo lineatus",
@@ -1634,7 +1634,7 @@ const wildlifeResearch = [
  {
   "name": "Red-Tailed Hawk",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "770136711.webp",
    "species": "Buteo jamaicensis",
@@ -1646,12 +1646,12 @@ const wildlifeResearch = [
  {
   "name": "Rock Pigeon",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/"
+  "source": "research-gta-6-all-birds"
  },
  {
   "name": "Roseate Spoonbill",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769940566.webp",
    "species": "Platalea ajaja",
@@ -1663,7 +1663,7 @@ const wildlifeResearch = [
  {
   "name": "Sanderling",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769940045.webp",
    "species": "Calidris alba",
@@ -1675,7 +1675,7 @@ const wildlifeResearch = [
  {
   "name": "Scarlet Macaw",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "760489822.webp",
    "species": "Ara macao",
@@ -1687,12 +1687,12 @@ const wildlifeResearch = [
  {
   "name": "Scrub Jay",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/"
+  "source": "research-gta-6-all-birds"
  },
  {
   "name": "Spot-Breasted Oriole",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "764010266.webp",
    "species": "Icterus pectoralis",
@@ -1704,7 +1704,7 @@ const wildlifeResearch = [
  {
   "name": "Spotted Sandpiper",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769940376.webp",
    "species": "Actitis macularius",
@@ -1716,7 +1716,7 @@ const wildlifeResearch = [
  {
   "name": "Tricolored Heron",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769940202.webp",
    "species": "Egretta tricolor",
@@ -1728,7 +1728,7 @@ const wildlifeResearch = [
  {
   "name": "Trumpeter Swan",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769174010.webp",
    "species": "Cygnus buccinator",
@@ -1740,7 +1740,7 @@ const wildlifeResearch = [
  {
   "name": "Turkey Vulture",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "770012571.webp",
    "species": "Cathartes aura",
@@ -1752,12 +1752,12 @@ const wildlifeResearch = [
  {
   "name": "Western Osprey",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/"
+  "source": "research-gta-6-all-birds"
  },
  {
   "name": "Whooping Crane",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "762227776.webp",
    "species": "Grus americana",
@@ -1769,7 +1769,7 @@ const wildlifeResearch = [
  {
   "name": "Wood Stork",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "769396626.webp",
    "species": "Mycteria americana",
@@ -1781,7 +1781,7 @@ const wildlifeResearch = [
  {
   "name": "Yellow-Crested Cockatoo",
   "group": "Birds",
-  "source": "https://www.powerpyx.com/gta-6-all-birds/",
+  "source": "research-gta-6-all-birds",
   "photo": {
    "file": "667024503.webp",
    "species": "Cacatua sulphurea",
@@ -1793,7 +1793,7 @@ const wildlifeResearch = [
  {
   "name": "Atlantic Bluefin Tuna",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/",
+  "source": "research-gta-6-all-aquatic-animals",
   "photo": {
    "file": "694587633.webp",
    "species": "Thunnus thynnus",
@@ -1805,7 +1805,7 @@ const wildlifeResearch = [
  {
   "name": "Atlantic Goliath Grouper",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/",
+  "source": "research-gta-6-all-aquatic-animals",
   "photo": {
    "file": "603506207.webp",
    "species": "Epinephelus itajara",
@@ -1817,12 +1817,12 @@ const wildlifeResearch = [
  {
   "name": "Atlantic Sailfish",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
+  "source": "research-gta-6-all-aquatic-animals"
  },
  {
   "name": "Atlantic Stingray",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/",
+  "source": "research-gta-6-all-aquatic-animals",
   "photo": {
    "file": "759790996.webp",
    "species": "Hypanus sabinus",
@@ -1834,12 +1834,12 @@ const wildlifeResearch = [
  {
   "name": "Blacktip Shark",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
+  "source": "research-gta-6-all-aquatic-animals"
  },
  {
   "name": "Blue Land Crab",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/",
+  "source": "research-gta-6-all-aquatic-animals",
   "photo": {
    "file": "767828995.webp",
    "species": "Cardisoma guanhumi",
@@ -1851,7 +1851,7 @@ const wildlifeResearch = [
  {
   "name": "Bull Shark",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/",
+  "source": "research-gta-6-all-aquatic-animals",
   "photo": {
    "file": "748779170.webp",
    "species": "Carcharhinus leucas",
@@ -1863,32 +1863,32 @@ const wildlifeResearch = [
  {
   "name": "Giant Oceanic Manta Ray",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
+  "source": "research-gta-6-all-aquatic-animals"
  },
  {
   "name": "Great Hammerhead Shark",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
+  "source": "research-gta-6-all-aquatic-animals"
  },
  {
   "name": "Koi",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
+  "source": "research-gta-6-all-aquatic-animals"
  },
  {
   "name": "Leonida Stone Crab",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
+  "source": "research-gta-6-all-aquatic-animals"
  },
  {
   "name": "Moon Jellyfish",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
+  "source": "research-gta-6-all-aquatic-animals"
  },
  {
   "name": "Nurse Shark",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/",
+  "source": "research-gta-6-all-aquatic-animals",
   "photo": {
    "file": "681329126.webp",
    "species": "Ginglymostoma cirratum",
@@ -1900,12 +1900,12 @@ const wildlifeResearch = [
  {
   "name": "Portuguese Man O’War",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
+  "source": "research-gta-6-all-aquatic-animals"
  },
  {
   "name": "Spotted Eagle Ray",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/",
+  "source": "research-gta-6-all-aquatic-animals",
   "photo": {
    "file": "769163884.webp",
    "species": "Aetobatus narinari",
@@ -1917,12 +1917,12 @@ const wildlifeResearch = [
  {
   "name": "Tiger Shark",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
+  "source": "research-gta-6-all-aquatic-animals"
  },
  {
   "name": "Yellowtail Damselfish",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/",
+  "source": "research-gta-6-all-aquatic-animals",
   "photo": {
    "file": "761396414.webp",
    "species": "Microspathodon chrysurus",
@@ -1934,6 +1934,6 @@ const wildlifeResearch = [
  {
   "name": "North Atlantic Swordfish",
   "group": "Aquatic",
-  "source": "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
+  "source": "research-gta-6-all-aquatic-animals"
  }
 ];

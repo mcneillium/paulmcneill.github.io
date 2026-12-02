@@ -87,6 +87,8 @@ function catalogIndex() {
       terms.get(word).push(id,weight);
     }
   };
+  register('GTA Online','App destinations','Expansion preview','#online',{},
+    'GTA 6 online multiplayer roadmap online map crew progress planned features');
   const views={guide:'guides',mission:'guides',entry:'field',region:'atlas',place:'atlas',station:'radio'};
   for(const item of library) {
     const path=item.type==='region'?'#atlas/'+item.id:pathFor(views[item.type],item,item.region || '');

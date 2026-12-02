@@ -1,5 +1,5 @@
-// Mission details refer to the same publisher page as the original index entry.
-const missionsBySource = new Map(missions.map(m => [m.source.replace(/\/$/, ''), m]));
+// Mission and prerequisite records share stable research identifiers.
+const missionsBySource = new Map(missions.map(m => [m.source, m]));
 const startsByPlace = new Map();
 const publicDiscoveryKinds = new Set(['shop','food','hotel','transport','leisure','civic','nature']);
 for (const mission of missions) {
@@ -98,8 +98,8 @@ function missionReferencePanel(item) {
   const facts = mission && missionEvidence[mission.source];
   if (!facts) return '';
   const area = findItem('place', mission.startArea);
-  const prior = (facts.priorSources || []).map(url => missionsBySource.get(url));
-  const following = missions.filter(m => missionEvidence[m.source]?.priorSources?.includes(mission.source.replace(/\/$/, '')));
+  const prior = (facts.priorSources || []).map(key => missionsBySource.get(key));
+  const following = missions.filter(m => missionEvidence[m.source]?.priorSources?.includes(mission.source));
   const fields = [['Start', facts.start], ['Contact', facts.giver], ['Playable', facts.character], ['Requires', facts.requirement], ['Reward', facts.reward]];
   return '<section class="mission-field"><h3>Mission briefing</h3><dl>' +
     fields.filter(([, value]) => value).map(([label, value]) => '<div><dt>' + label + '</dt><dd>' + esc(value) + '</dd></div>').join('') +
@@ -242,7 +242,7 @@ function studioDirectory() {
     ['Your playthrough', [['session','My Session'],['friends','Friends'],['profiles','Profiles and playthroughs'],['wardrobe','Character wardrobe'],['tonight','Tonight in Leonida'],['assistant','Ask Dispatch']]],
     ['Media & history', [['legacy','The GTA legacy'],['radio','Broadcasts'],['gallery','Gallery'],['hd','HD gallery']]],
   ];
-  return '<nav class="studio-directory" aria-label="Studio directory">' + groups.map(([heading,links]) =>
+  return onlineMenuLink() + '<nav class="studio-directory" aria-label="Studio directory">' + groups.map(([heading,links]) =>
     '<section><h3>' + heading + '</h3>' + links.map(([view,label]) => menuLink(view,label)).join('') + '</section>').join('') +
     '<section><h3>Studio</h3>' + menuLink('style','Production style guide') +
     menuLink('welcome','Replay intro') + '<a href="life/privacy.html">Privacy</a></section></nav>' +

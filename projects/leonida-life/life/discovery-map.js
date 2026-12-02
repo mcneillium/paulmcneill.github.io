@@ -110,7 +110,7 @@ const discoveryNumber = value => Number(value.toFixed(2)).toString();
 const discoveryPinHref = id => '#discover/' + encodeURIComponent(openMapData.aliases[id] || id);
 
 function discoveryDefaults() {
-  return {theme:'day',district:'',query:'',layer:'Easter eggs',hide:false,photosOnly:false,limit:28,
+  return {theme:'field',district:'',query:'',layer:'Easter eggs',hide:false,photosOnly:false,limit:28,
     x:discoveryWorld.x + discoveryWorld.w/2, y:discoveryWorld.y + discoveryWorld.h/2, zoom:1};
 }
 
@@ -151,7 +151,7 @@ function renderDiscoveryMap() {
     '<details class="map-in-view"><summary>In view</summary><ol></ol></details><div id="discovery-results"></div></aside><div class="discovery-map-column">' +
     '<div id="shop-map-context"></div><div class="discovery-stage"><canvas id="discovery-canvas" tabindex="0" role="region" aria-label="Discovery map. Drag to pan, pinch to zoom or use the arrow and plus or minus keys. Press Enter to inspect the centre. Every pin is also in the location index."></canvas>' +
     '<div class="discovery-map-buttons" aria-label="Map controls"><button type="button" data-discovery="in" aria-label="Zoom in">+</button><button type="button" data-discovery="out" aria-label="Zoom out">−</button><button type="button" data-discovery="fit" aria-label="Fit all matching locations">⛶</button></div>' +
-    '<label class="map-style"><span id="map-style-label">Map style</span><select id="discovery-theme" aria-labelledby="map-style-label"><option value="day">Daylight</option><option value="night">After dark</option><option value="street">Street and rail detail</option><option value="field">Field atlas</option></select></label><span class="discovery-north" aria-hidden="true">↑ N</span><span class="discovery-scale" aria-hidden="true"></span></div>' +
+    '<label class="map-style"><span id="map-style-label">Map style</span><select id="discovery-theme" aria-labelledby="map-style-label"><option value="field">Field atlas</option><option value="day">Daylight</option><option value="night">After dark</option><option value="street">Street and rail detail</option></select></label><span class="discovery-north" aria-hidden="true">↑ N</span><span class="discovery-scale" aria-hidden="true"></span></div>' +
     '<p id="street-legend" hidden>Gold · highways &nbsp; Teal · main roads &nbsp; Ivory · streets &nbsp; Dashed pink · rail</p><div class="discovery-credit"><button type="button" class="discovery-link" data-discovery="copy-view">Copy this map view</button></div>' +
     '<section id="discovery-trails" aria-label="Discovery itineraries"></section><details class="map-checklist"><summary>Share found checklist</summary><div></div></details><div id="discovery-detail"></div></div></div></section>';
   const page=main.querySelector('.discovery-page'), canvas=page.querySelector('canvas');
@@ -781,12 +781,26 @@ function discoveryPaintSoon() {
   const v=discoveryView;if(!v||v.frame)return;
   v.frame=requestAnimationFrame(()=>{if(discoveryView===v){v.frame=0;paintDiscovery();}});
 }
+function loadDiscoveryImage(images,name,onLoad) {
+  if (images.has(name)) return images.get(name);
+  const img=new Image();
+  img.onload=onLoad;
+  img.src=ASSETS+'discovery/'+name;images.set(name,img);return img;
+}
 function discoveryImage(name) {
   const v=discoveryView;
-  if (v.images.has(name)) return v.images.get(name);
-  const img=new Image();
-  img.onload=()=>{if (discoveryView===v) discoveryPaintSoon();};
-  img.src=ASSETS+'discovery/'+name;v.images.set(name,img);return img;
+  return loadDiscoveryImage(v.images,name,()=>{if(discoveryView===v) discoveryPaintSoon();});
+}
+function drawFieldAtlasTiles(ctx,g,imageFor) {
+  if(g.scale<=3.1) return;
+  const step=discoveryData.tile;
+  for(let x=Math.floor(-g.left/g.scale/step)*step;x<=(g.w-g.left)/g.scale;x+=step){
+    for(let y=Math.floor(-g.top/g.scale/step)*step;y<=(g.h-g.top)/g.scale;y+=step){
+      const name=x+'-'+y;if(!discoveryTileSet.has(name))continue;
+      const tile=imageFor(name+'.svg');
+      if(tile.complete && tile.naturalWidth)ctx.drawImage(tile,g.left+x*g.scale,g.top+y*g.scale,step*g.scale+.2,step*g.scale+.2);
+    }
+  }
 }
 
 function mapPixelRatio(width,height) {
@@ -837,17 +851,8 @@ function paintDiscovery() {
   const px=x=>g.left+x*g.scale,py=y=>g.top+y*g.scale;
   const overview=discoveryImage('overview.webp');
   if(overview.complete && overview.naturalWidth) c.drawImage(overview,px(discoveryWorld.x),py(discoveryWorld.y),discoveryWorld.w*g.scale,discoveryWorld.h*g.scale);
-  const step=discoveryData.tile;
-  if(v.theme==='field' && g.scale>3.1){
-    for(let x=Math.floor(-g.left/g.scale/step)*step;x<=(g.w-g.left)/g.scale;x+=step){
-      for(let y=Math.floor(-g.top/g.scale/step)*step;y<=(g.h-g.top)/g.scale;y+=step){
-        const name=x+'-'+y;if(!discoveryTileSet.has(name))continue;
-        const tile=discoveryImage(name+'.svg');
-        if(tile.complete && tile.naturalWidth)c.drawImage(tile,px(x),py(y),step*g.scale+.2,step*g.scale+.2);
-      }
-    }
-  }
-  if(v.theme!=='field') drawDiscoveryRaster(v,c,g,dpr,()=>{if(discoveryView===v) discoveryPaintSoon();});
+  if(v.theme==='field') drawFieldAtlasTiles(c,g,discoveryImage);
+  else drawDiscoveryRaster(v,c,g,dpr,()=>{if(discoveryView===v) discoveryPaintSoon();});
   if(v.theme==='street')streetDetail(c,g);
   c.lineJoin='round';c.textAlign='center';c.textBaseline='middle';
   const labelBoxes=[];

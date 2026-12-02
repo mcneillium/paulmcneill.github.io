@@ -1,6 +1,6 @@
 {
-  "name": "Your GTA 6 companion app",
-  "short_name": "GTA 6 Companion",
+  "name": "GTA VI Companion App",
+  "short_name": "GTA VI Companion",
   "description": "Leonida Life Beta by ELPABLO Studios. Explore Leonida, track your finds and share progress with friends.",
   "start_url": "./play.html",
   "scope": "./",
