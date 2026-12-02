@@ -1,0 +1,66 @@
+name: Leonida Life mobile performance
+on: workflow_dispatch
+permissions: {}
+jobs:
+  live-mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Set up browser driver
+        run: |
+          python3 -m venv "$RUNNER_TEMP/atlas-test"
+          "$RUNNER_TEMP/atlas-test/bin/pip" -q install playwright==1.58.0
+      - name: Time cold starts and verify the live map, catalog and cheat reader
+        run: |
+          "$RUNNER_TEMP/atlas-test/bin/python" - <<'PY'
+          from shutil import which
+          from time import monotonic
+          from playwright.sync_api import expect, sync_playwright
+
+          url = "https://paulmartinmcneill.com/projects/leonida-life/play.html"
+          with sync_playwright() as p:
+              for trial in range(1, 4):
+                  browser = p.chromium.launch(executable_path=which("google-chrome"))
+                  ctx = browser.new_context(viewport={"width":390,"height":844}, is_mobile=True,
+                                            has_touch=True,device_scale_factor=2.75)
+                  page = ctx.new_page()
+                  errors = []
+                  page.on("pageerror", lambda e: errors.append(str(e)))
+                  cdp = ctx.new_cdp_session(page)
+                  cdp.send("Network.enable")
+                  cdp.send("Network.setCacheDisabled", {"cacheDisabled":True})
+                  cdp.send("Network.emulateNetworkConditions", {"offline":False, "latency":150,
+                           "downloadThroughput":200000,"uploadThroughput":93750,"connectionType":"cellular4g"})
+                  cdp.send("Emulation.setCPUThrottlingRate", {"rate":4})
+                  start = monotonic()
+                  page.goto(url,wait_until="commit",timeout=45000)
+                  expect(page.locator("#quick-atlas canvas")).to_have_attribute("data-ready","true",timeout=20000)
+                  page.locator(".fast-zoom button").first.tap()
+                  assert page.evaluate("history.state.discovery.zoom") > 1
+                  print(f"Trial {trial}: cold navigation to confirmed touch zoom {monotonic()-start:.2f} s",flush=True)
+                  if trial == 1:
+                      page.locator("#fast-place").select_option("haircut-004")
+                      page.locator("#quick-atlas canvas").press("ArrowRight")
+                      camera = page.evaluate("history.state.discovery")
+                      expect(page.locator("#discovery-theme")).to_have_value("field",timeout=120000)
+                      assert page.evaluate("discoveryView.x") == camera["x"]
+                      assert page.evaluate("discoveryView.active.id") == "haircut-004"
+                      print(f"Full catalog handoff, pin and pan verified at {monotonic()-start:.2f} s",flush=True)
+                      page.goto(url+"#catalog/style/meow-4b1bd4c3323cac6c",wait_until="commit")
+                      expect(page.locator("#main")).to_contain_text("$175",timeout=30000)
+                  if trial == 2:
+                      page.locator("#quick-atlas summary").tap()
+                      page.get_by_role("navigation",name="Companion destinations").get_by_role("link",name="Cheat codes").tap()
+                      reader = page.locator("#fast-cheats")
+                      reader.get_by_role("button",name="Show story codes for this visit").tap()
+                      reader.locator("input").fill("Cycle weather")
+                      reader.locator("[name=controller]").select_option("xbox")
+                      assert reader.locator(".cheat-sequence strong").all_inner_texts() == [
+                          "Down","Right","Up","Down","Right","Up","Right"]
+                      for _ in range(7):
+                          reader.get_by_role("button",name="Next input").tap()
+                      expect(reader.locator(".cheat-progress")).to_have_text("Sequence complete")
+                      print("Early cheat reader completed all seven Xbox inputs",flush=True)
+                  assert not errors, errors
+                  browser.close()
+          PY
