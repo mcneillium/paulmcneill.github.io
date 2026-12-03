@@ -8,12 +8,12 @@
       <div class="hero__aside">
         <p class="hero__role">Data Solutions &amp; AI Consultant · MSc Artificial Intelligence, Queen’s University Belfast</p>
         <p class="hero__desc">Building a weekly leakage forecasting system led me to ask how well a model holds up when conditions change or its training labels contain mistakes. I study that question on public datasets. Through my consultancy, I also build reporting pipelines and help teams use AI in their everyday work.</p>
-        <div class="hero__ctas">
-          <a href="{{ '/research/' | relative_url }}" class="btn btn-primary">Explore my research</a>
-          <a href="{{ '/consulting/' | relative_url }}" class="btn btn-primary">Consultancy services</a>
-          <a href="#projects" class="hero__email">View projects</a>
-          <a href="{{ '/cv/' | relative_url }}" class="hero__email">View CV</a>
-        </div>
+        <nav class="hero__ctas" aria-label="Explore the portfolio">
+          <a href="{{ '/research/' | relative_url }}" class="btn btn-primary">Research {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
+          <a href="{{ '/consulting/' | relative_url }}" class="btn btn-outline">Consultancy {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
+          <a href="#projects" class="btn btn-outline">Projects {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
+          <a href="{{ '/cv/' | relative_url }}" class="btn btn-outline">CV {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
+        </nav>
         {% include listen.html key="intro" class="listen--hero" %}
       </div>
     </div>

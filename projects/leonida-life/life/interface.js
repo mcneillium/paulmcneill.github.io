@@ -84,12 +84,12 @@ const picture = (src, alt = '', cls = '', lazy = true) =>
 const kicker = (label) => '<p class="kicker">' + esc(label) + '</p>';
 const primaryViews = {
   discover: ['Map', 'atlas'],
-  catalog: ['Catalog', 'search'],
+  catalog: ['Browse', 'search'],
   guides: ['Guides', 'guide'],
-  session: ['My Session', 'session'],
+  radio: ['Radio', 'radio'],
 
 };
-const entryViews = new Set(['welcome','atlas','radio', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database','friends','online','cheats']);
+const entryViews = new Set(['welcome','about','atlas','session', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database','friends','online','cheats']);
 let route = null;
 const detailInvokers = new Map();
 let dismissedItem = null;
@@ -148,12 +148,11 @@ function leaveWelcome(id, invoker) {
   if (id) selectRegion(id, invoker);
   else nav('atlas');
 }
-let finishOpening = null;
 function applyRoute() {
   const next = readRoute();
   const previous = route;
   if (previous?.view !== next.view) {
-    if (previous?.view === 'welcome') finishOpening?.();
+    if (previous) endStudioIntro?.();
     if(previous?.view==='assistant')stopDispatch();
     if (previous?.view === 'discover') unmountDiscoveryMap();
     if (previous) {
@@ -177,6 +176,7 @@ function applyRoute() {
     state.map.query = '';
     state.map.sheet = 'peek';
   }
+  if(previous?.view==='radio' && next.view!=='radio')setRadioExpanded(false);
   route = next;
   if (next.view === 'discover' && previous?.view === 'discover') syncDiscoveryRoute();
   if (next.view === 'database' && previous?.view === 'database') researchView();
@@ -188,8 +188,9 @@ function applyRoute() {
   if (previous?.view !== next.view) {
     renderHeader();
     renderView();
+    if(previous && next.view!=='welcome' && !animate)revealSection(main.firstElementChild);
     if (atlas) atlas.index.scrollTop = atlasIndexScroll;
-    scrollTo(0, location.hash.startsWith('#catalog/style/')?0:oldScroll[next.view] || 0);
+    scrollTo(0, next.view==='welcome' || location.hash.startsWith('#catalog/style/')?0:oldScroll[next.view] || 0);
   }
   if (next.view === 'atlas' && (regionChanged || resetRegion)) {
     renderAtlasPanels();
@@ -232,8 +233,8 @@ function renderHeader() {
   const bar = document.querySelector('#topbar');
   const view = route.view;
   bar.innerHTML =
-    '<a class="brand" href="#discover" data-action="nav" data-id="discover" aria-label="GTA VI Companion App · Map">' +
-    '<img class="brand-emblem" src="life/assets/studio-mark.svg" alt=""><span>GTA VI Companion App<small>ELPABLO Studios · Beta</small></span></a>' +
+    '<a class="brand" href="#welcome" data-action="studio-open" aria-label="Replay GTA VI intro" title="Replay GTA VI intro">' +
+    '<img class="brand-emblem" src="life/assets/studio-mark.svg" alt=""><span>GTA VI Companion App<small>ELPABLO Studios · Replay intro</small></span></a>' +
     '<nav class="primary-nav" aria-label="Main navigation">' +
     Object.entries(primaryViews)
       .map(
@@ -271,6 +272,7 @@ function renderView() {
     case 'wardrobe': renderWardrobe(); break;
     case 'field': renderField(); break;
     case 'tonight': renderTonight(); break;
+    case 'about': renderStudioAbout(); break;
     case 'welcome':
       renderIntro();
       break;
@@ -302,25 +304,29 @@ function renderView() {
       break;
   }
 }
+function renderStudioAbout() {
+  const illustration=(name,alt,width)=>'<img src="life/assets/studio-'+name+'.webp" width="'+width+'" height="1280" alt="'+alt+'">';
+  main.innerHTML='<article class="studio-about"><header><img class="about-signature" src="life/assets/studio-signature.svg" alt="ELPABLO Studios">'+
+    '<h1>Behind the studio</h1><p>I built Leonida Life for the way I play GTA. My console runs the game. My phone keeps the map open, remembers the next stop and lets me tick things off as I go.</p>'+
+    '<a class="button ghost" href="#welcome" data-action="studio-open">Replay GTA VI intro</a></header>'+
+    '<div class="studio-portraits" role="group" aria-label="Personal illustrations from ELPABLO Studios">'+
+    illustration('sunset','Two people wearing sunglasses on a palm-lined beach at sunset',960)+
+    illustration('promenade','A man holding a child on the seafront promenade',593)+
+    illustration('shore','A surfer in a wetsuit beside a stone wall at the shoreline',960)+'</div></article>';
+}
 function renderIntro() {
   main.innerHTML =
     '<section class="opening cinematic-opening" aria-label="Welcome to Leonida Life">' +
-    '<picture class="opening-photo"><source media="(max-width: 700px) and (orientation: portrait)" srcset="' +
-    ASSETS + 'hd/jason-and-lucia-rooftop-portrait-screen.webp 607w, ' + ASSETS + 'hd/jason-and-lucia-rooftop-portrait-detail.webp 1440w" sizes="100vw">' +
-    '<img fetchpriority="high" decoding="async" src="'+ASSETS+'hd/jason-and-lucia-rooftop-landscape-screen.webp" srcset="'+
-    ASSETS+'hd/jason-and-lucia-rooftop-landscape-screen.webp 1080w, '+ASSETS+'hd/jason-and-lucia-rooftop-landscape-detail.webp 2560w" sizes="100vw" alt="Jason and Lucia on a rooftop above Vice City">' +
-    '</picture><div class="opening-scrim"></div>' +
-    '<svg class="opening-aperture" aria-hidden="true" focusable="false" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">' +
-    '<path fill="#100e17" fill-rule="evenodd" d="M0 0H1200V760H0Z M381 246H463L519 430L595 246H680L556 517H472Z M700 246H779L719 517H640Z"/></svg>' +
+    rooftopPicture('opening-photo')+'<div class="opening-scrim"></div>' +
     '<div class="opening-inner"><div class="opening-meta"><span>' +
     icon('waypoint') +
     ' VICE CITY</span>' +
-    action('skip', 'Skip intro', 'ghost') +
+    '<div class="intro-controls">'+action('skip','Skip intro','ghost')+action('studio-replay','Play GTA VI intro', 'ghost', '', 'play')+'</div>' +
     '</div><div class="hero-copy">' +
     '<img class="studio-signature" src="' +
     ASSETS +
     'studio-signature.svg" alt="ELPABLO Studios">' +
-    '<h1 class="beta-name">Leonida<br><span>Life</span></h1>' +
+    '<h1 class="beta-name"><span class="sr-only">Leonida Life</span><img class="life-wordmark" src="life/assets/leonida-life.svg" alt=""></h1>' +
     '<p class="hero-deck">GTA VI Companion App</p>' +
     '<div class="hero-actions">' +
     action('nav', 'Open the map', 'primary', 'discover', 'atlas') +
@@ -330,46 +336,13 @@ function renderIntro() {
     KIT +
     'artwork/game-logo.webp" alt="Grand Theft Auto VI">' +
     '</div></section><nav class="field-doors" aria-label="Explore the companion">' +
-    menuLink('routes','Plan a route') + menuLink('guides','Mission library') + menuLink('legacy','Explore the GTA legacy') + menuLink('assistant','Ask Dispatch') + menuLink('online','GTA Online preview') +
+    menuLink('about','About ELPABLO Studios') + menuLink('routes','Plan a route') + menuLink('guides','Mission library') + menuLink('legacy','Explore the GTA legacy') + menuLink('assistant','Ask Dispatch') + menuLink('online','GTA Online preview') +
     '</nav><section class="postcard-section" aria-labelledby="postcards-title"><div class="section-line"><div>' +
     '<h2 id="postcards-title">Pick a postcard</h2></div><span class="kicker">SIX REGIONS</span></div>' +
     '<div class="postcard-grid">' +
     regions.map((region) => regionCard(region)).join('') +
     '</div></section>';
-  animateOpening(main.querySelector('.cinematic-opening'));
-}
-
-function animateOpening(scene) {
-  finishOpening?.();
-  const aperture=scene.querySelector('.opening-aperture');
-  if(reduced.matches || !aperture.animate) return;
-  const duration=1700;
-  const zoom=aperture.animate([
-    {transform:'scale(1)',opacity:1,offset:0},
-    {transform:'scale(1.06)',opacity:1,offset:.20},
-    {transform:'scale(4.5)',opacity:1,offset:.67},
-    {transform:'scale(32)',opacity:0,offset:1},
-  ],{duration,easing:'cubic-bezier(.45,.04,.65,1)',fill:'both'});
-  // Scrolling advances the reveal without trapping the page or hijacking a swipe.
-  const firstScroll=scrollY;
-  const advance=()=>{
-    const fraction=Math.min(1,Math.max(0,scrollY-firstScroll)/Math.max(1,scene.clientHeight*.42));
-    if(fraction>0) zoom.currentTime=Math.max(zoom.currentTime || 0,duration*fraction);
-  };
-  const finish=()=>{
-    removeEventListener('scroll',advance);
-    reduced.removeEventListener('change',finish);
-    zoom.onfinish=null;
-    zoom.oncancel=null;
-    zoom.cancel();
-    aperture.remove();
-    finishOpening=null;
-  };
-  finishOpening=finish;
-  zoom.onfinish=finish;
-  zoom.oncancel=finish;
-  reduced.addEventListener('change',finish,{once:true});
-  addEventListener('scroll',advance,{passive:true});
+  if(!reduced.matches)showLeonidaArrival(true);
 }
 function regionCard(region) {
   return (
@@ -711,9 +684,6 @@ function renderDetail(item, resume = false) {
       kicker('FIELD GUIDE · ' + chapterName(item.chapter)) +
       closeButton('close-detail') +
       '</div>' +
-      (item.id === 'gone-fishing'
-        ? '<div class="guide-art">' + picture(ASSETS + 'keys-flight.webp', '', '', false) + '</div>'
-        : '') +
       '<div class="guide-body"><div class="guide-heading"><h2 id="detail-title">' +
       esc(item.title) +
       '</h2>' +
@@ -769,10 +739,12 @@ function renderDetail(item, resume = false) {
               (item.stepPaths[index].startsWith('#discover/search/') ? 'Find locations in the atlas' :
                item.stepPaths[index].startsWith('#discover/') ? 'Open map location' :
                item.stepPaths[index].startsWith('#catalog/card/') ? 'Card details and sightings' :
-               item.stepPaths[index] === '#garage' ? 'Open vehicle compendium' : 'Open guide')+'</a>'+pinPreviewButton(item.stepPaths[index],step.title) : '')+'</li>',
+               item.stepPaths[index] === '#garage' ? 'Open vehicle compendium' : 'Open guide')+'</a>'+pinPreviewButton(item.stepPaths[index],step.title) : '')+
+            walkthroughStepLocation(item,step.id)+'</li>',
         )
         .join('') +
       '</ol>' +
+      missionSceneGallery(item) +
       (item.optional
         ? '<details class="optional"><summary>Optional objective · before leaving camp</summary><p>' +
           esc(item.optional) +
@@ -892,7 +864,8 @@ function restoreDetailFocus() {
 function initialise() {
   document.querySelector('#storage-warning').textContent = storageProblem;
   if (!location.hash || location.hash === '#main') {
-    const view = readRoute().view;
+    const view = state.intro ? readRoute().view : 'discover';
+    if(view==='discover')showLeonidaArrival();
     history.replaceState(
       { life: true },
       '',

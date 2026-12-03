@@ -26,9 +26,39 @@ function styleCapture(item,who) {
   if(!['Jason','Lucia'].includes(who)) return photos[0];
   return photos.find(p=>p.who===who) || photos.find(p=>!p.who) || null;
 }
+// Match another colour only when the garment, menu category and character agree.
+const colourReferences=new Map();
+const colourKey=(item,hero)=>JSON.stringify([item.name,item.kind,hero]);
+for(const item of styleById.values()){
+  if(styleGroup(item)!=='Clothes' || !item.variant)continue;
+  for(const photo of meowStylePhotos[item.id]||[]){
+    const heroes=photo.who?[photo.who]:styleHeroes(item);
+    for(const hero of heroes){
+      const key=colourKey(item,hero);
+      if(!colourReferences.has(key))colourReferences.set(key,{...photo,referenceColour:item.variant,who:hero});
+    }
+  }
+}
+function garmentReference(item,who) {
+  const photos=meowGarmentPhotos[item.id] || [];
+  const direct=photos.find(p=>!['Jason','Lucia'].includes(who) || !p.who || p.who===who);
+  if(direct || !item.variant)return direct;
+  const heroes=styleHeroes(item).filter(h=>!['Jason','Lucia'].includes(who) || h===who);
+  for(const hero of heroes){
+    const shot=colourReferences.get(colourKey(item,hero));
+    if(shot && shot.referenceColour!==item.variant)return shot;
+  }
+}
+function referenceCaption(photo){
+  return photo.referenceColour?'Shown in '+photo.referenceColour:'Garment photo · colour unconfirmed';
+}
 function styleFile(item,who) {
-  const photo=styleCapture(item,who);
+  const photo=styleCapture(item,who) || garmentReference(item,who);
   return photo?stylePhotoFile(photo):studioStyleFile(item);
+}
+function styleImageLabel(item,who) {
+  if(styleCapture(item,who))return 'Gameplay capture';
+  const ref=garmentReference(item,who);return ref?referenceCaption(ref):'Studio illustration';
 }
 const stylePrice=value=>Number.isFinite(value)?'$'+value.toLocaleString('en-US'):'Price unrecorded';
 const styleBaseQuote=item=>item.priceRange?.length>1?item.priceRange.map(stylePrice).join(' – '):stylePrice(item.price);
@@ -199,17 +229,19 @@ function styleGallery(item) {
   const photos=meowStylePhotos[item.id]||[],references=meowGarmentPhotos[item.id]||[];
   const figure=(p,lazy,reference=false)=>{
     const description=reference?item.name:styleTitle(item);
-    const caption=[reference?'Garment reference · Colour unconfirmed':'Gameplay capture',p.who,p.shop].filter(Boolean).join(' · ');
+    const caption=[reference?referenceCaption(p):'Gameplay capture',p.who,p.shop].filter(Boolean).join(' · ');
     return '<figure class="'+(reference?'shop-garment-reference':'shop-photo')+'">'+
       picture(stylePhotoFile(p),[description,caption].join(' · '),'',lazy)+'<figcaption>'+esc(caption)+'</figcaption></figure>';
   };
-  const primary=photos.length?figure(photos[0],false):'<figure class="shop-photo">'+
+  const ref=garmentReference(item);
+  const primary=photos.length?figure(photos[0],false):ref?figure(ref,false,true):'<figure class="shop-photo">'+
     picture(studioStyleFile(item),'Studio illustration for '+styleTitle(item),'',false)+
     '<figcaption>Studio illustration · ELPABLO Studios · Appearance approximate</figcaption></figure>';
   const additional=photos.length>1?'<details><summary>More captures ('+(photos.length-1)+')</summary>'+
     photos.slice(1).map(p=>figure(p,true)).join('')+'</details>':'';
-  const garment=references.length?'<details class="garment-views"><summary>Garment photos · colour unconfirmed</summary>'+
-    references.map(p=>figure(p,true,true)).join('')+'</details>':'';
+  const rest=photos.length?references:references.slice(1);
+  const garment=rest.length?'<details class="garment-views"><summary>Garment photos · colour unconfirmed</summary>'+
+    rest.map(p=>figure(p,true,true)).join('')+'</details>':'';
   return '<div class="shop-gallery">'+primary+additional+garment+'</div>';
 }
 function styleArticle(item) {
@@ -238,12 +270,12 @@ function styleMapCard(view) {
   const offer=styleOfferAtPin(item,view.active);
   if(!offer) return '';
   return '<section class="shop-map-card" aria-label="Shopping checklist">'+picture(styleFile(item),'')+
-    '<div><small>Shopping for · '+esc(offer.price)+(offer.precise?'':' · Availability at this branch unconfirmed')+'</small>'+
+    '<div><small>Shopping for · '+esc(offer.price)+' · '+esc(styleImageLabel(item))+(offer.precise?'':' · Availability at this branch unconfirmed')+'</small>'+
     catalogAnchor('#catalog/style/'+item.id,styleTitle(item))+'<div>'+styleHeroes(item).map(who=>styleToggle(item,who)).join('')+'</div></div></section>';
 }
 function styleTile(doc,who) {
   const item=doc.data.style;
-  return '<a href="'+esc(doc.path)+'">'+picture(styleFile(item,who),'')+
+  return '<a href="'+esc(doc.path)+'">'+picture(styleFile(item,who),styleTitle(item))+'<small class="capture-label">'+esc(styleImageLabel(item,who))+'</small>'+
     '<strong>'+esc(doc.title)+'</strong><small>'+esc(styleCharacter(item)+' · '+styleQuote(item))+
     (styleHeroes(item).some(w=>styleOwned(item,w))?' · ✓ In collection':'')+'</small></a>';
 }

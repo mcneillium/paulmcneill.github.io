@@ -56,7 +56,6 @@ function resumeCard(guide) {
   );
 }
 function renderGuides() {
-  const resume = resumeItem();
   main.innerHTML =
     '<div class="page-shell">' +
     pageHeading(
@@ -72,7 +71,6 @@ function renderGuides() {
       return '<li><a href="'+pathFor('guides',guide)+'">'+esc(guide.title)+'</a></li>';
     }).join('')+'</ul></details>' +
     chapterReminders() +
-    (resume ? resumeCard(resume) : '') +
     '<div class="library-toolbar"><label class="search-box">' +
     icon('search') +
     '<input type="search" id="guide-search" aria-label="Search the companion" maxlength="120" placeholder="Try a car, shop, card or song…" value="' +
@@ -486,6 +484,9 @@ function cue(name) {
 function updateVolume() {
   player.volume = state.audio.radio;
   player.muted = state.audio.mute;
+  recording.volume = state.audio.radio;
+  recording.muted = state.audio.mute;
+  syncPlaylist();
   if (state.audio.mute) cuePlayer?.pause();
   save();
 }
@@ -500,6 +501,7 @@ function stationToggle(id) {
     updateRadioUI();
     return;
   }
+  if (fullRadio) stopFullRadio();
   const request = ++radioRequest;
   if (!current || !player.getAttribute('src') || radioPhase === 'error') {
     player.pause();
@@ -559,16 +561,18 @@ const stationAction = () =>
     error: 'Retry preview',
   })[radioPhase];
 function renderRadio() {
-  const station = currentStation();
-  main.innerHTML =
-    '<div class="page-shell">' +
-    pageHeading(
-      'LEONIDA AIRWAVES',
-      'Broadcasts',
-      'Official station previews from Rockstar Games.',
-      action('sound', 'Sound settings', '', '', 'volume'),
-    ) +
-    broadcastTabs() + '<section class="radio-tuner"><div class="radio-art">' +
+  main.innerHTML='<div class="page-shell radio-page">'+pageHeading('LEONIDA AIRWAVES','Radio','23 stations across Leonida.')+
+    '<div class="air-dial"><label for="station-dial">Tune to a station</label><select id="station-dial"></select></div><section id="station-panel"></section>'+
+    '<details class="preview-bank"><summary>All seven official previews</summary><div id="local-tuner"></div></details>'+broadcastTabs()+'</div>';
+  mountRadioDirectory();
+  renderTuner();
+}
+function renderTuner(){
+  const station=currentStation(),tuner=document.querySelector('#local-tuner');
+  if(!tuner)return;
+  const dialButton=document.querySelector('#station-panel [data-action="tune"]');
+  if(dialButton)dialButton.innerHTML=icon('play')+(dialButton.dataset.id===station.id && radioPhase!=='idle'?esc(stationAction()):'Play official preview');
+  tuner.innerHTML='<section class="radio-tuner"><div class="radio-art">' +
     picture(station.art, '', '', false) +
     '</div><div>' +
     kicker('SELECTED STATION') +
@@ -600,14 +604,14 @@ function renderRadio() {
           '</button>',
       )
       .join('') +
-    '</div></div>';
+    '</div>';
 }
 function updateRadioUI() {
   const mini = document.querySelector('#mini');
   const station = currentStation();
-  const show = radioPhase !== 'idle';
+  const show = !fullRadio && radioPhase !== 'idle';
   mini.hidden = !show;
-  document.body.classList.toggle('has-mini', show);
+  document.body.classList.toggle('has-mini', show || !!fullRadio);
   if (show)
     mini.innerHTML =
       picture(station.art, '', '', false) +
@@ -631,8 +635,8 @@ function updateRadioUI() {
   if (route?.view === 'radio') {
     const previous = document.activeElement?.dataset.id;
     const wasStation = document.activeElement?.classList.contains('station-card');
-    renderRadio();
-    if (previous)
+    renderTuner();
+    if (previous && (wasStation || document.activeElement===document.body))
       main
         .querySelector(
           (wasStation ? '.station-card' : '.tuner-actions button') +
@@ -703,8 +707,9 @@ function renderCredits() {
     '<img class="credits-logo" src="' +
     ASSETS +
     'studio-signature.svg" alt="ELPABLO Studios"><h2>Created by ELPABLO Studios</h2>' +
+    menuLink('about','About ELPABLO Studios') +
     '<p>Leonida Life’s interface, studio identity and companion glyphs are studio work. Grand Theft Auto VI, the map, game art and music assets belong to Rockstar Games / Take-Two and their respective rightsholders.</p>' +
-    '<ul><li>' +
+    '<ul><li>GTA VI opening sequence and soundtrack by Rockstar Games. Footage sourced from '+credit('https://szinas.com/en/izklaide/what-the-gta-vi-intro-looks-like-flamingos-jaguar-rockstar-logo/','S Ziņas')+' and cross-checked against '+credit('https://en.gamespark.jp/article/2026/11/19/2459.html','Game*Spark’s PS5 capture')+'.</li><li>' +
     credit(ART_SOURCE, 'Rockstar artwork and print map') +
     '</li><li>' + communityCredit(credit) +
     '</li><li>' + credit(discoverySource,'Open GTA 6 Map · fbritoferreira and contributors') + ' · ' +
@@ -714,6 +719,9 @@ function renderCredits() {
     credit('https://www.rockstargames.com/VI/media/screenshots', 'Rockstar screenshots') +
     '</li><li>' +
     credit(MUSIC_SOURCE, 'Rockstar music and station previews') +
+    '</li><li>GTA Base · '+credit('https://www.gtabase.com/','gtabase.com')+' · Game reference entries, guides and catalogue images. '+catalogAnchor('#catalog/gtabase','Browse the local collection')+' · '+
+      credit('https://www.gtabase.com/gta-6/articles/gta-plus-in-gta-6-free-month-benefits','Pause menu capture')+' · '+
+      credit('https://www.gtabase.com/gta-6/articles/how-to-save-your-game-in-gta-6','Game menu capture')+
     '</li><li>NiaDB / MeowDB · '+credit('https://meowdb.com/gta6/clothes','Clothing captures and shop menus')+' · '+
     credit('https://meowdb.com/gta6/barbers','Hairstyle captures and salon menus')+
     '</li><li>' +
@@ -735,6 +743,7 @@ function renderCredits() {
     if (!records.has(source)) records.set(source, new Set());
     records.get(source).add(title);
   }
+  add('https://www.gtabase.com/','GTA Base · gtabase.com · Game reference and image library');
   for (const item of library.filter(item => allowed(item, state))) {
     add(item.source, item.title);
     for (const [title, url] of item.references || []) add(url, title);
@@ -767,6 +776,10 @@ function renderCredits() {
   for (const row of wildlifeResearch) {
     add(row.source, row.name);
     if (row.photo?.observation) add('https://www.inaturalist.org/observations/'+row.photo.observation, row.name+' · '+row.photo.credit+' · '+row.photo.license);
+  }
+  const photographedModels = new Set([...vehicleModels,...vehicleResearch.map(row=>row[0])]);
+  for(const model of photographedModels){
+    for(const photo of vehiclePhotoChoices(model))add(photo[5],model+' · '+photo[4]);
   }
   add('https://meowdb.com/gta6/vehicles','Vehicle records and tuning ratings');
   add('https://meowdb.com/gta6/clothes','NiaDB / MeowDB · Clothing captures and shop menus');
@@ -855,7 +868,7 @@ function openUtility(kind, data = null) {
   utilityKind = kind;
   const titles = {
     palette:'Colour scheme',typeface:'Title font',narration:'Voice studio',
-    menu: mobileNavigation.matches ? 'Leonida Life' : 'Studio menu',
+    menu: 'Pause menu',
     regions: 'Pick a postcard',
     search: 'Search Leonida Life',
     spoilers: 'Spoiler settings',
@@ -863,7 +876,7 @@ function openUtility(kind, data = null) {
     cluster: 'Places in this area',
     import: 'Import a session',
     hd: 'HD gallery viewer',
-    capture: 'Gameplay photograph',
+    capture: data?.vehicleImage?'Vehicle image':'Gameplay photograph',
     lightbox: 'Gallery viewer',
     sample: 'Style preview',
     flag: 'Flag this answer',
@@ -873,7 +886,7 @@ function openUtility(kind, data = null) {
     flag: ()=>flagPanel(data),
     install: installationHelp,
     palette:()=>appearancePanel('palette'),typeface:()=>appearancePanel('typeface'),narration:voicePanel,
-    menu: () => mobileNavigation.matches ? mobileDirectory() : studioDirectory(),
+    menu: pauseMenuShell,
     regions: () =>
       '<div class="postcard-grid picker-grid">' +
       regions.map(regionCard).join('') +
@@ -886,7 +899,7 @@ function openUtility(kind, data = null) {
       icon('search') +
       '<input id="global-search" type="search" aria-label="Search guides, places, missions and stations" maxlength="120" placeholder="Try a car, shop, card or song…"></label>' +
       '<div id="global-results">' +
-      (resumeItem() ? resumeCard(resumeItem()) : searchHint()) +
+      searchHint() +
       '</div>',
     spoilers: () =>
       '<div class="settings-list"><label class="settings-row"><span>Current chapter</span><select data-field="chapter">' +
@@ -910,7 +923,7 @@ function openUtility(kind, data = null) {
       action('clear-reveals', 'Clear individual reveals') +
       '</div>',
     sound: () =>
-      '<div class="settings-list"><label class="settings-row"><span>Radio preview volume</span><input type="range" min="0" max="1" step="0.01" data-field="radio" value="' +
+      '<div class="settings-list"><label class="settings-row"><span>Preview and recording volume</span><input type="range" min="0" max="1" step="0.01" data-field="radio" value="' +
       state.audio.radio +
       '"></label>' +
       '<label class="settings-row"><span>Interface cue volume</span><input type="range" min="0" max="1" step="0.01" data-field="cues" value="' +
@@ -953,7 +966,8 @@ function openUtility(kind, data = null) {
   if (!utilityDialog.open) utilityDialog.showModal();
   if (kind==='menu' && mobileNavigation.matches && !drawerDrag?.opening) rememberDrawer();
   utilityDialog.scrollTop = 0;
-  if (kind === 'search') utilityDialog.querySelector('input').focus();
+  if (kind === 'menu') mountPauseMenu();
+  else if (kind === 'search') utilityDialog.querySelector('input').focus();
   else utilityDialog.querySelector('[data-action="close-utility"]').focus({ preventScroll: true });
   if (kind === 'lightbox') updateLightbox();
   if (kind === 'hd') updateHdViewer();
@@ -978,6 +992,7 @@ function changeSpoilers() {
   dispatchRefresh();
   save();
   if (atlas) renderAtlasPanels();
+  if (route.view === 'catalog') renderCatalog();
   if (route.view === 'guides') renderGuides();
   if (route.view === 'session') renderSession();
   if (detailDialog.open) renderDetail(route.detail);
@@ -986,6 +1001,12 @@ function changeSpoilers() {
 }
 
 const clickActions = {
+  'studio-open': () => {
+    closeUtility();
+    nav('welcome');
+    scrollTo(0,0);
+    showLeonidaArrival(true,true);
+  },
   'drawer-link': link => {
     closeUtility();
     state.intro=true;
@@ -1019,6 +1040,7 @@ const clickActions = {
     }
     nav(id);
   },
+  'studio-replay': () => showLeonidaArrival(true,true),
   skip: () => leaveWelcome(),
   'skip-content': () => main.focus(),
   explore: (button, id) => {
@@ -1164,18 +1186,14 @@ const clickActions = {
   },
   'find-station': (_, id) => {
     closeUtility();
-    if (id !== state.audio.station) {
-      player.pause();
-      player.removeAttribute('src');
-      player.load();
-      radioRequest++;
-      clearTimeout(radioTimer);
-      radioPhase = 'idle';
-      state.audio.station = id;
-      save();
-      updateRadioUI();
+    const station = findItem('station', id);
+    if (station) {
+      const title = station.title.toUpperCase();
+      const credit = radioCredits.find(row => row.title === title || row.title.startsWith(title + ' '));
+      if (credit) dialTitle = credit.title;
     }
-    nav('radio');
+    if (route.view === 'radio') renderRadio();
+    else nav('radio');
   },
   lightbox: (_, id) => {
     galleryIndex = Number(id);
@@ -1292,7 +1310,7 @@ document.addEventListener('keydown', (event) => {
     event.preventDefault();
     if (!detailDialog.open) openUtility('search');
   }
-  if (event.key === 'Escape' && utilityDialog.open) {
+  if (event.key === 'Escape' && !event.defaultPrevented && utilityDialog.open) {
     event.preventDefault();
     closeUtility();
     return;

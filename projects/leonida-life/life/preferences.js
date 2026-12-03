@@ -1,5 +1,6 @@
 /* Studio interpretations of series artwork. Each title links to its reference in the Legacy collection. */
 const studioLooks = {
+  pause:['#171820','#262631','#efbad7','#d7d8e0','Barlow Condensed'],
   studio:['#111315','#292e32','#ff712c','#7bedda','Barlow Condensed'],
   gta:['#211512','#44302a','#ffb344','#fa7953','Bungee'],
   london69:['#0c1727','#243752','#ef8279','#9dbfea','Georgia'],
@@ -39,7 +40,7 @@ function appearancePanel(field) {
   const palette=field==='palette';
   return '<p>'+ (palette?'Choose a colour scheme inspired by a GTA release.':'Choose a GTA-inspired title style. The font family appears beside each game.')+'</p>'+
     '<fieldset class="era-options"><legend class="sr-only">'+(palette?'Colour scheme':'Title font')+'</legend>'+
-    [['studio','ELPABLO Studios'],...legacyGames.map(g=>[g.id,g.title])].filter(([key])=>Object.hasOwn(studioLooks,key)).map(([key,title])=>{
+    [['pause','GTA VI · Pause menu'],['studio','ELPABLO Studios'],...legacyGames.map(g=>[g.id,g.title])].filter(([key])=>Object.hasOwn(studioLooks,key)).map(([key,title])=>{
       const v=studioLooks[key],selected=activeLook(field)===key;
       const sample=palette?'<span class="era-swatches" aria-hidden="true">'+[v[1],v[2],v[3]].map(c=>'<i style="background:'+c+'"></i>').join('')+'</span>':
         '<span class="era-font" aria-hidden="true" style="font-family:'+esc(v[4])+',serif">Aa</span>';

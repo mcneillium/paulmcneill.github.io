@@ -342,16 +342,16 @@ const missions = missionIndex.map((mission) => ({
 const goneFishingSteps = [
   [
     'Collect the floating packages',
-    'Follow the plane and slow alongside each package until Cal has picked it up.',
+    'Keep the plane in view. Pull alongside each package and slow down so Cal can reach it. Head for the wetlands when the route changes.',
   ],
   [
     'Watch the dock from the swamp',
-    'Follow the route into the wetlands and use binoculars to see the meeting on the docks.',
+    'Follow the pink route into the swamp. Select the binoculars at the lower right of the wheel, then zoom in on the meeting at the dock.',
   ],
-  ['Free Donnie', 'Cross the camp to the shack at the far end. Untie Donnie and head for the seaplane.'],
+  ['Free Donnie', 'Look for the large turbine to find the shack at the far end of camp. Go inside and untie Donnie. Check the optional cash stop before boarding the seaplane.'],
   [
-    'Return to Brian’s Marina',
-    'Follow the mission marker, land on the water and taxi in. The arrival cutscene confirms completion.',
+    'Land at the marina and get Jason home',
+    'Set down on the water at Brian’s marker and taxi to the dock. After meeting Brian, take Cal home by car. Then follow the new marker to Jason’s house and enter through the front door.',
   ],
 ];
 const companionGuides = guides.map((guide) => {
@@ -691,7 +691,7 @@ const stations = [
   chapter: null,
   type: 'station',
   source: MUSIC_SOURCE,
-  art: ASSETS + id + '.webp',
+  art: KIT + 'radio/' + id + '.webp',
   stream: ASSETS + 'radio/' + id + '.mp3',
   aliases: id === 'afrobank-fm' ? ['Afro Bank FM'] : [],
 }));

@@ -1,0 +1,1 @@
+window.leonidaGtaBaseWords["2b"]=fetch(new URL("2b-dab5179a10e7.dat",document.currentScript.src)).then(r=>{if(!r.ok)throw Error("Unavailable");return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json()});

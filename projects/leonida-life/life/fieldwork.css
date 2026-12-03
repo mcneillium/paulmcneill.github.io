@@ -108,9 +108,36 @@ dialog[data-utility="capture"] { width:min(94vw,1250px); max-width:96vw; }
 .found-notebook ul { max-height:40vh; overflow:auto; padding-inline-start:20px; }
 .found-notebook li { padding-block:6px; }
 .found-notebook small { color:var(--ll-muted); }
+.mission-scenes { margin-block:24px; scroll-margin-block-start:70px; }
+.mission-scenes label { display:grid; gap:6px; }
+.mission-scenes select { width:100%; min-width:0; min-height:44px; }
+.mission-scene-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px; margin-top:10px; }
+.mission-scene-photos figure,.walkthrough-stop figure,.walkthrough-frame figure { margin:0; min-width:0; }
+.mission-scene-photos .location-photo,.walkthrough-stop .location-photo,.walkthrough-frame .location-photo {
+  display:block; padding:0; overflow:hidden; border:1px solid var(--edge); border-radius:5px; background:transparent; cursor:zoom-in;
+}
+.mission-scene-photos img,.walkthrough-stop img,.walkthrough-frame img { display:block; width:100%; height:auto; }
+.mission-scene-photos figcaption,.walkthrough-frame figcaption,.walkthrough-stop figcaption,.walkthrough-stop small {
+  display:block; color:var(--ll-muted); font-size:.82rem; margin-top:4px;
+}
+.walkthrough-frame { margin:8px 0 10px; max-width:520px; }
+.walkthrough-stop { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding-block:6px; }
+.walkthrough-stop figure { width:min(100%,150px); }
+.walkthrough-stop a { display:inline-flex; gap:6px; align-items:center; min-height:44px; color:var(--ll-tide); }
 @media(max-width:600px) {
   .field-doors { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:0 16px; }
   .field-doors a { min-height:44px; white-space:normal; }
   .studio-directory { gap:16px 12px; }
   .studio-directory a { font-size:.92rem; }
+}
+.studio-about{max-width:1300px;margin:0 auto;padding:clamp(28px,6vw,84px) var(--pad) clamp(40px,6vw,84px)}
+.studio-about header{max-width:54rem;margin-bottom:clamp(22px,3.5vw,48px)}
+.studio-about .about-signature{width:158px;height:auto}
+.studio-about h1{margin:.28em 0 .18em;font-size:clamp(2.4rem,6vw,5.6rem);line-height:1}
+.studio-about p{max-width:58ch;margin:0 0 1.15em;font-size:clamp(1rem,1.45vw,1.2rem);line-height:1.55}
+.studio-portraits{display:grid;grid-template-columns:960fr 593fr 960fr;gap:clamp(5px,1vw,16px);align-items:start}
+.studio-portraits img{display:block;width:100%;height:auto;border-radius:4px}
+@media(max-width:600px){
+  .studio-portraits{grid-template-columns:593fr 960fr;gap:10px}
+  .studio-portraits img:first-child{grid-column:1/-1}
 }

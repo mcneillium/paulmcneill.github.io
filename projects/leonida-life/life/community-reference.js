@@ -28,26 +28,73 @@ function chapterReminders() {
     '</details>';
 }
 
+function vehiclePhotoChoices(name) {
+  const base=vehiclePhotoIndex.images[vehiclePhotoIndex.models[name]];
+  const photos=[vehicleExtraPhotos[name],vehicleVariantPhotos[name],base].filter(Array.isArray);
+  return [...new Map(photos.map(photo=>[photo[0],photo])).values()].sort((a,b)=>
+    Number(a[4].includes('illustration'))-Number(b[4].includes('illustration')) || b[2]*b[3]-a[2]*a[3]);
+}
+function isHdVehiclePhoto(photo){return !!photo && !photo[4].includes('illustration') && photo[2]>=1280 && photo[3]>=720;}
+function matchedVehiclePhoto(name) {
+  return vehiclePhotoChoices(name)[0];
+}
+function vehiclePhotoButton(name,photo) {
+  if(!photo)return '';
+  return '<button type="button" class="garage-photo" data-car-photo="'+esc(name)+'" aria-label="Enlarge '+(photo[4].includes('illustration')?'illustration':'photograph')+' of '+esc(name)+'">'+
+    '<img src="'+esc(photo[1])+'" alt="" loading="lazy" decoding="async"><span>'+icon('search')+
+    (isHdVehiclePhoto(photo)?' HD':'')+'</span></button>';
+}
+function openVehiclePhoto(button){
+  const name=button.dataset.carPhoto,photos=vehiclePhotoChoices(name);
+  if(!photos.length)return;
+  const [first]=photos;
+  openUtility('capture',{vehicleImage:true,src:first[0],alt:name+' · '+first[4],naturalWidth:first[2],naturalHeight:first[3]});
+  if(photos.length<2)return;
+  const caption=utilityDialog.querySelector('.utility-body>p');
+  const chooser=document.createElement('label'),select=document.createElement('select');
+  select.setAttribute('aria-label','Photograph');
+  chooser.className='vehicle-view-choice';chooser.append('Photograph ',select);
+  photos.forEach((photo,i)=>select.add(new Option(photo[4]+' · '+photo[2]+' × '+photo[3],i)));
+  select.onchange=()=>{
+    const [src,,w,h,credit]=photos[select.selectedIndex];
+    const img=utilityDialog.querySelector('.capture-viewport img');
+    img.alt=name+' · '+credit;img.src=src;
+    caption.textContent=img.alt+' · '+w+' × '+h;
+  };
+  caption.after(chooser);
+}
+function garageMenu(){
+  const destinations=[
+    ['gallery','Illustrated vehicle studies','#catalog/group/Vehicle%20studies'],
+    ['waypoint','Randy’s car locations','#guides/guide/randys-wish-list'],
+    ['guide','How to scan a vehicle','#field/entry/vehicle-scan'],
+    ['search','Vehicle photos and tuning ratings','#database/vehicles']
+  ];
+  return '<nav class="vehicle-links garage-menu" aria-label="Vehicle guides">'+destinations.map(([glyph,title,url])=>
+    '<a href="'+url+'">'+icon(glyph)+'<span>'+title+'</span><span aria-hidden="true">›</span></a>').join('')+'</nav>';
+}
+
 function renderReferenceCollection(mode) {
   const garage=mode==='garage';
   const collection=garage ? communityReference.vehicles : communityReference.classic;
   const categories=[...new Set(collection.map(row=>row[garage?2:1]))].sort();
-  main.innerHTML='<section class="page-shell reference-page">'+
+  main.innerHTML='<section class="page-shell reference-page '+(garage?'garage-page':'')+'">'+
     hero(garage?'GTA VI · VEHICLE SCANS':'GTA SAN ANDREAS · LEGACY',
       garage?'Vehicle compendium':'San Andreas cheat book',garage?
       'Find a model by its game identifier and record the vehicles you have scanned in this playthrough.':
       'Look up an effect or input for the classic game. Keep a separate save before experimenting with cheats.',
       garage?'Studio-Kit/assets/screenshots/vice-city-24.webp':ASSETS+'legacy-1.webp')+
-    (garage?'<nav class="vehicle-links" aria-label="Vehicle guides"><a href="#catalog/group/Vehicle%20studies">Illustrated vehicle studies</a><a href="#guides/guide/randys-wish-list">Randy’s car locations</a><a href="#field/entry/vehicle-scan">How to scan a vehicle</a><a href="#database/vehicles">Vehicle photos and tuning ratings</a></nav>':'<a href="#legacy">The GTA legacy</a>')+
+    (garage?garageMenu():'<a class="button" href="#legacy">The GTA legacy</a>')+
     '<div class="reference-filters"><label>Search '+(garage?'models':'cheats')+'<input type="search" maxlength="100" autocomplete="off"></label>'+
     (!garage?'<label>Platform<select name="platform"><option>PC keyboard</option><option>PlayStation</option></select></label>':'')+
     '<label>Category<select name="category"><option value="">All categories</option>'+categories.map(v=>'<option>'+esc(v)+'</option>').join('')+'</select></label>'+
-    (garage?'<label class="reference-check"><input type="checkbox" name="remaining"> Unscanned only</label>':'')+
+    (garage?'<label class="reference-check"><input type="checkbox" name="hd"> HD photos only</label><label class="reference-check"><input type="checkbox" name="remaining"> Unscanned only</label>':'')+
     '</div><p role="status" class="reference-count"></p><ul class="reference-list"></ul><button class="button" type="button" data-more>Show more</button>'+
     '<p class="fine">'+(garage?'Scan marks are saved to this playthrough.':
       'Inputs can vary by game edition.')+'</p></section>';
   const page=main.querySelector('.reference-page'), filters=page.querySelector('.reference-filters');
   const search=filters.querySelector('[type=search]'), category=filters.querySelector('[name=category]');
+  const hd=filters.querySelector('[name=hd]');
   const platform=filters.querySelector('[name=platform]'), remaining=filters.querySelector('[name=remaining]');
   const list=page.querySelector('ul'), more=page.querySelector('[data-more]'), count=page.querySelector('[role=status]');
   const [,kind,value]=location.hash.slice(1).split('/');
@@ -61,23 +108,24 @@ function renderReferenceCollection(mode) {
     search.value=restored.query;category.value=restored.category;
     if(platform) platform.value=restored.platform;
     if(remaining) remaining.checked=restored.remaining;
+    if(hd)hd.checked=!!restored.hd;
     limit=restored.limit;
   }
   function remember() {
     history.replaceState({...history.state,referenceFilters:{mode,query:search.value,category:category.value,
-      platform:platform?.value,remaining:remaining?.checked,limit}},'');
+      platform:platform?.value,remaining:remaining?.checked,hd:hd?.checked,limit}},'');
   }
   function paint() {
     const q=search.value.trim().toLowerCase();
     const rows=collection.filter(row=>(!category.value || category.value===row[garage?2:1]) &&
-      (!platform || platform.value===row[0]) && (!remaining?.checked || !state.vehicleScans.includes(row[0])) &&
+      (!platform || platform.value===row[0]) && (!hd?.checked || isHdVehiclePhoto(matchedVehiclePhoto(row[0]))) && (!remaining?.checked || !state.vehicleScans.includes(row[0])) &&
       (!q || row.join(' ').toLowerCase().includes(q) || (garage && row[0].includes(q.replace(/\s+/g,'')))));
     count.textContent=rows.length+' matches'+(garage?' · '+state.vehicleScans.length+' / '+collection.length+' marked scanned':'');
     list.innerHTML=rows.slice(0,limit).map(row=>{
       if(garage) {
         const [model,gameName,section,grade]=row;
         const places=(communityReference.sightings[model] || []).map(id=>discoveryRecords().byId.get(id));
-        return '<li><div><small>'+esc(section)+'</small><strong>'+esc(model)+'</strong>'+
+        return '<li>'+vehiclePhotoButton(model,matchedVehiclePhoto(model))+'<div><small>'+esc(section)+'</small><strong>'+esc(model)+'</strong>'+
           (model!==gameName?'<span>Game name · '+esc(gameName)+'</span>':'')+
           (grade!=='confirmed'?'<span>'+ (grade==='likely'?'Probable match in the save data':'Compendium key unconfirmed')+'</span>':'')+
           (places.length?'<details><summary>Related vehicle pins ('+places.length+')</summary>'+places.map(place=>
@@ -94,6 +142,7 @@ function renderReferenceCollection(mode) {
   }
   filters.addEventListener('input',()=>{limit=24;remember();paint();});
   more.onclick=()=>{const first=limit;limit+=24;remember();paint();const next=list.children[first];if(next){next.tabIndex=-1;next.focus();}};
+  list.onclick=e=>{const button=e.target.closest('[data-car-photo]');if(button)openVehiclePhoto(button);};
   list.onchange=e=>{
     const input=e.target, model=input.dataset.model;
     if(!garage || !vehicleModels.has(model)) return;

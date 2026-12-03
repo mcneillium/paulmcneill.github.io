@@ -1,0 +1,1 @@
+window.leonidaGtaBaseWords["06"]=fetch(new URL("06-cf487edc3661.dat",document.currentScript.src)).then(r=>{if(!r.ok)throw Error("Unavailable");return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json()});

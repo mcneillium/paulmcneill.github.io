@@ -34,7 +34,13 @@ function pinPreviewButton(path,title) {
       c.fillStyle='#19333e';c.fillRect(0,0,g.w,g.h);
       if(v.overview.naturalWidth) c.drawImage(v.overview,g.left+discoveryWorld.x*g.scale,g.top+discoveryWorld.y*g.scale,
         discoveryWorld.w*g.scale,discoveryWorld.h*g.scale);
-      drawFieldAtlasTiles(c,g,name=>loadDiscoveryImage(v.images,name,()=>{if(view===v)requestPaint();}));
+      drawFieldAtlasTiles(c,g,name=>loadDiscoveryImage(v.images,name,()=>{if(view===v)requestPaint();}),requestPaint);
+      const scaleText=Math.round(64/g.scale*32)+' game units';
+      const scaleKey=dialog.querySelector('.pin-map-scale');
+      if(scaleKey.textContent!==scaleText)scaleKey.textContent=scaleText;
+      const controls=Array.from(dialog.querySelectorAll('.pin-map-tools,.pin-map-scale,.pin-map-north'),el=>
+        [el.offsetLeft-3,el.offsetTop-3,el.offsetLeft+el.offsetWidth+3,el.offsetTop+el.offsetHeight+3]);
+      drawDiscoveryLabels(c,g,v.pin,g.scale>=3,g.scale>=8,true,controls);
       const x=g.left+v.pin.x*g.scale,y=g.top+v.pin.y*g.scale;
       c.save();c.translate(x,y);
       c.strokeStyle='#fff5df';c.fillStyle='#d3511a';c.lineWidth=2.5;
@@ -42,7 +48,6 @@ function pinPreviewButton(path,title) {
       c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-3,-6,-13,-13,-13,-23);
       c.arc(0,-23,13,Math.PI,0);c.bezierCurveTo(13,-13,3,-6,0,0);c.closePath();c.fill();c.stroke();
       c.shadowBlur=0;c.fillStyle='#fff5df';c.beginPath();c.arc(0,-23,4,0,2*Math.PI);c.fill();c.restore();
-      dialog.querySelector('.pin-map-scale').textContent=Math.round(64/g.scale*32)+' game units';
       dialog.querySelector('[data-pin-zoom="in"]').disabled=v.scale>=maxScale();
       dialog.querySelector('[data-pin-zoom="out"]').disabled=v.scale<=1;
     });

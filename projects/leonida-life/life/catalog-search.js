@@ -88,6 +88,15 @@ function catalogIndex() {
     }
   };
   register('Cheat codes','App destinations','Controller inputs','#cheats',{},'cheats PS5 Xbox D-pad directions story codes');
+  register('GTA Base library','App destinations','Game guides and photographs','#catalog/gtabase',{},'gtabase database archive');
+  const baseTitles=new Set();
+  for(const row of gtaBaseRows){
+    const key=JSON.stringify([row[1],row[3],row[4]]);
+    if(row[2]!=='en' && baseTitles.has(key))continue;
+    baseTitles.add(key);
+    const label=[row[3],row[4],row[2]!=='en'?gtaBaseNames[row[2]]:''].filter(Boolean).join(' · ');
+    register(row[1],'GTA Base',label,'#catalog/gtabase/'+row[0],{base:row},row[7]);
+  }
   register('GTA Online','App destinations','Expansion preview','#online',{},
     'GTA 6 online multiplayer roadmap online map crew progress planned features');
   const views={guide:'guides',mission:'guides',entry:'field',region:'atlas',place:'atlas',station:'radio'};
@@ -132,6 +141,7 @@ function catalogIndex() {
 }
 function catalogVisible(doc) {
   if(!state.spoilers) return true;
+  if(doc.data.base)return gtaBaseVisible(doc.data.base);
   if(doc.data.item) return allowed(doc.data.item,state);
   if(doc.data.pin) return publicDiscoveryKinds.has(doc.data.pin.kind);
   return !detailGroups.has(doc.group);
@@ -165,6 +175,7 @@ function catalogSearch(query,group='') {
     const matches=index.docs.filter(accepts);
     if(group==='Clothes' || group==='Hairstyles') matches.sort((a,b)=>
       Number(Boolean(meowStylePhotos[b.data.style.id]))-Number(Boolean(meowStylePhotos[a.data.style.id])) ||
+      Number(Boolean(garmentReference(b.data.style)))-Number(Boolean(garmentReference(a.data.style))) ||
       a.title.localeCompare(b.title));
     return matches;
   }
@@ -273,6 +284,7 @@ function catalogArticle(doc) {
     '<p class="fine">Some names are inferred from save data. Confidence is shown where the source supplies it.</p>';
 }
 function catalogImage(doc,who) {
+  if(doc.data.base?.[5])return [gtaBasePhoto(doc.data.base[5]),'GTA Base · '+doc.data.base[4]];
   const {pin,study,plate,media,style,florida}=doc.data;
   if(media) return media;
   if(pin?.shot) return [discoveryCaptureBase+encodeURIComponent(pin.shot),'Gameplay location'];
@@ -281,6 +293,8 @@ function catalogImage(doc,who) {
   if(style) {
     const photo=styleCapture(style,who);
     if(photo) return [stylePhotoFile(photo),['Gameplay capture',photo.who].filter(Boolean).join(' · ')];
+    const reference=garmentReference(style,who);
+    if(reference) return [stylePhotoFile(reference),referenceCaption(reference)];
     const sketch=studioStylePortrait(style);
     if(sketch) return [sketch,'Studio illustration'];
   }
@@ -296,7 +310,7 @@ async function renderMediaIndex() {
     '<p id="media-count" role="status">Opening archive…</p><div id="media-files"></div><button class="button" id="media-more" hidden>Show more files</button></section>';
   const list=main.querySelector('#media-files'),count=main.querySelector('#media-count'),more=main.querySelector('#media-more');
   const search=main.querySelector('#media-query'),kind=main.querySelector('#media-kind');
-  let files;
+  let files,referenceUnavailable=false;
   try {
     const response=await fetch(ASSETS+'media-index.json');
     if(!response.ok) throw new Error('Media index unavailable');
@@ -305,15 +319,29 @@ async function renderMediaIndex() {
     count.textContent='The media archive could not load. Reopen it when your connection is available.';
     return;
   }
+  try {
+    const response=await fetch(ASSETS+'gtabase/edition.json');
+    if(!response.ok)throw Error('Reference media unavailable');
+    const edition=await response.json();
+    for(const [id,name,size,owner] of edition.images){
+      const record=gtaBaseById.get(owner);
+      if(record && gtaBaseVisible(record))files.push([gtaBasePhoto(id),'Image',size,'',name,record]);
+    }
+  } catch {referenceUnavailable=true;}
   if(!list.isConnected) return;
   let limit=30;
   const draw=()=>{
     const words=normalise(search.value).split(' ').filter(Boolean);
-    const found=files.filter(([path,type])=>(!kind.value || type===kind.value) &&
-      (!words.length || words.every(word=>normalise(path).includes(word))));
-    count.textContent=found.length.toLocaleString()+' of '+files.length.toLocaleString()+' files';
-    list.innerHTML=found.slice(0,limit).map(([path,type,size])=>'<details class="media-file"><summary><strong>'+esc(path.split('/').pop())+
-      '</strong><small>'+esc(type)+' · '+Math.max(1,Math.round(size/1024)).toLocaleString()+' KB</small></summary><div><small>'+esc(path)+'</small></div></details>').join('');
+    const found=files.filter(([path,type,,,name,record])=>{
+      if(kind.value && type!==kind.value)return false;
+      if(!words.length)return true;
+      const terms=normalise(record?'GTA Base '+record[1]+' '+name:path);
+      return words.every(word=>terms.includes(word));
+    });
+    count.textContent=found.length.toLocaleString()+' of '+files.length.toLocaleString()+' files'+(referenceUnavailable?' · GTA Base media index unavailable':'');
+    list.innerHTML=found.slice(0,limit).map(([path,type,size,,name,record])=>'<details class="media-file"><summary><strong>'+esc(name||path.split('/').pop())+
+      '</strong><small>'+esc(type)+' · '+Math.max(1,Math.round(size/1024)).toLocaleString()+' KB</small></summary><div>'+
+      (record?baseRecordLink(record):'<small>'+esc(path)+'</small>')+'</div></details>').join('');
     more.hidden=limit>=found.length;
     [...list.children].forEach((row,index)=>row.ontoggle=()=>{
       const [path,type]=found[index],body=row.lastElementChild;
@@ -328,8 +356,22 @@ async function renderMediaIndex() {
   more.onclick=()=>{limit+=30;draw();};
   draw();
 }
+function browseCovers() {
+  const cover=(path,title,src)=>'<a href="#'+path+'">'+picture(src,'')+'<strong>'+title+'</strong></a>';
+  const styles=Array.from(styleById.values());
+  const styleCover=(kind,lead)=>{
+    const item=styles.find(i=>i.name===lead && styleCapture(i)) || styles.find(i=>styleGroup(i)===kind && styleCapture(i));
+    return cover('catalog/group/'+kind,kind,styleFile(item));
+  };
+  return styleCover('Clothes','AES Bomber Jacket')+styleCover('Hairstyles','Long Slick Back')+
+    cover('garage','Cars',ASSETS+'vehicle-profiles/banshee.webp')+
+    cover('catalog/group/Wallpapers','Wallpapers',catalogPlateFile(catalogPlates.find(p=>p.group==='Wallpapers'),true))+
+    cover('discover','Field atlas',ASSETS+'discovery/overview.webp')+
+    cover('radio','Radio',stations.find(s=>s.id==='flash-fm').art);
+}
 function renderCatalog() {
   const parts=location.hash.slice(1).split('/');
+  if(parts[1]?.split('?')[0]==='gtabase')return parts[2]?renderBaseRecord(parts[2]):renderBaseLibrary();
   if(parts[1]==='assets') return renderMediaIndex();
   const decode=value=>{try{return decodeURIComponent(value||'').slice(0,160);}catch{return '';}};
   if(['plate','card','record','style','florida','study','control'].includes(parts[1])) {
@@ -346,13 +388,13 @@ function renderCatalog() {
   const group=['owned','group','photos'].includes(parts[1])?decode(parts[2]):'';
   const query=parts[1]==='search'?decode(parts[2]):decode(parts[3]);
   const groups=[...new Set(catalogIndex().docs.filter(catalogVisible).map(d=>d.group))];
-  main.innerHTML='<section class="page-shell catalog-page">'+pageHeading('ELPABLO STUDIOS · BETA','Field catalog','Find an item, a card, a place or an image from Leonida.')+
-    '<nav class="shop-browse" aria-label="Catalog collections"><a id="catalog-picture-link" href="'+(photos?'#catalog':'#catalog/photos')+'">'+(photos?'All catalog records':'Browse by picture')+'</a><a href="#catalog/assets">Media archive</a><a href="#catalog/group/Clothes">Shop clothes</a><a href="#catalog/group/Hairstyles">Shop hairstyles</a><a href="#catalog/group/Vehicle%20studies">Vehicle studies</a><a href="#catalog/group/Console%20controls">Console controls</a><a href="#catalog/group/Florida%20counterparts">Florida counterparts</a></nav>'+
-    '<nav class="catalog-shelves" aria-label="Visual collections">'+['Wardrobe','Wallpapers','Maps'].map(name=>{
-      const plate=catalogPlates.find(p=>p.group===name);
-      return '<a href="#catalog/group/'+name+'">'+picture(catalogPlateFile(plate,true),'')+'<strong>'+name+'</strong></a>';
-    }).join('')+'</nav><div class="research-filters"><label>Search the catalog<input id="catalog-query" type="search" maxlength="120" value="'+esc(query)+'"></label><label>Collection<select id="catalog-group" aria-label="Collection">'+choices([['','All collections'],...groups.map(g=>[g,g])],group)+'</select></label></div><div id="shop-filters" class="research-filters"><label>Character<select id="shop-who"><option>Both characters</option><option>Jason</option><option>Lucia</option></select></label><label>Shopping checklist<select id="shop-status"><option>All items</option><option>Still to get</option><option>In collection</option></select></label><label class="shop-ready"><input id="shop-ready" type="checkbox"> With price and exact shop pin</label></div><div id="catalog-list"></div></section>';
+  main.innerHTML='<section class="page-shell catalog-page">'+'<header class="page-heading"><div><h1>Browse</h1><p></p></div></header>'+
+    '<nav class="catalog-shelves browse-covers" aria-label="Visual collections">'+browseCovers()+'</nav>'+
+    '<nav class="shop-browse" aria-label="Catalog collections"><a id="catalog-picture-link" href="#catalog/photos">'+(photos?'All records':'Picture index')+'</a><a href="#catalog/gtabase">GTA Base library</a><a href="#catalog/assets">Media archive</a></nav><div class="research-filters"><label>Search the catalog<input id="catalog-query" type="search" maxlength="120" value="'+esc(query)+'"></label><label>Collection<select id="catalog-group" aria-label="Collection">'+choices([['','All collections'],...groups.map(g=>[g,g])],group)+'</select></label></div><div id="shop-filters" class="research-filters"><label>Character<select id="shop-who"><option>Both characters</option><option>Jason</option><option>Lucia</option></select></label><label>Shopping checklist<select id="shop-status"><option>All items</option><option>Still to get</option><option>In collection</option></select></label><label class="shop-ready"><input id="shop-exact-photo" type="checkbox"> Exact gameplay photos</label><label class="shop-ready"><input id="shop-ready" type="checkbox"> With price and exact shop pin</label></div><div id="catalog-list"></div></section>';
   const search=main.querySelector('#catalog-query'),filter=main.querySelector('#catalog-group'),output=main.querySelector('#catalog-list');
+  const shelves=main.querySelector('.catalog-shelves');
+  shelves.before(search.closest('.research-filters'));
+  const exactPhoto=main.querySelector('#shop-exact-photo');exactPhoto.checked=history.state?.shopExactPhoto===true;
   const filters=main.querySelector('#shop-filters'),who=main.querySelector('#shop-who'),status=main.querySelector('#shop-status');
   who.value=history.state?.shopWho || 'Both characters';status.value=parts[1]==='owned'?'In collection':history.state?.shopStatus || 'All items';
   const ready=main.querySelector('#shop-ready');ready.checked=history.state?.shopReady===true;
@@ -366,11 +408,11 @@ function renderCatalog() {
       (groupPart?'#catalog/group/'+groupPart+'/'+queryPart:queryPart?'#catalog/search/'+queryPart:'#catalog'):
       '#catalog/photos/'+groupPart+'/'+queryPart;
     const controls=filter.value==='Console controls',studies=filter.value==='Vehicle studies';
-    main.querySelector('.catalog-shelves').hidden=shopping || florida || controls || studies;
-    main.querySelector('.page-heading h1').textContent=shopping || florida || controls || studies?filter.value:'Field catalog';
+    main.querySelector('.catalog-shelves').hidden=!!filter.value || !!search.value;
+    main.querySelector('.page-heading h1').textContent=shopping || florida || controls || studies?filter.value:'Browse';
     main.querySelector('.page-heading h1 + p').textContent=studies?'Inspect each car from five angles, then look up its recorded locations.':
       controls?'Find a shortcut for PlayStation 5 or Xbox Series X|S.':florida?'Look up a Leonida landmark by its in-game name or its Florida counterpart.':shopping?
-      (filter.value==='Clothes'?'Find a colourway, check its price and mark it collected at the shop.':'Find a cut for Jason or Lucia and keep a record of the styles you have tried.'):'Find an item, a card, a place or an image from Leonida.';
+      (filter.value==='Clothes'?'Find a colourway, check its price and mark it collected at the shop.':'Find a cut for Jason or Lucia and keep a record of the styles you have tried.'):'';
     if(photos) {
       main.querySelector('.catalog-shelves').hidden=true;
       main.querySelector('.page-heading h1').textContent='Picture catalog';
@@ -382,11 +424,14 @@ function renderCatalog() {
     const matches=catalogSearch(search.value,filter.value).filter(doc=>{
       if(photos && !catalogImage(doc,who.value)) return false;
       if(!shopping) return true;
+      if(exactPhoto.checked && !styleCapture(doc.data.style,who.value))return false;
       if(ready.checked && !styleComplete(doc.data.style)) return false;
       if(who.value==='Both characters' && status.value==='All items') return true;
       const heroes=styleHeroes(doc.data.style).filter(h=>who.value==='Both characters' || who.value===h);
       return heroes.some(h=>status.value==='All items' || styleOwned(doc.data.style,h)===(status.value==='In collection'));
     });
+    const landing=!photos && !filter.value && !search.value.trim();
+    if(landing){output.replaceChildren();return;}
     const shown=matches.slice(0,limit);
     const visual=shown.length && shown.every(d=>d.data.plate);
     if(studies && !photos) {
@@ -405,7 +450,7 @@ function renderCatalog() {
   const change=()=>{
     limit=32;
     const hash=photos?'#catalog/photos/'+encodeURIComponent(filter.value)+'/'+encodeURIComponent(search.value):filter.value?'#catalog/group/'+encodeURIComponent(filter.value)+(search.value?'/'+encodeURIComponent(search.value):''):search.value?'#catalog/search/'+encodeURIComponent(search.value):'#catalog';
-    history.replaceState({...history.state,shopWho:who.value,shopStatus:status.value,shopReady:ready.checked},'',hash);draw();
+    history.replaceState({...history.state,shopWho:who.value,shopStatus:status.value,shopReady:ready.checked,shopExactPhoto:exactPhoto.checked},'',hash);draw();
   };
-  search.oninput=change;filter.onchange=change;who.onchange=change;status.onchange=change;ready.onchange=change;draw();
+  search.oninput=change;filter.onchange=change;who.onchange=change;status.onchange=change;ready.onchange=change;exactPhoto.onchange=change;draw();
 }

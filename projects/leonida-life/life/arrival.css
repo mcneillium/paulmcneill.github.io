@@ -1,0 +1,32 @@
+.cinematic-opening{min-height:clamp(545px,calc(93svh - var(--bar-actual,64px)),970px)}
+.cinematic-opening .opening-photo img{object-position:66% 52%}
+.cinematic-opening .opening-scrim{background:linear-gradient(90deg,#171120cd 0%,#19132364 32%,transparent 59%),linear-gradient(0deg,#10121adc,transparent 43%)}
+.cinematic-opening .opening-inner{padding:clamp(18px,3vw,44px) max(var(--pad),5vw) clamp(24px,5vh,56px)}
+.cinematic-opening .studio-signature{width:clamp(138px,12vw,200px);margin:0 0 16px}
+.cinematic-opening .hero-copy{animation:none}
+.cinematic-opening h1.beta-name{width:clamp(220px,42vw,650px);max-width:100%;line-height:0}
+.cinematic-opening .life-wordmark{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 3px #21152965)}
+.cinematic-opening .hero-deck{margin:12px 0 18px;color:#fff4e5;font:600 clamp(1rem,1.5vw,1.3rem)/1.3 var(--ll-body,system-ui)}
+.cinematic-opening .hero-actions{display:flex;flex-wrap:wrap;gap:8px}
+.cinematic-opening .opening-meta .button{background:#181421bb;color:#ffefdc;border:1px solid #ffe2bf73}
+@media(max-width:700px){
+ .cinematic-opening{min-height:clamp(510px,calc(100svh - var(--bar-actual,64px) - 64px),810px)}
+ .cinematic-opening .opening-inner{padding:14px var(--pad) 22px}
+ .cinematic-opening .opening-meta .button{min-height:44px}
+ .cinematic-opening .opening-scrim{background:linear-gradient(0deg,#14111bf7,#17121eaf 21%,transparent 53%),linear-gradient(180deg,#1b172857,transparent 17%)}
+ .cinematic-opening .opening-photo img{object-position:center 39%}
+ .cinematic-opening h1.beta-name{width:min(79vw,380px)}
+ .cinematic-opening .studio-signature{margin-bottom:10px}
+ .cinematic-opening .hero-deck{margin:5px 0 12px}
+}
+.intro-controls,.intro-film-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.arrival-card{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;background:#191622;animation:vi-arrive 1.35s ease-out both}
+.vi-arrival-art{width:100%;height:100%;object-fit:cover;object-position:center;animation:vi-camera 1.35s ease-out both}
+@keyframes vi-arrive{0%,58%{opacity:1}100%{opacity:0}}
+@keyframes vi-camera{from{transform:scale(1.045)}to{transform:none}}
+dialog.vi-screening{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#1e1d28;color:#fff}
+.vi-screening video{display:block;width:100%;height:100%;object-fit:contain}
+.intro-film-controls{position:absolute;right:max(5%,env(safe-area-inset-right));bottom:max(6%,env(safe-area-inset-bottom))}
+.intro-film-controls button{min-height:44px;padding:0 1.2em;border:1px solid #fff6;border-radius:2em;background:#181820df;color:#fff;font:600 .95rem/1 system-ui;cursor:pointer}
+.vi-screening [role=status]{position:absolute;inset:auto 5% 18%;text-align:center}
+@media(prefers-reduced-motion:reduce){.arrival-card,.vi-arrival-art{animation:none}}

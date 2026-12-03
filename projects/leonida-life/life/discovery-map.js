@@ -14,10 +14,17 @@ function discoveryRecords() {
     const query = normalise([name,type,category,area,district,description,counterpart,service].join(' '));
     return {id,name,type,kind,x,y,area,district,description,shot,confidence,sources,category,counterpart,service,latitude,longitude,query};
   });
+  const landmarks=rows.filter(row=>row.type==='Named place' && row.confidence!=='unverified');
+  const landmarkCells=new Map();
+  for(const place of landmarks){
+    const key=Math.floor(place.x/32)+','+Math.floor(place.y/32);
+    if(!landmarkCells.has(key))landmarkCells.set(key,[]);
+    landmarkCells.get(key).push(place);
+  }
   discoveryIndex = {rows, byId:new Map(rows.map(row => [row.id,row])),
     searchIndex:rows.map(it=>({it,name:normalise(it.name),text:it.query})),
     types:new Map(rows.map(row=>[normalise(row.type),row.type])),
-    landmarks:rows.filter(row=>row.type==='Named place' && row.confidence!=='unverified')};
+    landmarks,landmarkCells};
   return discoveryIndex;
 }
 
@@ -67,7 +74,7 @@ function discoveryRoute() {
     const p=new URLSearchParams(value),x=Number(p.get('x')),y=Number(p.get('y')),zoom=Number(p.get('z'));
     if(!value || value.length>1400 || ids || extra.length || !p.has('x') || !p.has('y') ||
         !validDiscoveryPoint(x,y) || zoom<.75 || zoom>192 || !Number.isFinite(zoom)) return {invalidView:true};
-    return {camera:{x,y,zoom,theme:p.get('style'),district:p.get('district') || '',layer:p.get('layer') || '',
+    return {camera:{x,y,zoom,theme:p.get('style'),district:p.get('district') || '',layer:p.get('layer') || '',legend:p.get('legend') || '',
       query:p.get('q') || '',photosOnly:p.has('photos'),hide:p.has('hide')},id:p.get('pin') || ''};
   }
   if(kind==='checklist') return {checklist:extra.length?null:readDiscoveryChecklist(value,ids)};
@@ -117,12 +124,13 @@ function discoveryDefaults() {
 function rememberDiscovery() {
   const view = discoveryView;
   if (!view || !location.hash.startsWith('#discover')) return;
-  const {theme,district,query,layer,hide,photosOnly,limit,x,y,zoom} = view;
-  history.replaceState({...history.state,discovery:{theme,district,query,layer,hide,photosOnly,limit,x,y,zoom}},'');
+  const {theme,district,query,layer,legend,hide,photosOnly,limit,x,y,zoom} = view;
+  history.replaceState({...history.state,discovery:{theme,district,query,layer,legend,hide,photosOnly,limit,x,y,zoom}},'');
 }
 
 function unmountDiscoveryMap() {
   if (!discoveryView) return;
+  discoveryView.closeLegend?.();
   discoveryView.resize.disconnect();
   discoveryView.abort.abort();
   cancelAnimationFrame(discoveryView.frame);
@@ -148,7 +156,7 @@ function renderDiscoveryMap() {
     [...new Set(source.rows.map(row=>row.district).filter(Boolean))].sort().map(d=>'<option>'+esc(d)+'</option>').join('')+
     '</select></div><div class="discovery-switches"><label class="discovery-check"><input type="checkbox" id="discovery-photos"> With photo</label><label class="discovery-check"><input type="checkbox" id="discovery-hide"> Hide found locations</label></div>' +
     '<details class="coordinate-tool"><summary>Go to coordinates</summary><form id="discovery-coordinate-form"><label>Coordinate system<select name="system"><option value="map">Source map X / Y</option><option value="game">Game X / Y</option></select></label><div><label>X<input required type="number" step="any" name="x"></label><label>Y<input required type="number" step="any" name="y"></label></div><button type="submit">Show on map</button><small role="status"></small></form></details></details><div class="map-pane-switch" aria-label="Location display"><button type="button" data-pane-choice="map" aria-pressed="true">Map</button><button type="button" data-pane-choice="list" aria-pressed="false">Results</button></div></div>' +
-    '<details class="map-in-view"><summary>In view</summary><ol></ol></details><div id="discovery-results"></div></aside><div class="discovery-map-column">' +
+    '<button class="legend-clear" type="button" hidden></button><details class="map-in-view"><summary>In view</summary><ol></ol></details><div id="discovery-results"></div></aside><div class="discovery-map-column">' +
     '<div id="shop-map-context"></div><div class="discovery-stage"><canvas id="discovery-canvas" tabindex="0" role="region" aria-label="Discovery map. Drag to pan, pinch to zoom or use the arrow and plus or minus keys. Press Enter to inspect the centre. Every pin is also in the location index."></canvas>' +
     '<div class="discovery-map-buttons" aria-label="Map controls"><button type="button" data-discovery="in" aria-label="Zoom in">+</button><button type="button" data-discovery="out" aria-label="Zoom out">−</button><button type="button" data-discovery="fit" aria-label="Fit all matching locations">⛶</button></div>' +
     '<label class="map-style"><span id="map-style-label">Map style</span><select id="discovery-theme" aria-labelledby="map-style-label"><option value="field">Field atlas</option><option value="day">Daylight</option><option value="night">After dark</option><option value="street">Street and rail detail</option></select></label><span class="discovery-north" aria-hidden="true">↑ N</span><span class="discovery-scale" aria-hidden="true"></span></div>' +
@@ -158,6 +166,8 @@ function renderDiscoveryMap() {
   const view = discoveryView = {...discoveryDefaults(),source,layers,page,canvas,ctx:canvas.getContext('2d'),active:null,
     matches:[],hits:[],images:new Map(),rasters:new Map(),pointers:new Map(),frame:0,rememberTimer:0,abort:new AbortController()};
   const on=(node,type,fn,options={})=>node.addEventListener(type,fn,{signal:view.abort.signal,...options});
+  mountAtlasLegend(view);
+  on(page.querySelector('.legend-clear'),'click',()=>{view.legend='';discoveryFilterChanged();page.querySelector('#discovery-search').focus();});
   on(page,'click',discoveryClick);
   on(page,'click',event=>{
     const choice=event.target.closest('[data-pane-choice]');
@@ -199,10 +209,10 @@ function renderDiscoveryMap() {
   });
   on(page.querySelector('#discovery-search'),'input',e=>{
     discoveryPane(e.target.value?'list':'map');
-    view.query=e.target.value; view.layer=''; discoveryFilterChanged();
+    view.query=e.target.value; view.layer=''; view.legend=''; discoveryFilterChanged();
   });
   on(page.querySelector('#discovery-layer'),'change',e=>{
-    view.layer=e.target.value; discoveryFilterChanged();
+    view.layer=e.target.value; view.legend=''; discoveryFilterChanged();
   });
   on(page.querySelector('#discovery-theme'),'change',event=>{
     view.theme=event.target.value;
@@ -250,6 +260,7 @@ function syncDiscoveryRoute() {
   const previous = stored || route.camera || baseline;
   view.query = typeof previous.query === 'string' ? previous.query.slice(0,120) : '';
   view.layer = previous.layer === '' || view.layers.includes(previous.layer) ? previous.layer : baseline.layer;
+  view.legend=typeof legendRows.get(previous.legend)?.[2]==='function'?previous.legend:'';
   view.limit = Number.isInteger(previous.limit) ? clamp(previous.limit,28,view.source.rows.length) : 28;
   view.theme=discoveryThemes.includes(previous.theme)?previous.theme:baseline.theme;
   view.district=previous.district && view.source.rows.some(row=>row.district===previous.district)?previous.district:'';
@@ -316,8 +327,10 @@ function discoveryRefresh() {
     view.fuzzy=view.lastSearch.result.fuzzy && candidates.length>0;
   }
   view.matches=view.previewTrail ? view.previewTrail.stops.map(id=>view.source.byId.get(id)) : candidates.filter(row=>
-    (!view.district || row.district===view.district) && (!view.layer || discoveryLayer(row)===view.layer) &&
+    (!view.legend || legendMatch(view.legend,row)) && (!view.district || row.district===view.district) && (!view.layer || discoveryLayer(row)===view.layer) &&
     (!view.photosOnly || row.shot) && (!view.hide || !view.found.has(row.id)) && (!exactType || row.type===exactType));
+  const clear=view.page.querySelector('.legend-clear');
+  clear.hidden=!view.legend;clear.textContent=view.legend?'Clear filter · '+legendRows.get(view.legend)[0]:'';
   discoveryResults();
   const checklist=view.page.querySelector('.map-checklist');
   if(view.sharedChecklist!==undefined) checklist.open=true;
@@ -361,11 +374,12 @@ function discoveryResults() {
 function discoverySelect(row) {
   const view=discoveryView;
   if (!row) return;
+  view.closeLegend?.();
   rememberDiscovery();
   const foundHidden=view.hide && view.found.has(row.id);
   const next={...history.state?.discovery,x:row.x,y:row.y,zoom:Math.max(view.zoom,13),
     hide:foundHidden?false:view.hide};
-  if (!view.matches.includes(row)) { next.query=''; if(row.district!==next.district) next.district=''; next.layer=discoveryLayer(row); if (!row.shot) next.photosOnly=false; }
+  if (!view.matches.includes(row)) { next.legend=''; next.query=''; if(row.district!==next.district) next.district=''; next.layer=discoveryLayer(row); if (!row.shot) next.photosOnly=false; }
   if (location.hash===discoveryPinHref(row.id)) {
     history.replaceState({...history.state,discovery:next},'');
     syncDiscoveryRoute();
@@ -401,6 +415,7 @@ function discoveryInspect([px,py]) {
   const g=discoveryGeometry();
   const x=Number(((px-g.left)/g.scale).toFixed(4)),y=Number(((py-g.top)/g.scale).toFixed(4));
   if(!validDiscoveryPoint(x,y)) {notifyUser('Choose a point inside the Leonida atlas.');return;}
+  discoveryView.closeLegend?.();
   rememberDiscovery();
   navigate('#discover/point/'+x+'/'+y,false,{discovery:history.state?.discovery});
   const heading=discoveryView.page.querySelector('#discovery-coordinate-heading');
@@ -655,7 +670,7 @@ async function discoveryClick(event) {
       let hash=target.hash;
       if(cmd==='copy-view') {
         const params=new URLSearchParams({x:String(view.x),y:String(view.y),z:String(view.zoom),style:view.theme,layer:view.layer});
-        for(const [key,value] of Object.entries({q:view.query,district:view.district,pin:view.active?.id,photos:view.photosOnly,hide:view.hide}))
+        for(const [key,value] of Object.entries({q:view.query,legend:view.legend,district:view.district,pin:view.active?.id,photos:view.photosOnly,hide:view.hide}))
           if(value) params.set(key,String(value));
         hash='#discover/view/'+params;
       }
@@ -791,16 +806,56 @@ function discoveryImage(name) {
   const v=discoveryView;
   return loadDiscoveryImage(v.images,name,()=>{if(discoveryView===v) discoveryPaintSoon();});
 }
-function drawFieldAtlasTiles(ctx,g,imageFor) {
-  if(g.scale<=3.1) return;
+function drawFieldAtlasTiles(ctx,g,imageFor,repaint=discoveryPaintSoon,gameColours=false) {
+  if(!gameColours && g.scale<=1.25) return;
   const step=discoveryData.tile;
   for(let x=Math.floor(-g.left/g.scale/step)*step;x<=(g.w-g.left)/g.scale;x+=step){
     for(let y=Math.floor(-g.top/g.scale/step)*step;y<=(g.h-g.top)/g.scale;y+=step){
       const name=x+'-'+y;if(!discoveryTileSet.has(name))continue;
+      if(paintFieldTile(ctx,name,x,y,step,g,repaint,gameColours))continue;
       const tile=imageFor(name+'.svg');
       if(tile.complete && tile.naturalWidth)ctx.drawImage(tile,g.left+x*g.scale,g.top+y*g.scale,step*g.scale+.2,step*g.scale+.2);
     }
   }
+}
+
+function drawDiscoveryLabels(c,g,active,showRoutes,showPlaces,preview=false,boxes=[]) {
+  c.save();c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+  const px=x=>g.left+x*g.scale,py=y=>g.top+y*g.scale;
+  if(preview && active)boxes.push([px(active.x)-17,py(active.y)-41,px(active.x)+17,py(active.y)+6]);
+  function label(name,x,y,kind){
+    if(x<0 || y<0 || x>g.w || y>g.h)return;
+    const shield=kind==='route',place=kind==='place';
+    c.font=shield?'700 10px system-ui':place?'500 11px system-ui':'650 11px system-ui';
+    const half=c.measureText(name).width/2+5,offset=place?13:0,cy=y+offset;
+    const box=[x-half,cy-9,x+half,cy+9];
+    if(box[0]<3 || box[1]<3 || box[2]>g.w-3 || box[3]>g.h-3 ||
+      boxes.some(b=>box[0]<b[2] && box[2]>b[0] && box[1]<b[3] && box[3]>b[1]))return;
+    boxes.push(box);
+    if(shield){
+      c.fillStyle='#27383d';c.strokeStyle='#e5c690';c.lineWidth=1;
+      c.beginPath();c.roundRect(box[0],cy-7,2*half,14,3);c.fill();c.stroke();
+    }else{
+      c.lineWidth=3;c.strokeStyle='#1a272a';c.strokeText(name,x,cy);
+      if(place && preview){
+        c.beginPath();c.arc(x,y,2.5,0,2*Math.PI);c.fillStyle='#e4dec7';c.fill();c.lineWidth=1;c.stroke();
+      }
+    }
+    c.fillStyle=shield?'#ffdfab':place?'#dee6dc':'#f6f0e4';c.fillText(name,x,cy);
+  }
+  if(showRoutes)for(const [name,x,y] of discoveryData.routes)label(name,px(x),py(y),'route');
+  for(const [name,x,y] of discoveryData.districts)label(name.toUpperCase(),px(x),py(y),'district');
+  if(showPlaces){
+    const cells=discoveryRecords().landmarkCells,visible=[];
+    const minX=Math.floor(-g.left/g.scale/32),minY=Math.floor(-g.top/g.scale/32);
+    const maxX=Math.floor((g.w-g.left)/g.scale/32),maxY=Math.floor((g.h-g.top)/g.scale/32);
+    for(let x=minX;x<=maxX;x++)for(let y=minY;y<=maxY;y++)
+      for(const place of cells.get(x+','+y)||[])if(place!==active)visible.push(place);
+    const distance=p=>Math.hypot(px(p.x)-g.w/2,py(p.y)-g.h/2);
+    visible.sort((a,b)=>distance(a)-distance(b));
+    for(const place of visible)label(place.name,px(place.x),py(place.y),'place');
+  }
+  c.restore();
 }
 
 function mapPixelRatio(width,height) {
@@ -847,31 +902,16 @@ function paintDiscovery() {
   if(v.canvas.width!==Math.round(g.w*dpr)||v.canvas.height!==Math.round(g.h*dpr)) {
     v.canvas.width=Math.round(g.w*dpr);v.canvas.height=Math.round(g.h*dpr);
   }
-  c.setTransform(dpr,0,0,dpr,0,0);c.imageSmoothingQuality='high';c.fillStyle='#10222c';c.fillRect(0,0,g.w,g.h);
+  c.setTransform(dpr,0,0,dpr,0,0);c.imageSmoothingQuality='high';const gameColours=v.legendDialog?.open && v.theme==='field';c.fillStyle=gameColours?'#45bfd0':'#10222c';c.fillRect(0,0,g.w,g.h);
   const px=x=>g.left+x*g.scale,py=y=>g.top+y*g.scale;
   const overview=discoveryImage('overview.webp');
   const baseImage=overview.naturalWidth ? overview : window.leonidaAtlasOverview;
-  if(baseImage?.naturalWidth) c.drawImage(baseImage,px(discoveryWorld.x),py(discoveryWorld.y),discoveryWorld.w*g.scale,discoveryWorld.h*g.scale);
-  if(v.theme==='field') drawFieldAtlasTiles(c,g,discoveryImage);
+  if(!gameColours && baseImage?.naturalWidth) c.drawImage(baseImage,px(discoveryWorld.x),py(discoveryWorld.y),discoveryWorld.w*g.scale,discoveryWorld.h*g.scale);
+  if(v.theme==='field') drawFieldAtlasTiles(c,g,discoveryImage,discoveryPaintSoon,gameColours);
   else drawDiscoveryRaster(v,c,g,dpr,()=>{if(discoveryView===v) discoveryPaintSoon();});
   if(v.theme==='street')streetDetail(c,g);
   c.lineJoin='round';c.textAlign='center';c.textBaseline='middle';
-  const labelBoxes=[];
-  const annotate=(name,x,y,colour,font)=>{
-    if(x<15||x>g.w-15||y<12||y>g.h-12)return;
-    c.font=font;
-    const half=c.measureText(name).width/2+5;
-    if(x-half<0 || x+half>g.w || labelBoxes.some(b=>Math.abs(b.y-y)<16 && x+half>b.left && x-half<b.right))return;
-    labelBoxes.push({left:x-half,right:x+half,y});
-    c.lineWidth=3;c.strokeStyle='#162126';c.strokeText(name,x,y);
-    c.fillStyle=colour;c.fillText(name,x,y);
-  };
-  if(v.zoom>3) for(const [name,x,y] of discoveryData.routes)annotate(name,px(x),py(y),'#ecc69a','11px monospace');
-  for(const [name,x,y] of discoveryData.districts)annotate(name.toUpperCase(),px(x),py(y),'#efe9db','600 11px system-ui');
-  if(v.zoom>=9) for(const place of v.source.landmarks) {
-    if(place===v.active || place.name.length>45)continue;
-    annotate(place.name,px(place.x),py(place.y)+12,'#c3cfc5','11px system-ui');
-  }
+  drawDiscoveryLabels(c,g,v.active,v.zoom>3,v.zoom>=9);
   const trail=v.previewTrail || activeDiscoveryTrail();
   const trailRows=(trail?.stops || []).map(id=>v.source.byId.get(id)).filter(Boolean);
   const trailSet=new Set(trailRows);
@@ -896,8 +936,8 @@ function paintDiscovery() {
     hits.push(bin);
     const x=bin.px,y=bin.py,done=n===1&&v.found.has(bin.rows[0].id);
     c.beginPath();c.arc(x,y,n>1?12:5.5,0,2*Math.PI);c.fillStyle=n>1?'#1b303a':done?'#a4d6c6':'#f5c69f';
-    c.fill();c.strokeStyle=n>1?'#e89a63':'#132026';c.lineWidth=2;c.stroke();
-    if(n===1 && !done && v.zoom>=8) {
+    c.fill();c.strokeStyle=n>1?(gameColours?'#edeadf':'#e89a63'):'#132026';c.lineWidth=2;c.stroke();
+    if(n===1 && !done && (v.zoom>=8 || gameColours)) {
       const key=bin.rows[0].id.replace(/-\d+$/,'');
       if(discoveryIconNames.has(key)) {
         const pin=discoveryImage('icons/pins/'+key+'.webp');
@@ -932,6 +972,13 @@ function paintDiscovery() {
     const x=px(v.point.x),y=py(v.point.y);
     c.beginPath();c.moveTo(x-13,y);c.lineTo(x+13,y);c.moveTo(x,y-13);c.lineTo(x,y+13);
     c.strokeStyle='#142027';c.lineWidth=5;c.stroke();c.strokeStyle='#8bf1db';c.lineWidth=2;c.stroke();
+  }
+  for(const [key,point] of Object.entries(state.atlasMarks || {})){
+    if(legendRows.get(key)?.[2]!=='mark' || !point || !validDiscoveryPoint(point.x,point.y))continue;
+    const x=px(point.x),y=py(point.y);
+    c.fillStyle='#72efcb';c.strokeStyle='#102629';c.lineWidth=2;
+    c.beginPath();c.moveTo(x,y-8);c.lineTo(x+7,y);c.lineTo(x,y+8);c.lineTo(x-7,y);c.closePath();c.fill();c.stroke();
+    annotate(legendRows.get(key)[0],x,y-18,'#fff','bold 12px system-ui');
   }
   v.hits=hits;
   const inView=v.page.querySelector('.map-in-view');

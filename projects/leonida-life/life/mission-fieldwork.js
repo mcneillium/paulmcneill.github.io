@@ -125,6 +125,70 @@ const guidePinStops = {
   'flowers': [['safehouse-001', 'Jason’s house (delivery address)']],
   'reveal-gellhorn': [['safehouse-003', 'Starlet Motel']],
 };
+
+// These are destinations for individual actions. A mission's general starting
+// area cannot identify where a later objective takes place.
+const walkthroughPins = {
+  'gone-fishing': {'step-4':['landmark-002','safehouse-001']},
+  'get-the-chop': {'step-1':['haircut-004']},
+  'groceries': {'step-3':['safehouse-001']},
+  'necklace': {'step-1':['smash-n-grab-001']},
+  'shirleys-errand': {'step-1':['random-event-075'], 'step-2':['liquor-store-002'], 'step-3':['random-event-075']},
+  'enc-tree-effigies': {'step-2':['random-event-055'], 'step-3':['random-event-056'], 'step-4':['random-event-057']},
+};
+const scenesByMission = new Map(Object.entries(missionSceneData).map(([title,stages])=>[normalise(title),stages]));
+const fishingPhotos = {
+  'step-1':['ed65978f3401629d4e04','Jason and Cal collecting the packages by boat'],
+  'step-2':['bf25e955e1c20895cd47','The meeting on the swamp dock'],
+  'step-3':['8c6e02782ed19ffb401e','The turbine landmark near Donnie’s shack'],
+  'step-4':['0637cd7eaf688bca2c8c','Landing the seaplane at Brian’s Marina'],
+};
+
+function walkthroughPhoto(src, caption) {
+  return '<figure><button type="button" class="location-photo" aria-label="'+esc('Enlarge '+caption)+'">'+
+    '<img loading="lazy" decoding="async" alt="'+esc(caption)+'" src="'+esc(src)+'"></button><figcaption>'+
+    esc(caption)+'</figcaption></figure>';
+}
+
+function walkthroughStepLocation(item,stepId) {
+  const ids = walkthroughPins[item.id]?.[stepId] || [];
+  const scene = item.id==='gone-fishing' && fishingPhotos[stepId];
+  const frame = scene ? '<div class="walkthrough-frame">'+walkthroughPhoto(gtaBasePhoto(scene[0]),scene[1])+'</div>' : '';
+  return frame+ids.map(id=>{
+    const pin = discoveryRecords().byId.get(id);
+    if (!pin) return '';
+    const path = discoveryPinHref(id);
+    const label = item.encounter?.discoveryStops?.find(stop=>stop.id===id)?.label || pin.name;
+    const photo = pin.shot && !scene ? walkthroughPhoto(discoveryCaptureBase+encodeURIComponent(pin.shot),'Location reference · '+label) : '';
+    return '<div class="walkthrough-stop">'+photo+'<div><a href="'+esc(path)+'">'+icon('waypoint')+esc(label)+'</a>'+
+      '<small>'+esc(discoveryArea(pin))+'</small>'+pinPreviewButton(path,label)+'</div></div>';
+  }).join('');
+}
+
+function missionSceneStage(stages, index) {
+  const [title,assets] = stages[index];
+  return '<div class="mission-scene-photos">'+assets.map((asset,i)=>
+    walkthroughPhoto(gtaBasePhoto(asset),title+(assets.length>1?' · '+(i+1)+' of '+assets.length:''))).join('')+'</div>';
+}
+
+function missionSceneGallery(item) {
+  const mission = missionForGuide(item);
+  const stages = mission && scenesByMission.get(normalise(mission.title));
+  if (!stages?.length) return '';
+  return '<section class="mission-scenes" data-scene-guide="'+esc(item.id)+'"><h3>Mission photos</h3>'+
+    '<label>Choose an objective<select>'+stages.map(([title],i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(title)+'</option>').join('')+
+    '</select></label><div class="mission-scene-stage">'+missionSceneStage(stages,0)+'</div></section>';
+}
+
+document.addEventListener('change',event=>{
+  const gallery = event.target.closest('.mission-scenes');
+  if (!gallery || !event.target.matches('select')) return;
+  const guide = findItem('guide',gallery.dataset.sceneGuide);
+  const mission = guide && missionForGuide(guide);
+  const stages = mission && scenesByMission.get(normalise(mission.title));
+  const index = event.target.selectedIndex;
+  if (stages?.[index]) gallery.querySelector('.mission-scene-stage').innerHTML=missionSceneStage(stages,index);
+});
 let discoveryDistrictNames;
 function pinDirections(mission, item) {
   const parts = (missionEvidence[mission.source].start || '').split('>').map(part => part.trim()).reverse();
@@ -234,17 +298,4 @@ document.addEventListener('toggle', event => {
 
 function menuLink(view, label) {
   return '<a href="#' + view + '" data-action="nav" data-id="' + view + '">' + (view==='radio'?'<img class="directory-station" src="Studio-Kit/assets/radio/flash-fm.webp" alt="">':'') + esc(label) + '</a>';
-}
-
-function studioDirectory() {
-  const groups = [
-    ['Maps & guides', [['atlas','Regional atlas'],['discover','Discovery map'],['catalog','Field catalog'],['guides','Walkthroughs'],['routes','Route book'],['field','Field encyclopedia'],['database','Leonida database'],['garage','Vehicle compendium'],['cheats','Cheat codes']]],
-    ['Your playthrough', [['session','My Session'],['friends','Friends'],['profiles','Profiles and playthroughs'],['wardrobe','Character wardrobe'],['tonight','Tonight in Leonida'],['assistant','Ask Dispatch']]],
-    ['Media & history', [['legacy','The GTA legacy'],['radio','Broadcasts'],['gallery','Gallery'],['hd','HD gallery']]],
-  ];
-  return onlineMenuLink() + '<nav class="studio-directory" aria-label="Studio directory">' + groups.map(([heading,links]) =>
-    '<section><h3>' + heading + '</h3>' + links.map(([view,label]) => menuLink(view,label)).join('') + '</section>').join('') +
-    '<section><h3>Studio</h3>' + menuLink('style','Production style guide') +
-    menuLink('welcome','Replay intro') + '<a href="life/privacy.html">Privacy</a></section></nav>' +
-    '<div class="directory-settings">' + "<button type='button' class='button' data-preferences='narration'>Voice studio</button>" + action('sound','Sound settings') + action('spoilers','Spoiler settings') + installAction() + '</div><footer class="directory-footer">' + menuLink('credits','Credits') + '</footer>';
 }

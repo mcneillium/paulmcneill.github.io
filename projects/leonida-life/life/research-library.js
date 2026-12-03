@@ -31,11 +31,12 @@ function researchView() {
     const locations = byVehicle.get(normalise(name)) || [];
     const capture = locations.find(p=>p.shot);
     const study=carStudies.find(item=>item.name===name);
+    const photo=matchedVehiclePhoto(name);
     const media=vehicleCatalogImage(name);
     const useCapture=capture && !vehiclePhotos[name];
-    const image=useCapture?discoveryCaptureBase+encodeURIComponent(capture.shot):media?.[0] || '';
-    const credit=useCapture?'Community map capture':media?.[1] || '';
-    return {name,group,info:maker,stats,image,credit,locations,study};
+    const image=photo?photo[1]:useCapture?discoveryCaptureBase+encodeURIComponent(capture.shot):media?.[0] || '';
+    const credit=photo?photo[4]:useCapture?'Community map capture':media?.[1] || '';
+    return {name,group,info:maker,stats,image,credit,locations,study,photo};
   }) : wildlife ? wildlifeResearch.map(row=>({...row,info:row.photo?.species || '',
     image:row.photo?ASSETS+'wildlife/'+row.photo.file:'',credit:row.photo?'Real-world species · '+row.photo.credit+' / iNaturalist · CC0':''})) :
     visiblePins.map(p=>({name:p.name,group:p.type,info:discoveryArea(p),image:p.shot?discoveryCaptureBase+encodeURIComponent(p.shot):'',
@@ -50,25 +51,26 @@ function researchView() {
       wildlife?'Study wildlife with binoculars. In water, swim near the animal for the study prompt. Species photographs are real-world identification references.' :
       'Location photographs and coordinates open in the discovery map. Your spoiler settings apply here.')+'</p>'+
     '<div class="research-filters"><label>Search records<input type="search" maxlength="100"></label><label>Category<select>'+
-    choices([['','All categories'],...groups.map(g=>[g,g])],'')+'</select></label><label><input class="photos-only" type="checkbox"> With pictures</label></div>'+
+    choices([['','All categories'],...groups.map(g=>[g,g])],'')+'</select></label><label><input class="photos-only" type="checkbox"> With pictures</label>'+(vehicles?'<label><input class="hd-photos" type="checkbox"> HD photos only</label>':'')+'</div>'+
     '<p class="research-count" role="status"></p><ul class="research-grid"></ul><button class="button research-more">Show more</button>'+
     '</section>';
   const page=main.querySelector('.research-page'),search=page.querySelector('[type=search]'),category=page.querySelector('select');
   const photos=page.querySelector('.photos-only'),more=page.querySelector('.research-more'),list=page.querySelector('ul');
+  const hd=page.querySelector('.hd-photos');
   const params=new URLSearchParams(location.hash.split('/')[2] || '');
   search.value=params.get('q') || '';
   const restored=history.state?.researchFilters;
   let limit=24;
   if (restored?.section===section) {
-    search.value=restored.query;category.value=restored.group;photos.checked=restored.photos;limit=restored.limit;
+    search.value=restored.query;category.value=restored.group;photos.checked=restored.photos;limit=restored.limit;if(hd)hd.checked=!!restored.hd;
   }
   function paint() {
     const query=normalise(search.value);
-    const found=records.filter(r=>(!category.value || category.value===r.group) && (!photos.checked || r.image) &&
+    const found=records.filter(r=>(!category.value || category.value===r.group) && (!photos.checked || r.image) && (!hd?.checked || isHdVehiclePhoto(r.photo)) &&
       (!query || normalise([r.name,r.info,r.group].join(' ')).includes(query)));
     page.querySelector('.research-count').textContent=found.length+' of '+records.length+' records';
     list.innerHTML=found.slice(0,limit).map(r=>'<li>'+
-      (r.image?'<figure><img loading="lazy" src="'+esc(r.image)+'" alt="'+esc((wildlife?'Real-world photograph of ':'')+r.name)+'"><figcaption>'+esc(r.credit)+'</figcaption></figure>':'')+
+      (r.photo?'<figure>'+vehiclePhotoButton(r.name,r.photo)+'<figcaption>'+esc(r.credit)+'</figcaption></figure>':r.image?'<figure><img loading="lazy" src="'+esc(r.image)+'" alt="'+esc((wildlife?'Real-world photograph of ':'')+r.name)+'"><figcaption>'+esc(r.credit)+'</figcaption></figure>':'')+
       '<div><small>'+esc(r.group)+'</small><h2>'+esc(r.name)+'</h2>'+(r.info?'<p>'+esc(r.info)+'</p>':'')+
       (r.stats?'<dl>'+r.stats.map((v,i)=>'<div><dt>'+ratingLabels[i]+'</dt><dd>'+v.toFixed(1)+'</dd></div>').join('')+'</dl>':'')+
       (r.study?catalogAnchor('#catalog/study/'+r.study.id,'View all five illustrations'):'')+
@@ -76,9 +78,10 @@ function researchView() {
       '</div></li>').join('');
     if(!found.length) list.innerHTML='<li><p>No matching records. Try a different name or category.</p></li>';
     more.hidden=found.length<=limit;
-    history.replaceState({...history.state,researchFilters:{section,query:search.value,group:category.value,photos:photos.checked,limit}},'');
+    history.replaceState({...history.state,researchFilters:{section,query:search.value,group:category.value,photos:photos.checked,hd:hd?.checked,limit}},'');
   }
-  for(const input of [search,category,photos]) input.addEventListener(input===search?'input':'change',()=>{limit=24;paint();});
+  for(const input of [search,category,photos,hd].filter(Boolean)) input.addEventListener(input===search?'input':'change',()=>{limit=24;paint();});
+  list.onclick=e=>{const button=e.target.closest('[data-car-photo]');if(button)openVehiclePhoto(button);};
   more.onclick=()=>{limit+=24;paint();};
   paint();
 }

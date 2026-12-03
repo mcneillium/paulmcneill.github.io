@@ -1,6 +1,6 @@
-self.LEONIDA_SHOWCASE = {"revision": "b67066db23c9e91b", "bundledSources": ["guides.js", "missions.js", "life/content.js", "life/broadcast-data.js", "life/photo-data.js", "life/code-data.js", "life/cheat-book.js", "life/pilot-stock.js", "life/community-reference-data.js", "life/community-reference.js", "life/vehicle-research-data.js", "life/wildlife-research-data.js", "life/research-library.js", "life/edition-data.js", "life/encounter-guides.js", "life/completion-guides.js", "life/landmark-hunts.js", "life/finders.js", "life/chapter-five-guides.js", "life/mission-evidence-data.js", "life/mission-fieldwork.js", "life/early-mission-guides.js", "life/vice-mission-guides.js", "life/late-mission-guides.js", "life/open-map-search.js", "life/open-map-data.js", "life/discovery-data.js", "life/card-sets-data.js", "life/card-guides.js", "life/style-items-data.js", "life/meowdb-style-data.js", "life/preferences.js", "life/narration.js", "life/style-art.js", "life/style-shopping.js", "life/state.js", "life/hd-data.js", "life/legacy-data.js", "life/glyphs.js", "life/map.js", "life/interface.js", "life/profiles.js", "life/edition.js", "life/archive.js", "life/route-places.js", "life/route-postcard.js", "life/route-book.js", "life/legacy.js", "life/dispatch.js", "life/release-config.js", "life/dispatch-sources.js", "life/hd-gallery.js", "life/street-vectors.js", "life/discovery-map.js", "life/companion-map.js", "life/friends.js", "life/plates-data.js", "life/florida-places.js", "life/controller-shortcuts.js", "life/vehicle-studies.js", "life/detail-catalogue-data.js", "life/catalog-search.js", "life/mobile-navigation.js", "life/secondary.js", "Studio-Kit/design/tokens.css", "life/interface.css", "life/edition.css", "life/route-book.css", "life/hd-gallery.css", "life/archive-room.css", "life/fieldwork.css", "life/discovery-map.css", "life/friends.css", "life/beta.css"], "files": ["play.html", "companion-d69eb82a762cef4f.css", "life/companion-7509d70b291a2846.js", "life/catalog-a182de4ee1292d53.json", "life/catalog-5be17bdd2e981a84.json", "life/catalog-479d634e4a31f974.json", "life/catalog-00d06947ce1986b9.json", "showcase/site.js", "showcase/site.css", "showcase/wardrobe.webp", "showcase/discover.webp", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
+self.LEONIDA_SHOWCASE = {"revision": "bd8b1e41c694bd34", "bundledSources": ["guides.js", "missions.js", "life/content.js", "life/broadcast-data.js", "life/photo-data.js", "life/code-data.js", "life/cheat-book.js", "life/pilot-stock.js", "life/community-reference-data.js", "life/vehicle-variant-photos.js", "life/vehicle-extra-photos.js", "life/vehicle-photo-data.js", "life/community-reference.js", "life/vehicle-research-data.js", "life/wildlife-research-data.js", "life/research-library.js", "life/edition-data.js", "life/encounter-guides.js", "life/completion-guides.js", "life/landmark-hunts.js", "life/finders.js", "life/chapter-five-guides.js", "life/mission-evidence-data.js", "life/mission-scenes-data.js", "life/mission-fieldwork.js", "life/early-mission-guides.js", "life/vice-mission-guides.js", "life/late-mission-guides.js", "life/open-map-search.js", "life/open-map-data.js", "life/discovery-data.js", "life/card-sets-data.js", "life/card-guides.js", "life/style-items-data.js", "life/meowdb-style-data.js", "life/preferences.js", "life/narration.js", "life/style-art.js", "life/style-shopping.js", "life/state.js", "life/hd-data.js", "life/legacy-data.js", "life/glyphs.js", "life/map.js", "life/arrival.js", "life/interface.js", "life/profiles.js", "life/edition.js", "life/archive.js", "life/route-places.js", "life/route-postcard.js", "life/route-book.js", "life/legacy.js", "life/dispatch.js", "life/release-config.js", "life/dispatch-sources.js", "life/hd-gallery.js", "life/field-geometry.js", "life/street-vectors.js", "life/atlas-legend.js", "life/discovery-map.js", "life/companion-map.js", "life/friends.js", "life/plates-data.js", "life/florida-places.js", "life/controller-shortcuts.js", "life/vehicle-studies.js", "life/detail-catalogue-data.js", "life/gtabase-data.js", "life/gtabase.js", "life/catalog-search.js", "life/mobile-navigation.js", "life/pause-menu.js", "life/radio-directory.js", "life/secondary.js", "Studio-Kit/design/tokens.css", "life/interface.css", "life/edition.css", "life/route-book.css", "life/hd-gallery.css", "life/archive-room.css", "life/fieldwork.css", "life/discovery-map.css", "life/friends.css", "life/beta.css", "life/arrival.css", "life/pause-menu.css", "life/atlas-legend.css"], "files": ["play.html", "companion-7f0addeb5b47a8c8.css", "life/companion-fe4610e405c8f148.js", "life/catalog-c64e2ae611e84616.json", "life/catalog-c03da524eaf7a9ae.json", "life/catalog-a182de4ee1292d53.json", "life/catalog-5be17bdd2e981a84.json", "life/catalog-479d634e4a31f974.json", "life/catalog-00d06947ce1986b9.json", "life/catalog-0c578cc465dc5853.json", "showcase/site.js", "showcase/site.css", "showcase/wardrobe.webp", "showcase/discover.webp", "showcase/atlas.webp", "showcase/routes.webp", "showcase/legacy.webp"]};
 // Each edition installs its own shell; account responses never enter Cache Storage.
-const EDITION = 'll-field-5c27481b8ed9';
+const EDITION = 'll-field-9c8d25350e12';
 const MAP_PACKS = 'leonida-map-rockstar-print-2026-11-crop1';
 const scopePath = new URL(self.registration.scope).pathname;
 const shellPrefix = scopePath === '/' ? 'll-field-' : 'll-project:' + scopePath + ':';
@@ -11,8 +11,11 @@ const base = [
   './',
   'life/assets/discovery/street-network.js','life/assets/media-index.json',
   'life/florida-places.js',
-  'life/mobile-navigation.js',
-  'life/landmark-hunts.js','life/cheat-book.js','life/controller-shortcuts.js','life/vehicle-studies.js',
+  'life/mobile-navigation.js','life/pause-menu.js','life/pause-menu.css','life/atlas-legend.js','life/atlas-legend.css','life/narration.js','life/assets/voice-scenes/audition-lucia.mp3','life/assets/voice-scenes/audition-lucia_gta6.mp3','life/assets/gtabase/images/d08df24303b1cc565cee.webp','life/assets/gtabase/images/a4ab9aa62792cd60d80a.webp','life/gtabase.js','life/gtabase-data.js',
+  'life/vehicle-variant-photos.js','life/vehicle-extra-photos.js','life/mission-scenes-data.js','life/assets/vi-opening.webp','life/assets/leonida-life.svg','life/vehicle-photo-data.js',
+  'life/assets/studio-sunset.webp','life/assets/studio-promenade.webp','life/assets/studio-shore.webp',
+  ...['circoloco-records','cocoteo-fm','back-country-radio','afrobank-fm','the-chamber','flash-fm','dirty-south-classics'].map(id=>'Studio-Kit/assets/radio/'+id+'.webp'),
+  'life/arrival.js','life/arrival.css','life/radio-directory.js','life/assets/arrival-landscape.webp','life/assets/arrival-portrait.webp','life/field-geometry.js','life/landmark-hunts.js','life/cheat-book.js','life/controller-shortcuts.js','life/vehicle-studies.js',
   ...['ps5','xbox'].flatMap(p=>['left','right','up','exit','rest','door','stick','trigger'].map(b=>'life/assets/controller/'+p+'-'+b+'.webp')),
   ...['zorrusso','tsunami-zorrusso','toros','twinstripe-vigero','comet-s2','comet-s2-cabrio'].flatMap(s=>
     ['thumb','three-quarter','front','rear','side-left','side-right'].map(a=>'life/assets/vehicle-studies/'+s+'/'+a+'.webp')),
@@ -124,7 +127,7 @@ self.addEventListener('install', (e) =>
   e.waitUntil(
     caches
       .open(shellName)
-      .then((c) => c.addAll(base.filter(path => !bundledSources.has(path))))
+      .then((c) => c.addAll([...new Set(base.filter(path => !bundledSources.has(path)))]))
       .then(() => self.skipWaiting()),
   ),
 );
@@ -150,10 +153,33 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     (async () => {
       const cache = await caches.open(shellName);
+      // Keep the film off the initial download. Media elements can request ranges
+      // even for the first frame, so keep a complete response for offline replay.
+      if (u.pathname.slice(appPath.length) === 'life/assets/vi-opening.mp4') {
+        let film = await cache.match(u.href);
+        if (!film) {
+          film = await fetch(u.href);
+          if (film.status !== 200) return film;
+          try { await cache.put(u.href, film.clone()); } catch { /* Playback still works online. */ }
+        }
+        const range = e.request.headers.get('Range');
+        if (!range) return film;
+        const part = /^bytes=(\d*)-(\d*)$/i.exec(range);
+        const blob = await film.blob(), size = blob.size;
+        const start = part?.[1] ? Number(part[1]) : Math.max(0, size - Number(part?.[2]));
+        const end = part?.[1] && part[2] ? Math.min(size-1, Number(part[2])) : size-1;
+        if (!part || (!part[1] && !part[2]) || start > end || start >= size)
+          return new Response(null, {status:416, headers:{'Content-Range':'bytes */'+size}});
+        return new Response(blob.slice(start,end+1), {status:206, headers:{
+          'Content-Type':'video/mp4','Content-Length':String(end-start+1),
+          'Accept-Ranges':'bytes','Content-Range':'bytes '+start+'-'+end+'/'+size
+        }});
+      }
       const hit = await cache.match(e.request);
       if (hit) return hit;
       const path = u.pathname.slice(appPath.length);
-      if (/^life\/assets\/vehicle-profiles\/[a-z0-9-]+\.webp$/.test(path) || /^life\/assets\/plates\/[a-z0-9-]+\.webp$/.test(path) ||
+      if (/^life\/assets\/gtabase\/(?:edition\.json|images\/[a-f0-9]{20}\.webp|(?:records|words)\/[a-f0-9]{2}-[a-f0-9]{12}\.(?:js|dat))$/.test(path) ||
+          /^life\/assets\/(?:vehicle-profiles|vehicle-photos|vehicle-hd)\/[a-z0-9-]+\.webp$/.test(path) || /^life\/assets\/plates\/[a-z0-9-]+\.webp$/.test(path) ||
           /^life\/assets\/meowdb-style\/[\w-]+\.webp$/.test(path) ||
           /^life\/assets\/wildlife\/\d+\.webp$/.test(path) ||
           /^life\/assets\/hd\/[a-z0-9-]+-(?:screen\.webp|detail\.webp|original\.jpg)$/.test(path) ||

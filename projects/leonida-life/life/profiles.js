@@ -99,6 +99,7 @@ function validatePlaythrough(input) {
   if (!validTripBook(s)) throw Error('Invalid saved routes.');
   if (!validStyleChecklist(s.styleChecklist)) throw Error('Invalid shopping checklist.');
   if (!validVehicleScans(s.vehicleScans)) throw Error('Invalid vehicle scan checklist.');
+  if (!validAtlasMarks(s.atlasMarks)) throw Error('Invalid personal map positions.');
   if (!validDiscoveryFound(s.discoveryFound)) throw Error('Invalid discovery checklist.');
   if (!validDiscoveryTrailBook(s.discoveryTrails)) throw Error('Invalid discovery itineraries.');
   const core = validateImport({ ...s, format: 'leonida-life-session', version: 2 });
