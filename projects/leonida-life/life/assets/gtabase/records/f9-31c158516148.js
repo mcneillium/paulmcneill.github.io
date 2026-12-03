@@ -1,1 +1,1 @@
-window.leonidaGtaBaseParts["f9"]=fetch(new URL("f9-31c158516148.dat",document.currentScript.src)).then(r=>{if(!r.ok)throw Error("Unavailable");return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json()});
+window.leonidaGtaBaseParts["f9"]=fetch(new URL("f9-31c158516148.dat",document.currentScript.src)).then(r=>{if(!r.ok)throw Error("Unavailable");return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json()}).catch(e=>{gtaBasePartLoads.delete("records/f9");throw e});

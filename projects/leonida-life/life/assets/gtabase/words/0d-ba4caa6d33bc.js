@@ -1,1 +1,1 @@
-window.leonidaGtaBaseWords["0d"]=fetch(new URL("0d-ba4caa6d33bc.dat",document.currentScript.src)).then(r=>{if(!r.ok)throw Error("Unavailable");return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json()});
+window.leonidaGtaBaseWords["0d"]=fetch(new URL("0d-ba4caa6d33bc.dat",document.currentScript.src)).then(r=>{if(!r.ok)throw Error("Unavailable");return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json()}).catch(e=>{gtaBasePartLoads.delete("words/0d");throw e});
