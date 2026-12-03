@@ -8,3 +8,7 @@ The single-thread WebAssembly runtime is @wllama/wllama 2.3.7 with llama.cpp. Se
 https://github.com/ngxson/wllama
 https://github.com/ggml-org/llama.cpp
 Android includes these files at install time. On supported web installations, selecting Pocket AI stores the model locally on first use.
+
+Qwen2.5-0.5B-Instruct-GGUF is an optional user-installed model from Qwen, licensed under Apache 2.0.
+https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67
+The installer verifies the Q4_K_M file using js-sha256 by Chen, Yi-Cyuan (MIT). See SHA256-LICENSE.txt.

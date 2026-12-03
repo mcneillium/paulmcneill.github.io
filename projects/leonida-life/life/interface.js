@@ -46,9 +46,9 @@ function openSourceRecord(button) {
   let body;
   if (film) {
     const file = film.art.split('/').pop().replace(/\.webp$/, '.mp4');
-    body = '<video controls playsinline preload="none" poster="'+esc(film.art)+'" src="'+esc(ASSETS+'films/'+file)+'"></video>';
+    body = '<video controls playsinline preload="none" poster="'+esc(film.art)+'" src="'+esc('https://mcneillium.github.io/leonida-life-media/life/assets/films/'+file)+'"></video>';
   } else if (photo) {
-    body = '<img class="source-image" src="'+esc(ASSETS+'hd/'+photo.id+'-original.jpg')+'" alt="'+esc(photo.title)+'"><p>'+esc(photo.author)+'</p>';
+    body = '<img class="source-image" src="'+esc('https://mcneillium.github.io/leonida-life-media/life/assets/hd/'+photo.id+'-original.jpg')+'" alt="'+esc(photo.title)+'"><p>'+esc(photo.author)+'</p>';
   } else if (button.closest('.credits-page') && id.startsWith('https://')) {
     body = '<p class="source-address">'+esc(id)+'</p>';
     if ([discoverySource,'https://github.com/fbritoferreira/gta6','https://creativecommons.org/licenses/by/4.0/'].includes(id)) {
@@ -148,11 +148,13 @@ function leaveWelcome(id, invoker) {
   if (id) selectRegion(id, invoker);
   else nav('atlas');
 }
+let renderedRouteHash;
 function applyRoute() {
   const next = readRoute();
   const previous = route;
   if (previous?.view !== next.view) {
     if (previous) endStudioIntro?.();
+    if (previous?.view==='hd' && utilityDialog.open && utilityDialog.dataset.utility==='hd') closeUtility();
     if(previous?.view==='assistant')stopDispatch();
     if (previous?.view === 'discover') unmountDiscoveryMap();
     if (previous) {
@@ -181,6 +183,10 @@ function applyRoute() {
   if (next.view === 'discover' && previous?.view === 'discover') syncDiscoveryRoute();
   if (next.view === 'database' && previous?.view === 'database') researchView();
   if (next.view === 'catalog' && previous?.view === 'catalog') renderCatalog();
+  if (next.view === 'legacy' && previous?.view === 'legacy') renderLegacy();
+  if (next.view === 'hd' && previous?.view === 'hd') renderHdGallery();
+  if (next.view === 'assistant' && previous?.view === 'assistant') renderDispatch();
+  if (next.view==='routes' && previous?.view==='routes')renderRouteBook();
   if (next.view === 'friends' && previous?.view === 'friends') renderFriends();
   if (next.view===previous?.view && ['garage','classic-codes'].includes(next.view)) renderReferenceCollection(next.view);
   if (next.view !== 'welcome') state.intro = true;
@@ -226,6 +232,7 @@ function applyRoute() {
     if (atlas) renderAtlasCaption();
   }
   if (previous && previous.view !== next.view && !next.detail) main.focus({ preventScroll: true });
+  renderedRouteHash=location.hash;
   save();
 }
 function renderHeader() {
@@ -740,7 +747,7 @@ function renderDetail(item, resume = false) {
                item.stepPaths[index].startsWith('#discover/') ? 'Open map location' :
                item.stepPaths[index].startsWith('#catalog/card/') ? 'Card details and sightings' :
                item.stepPaths[index] === '#garage' ? 'Open vehicle compendium' : 'Open guide')+'</a>'+pinPreviewButton(item.stepPaths[index],step.title) : '')+
-            walkthroughStepLocation(item,step.id)+'</li>',
+            walkthroughStepLocation(item,step.id)+dispatchGuideLink(item,step.id)+'</li>',
         )
         .join('') +
       '</ol>' +
@@ -781,6 +788,7 @@ function renderDetail(item, resume = false) {
   if (restoreToast) detailDialog.append(toast);
   if (!detailDialog.open) detailDialog.showModal();
   detailDialog.scrollTop = 0;
+  if (focusDispatchGuideStep(item)) return;
   if (resume && allowed(item, state) && item.type === 'guide') {
     const first = detailDialog.querySelector('input[data-field="step"]:not(:checked)');
     first?.focus({ preventScroll: true });
@@ -885,8 +893,11 @@ function initialise() {
   ).observe(header);
   addEventListener('popstate', applyRoute);
   addEventListener('hashchange', () => {
+    // Fragment navigation can deliver both events for one history entry.
+    // A second render would replace the input after the player focused it.
+    if(renderedRouteHash===location.hash)return;
     const next = readRoute();
-    if (['friends','database','garage','classic-codes','discover'].includes(next.view) || next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
+    if (['friends','database','garage','classic-codes','discover','legacy','hd','assistant','routes'].includes(next.view) || next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
       applyRoute();
   });
   detailDialog.addEventListener('cancel', (event) => {

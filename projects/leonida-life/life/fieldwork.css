@@ -108,6 +108,13 @@ dialog[data-utility="capture"] { width:min(94vw,1250px); max-width:96vw; }
 .found-notebook ul { max-height:40vh; overflow:auto; padding-inline-start:20px; }
 .found-notebook li { padding-block:6px; }
 .found-notebook small { color:var(--ll-muted); }
+.pin-note-editor { margin-block:1rem; border-block:1px solid var(--edge); }
+.pin-note-editor summary, .pin-note-evidence summary { cursor:pointer; padding-block:.7rem; }
+.pin-note-editor label { display:grid; gap:.35rem; margin-block:.3rem; }
+.pin-note-editor textarea { width:100%; min-width:0; min-height:5rem; box-sizing:border-box; padding:.6rem; resize:vertical; font:inherit; }
+.pin-note-editor > p, .pin-note-editor small { color:var(--ll-muted); font-size:.85rem; }
+.pin-note-editor > div { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-bottom:.65rem; }
+.pin-note-evidence p, .private-map-notebook li p { white-space:pre-wrap; overflow-wrap:anywhere; margin:.25rem 0 .55rem; }
 .mission-scenes { margin-block:24px; scroll-margin-block-start:70px; }
 .mission-scenes label { display:grid; gap:6px; }
 .mission-scenes select { width:100%; min-width:0; min-height:44px; }

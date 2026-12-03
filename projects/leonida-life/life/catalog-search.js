@@ -89,6 +89,23 @@ function catalogIndex() {
   };
   register('Cheat codes','App destinations','Controller inputs','#cheats',{},'cheats PS5 Xbox D-pad directions story codes');
   register('GTA Base library','App destinations','Game guides and photographs','#catalog/gtabase',{},'gtabase database archive');
+  register('The classic cast','App destinations','Characters across the GTA series','#legacy/cast',{},'portraits people protagonist archive');
+  legacyCityMapCatalog(register);
+  legacyEarlyCatalog(register);
+  leonidaPeopleCatalog(register);
+  register('Match a screenshot','App destinations','On-device image search','#hd/match',{},'find by photo image reverse search screenshot map capture');
+  for(const [id,pair] of Object.entries(landmarkCounterparts)){
+    register(pair.title,'Florida counterparts',pair.city+' · '+pair.author,'#hd/landmarks/'+id+'/counterpart',
+      {media:['https://mcneillium.github.io/leonida-life-media/life/assets/counterparts/'+id+'-screen.webp',pair.caption]},[pair.title,pair.city,pair.caption,pair.comparison,pair.licenseName,'real world photograph Florida inspiration'].join(' '));
+  }
+  for(const person of classicCast){
+    const games=person.games.map(id=>legacyGames.find(g=>g.id===id)?.short).filter(Boolean).join(' · ');
+    register(person.name,'Classic cast',games,'#legacy/cast/'+person.id,{media:[person.art.file,person.art.alt]},[person.role,person.bio,...(person.aliases||[])].join(' '));
+  }
+  for(const image of [...fieldMapEditions,...hdPhotos.filter(p=>p.collection)]){
+    register(image.title,image.collection==='maps'?'Map editions':'Photo collections',image.region,dispatchImagePath(image),
+      {media:[hdImageFile(image,'thumb'),image.caption]},[image.series,image.surveyName,image.caption,...image.dimensions,'photograph image'].filter(Boolean).join(' '));
+  }
   const baseTitles=new Set();
   for(const row of gtaBaseRows){
     const key=JSON.stringify([row[1],row[3],row[4]]);
@@ -263,13 +280,15 @@ function catalogArticle(doc) {
   }
   if(plate) {
     const address=catalogPlateFile(plate);
+    const master=wallpaperByPlate.get(plate.id);
     const shopPin = [['stock-305','clothing-001'],['sara-s','haircut-001'],['electric-fang','tattoo-001']].find(([prefix])=>plate.id.startsWith(prefix));
     return '<figure class="catalog-figure">'+(plate.panorama?'<div tabindex="0" aria-label="Scrollable terrain profile" class="relief-scroll">'+picture(address,plate.title)+'</div>':picture(address,plate.title))+'<figcaption>'+esc(plate.author || 'Rockstar Games')+' · '+esc(plate.edition.replaceAll('-',' '))+' · '+plate.size.join(' × ')+'</figcaption></figure>'+
       (plate.note?'<p>'+esc(plate.note)+'</p>':'')+
       (doc.group==='Maps'?catalogAnchor('#discover','Explore the interactive map','class="button primary"'):
        shopPin?catalogAnchor(discoveryPinHref(shopPin[1]),'Show shop on map','class="button primary"')+
          pinPreviewButton(discoveryPinHref(shopPin[1]),doc.title):'')+
-      (doc.group==='Wallpapers' || doc.group==='Maps'?' '+action('save-plate','Save image','',plate.id):'');
+      (master?catalogAnchor(hdImagePath(master),'Inspect '+master.dimensions.join(' × ')+' original','class="button"'):'')+
+      (doc.group==='Wallpapers' || doc.group==='Maps'?' '+action('save-plate',master?'Save original wallpaper':'Save image','',plate.id):'');
   }
   if(set) return '<p>Card '+number+' in '+esc(set)+'.</p><dl><dt>District</dt><dd>'+esc(district)+'</dd><dt>County</dt><dd>'+esc(county)+'</dd></dl>'+
     catalogAnchor('#guides/guide/'+cardGuideId(set),'Open set checklist','class="button primary"')+catalogLocationLinks(doc);
@@ -371,7 +390,7 @@ function browseCovers() {
 }
 function renderCatalog() {
   const parts=location.hash.slice(1).split('/');
-  if(parts[1]?.split('?')[0]==='gtabase')return parts[2]?renderBaseRecord(parts[2]):renderBaseLibrary();
+  if(parts[1]?.split('?')[0]==='gtabase')return parts[2]?renderBaseRecord(parts[2],parts[3]==='heatmap'):renderBaseLibrary();
   if(parts[1]==='assets') return renderMediaIndex();
   const decode=value=>{try{return decodeURIComponent(value||'').slice(0,160);}catch{return '';}};
   if(['plate','card','record','style','florida','study','control'].includes(parts[1])) {

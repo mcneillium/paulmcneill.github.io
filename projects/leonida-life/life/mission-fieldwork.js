@@ -137,6 +137,10 @@ const walkthroughPins = {
   'enc-tree-effigies': {'step-2':['random-event-055'], 'step-3':['random-event-056'], 'step-4':['random-event-057']},
 };
 const scenesByMission = new Map(Object.entries(missionSceneData).map(([title,stages])=>[normalise(title),stages]));
+// The stable research ID joins the mission data; this published walkthrough is also available in Credits.
+const fishingGuide = findItem('guide','gone-fishing');
+fishingGuide.walkthroughURL = 'https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/';
+fishingGuide.references = [...(fishingGuide.references || []), ['Gone Fishing walkthrough · PowerPyx', fishingGuide.walkthroughURL]];
 const fishingPhotos = {
   'step-1':['ed65978f3401629d4e04','Jason and Cal collecting the packages by boat'],
   'step-2':['bf25e955e1c20895cd47','The meeting on the swamp dock'],
@@ -271,8 +275,9 @@ function shoppingMapDirectory() {
 }
 
 function discoveryNotebook() {
+  const notes = privateMapNotebook();
   const saved = state.discoveryFound;
-  if (!saved?.length) return '';
+  if (!saved?.length) return notes;
   const catalog = discoveryRecords();
   const groups = new Map();
   for (const id of saved) {
@@ -281,7 +286,7 @@ function discoveryNotebook() {
     const name = discoveryLayer(row);
     groups.set(name,(groups.get(name)||0)+1);
   }
-  return '<details class="edition-panel found-notebook"><summary>My map discoveries · ' + saved.length + '</summary>' +
+  return notes + '<details class="edition-panel found-notebook"><summary>My map discoveries · ' + saved.length + '</summary>' +
     [...groups].sort(([a],[b])=>a.localeCompare(b)).map(([name,count])=>
       '<details data-found-layer="' + esc(name) + '"><summary>' + esc(name) + ' · ' + count + ' of ' +
       catalog.rows.filter(row=>discoveryLayer(row)===name).length + ' mapped</summary><ul></ul></details>').join('') + '</details>';

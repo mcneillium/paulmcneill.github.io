@@ -7,6 +7,8 @@ try {
 } catch {}
 const OLD_KEY = 'leonida-handbook-v1';
 const BACKUP_KEY = 'leonida-life-legacy-backup-v1';
+// Local saves are measured as strings. UTF-8 JSON files with Unicode notes can be larger.
+const playthroughFileLimit = 32 * 1024 * 1024;
 const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 const plain = (value) => value && typeof value === 'object' && !Array.isArray(value);
 const clamp = (value, low, high) => Math.max(low, Math.min(value, high));
@@ -133,6 +135,10 @@ function save() {
   if (!allowWrites) return false;
   try {
     localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    if (storageProblem) {
+      storageProblem = '';
+      document.querySelector('#storage-warning').textContent = '';
+    }
     document.dispatchEvent(new Event('life-saved'));
     return true;
   } catch {
@@ -218,7 +224,9 @@ function validateImport(data) {
     return { key: stop.key, done: stop.done, note: stop.note };
   });
   const notes = Object.entries(data.notes);
-  if (notes.some(([key, value]) => !byKey(key) || typeof value !== 'string' || value.length > 600))
+  if (notes.some(([key, value]) =>
+    typeof value !== 'string' || value.length > 600 ||
+    !(key.startsWith('pin/') ? discoveryRecords().byId.has(key.slice(4)) : byKey(key))))
     throw Error('This file contains an invalid note.');
   if (data.active && !seen.has(data.active)) throw Error('The active stop is missing from this file.');
   return { ...data, records, repeats, queue, vehicleScans, missionObjectives, discoveryFound:discoveries, notes: Object.fromEntries(notes) };

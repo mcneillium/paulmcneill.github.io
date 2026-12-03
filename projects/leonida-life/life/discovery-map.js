@@ -1,7 +1,7 @@
 // In this view, one map unit is 32 game units. Source Y increases southward.
 const discoverySource = 'https://github.com/fbritoferreira/gta6/tree/' + discoveryData.rev;
 const discoveryCaptureBase = ASSETS + 'discovery/captures/';
-const discoveryThemes = ['day','night','field','street'];
+const discoveryThemes = ['day','night','field','street','gtadb-day'];
 const discoveryIconNames = new Set(openMapData.icons);
 let discoveryIndex;
 let discoveryView = null;
@@ -159,8 +159,8 @@ function renderDiscoveryMap() {
     '<button class="legend-clear" type="button" hidden></button><details class="map-in-view"><summary>In view</summary><ol></ol></details><div id="discovery-results"></div></aside><div class="discovery-map-column">' +
     '<div id="shop-map-context"></div><div class="discovery-stage"><canvas id="discovery-canvas" tabindex="0" role="region" aria-label="Discovery map. Drag to pan, pinch to zoom or use the arrow and plus or minus keys. Press Enter to inspect the centre. Every pin is also in the location index."></canvas>' +
     '<div class="discovery-map-buttons" aria-label="Map controls"><button type="button" data-discovery="in" aria-label="Zoom in">+</button><button type="button" data-discovery="out" aria-label="Zoom out">−</button><button type="button" data-discovery="fit" aria-label="Fit all matching locations">⛶</button></div>' +
-    '<label class="map-style"><span id="map-style-label">Map style</span><select id="discovery-theme" aria-labelledby="map-style-label"><option value="field">Field atlas</option><option value="day">Daylight</option><option value="night">After dark</option><option value="street">Street and rail detail</option></select></label><span class="discovery-north" aria-hidden="true">↑ N</span><span class="discovery-scale" aria-hidden="true"></span></div>' +
-    '<p id="street-legend" hidden>Gold · highways &nbsp; Teal · main roads &nbsp; Ivory · streets &nbsp; Dashed pink · rail</p><div class="discovery-credit"><button type="button" class="discovery-link" data-discovery="copy-view">Copy this map view</button></div>' +
+    '<label class="map-style"><span id="map-style-label">Map style</span><select id="discovery-theme" aria-labelledby="map-style-label"><option value="field">Field atlas</option><option value="day">Daylight</option><option value="night">After dark</option><option value="street">Street and rail detail</option><option value="gtadb-day">GTADB road map</option></select></label><span class="discovery-north" aria-hidden="true">↑ N</span><span class="discovery-scale" aria-hidden="true"></span></div>' +
+    '<p id="street-legend" hidden>Gold · highways &nbsp; Teal · main roads &nbsp; Ivory · streets &nbsp; Dashed pink · rail</p><div class="discovery-credit"><span id="gtadb-map-credit" hidden>GTA VI Map Tiles · GTADB.ORG and contributors · CC BY 4.0</span><button type="button" class="discovery-link" data-discovery="copy-view">Copy this map view</button> <a class="discovery-link" href="#hd/maps">Explore full-resolution maps</a></div>' +
     '<section id="discovery-trails" aria-label="Discovery itineraries"></section><details class="map-checklist"><summary>Share found checklist</summary><div></div></details><div id="discovery-detail"></div></div></div></section>';
   const page=main.querySelector('.discovery-page'), canvas=page.querySelector('canvas');
   const view = discoveryView = {...discoveryDefaults(),source,layers,page,canvas,ctx:canvas.getContext('2d'),active:null,
@@ -217,6 +217,7 @@ function renderDiscoveryMap() {
   on(page.querySelector('#discovery-theme'),'change',event=>{
     view.theme=event.target.value;
     page.querySelector('#street-legend').hidden=view.theme!=='street';
+    page.querySelector('#gtadb-map-credit').hidden=view.theme!=='gtadb-day';
     rememberDiscovery();
     discoveryPaintSoon();
   });
@@ -311,6 +312,7 @@ function discoveryRefresh() {
   view.page.querySelector('#discovery-layer').value=view.layer;
   view.page.querySelector('#discovery-theme').value=view.theme;
   view.page.querySelector('#street-legend').hidden=view.theme!=='street';
+  view.page.querySelector('#gtadb-map-credit').hidden=view.theme!=='gtadb-day';
   view.page.querySelector('#discovery-district').value=view.district;
   view.page.querySelector('#discovery-hide').checked=view.hide;
   view.page.querySelector('#discovery-photos').checked=view.photosOnly;
@@ -430,6 +432,21 @@ function discoveryReportForm(missing) {
     '<p>Download a field report with this position, your note and an optional photo. It stays on your device.</p>'+
     '<button class="button" type="submit">Download field report</button><small role="status"></small></form></details>';
 }
+
+function nearbyLandmarkPhoto(point) {
+  let nearest = null, distance = 300; // game units, measured directly between the two map positions
+  for (const photo of hdPhotos) {
+    if (photo.collection !== 'landmarks') continue;
+    const [x,y] = hdSurveyPoint(photo);
+    const separation = Math.hypot(point.x-x, point.y-y)*32;
+    if (separation < distance) { nearest = photo; distance = separation; }
+  }
+  if (!nearest) return '';
+  const label = distance < 1 ? 'At this map point' : Math.round(distance) + ' game units away';
+  return '<a class="nearby-landmark-photo" href="' + esc(hdImagePath(nearest)) + '" data-action="drawer-link">' +
+    picture(hdFile(nearest,'thumb'), '', '', true) + '<span><small>Nearby 4K landmark photograph</small><strong>' +
+    esc(nearest.title) + '</strong><small>' + label + '</small></span></a>';
+}
 async function exportDiscoveryReport(form) {
   const row=discoveryView.point || discoveryView.active,button=form.querySelector('button'),status=form.querySelector('[role=status]');
   const text=form.elements.note.value.trim();
@@ -468,7 +485,7 @@ function discoveryDetails() {
     panel.innerHTML='<section class="coordinate-result"><h2 id="discovery-coordinate-heading" tabindex="-1">Map point '+esc(point.x)+' / '+esc(point.y)+'</h2>' +
       '<p>Game X / Y · '+discoveryNumber(point.x*32-16384)+' / '+discoveryNumber(16384-point.y*32)+'</p><h3>Closest mapped locations</h3><ol>'+
       nearest.map(({row})=>'<li><a data-discovery="pin" data-pin="'+esc(row.id)+'" href="'+discoveryPinHref(row.id)+'">'+esc(row.name)+'</a> <small>'+discoveryDirections(point,row)+'</small></li>').join('')+'</ol>'+
-      '<a data-discovery="copy" href="'+esc(location.hash)+'">Copy coordinates link</a>'+discoveryReportForm(true)+'</section>';
+      '<a data-discovery="copy" href="'+esc(location.hash)+'">Copy coordinates link</a>'+nearbyLandmarkPhoto(point)+discoveryReportForm(true)+'</section>';
     return;
   }
   if (!row) {
@@ -489,12 +506,13 @@ function discoveryDetails() {
     (row.description?'<p class="discovery-clue">'+esc(row.description)+'</p>':'<p class="discovery-hint">The contributor supplied a map position without an approach or trigger.</p>')+
     (guideLinks.length?'<div class="discovery-related">'+guideLinks.map(g=>'<a href="#guides/guide/'+esc(g.id)+'">'+esc(g.title)+' ↗</a>').join('')+'</div>':'')+
     (row.shot?'<div class="discovery-media"><button type="button" class="discovery-link" data-discovery="photo">View location capture</button><div class="discovery-photo"></div></div>':'')+
-    discoveryReference(row)+
+    discoveryReference(row)+nearbyLandmarkPhoto(row)+
     '<div class="discovery-facts"><span><small>Source map X / Y</small>'+row.x+' / '+row.y+'</span>'+
     '<span><small>Game X / Y · converted</small>'+discoveryNumber(row.x*32-16384)+' / '+discoveryNumber(16384-row.y*32)+'</span></div>'+
     '<div class="discovery-sources">'+
     '<a href="'+esc(direct)+'" data-discovery="copy">Copy pin link</a>'+
-    discoveryAddButton(row.id)+'</div>'+discoveryReportForm(false)+
+    (catalogVisible({data:{pin:row}})?'<a href="#assistant/pin/'+esc(encodeURIComponent(row.id))+'">Ask Dispatch</a>':'')+
+    discoveryAddButton(row.id)+'</div>'+privatePinEditor(row)+discoveryReportForm(false)+
     (nearby.length?'<details class="discovery-near"><summary>Nearby unfound locations in this layer</summary><ul>'+nearby.map(other=>'<li><a href="'+discoveryPinHref(other.id)+'" data-discovery="pin" data-pin="'+esc(other.id)+'">'+esc(other.name)+'</a><small>'+discoveryDirections(row,other)+'</small></li>').join('')+'</ul></details>':'')+
     '<p class="discovery-attribution">Community-reported position. Check individual reports in game.</p></article>';
 }
@@ -569,7 +587,7 @@ function discoveryTrailPanel() {
     (route?'<form data-trail-form="rename"><label>Itinerary name<input required maxlength="64" name="name" value="'+esc(route.name)+'"></label><button type="submit">Rename</button></form>'+
       (route.stops.length?discoveryTrailList(route,true)+'<div class="discovery-trail-actions"><button class="discovery-link" type="button" data-discovery="trail-fit">Fit itinerary on map</button>'+
         '<a class="discovery-link" data-discovery="copy" href="'+esc(discoveryTrailHash(route))+'">Copy itinerary link</a></div>'+
-        '<p class="discovery-trail-note">The line shows stop order. The link shares the name and locations.</p>':'<p class="discovery-trail-note">Choose a map pin and select Add to itinerary.</p>'):'')+
+        '<a class="button" href="'+fieldRoutePath(route)+'">Follow itinerary</a>'+routeStreetControls()+'<p class="discovery-trail-note">The line shows stop order. The link shares the name and locations.</p>':'<p class="discovery-trail-note">Choose a map pin and select Add to itinerary.</p>'):'')+
     '<form data-trail-form="new"><label>New itinerary<input required maxlength="64" name="name" placeholder="Itinerary name"></label><button type="submit">Create</button></form></div></details>';
 }
 function discoveryTrailSubmit(event) {
@@ -613,6 +631,7 @@ function discoveryTrailAction(cmd,target) {
     return;
   }
   if (!trail) return;
+  if(cmd==='trail-download'){saveRouteStreets(trail,target,view);return;}
   if (cmd==='trail-fit') {discoveryFit(trail.stops.map(id=>view.source.byId.get(id)));view.canvas.focus({preventScroll:true});return;}
   const id=target.dataset.pin,idx=trail.stops.indexOf(id);if(idx<0)return;
   const stops=[...trail.stops];
@@ -862,32 +881,54 @@ function mapPixelRatio(width,height) {
   return Math.min(window.devicePixelRatio || 1,Math.sqrt(8_000_000/Math.max(1,width*height)));
 }
 function drawDiscoveryRaster(view,ctx,g,dpr,requestPaint) {
-  const level=clamp(Math.ceil(Math.log2(g.scale*dpr/4)),-2,5);
   const visible=new Set();
+  const imageFor=url=>{
+    visible.add(url);
+    let image=view.rasters.get(url);
+    if(!image){image=new Image();image.onload=requestPaint;image.src=url;view.rasters.set(url,image);}
+    return image;
+  };
+  const edition=view.theme==='gtadb-day' && fieldMapEditions.find(item=>item.id==='gtadb-day');
+  const level=edition ? edition.sourceLevel : clamp(Math.ceil(Math.log2(g.scale*dpr/4)),-2,5);
+  const step=256/2**level;
+  if(edition){
+    const [ox,oy]=edition.tileOrigin;
+    const preview=imageFor(mapEditionFile(edition,'screen.webp'));
+    if(preview.complete && preview.naturalWidth)
+      ctx.drawImage(preview,g.left+ox*step*g.scale,g.top+oy*step*g.scale,edition.dimensions[0]/2**level*g.scale,edition.dimensions[1]/2**level*g.scale);
+  }
   // The overview fills gaps while a zoomed-in tile is decoding.
-  for(const z of new Set([-2,level])) {
+  const levels=edition?(g.scale*dpr*step>edition.sizes.screen[0]*256/edition.dimensions[0]?[level]:[]):new Set([-2,level]);
+  for(const z of levels) {
     const size=256/2**z;
     const base=view.theme==='street'?'day':view.theme;
-    const [xmin,ymin,xmax,ymax]=openMapData.bounds[base][z];
+    const bounds=edition?[...edition.tileOrigin,edition.tileOrigin[0]+edition.dimensions[0]/256-1,edition.tileOrigin[1]+edition.dimensions[1]/256-1]:openMapData.bounds[base][z];
+    const [xmin,ymin,xmax,ymax]=bounds;
     const left=Math.max(xmin,Math.floor(-g.left/g.scale/size));
     const top=Math.max(ymin,Math.floor(-g.top/g.scale/size));
     const right=Math.min(xmax,Math.floor((g.w-g.left)/g.scale/size));
     const bottom=Math.min(ymax,Math.floor((g.h-g.top)/g.scale/size));
     for(let y=top;y<=bottom;y++) for(let x=left;x<=right;x++) {
-      const name=base+'/'+z+'/'+[z,y,x].join(',')+'.webp';
-      visible.add(name);
-      let image=view.rasters.get(name);
-      if(!image) {
-        image=new Image();
-        image.onload=requestPaint;
-        image.src=ASSETS+'discovery/raster/'+name;
-        view.rasters.set(name,image);
-      }
+      const url=edition?mapEditionFile(edition,(x-xmin)+'-'+(y-ymin)+'.jpg'):ASSETS+'discovery/raster/'+base+'/'+z+'/'+[z,y,x].join(',')+'.webp';
+      const image=imageFor(url);
       if(image.complete && image.naturalWidth) {
         const ax=Math.round((g.left+x*size*g.scale)*dpr)/dpr, ay=Math.round((g.top+y*size*g.scale)*dpr)/dpr;
         const bx=Math.round((g.left+(x+1)*size*g.scale)*dpr)/dpr, by=Math.round((g.top+(y+1)*size*g.scale)*dpr)/dpr;
         ctx.drawImage(image,ax,ay,bx-ax,by-ay);
       }
+    }
+  }
+  if(edition?.native && g.scale*dpr>2**edition.sourceLevel) {
+    const fine=edition.native, pixelsPerUnit=2**fine.sourceLevel;
+    const step=fine.tileSize/pixelsPerUnit, originX=fine.tileOrigin[0]*256/pixelsPerUnit, originY=fine.tileOrigin[1]*256/pixelsPerUnit;
+    const x0=Math.max(0,Math.floor((-g.left/g.scale-originX)/step)), y0=Math.max(0,Math.floor((-g.top/g.scale-originY)/step));
+    const x1=Math.min(Math.ceil(fine.dimensions[0]/fine.tileSize),Math.ceil(((g.w-g.left)/g.scale-originX)/step));
+    const y1=Math.min(Math.ceil(fine.dimensions[1]/fine.tileSize),Math.ceil(((g.h-g.top)/g.scale-originY)/step));
+    for(let y=y0;y<y1;y++) for(let x=x0;x<x1;x++) {
+      const tile=imageFor(mapEditionFile(edition,'native/'+x+'-'+y+'.webp'));
+      if(!tile.complete || !tile.naturalWidth) continue;
+      const left=g.left+(originX+x*step)*g.scale,top=g.top+(originY+y*step)*g.scale;
+      ctx.drawImage(tile,left,top,tile.naturalWidth*g.scale/pixelsPerUnit,tile.naturalHeight*g.scale/pixelsPerUnit);
     }
   }
   for(const key of view.rasters.keys()) {

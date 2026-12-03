@@ -5,6 +5,8 @@ const gtaBaseSafe=new Set(['Vehicles','Weapons','Animals','Properties','Radio St
 const gtaBaseVisible=row=>!state.spoilers || gtaBaseSafe.has(row[4]) ||
   (row[3]==='GTA VI' && row[4]==='Characters' && ['Jason Duval','Lucia Caminos'].includes(row[1]));
 const gtaBasePhoto=id=>ASSETS+'gtabase/images/'+id+'.webp';
+const basePublicField=/^(vehicle class|model year|manufacturer|style|era|weapon class|animal species|class|type|(?:story mode )?price|top speed|transmission|mass(?: \/ weight)?|seats|drive train|power|handling|speed|acceleration|gears|storage)$/i;
+const baseVisibleFields=data=>data.fields.filter(([label])=>!state.spoilers || basePublicField.test(label));
 const gtaBasePartLoads=new Map();
 window.leonidaGtaBaseParts=Object.create(null);
 window.leonidaGtaBaseWords=Object.create(null);
@@ -140,7 +142,7 @@ function renderBaseLibrary(){
   if(deep)deep.onchange=change;
   more.onclick=()=>{limit+=36;draw();};searchBody();
 }
-async function renderBaseRecord(id){
+async function renderBaseRecord(id,openHeatmap=false){
   const row=gtaBaseById.get(id);
   const backPath=row?'#catalog/gtabase?'+new URLSearchParams({lang:row[2],game:row[3],group:row[4]}):'#catalog/gtabase';
   const back=catalogAnchor(backPath,'GTA Base library');
@@ -155,8 +157,7 @@ async function renderBaseRecord(id){
     const data=await baseRecordData(id);
     if(!host.isConnected)return;
     const protectedView=state.spoilers;
-    const allowedField=/^(vehicle class|model year|manufacturer|style|era|weapon class|animal species|class|type|price|top speed|transmission|mass|seats|drive train|power|handling|speed|acceleration)$/i;
-    const fields=data.fields.filter(([label])=>!protectedView || allowedField.test(label));
+    const fields=baseVisibleFields(data);
     const priority=['Manufacturer','Model Year','Vehicle Class','Price','Location','Style','Seats'];
     const order=label=>{const rank=priority.indexOf(label);return rank<0?priority.length:rank;};
     fields.sort(([a],[b])=>order(a)-order(b));
@@ -169,6 +170,7 @@ async function renderBaseRecord(id){
     const pins=row[3]==='GTA VI' && ['Map Locations','Properties','Shops'].includes(row[4])
       ?discoveryRecords().rows.filter(pin=>normalise(pin.name)===normalise(row[1]) && catalogVisible({data:{pin}})):[];
     host.innerHTML=(photos.length?shot(photos[0],0):'')+
+      (dispatchLibraryGame(row[3])?catalogAnchor('#assistant/record/'+id,'Ask Dispatch about this','class="button"'):'')+
       (heatmap?'<button type="button" class="button" data-heatmap>View spawn heatmap</button>':'')+
       (pins.length===1?catalogAnchor(discoveryPinHref(pins[0].id),'View in Field atlas','class="button"'):'')+
       (fields.length?facts(fields.slice(0,6)):'')+
@@ -192,7 +194,10 @@ async function renderBaseRecord(id){
       event.currentTarget.textContent=dialog.classList.toggle('actual-size')?'Fit to screen':'Actual size';
     };
     host.querySelectorAll('.base-shot').forEach(button=>button.onclick=()=>enlarge(button.dataset.photo,button.querySelector('img').alt));
-    if(heatmap)host.querySelector('[data-heatmap]').onclick=()=>enlarge(heatmap[0],heatmap[1]);
+    if(heatmap){
+      host.querySelector('[data-heatmap]').onclick=()=>enlarge(heatmap[0],heatmap[1]);
+      if(openHeatmap)enlarge(heatmap[0],heatmap[1]);
+    }
   }catch{
     if(host.isConnected){host.innerHTML='<p>This record could not load.</p><button type="button" class="button">Retry</button>';host.querySelector('button').onclick=()=>renderBaseRecord(id);}
   }

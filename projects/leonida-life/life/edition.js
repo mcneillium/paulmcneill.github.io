@@ -1029,7 +1029,7 @@ document.addEventListener('change', (e) => {
       out.textContent = '';
       const file = el.files[0];
       if (!file) return;
-      if (file.size > 4000000) throw Error('Choose a file smaller than 4 MB.');
+      if (file.size > playthroughFileLimit) throw Error('Choose an export of 32 MiB or less.');
       const p = JSON.parse(await file.text());
       if (p.format !== 'leonida-playthrough' || p.version !== 1)
         throw Error('Choose a playthrough export. Session exports open in My Session.');

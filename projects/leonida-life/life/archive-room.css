@@ -233,6 +233,31 @@
 .dispatch-turn > .button {
   margin-top: 12px;
 }
+.dispatch-page .dispatch-head{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(170px,20vw,280px);align-items:flex-end;padding:clamp(18px,3vw,42px);border:0;border-radius:12px;color:#fff6ea;background:#1b1a28}
+.dispatch-head::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#111320ef 5%,#141524b8 45%,#1811221c 90%),url(assets/hd/florida-moonlight-screen.webp) center 62%/cover}
+.dispatch-page .dispatch-head p{color:#f0e8e0;max-width:42ch}
+.dispatch-context,.dispatch-source-card{display:flex;align-items:center;gap:12px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);padding:12px}
+.dispatch-context{flex-wrap:wrap;margin:0 0 16px}.dispatch-context>div{flex:1 1 12rem}
+.dispatch-source-card strong,.dispatch-context strong{display:block;line-height:1.2;margin:.25em 0}
+.dispatch-source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:10px;margin:12px 0}
+.dispatch-source-card{align-items:flex-start;min-width:0}.dispatch-source-card img{width:clamp(62px,7vw,94px);aspect-ratio:1;object-fit:cover;border-radius:4px}
+.dispatch-source-card small,.dispatch-context small{color:var(--ll-muted)}
+.dispatch-source-card .button{min-height:38px;margin:5px 3px 0 0}
+.dispatch-source-grid.dispatch-visuals{grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr))}
+.dispatch-visuals .dispatch-source-card{padding:0;overflow:hidden;display:grid;align-content:start;gap:0}
+.dispatch-visuals .dispatch-source-card img{width:100%;height:auto;aspect-ratio:16/9;border-radius:0;object-fit:cover}
+.dispatch-visuals .dispatch-source-card>div{padding:12px}
+.dispatch-visuals .dispatch-source-card:focus-within{outline:2px solid var(--ll-tide);outline-offset:2px}
+@media(max-width:540px){
+  .dispatch-source-grid.dispatch-visuals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dispatch-visuals .dispatch-source-card>div{padding:8px}
+  .dispatch-visuals .dispatch-source-card .button{min-height:44px;max-width:100%;font-size:.84rem;padding-inline:.55rem}
+}
+.dispatch-comparison{overflow-x:auto;margin:12px 0}.dispatch-comparison table{border-collapse:collapse;width:100%}
+.dispatch-comparison th,.dispatch-comparison td{border-bottom:1px solid var(--edge);padding:.5em .65em;text-align:left;vertical-align:top}
+.dispatch-comparison caption{font-weight:700;text-align:left;padding-bottom:.5em}
+.dispatch-model summary{cursor:pointer;min-height:40px}.dispatch-model p{line-height:1.45}.dispatch-model label{margin:10px 0}.dispatch-model input{max-width:100%}
+.dispatch-model small{display:block;margin-top:.5em}.dispatch-transcript,.dispatch-layout>div{min-width:0}
 @media (max-width: 720px) {
   .museum-exhibit,
   .dispatch-layout {

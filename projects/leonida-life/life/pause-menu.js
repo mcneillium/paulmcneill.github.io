@@ -13,7 +13,8 @@ const pauseSections = [
     ['Ask Dispatch','assistant'],['Field encyclopedia','field'],['Leonida database','database'],
     ['The GTA legacy','legacy'],['Classic cheat book','classic-codes'],['Production style guide','style']]],
   ['Photo Studio','photo',[
-    ['Gallery','gallery'],['HD gallery','hd'],['Wallpapers','catalog/group/Wallpapers'],
+    ['Rockstar photographs','hd/release'],['Map editions','hd/maps'],['Landmark photographs','hd/landmarks'],
+    ['Match a screenshot','hd/match'],['Gallery','gallery'],['HD gallery','hd'],['Wallpapers','hd/wallpapers'],
     ['In-game pause menu','!pause'],['In-game Game menu','!game']]],
   ['About ELPABLO Studios','studio','about'],
   ['Settings','settings',[

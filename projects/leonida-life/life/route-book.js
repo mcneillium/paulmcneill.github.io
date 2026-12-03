@@ -365,6 +365,7 @@ const chartResize = new ResizeObserver((entries) => {
 });
 function renderRouteBook() {
   chartResize.disconnect();
+  if(location.hash.startsWith('#routes/field/')){renderFieldRoute();return;}
   const active = currentTrip(),
     trip = active || coastSample,
     next = nextStop(trip);
@@ -387,7 +388,7 @@ function renderRouteBook() {
       ? '<label>Saved routes<select id="choose-trip">' + choices(menu, state.activeTrip) + '</select></label>'
       : '') +
     action('trip-new', 'New route') +
-    '</div></header>' +
+    '</div></header>' + fieldRouteBook() +
     '<article class="pass"><div class="pass-photo" style="background-image:linear-gradient(0deg,rgba(21,14,29,.95),rgba(21,14,29,.09) 88%),url(&quot;' +
     art +
     '&quot;)">' +

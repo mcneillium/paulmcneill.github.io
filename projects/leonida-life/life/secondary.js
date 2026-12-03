@@ -439,7 +439,7 @@ async function previewImport(input) {
   try {
     const file = input.files[0];
     if (!file) return;
-    if (file.size > 2_000_000) throw Error('Choose an export smaller than 2 MB.');
+    if (file.size > playthroughFileLimit) throw Error('Choose an export of 32 MiB or less.');
     const data = validateImport(JSON.parse(await file.text()));
     const count = [...Object.values(data.records), ...Object.values(data.repeats)].reduce(
       (sum, record) => sum + record.steps.length,
@@ -714,6 +714,7 @@ function renderCredits() {
     '</li><li>' + communityCredit(credit) +
     '</li><li>' + credit(discoverySource,'Open GTA 6 Map · fbritoferreira and contributors') + ' · ' +
     credit('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0') + '. Adapted map records, day and night artwork, vector layers, pin symbols and coordinates. Individual location references are listed below.' +
+    '</li><li>'+credit('https://map.gtadb.org','GTA VI Landmarks Data and GTA VI Map Tiles · GTADB.ORG and contributors')+' · '+credit('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+'. ELPABLO Studios grouped the road tiles for zoom, resized previews and linked photographs to survey positions. <a href="life/assets/map-editions/LICENSE-DATA.txt">Data licence</a>.'+
     '</li><li>' + credit('https://github.com/google/fonts/tree/e77fdf0f4f6757f773feeea5603898e7d875dceb/apache/yellowtail','Yellowtail · Brian J. Bonislawsky / Astigmatic') + ' · <a href="life/assets/yellowtail-LICENSE.txt">Apache 2.0 licence</a>' +
     '</li><li>' +
     credit('https://www.rockstargames.com/VI/media/screenshots', 'Rockstar screenshots') +
@@ -749,6 +750,22 @@ function renderCredits() {
     for (const [title, url] of item.references || []) add(url, title);
   }
   for (const game of legacyGames) add(game.source, game.title);
+  legacyCityMapCredits(add);
+  leonidaPeopleCredits(add);
+  legacyEarlyCredits(add);
+  for(const pair of Object.values(landmarkCounterparts)){
+    add(pair.source,pair.title+' · photographed by '+pair.author+' · '+pair.licenseName);
+    add(pair.original,pair.title+' · original photograph');
+    add(pair.master,pair.title+' · archival master');
+    add(pair.license,pair.title+' · Florida photo licence');
+    add(pair.reference,pair.title+' · '+pair.referenceTitle);
+    add(pair.surveySource,pair.title+' · GTADB location survey');
+  }
+  for (const [id,cover] of Object.entries(classicCovers))add(cover.original,(legacyGames.find(game=>game.id===id)?.title || id)+' · Rockstar cover');
+  for (const map of fieldMapEditions){
+    add(map.source,map.title+' · '+map.author);
+    add(map.original,map.title+' · map master');
+  }
   for (const photo of hdPhotos) {
     add(photo.source, photo.title);
     add(photo.original, photo.title + ' · full resolution');
@@ -765,6 +782,13 @@ function renderCredits() {
   for (const place of floridaPlaces) add('https://mapheist.com/en/case/'+place.id+'/',place.name+' · Florida counterpart');
   add('https://www.flickr.com/photos/southbeachcars/53633246122/','Kaseya Center · Florida photograph by Phillip Pessar · CC BY 2.0');
   for (const [title, url] of cardSets) add(url, title);
+  for (const person of classicCast){
+    add(person.source,person.name+' · character profile');
+    add(person.art.original,person.name+' · Rockstar Games artwork via GTA Base');
+    add(person.art.gallery,person.name+' · artwork gallery');
+  }
+  add('https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF','Qwen2.5 0.5B Instruct · optional on-device model · Apache 2.0');
+  add('https://github.com/emn178/js-sha256','js-sha256 · Chen, Yi-Cyuan · MIT · used for on-device download verification');
   for (const item of styleById.values()) {
     add(item.source, item.name);
     add(item.photoSource, item.name);
@@ -994,6 +1018,8 @@ function changeSpoilers() {
   if (atlas) renderAtlasPanels();
   if (route.view === 'catalog') renderCatalog();
   if (route.view === 'guides') renderGuides();
+  if (route.view === 'discover' && discoveryView) discoveryDetails();
+  if (route.view === 'routes')renderRouteBook();
   if (route.view === 'session') renderSession();
   if (detailDialog.open) renderDetail(route.detail);
   if (route.view === 'field') renderField();
@@ -1018,9 +1044,10 @@ const clickActions = {
     if(!plate) return;
     button.disabled=true;
     try {
-      const response=await fetch(catalogPlateFile(plate));
+      const master=wallpaperByPlate.get(plate.id);
+      const response=await fetch(master?.file || catalogPlateFile(plate));
       if(!response.ok) throw new Error();
-      await saveDocument(new Blob([await response.arrayBuffer()],{type:'image/webp'}),plate.id+'.webp');
+      await saveDocument(new Blob([await response.arrayBuffer()],{type:master?'image/jpeg':'image/webp'}),plate.id+(master?'.jpg':'.webp'));
     } catch { notifyUser('Image unavailable. Reconnect and try again.'); }
     finally { button.disabled=false; }
   },

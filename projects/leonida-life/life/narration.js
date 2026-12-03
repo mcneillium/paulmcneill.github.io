@@ -9,6 +9,8 @@ function stopReading(){
   if(voiceAudio){voiceAudio.pause();if(voiceAudio.src.startsWith('blob:'))URL.revokeObjectURL(voiceAudio.src);voiceAudio=null;}
 }
 function currentScript(){
+  const stop=currentFieldStop();
+  if(stop?.pin)return fieldStopScript(stop);
   const selected=styleById.get(location.hash.split('/').at(-1));
   if(selected){
     const sellers=[...new Set(selected.shops.map(([name,area])=>[name,area].filter(Boolean).join(', ')))];
@@ -131,7 +133,7 @@ function mountVoicePanel(){
   if(discoveryView?.legend || discoveryView?.active){scene.value=String(fieldScenes.length-1);syncScene(true);}
   const selectFilm=()=>{
     const trailer=utilityDialog.querySelector('#performance').value==='2'?'2':'1';
-    player.src=ASSETS+'films/grand-theft-auto-vi-trailer-'+trailer+'.mp4';
+    player.src='https://mcneillium.github.io/leonida-life-media/life/assets/films/grand-theft-auto-vi-trailer-'+trailer+'.mp4';
   };
   utilityDialog.querySelector('.voice-trailers').ontoggle=e=>{if(e.target.open&&!player.getAttribute('src'))selectFilm();else if(!e.target.open)player.pause();};
   utilityDialog.querySelector('#performance').onchange=selectFilm;
