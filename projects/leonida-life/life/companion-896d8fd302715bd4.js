@@ -9028,61 +9028,76 @@ function rooftopPicture(className,small=false) {
     '<img src="'+root+'landscape-screen.webp" srcset="'+variants('landscape')+'" sizes="100vw" fetchpriority="high" alt="Jason and Lucia overlooking Vice City at sunset"></picture>';
 }
 
+const loadingCast = [
+  ['lucia','Lucia','Caminos',true], ['jason','Jason','Duval',true],
+  ['boobie','Boobie','Ike',false], ['cal','Cal','Hampton',false],
+];
 let endStudioIntro;
-function showLeonidaArrival(replay=false,full=false) {
-  endStudioIntro?.();
-  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function showLeonidaArrival(replay=false) {
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
   if(!replay){
-    if(reducedMotion.matches)return;
+    if(motion.matches)return;
     try {
-      if(localStorage.getItem('leonida.arrival.glass'))return;
-      localStorage.setItem('leonida.arrival.glass','1');
-    } catch {return;}
+      if(sessionStorage.getItem('leonida.cast.seen'))return;
+      sessionStorage.setItem('leonida.cast.seen','1');
+    }catch { /* The opening can also run without device storage. */ }
   }
-  const card=document.createElement(full?'dialog':'div');
-  card.className=full?'vi-screening':'arrival-card';
-  if(full){
-    card.setAttribute('aria-label','GTA VI opening');
-    card.innerHTML='<video playsinline preload="auto" poster="life/assets/vi-opening.webp" aria-label="GTA VI opening, with music"></video>'+
-      '<p role="status" hidden>The opening could not be played.</p><div class="intro-film-controls">'+
-      '<button type="button" data-film-retry hidden>Play intro</button><button type="button" autofocus data-film-close>Skip intro</button></div>';
-  }else{
-    card.setAttribute('aria-hidden','true');
-    card.innerHTML='<img class="vi-arrival-art" src="life/assets/vi-opening.webp" alt="" width="960" height="540">';
-  }
-  document.body.append(card);
-  const video=card.querySelector('video');
-  const events=new AbortController();
-  const listen=(target,type,fn)=>target.addEventListener(type,fn,{signal:events.signal});
-  let timeout;
-  function dismiss(){
-    events.abort();clearTimeout(timeout);
-    if(video){video.pause();video.removeAttribute('src');video.load();card.close();}
-    card.remove();endStudioIntro=null;
-  }
-  endStudioIntro=dismiss;
-  for(const type of ['hashchange','pagehide'])listen(window,type,dismiss);
-  listen(reducedMotion,'change',dismiss);
-  if(full){
-    const retry=card.querySelector('[data-film-retry]'),status=card.querySelector('[role=status]');
-    card.showModal();
-    video.volume=state.audio.cues;
-    video.muted=state.audio.mute || !state.audio.cues;
-    function play(){
-      status.hidden=true;retry.hidden=true;
-      if(!video.getAttribute('src') || video.error)video.src='life/assets/vi-opening.mp4';
-      video.play().catch(()=>{if(card.isConnected){retry.hidden=false;status.hidden=false;}});
+  document.querySelector('.cast-arrival [data-enter]')?.click();
+  const dialog=document.createElement('dialog');
+  dialog.className='cast-arrival';
+  dialog.setAttribute('aria-label','Leonida Life character opening');
+  dialog.innerHTML='<div class="cast-frames" aria-hidden="true"></div><div class="cast-shade"></div>'+
+    '<header><img alt="ELPABLO Studios" src="Studio-Kit/assets/studio/studio-lockup.svg"><button type="button" data-sound aria-pressed="false">Music off</button></header>'+
+    '<section><img class="cast-wordmark" src="life/assets/leonida-life.svg" alt="Leonida Life"><h2></h2>'+
+    '<button type="button" data-next aria-label="Next character portrait"><span></span> &nbsp; →</button></section>'+
+    '<footer><button type="button" data-enter autofocus>Enter companion &nbsp; →</button><a href="#profiles">Profiles</a></footer>';
+  const frames=dialog.querySelector('.cast-frames'),title=dialog.querySelector('h2'),count=dialog.querySelector('[data-next] span');
+  const sound=dialog.querySelector('[data-sound]'),audio=new Audio();
+  const events=new AbortController(),on=(el,type,fn)=>el.addEventListener(type,fn,{signal:events.signal});
+  let index=0,advance,exitTimer,interacted=false;
+  function paint(){
+    const [key,first,last,wide]=loadingCast[index];
+    const frame=document.createElement('picture');
+    if(wide){
+      const source=document.createElement('source');source.media='(min-aspect-ratio: 1/1)';
+      source.srcset='life/assets/arrival-cast/'+key+'-wide.webp';frame.append(source);
     }
-    listen(video,'error',()=>{retry.hidden=false;status.hidden=false;});
-    listen(video,'ended',dismiss);
-    listen(retry,'click',play);
-    listen(card.querySelector('[data-film-close]'),'click',dismiss);
-    listen(card,'cancel',event=>{event.preventDefault();dismiss();});
-    play();
-  }else{
-    for(const type of ['pointerdown','keydown'])listen(window,type,dismiss);
-    timeout=setTimeout(dismiss,1350);
+    const img=new Image();img.alt='';img.src='life/assets/arrival-cast/'+key+'.webp';frame.append(img);
+    frames.append(frame);
+    while(frames.children.length>2)frames.firstElementChild.remove();
+    title.innerHTML=first+'<br><strong>'+last+'</strong>';
+    count.textContent=String(index+1).padStart(2,'0')+' / '+String(loadingCast.length).padStart(2,'0');
   }
+  function next(){index=(index+1)%loadingCast.length;paint();}
+  function hold(){interacted=true;clearTimeout(exitTimer);}
+  function dismiss(){
+    if(!dialog.isConnected)return;
+    events.abort();clearInterval(advance);clearTimeout(exitTimer);
+    audio.pause();audio.removeAttribute('src');audio.load();
+    dialog.close();dialog.remove();
+    if(endStudioIntro===dismiss)endStudioIntro=undefined;
+  }
+  function musicOff(){audio.pause();sound.textContent='Music off';sound.setAttribute('aria-pressed','false');}
+  on(sound,'click',async()=>{
+    hold();
+    if(!audio.paused){musicOff();return;}
+    if(!audio.getAttribute('src'))audio.src='life/assets/arrival-cast/opening.m4a';
+    audio.volume=typeof state!=='undefined' ? Math.min(.75,Math.max(.12,state.audio.cues)) : .55;
+    try{await audio.play();sound.textContent='Music on';sound.setAttribute('aria-pressed','true');}
+    catch{musicOff();if(dialog.isConnected)sound.textContent='Retry music';}
+  });
+  on(audio,'ended',musicOff);
+  on(dialog.querySelector('[data-enter]'),'click',dismiss);
+  on(dialog.querySelector('a'),'click',dismiss);
+  on(dialog.querySelector('[data-next]'),'click',()=>{hold();clearInterval(advance);next();});
+  on(dialog,'cancel',e=>{e.preventDefault();dismiss();});
+  on(document,'visibilitychange',()=>{if(document.hidden)musicOff();});
+  on(window,'hashchange',dismiss);on(window,'pagehide',dismiss);
+  on(motion,'change',()=>clearInterval(advance));
+  endStudioIntro=dismiss;
+  document.body.append(dialog);paint();dialog.showModal();
+  if(!motion.matches)advance=setInterval(next,3400);
+  if(!replay)exitTimer=setTimeout(()=>{if(!interacted)dismiss();},7000);
 }
 
 function revealSection(node){
@@ -9334,7 +9349,7 @@ function renderHeader() {
   const bar = document.querySelector('#topbar');
   const view = route.view;
   bar.innerHTML =
-    '<a class="brand" href="#welcome" data-action="studio-open" aria-label="Replay GTA VI intro" title="Replay GTA VI intro">' +
+    '<a class="brand" href="#welcome" data-action="studio-open" aria-label="Replay character opening" title="Replay character opening">' +
     '<img class="brand-emblem" src="life/assets/studio-mark.svg" alt=""><span>GTA VI Companion App<small>ELPABLO Studios · Replay intro</small></span></a>' +
     '<nav class="primary-nav" aria-label="Main navigation">' +
     Object.entries(primaryViews)
@@ -9409,7 +9424,7 @@ function renderStudioAbout() {
   const illustration=(name,alt,width)=>'<img src="life/assets/studio-'+name+'.webp" width="'+width+'" height="1280" alt="'+alt+'">';
   main.innerHTML='<article class="studio-about"><header><img class="about-signature" src="life/assets/studio-signature.svg" alt="ELPABLO Studios">'+
     '<h1>Behind the studio</h1><p>I built Leonida Life for the way I play GTA. My console runs the game. My phone keeps the map open, remembers the next stop and lets me tick things off as I go.</p>'+
-    '<a class="button ghost" href="#welcome" data-action="studio-open">Replay GTA VI intro</a></header>'+
+    '<a class="button ghost" href="#welcome" data-action="studio-open">Replay character opening</a></header>'+
     '<div class="studio-portraits" role="group" aria-label="Personal illustrations from ELPABLO Studios">'+
     illustration('sunset','Two people wearing sunglasses on a palm-lined beach at sunset',960)+
     illustration('promenade','A man holding a child on the seafront promenade',593)+
@@ -9443,7 +9458,6 @@ function renderIntro() {
     '<div class="postcard-grid">' +
     regions.map((region) => regionCard(region)).join('') +
     '</div></section>';
-  if(!reduced.matches)showLeonidaArrival(true);
 }
 function regionCard(region) {
   return (
@@ -12225,7 +12239,7 @@ function renderRouteBook() {
         (trip.stops.length ? action('trip-postcard', 'Export route postcard') : '') +
         action('trip-delete', 'Delete route', 'quiet')
       : '<h2>Carry a route</h2><p>Save an itinerary, mark places as you visit and take its map regions offline.</p>') +
-    (packagedAndroid?'<p class="fine">All six map regions are installed for offline use.</p>':'')+'<label class="route-upload">Import route postcard<input type="file" accept="image/png,.png" id="trip-file"></label><p class="fine">An original Leonida Life postcard carries its stop order and visited places.</p>' +
+    (packagedAndroid?'<p class="fine">The regional atlas works offline. Save street detail on a route to carry its close-ups and stop photos.</p>':'')+'<label class="route-upload">Import route postcard<input type="file" accept="image/png,.png" id="trip-file"></label><p class="fine">An original Leonida Life postcard carries its stop order and visited places.</p>' +
     installAction('quiet') +
     '</aside></div></div>';
   chartResize.observe(main.querySelector('.plot-window'));
@@ -12386,8 +12400,7 @@ function routeStreetFiles(trail) {
   return [...result];
 }
 function routeStreetControls(){
-  if(packagedAndroid)return '<p class="discovery-trail-note">Street detail is included with this installation. Choose GTADB road map to use it.</p>';
-  if(!canInstallWeb)return '';
+  if(!packagedAndroid && !canInstallWeb)return '';
   return '<div class="route-street-controls"><button type="button" class="discovery-link" data-discovery="trail-download">Save street detail for these stops</button> <output aria-live="polite"></output></div>';
 }
 async function saveRouteStreets(trail,control,view){
@@ -12398,19 +12411,28 @@ async function saveRouteStreets(trail,control,view){
   let port,timer;
   try{
     status.textContent='Preparing maps and location photographs…';
-    const worker=await offlineWorker(),channel=new MessageChannel();
-    port=channel.port1;
-    await new Promise((resolve,reject)=>{
-      function resetTimeout(){clearTimeout(timer);timer=setTimeout(()=>reject(Error('Offline setup timed out. Reload the app and retry.')),45000);}
-      resetTimeout();
-      port.onmessage=({data})=>{
-        if(data.error){reject(Error(data.error));return;}
-        if(data.ok){resolve();return;}
+    if(packagedAndroid){
+      for(const [index,file] of files.entries()){
+        const response=await fetch(file+'?keepRoute=1',{cache:'no-store'});
+        if(!response.ok)throw Error('Reconnect and retry to finish saving these stops.');
+        await response.blob();
+        status.textContent='Saving street detail · '+(index+1)+' of '+files.length+' files';
+      }
+    }else{
+      const worker=await offlineWorker(),channel=new MessageChannel();
+      port=channel.port1;
+      await new Promise((resolve,reject)=>{
+        function resetTimeout(){clearTimeout(timer);timer=setTimeout(()=>reject(Error('Offline setup timed out. Reload the app and retry.')),45000);}
         resetTimeout();
-        status.textContent='Saving street detail · '+data.count+' of '+files.length+' files';
-      };
-      worker.postMessage({type:'route-street-detail',files},[channel.port2]);
-    });
+        port.onmessage=({data})=>{
+          if(data.error){reject(Error(data.error));return;}
+          if(data.ok){resolve();return;}
+          resetTimeout();
+          status.textContent='Saving street detail · '+data.count+' of '+files.length+' files';
+        };
+        worker.postMessage({type:'route-street-detail',files},[channel.port2]);
+      });
+    }
     const count=readableStops(trail).length;
     status.textContent='Saved for offline use around '+count+(count===1?' stop.':' stops.');
     if(discoveryView===view && control.isConnected){
@@ -14224,7 +14246,7 @@ async function pocketModel(signal,engine) {
       const count = Number(document.documentElement.dataset.pocketParts) || 1;
       const modelFiles = count === 1 ? ['life/pocket/guide.gguf'] :
         Array.from({length:count}, (_, i) => 'life/pocket/guide-' + (i + 1) + '.bin');
-      const cache = engine!=='field' && !packagedAndroid && 'caches' in window ? await caches.open(pocketCache) : null;
+      const cache = engine!=='field' && 'caches' in window ? await caches.open(pocketCache) : null;
       if (cache) {
         for (const path of ['life/pocket/wllama.mjs', 'life/pocket/wllama.wasm', ...modelFiles])
           if (!(await cache.match(path))) await cache.add(path);
@@ -14363,7 +14385,7 @@ async function askDispatch(question) {
     turn.label = 'Guide lookup · AI unavailable';
     turn.answer =
       (engine === 'studio'
-        ? 'Choose Pocket AI to use the bundled model. '
+        ? 'Choose Pocket AI to download the model on first use. '
         : (engine==='field'?'Qwen':'Pocket AI')+' could not run on this device. ') +
       (turn.notes.map(n=>n.text).join('\n').slice(0,1300) || 'No matching reference was found.');
   } finally {
@@ -14412,7 +14434,7 @@ function renderDispatch() {
   const engines = [
     ...(isHosted ? [['studio', 'Studio AI · this PC']] : []),
     ...(location.protocol !== 'file:'
-      ? [['pocket', packagedAndroid ? 'Pocket AI · installed' : 'Pocket AI · 105 MB on first use']]
+      ? [['pocket', 'Pocket AI · 105 MB on first use']]
       : []),
     ...(fieldModelInstalled?[['field','Qwen2.5 · installed']]:[]),
     ['reference', 'Guide lookup'],
@@ -18388,7 +18410,7 @@ window.addEventListener('touchcancel',()=>endDrawerDrag(true),{capture:true,pass
 /* Pause and Game menu layout referenced from GTA Base's retail gameplay captures. */
 const pauseSections = [
   ['Map','map','discover'],
-  ['Replay GTA VI intro','intro','welcome'],
+  ['Replay character opening','intro','welcome'],
   ['Game','game',[
     ['Guides','guides'],['My Session','session'],['Cheat codes','cheats'],['Routes','routes'],
     ['GTA Online','online'],['Friends','friends'],['Profiles','profiles'],['Radio','radio'],
@@ -19414,7 +19436,7 @@ function renderCredits() {
     'studio-signature.svg" alt="ELPABLO Studios"><h2>Created by ELPABLO Studios</h2>' +
     menuLink('about','About ELPABLO Studios') +
     '<p>Leonida Life’s interface, studio identity and companion glyphs are studio work. Grand Theft Auto VI, the map, game art and music assets belong to Rockstar Games / Take-Two and their respective rightsholders.</p>' +
-    '<ul><li>GTA VI opening sequence and soundtrack by Rockstar Games. Footage sourced from '+credit('https://szinas.com/en/izklaide/what-the-gta-vi-intro-looks-like-flamingos-jaguar-rockstar-logo/','S Ziņas')+' and cross-checked against '+credit('https://en.gamespark.jp/article/2026/11/19/2459.html','Game*Spark’s PS5 capture')+'.</li><li>' +
+    '<ul><li>Character opening photographs by Rockstar Games. Music excerpt from the GTA VI opening soundtrack, captured by '+credit('https://szinas.com/en/izklaide/what-the-gta-vi-intro-looks-like-flamingos-jaguar-rockstar-logo/','S Ziņas')+' and cross-checked against '+credit('https://en.gamespark.jp/article/2026/11/19/2459.html','Game*Spark’s PS5 capture')+'.</li><li>' +
     credit(ART_SOURCE, 'Rockstar artwork and print map') +
     '</li><li>' + communityCredit(credit) +
     '</li><li>' + credit(discoverySource,'Open GTA 6 Map · fbritoferreira and contributors') + ' · ' +
@@ -19743,9 +19765,7 @@ function changeSpoilers() {
 const clickActions = {
   'studio-open': () => {
     closeUtility();
-    nav('welcome');
-    scrollTo(0,0);
-    showLeonidaArrival(true,true);
+    showLeonidaArrival(true);
   },
   'drawer-link': link => {
     closeUtility();
@@ -19781,7 +19801,7 @@ const clickActions = {
     }
     nav(id);
   },
-  'studio-replay': () => showLeonidaArrival(true,true),
+  'studio-replay': () => showLeonidaArrival(true),
   skip: () => leaveWelcome(),
   'skip-content': () => main.focus(),
   explore: (button, id) => {

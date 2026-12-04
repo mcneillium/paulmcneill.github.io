@@ -240,7 +240,7 @@ function renderHeader() {
   const bar = document.querySelector('#topbar');
   const view = route.view;
   bar.innerHTML =
-    '<a class="brand" href="#welcome" data-action="studio-open" aria-label="Replay GTA VI intro" title="Replay GTA VI intro">' +
+    '<a class="brand" href="#welcome" data-action="studio-open" aria-label="Replay character opening" title="Replay character opening">' +
     '<img class="brand-emblem" src="life/assets/studio-mark.svg" alt=""><span>GTA VI Companion App<small>ELPABLO Studios · Replay intro</small></span></a>' +
     '<nav class="primary-nav" aria-label="Main navigation">' +
     Object.entries(primaryViews)
@@ -315,7 +315,7 @@ function renderStudioAbout() {
   const illustration=(name,alt,width)=>'<img src="life/assets/studio-'+name+'.webp" width="'+width+'" height="1280" alt="'+alt+'">';
   main.innerHTML='<article class="studio-about"><header><img class="about-signature" src="life/assets/studio-signature.svg" alt="ELPABLO Studios">'+
     '<h1>Behind the studio</h1><p>I built Leonida Life for the way I play GTA. My console runs the game. My phone keeps the map open, remembers the next stop and lets me tick things off as I go.</p>'+
-    '<a class="button ghost" href="#welcome" data-action="studio-open">Replay GTA VI intro</a></header>'+
+    '<a class="button ghost" href="#welcome" data-action="studio-open">Replay character opening</a></header>'+
     '<div class="studio-portraits" role="group" aria-label="Personal illustrations from ELPABLO Studios">'+
     illustration('sunset','Two people wearing sunglasses on a palm-lined beach at sunset',960)+
     illustration('promenade','A man holding a child on the seafront promenade',593)+
@@ -349,7 +349,6 @@ function renderIntro() {
     '<div class="postcard-grid">' +
     regions.map((region) => regionCard(region)).join('') +
     '</div></section>';
-  if(!reduced.matches)showLeonidaArrival(true);
 }
 function regionCard(region) {
   return (

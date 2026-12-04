@@ -709,7 +709,7 @@ function renderCredits() {
     'studio-signature.svg" alt="ELPABLO Studios"><h2>Created by ELPABLO Studios</h2>' +
     menuLink('about','About ELPABLO Studios') +
     '<p>Leonida Life’s interface, studio identity and companion glyphs are studio work. Grand Theft Auto VI, the map, game art and music assets belong to Rockstar Games / Take-Two and their respective rightsholders.</p>' +
-    '<ul><li>GTA VI opening sequence and soundtrack by Rockstar Games. Footage sourced from '+credit('https://szinas.com/en/izklaide/what-the-gta-vi-intro-looks-like-flamingos-jaguar-rockstar-logo/','S Ziņas')+' and cross-checked against '+credit('https://en.gamespark.jp/article/2026/11/19/2459.html','Game*Spark’s PS5 capture')+'.</li><li>' +
+    '<ul><li>Character opening photographs by Rockstar Games. Music excerpt from the GTA VI opening soundtrack, captured by '+credit('https://szinas.com/en/izklaide/what-the-gta-vi-intro-looks-like-flamingos-jaguar-rockstar-logo/','S Ziņas')+' and cross-checked against '+credit('https://en.gamespark.jp/article/2026/11/19/2459.html','Game*Spark’s PS5 capture')+'.</li><li>' +
     credit(ART_SOURCE, 'Rockstar artwork and print map') +
     '</li><li>' + communityCredit(credit) +
     '</li><li>' + credit(discoverySource,'Open GTA 6 Map · fbritoferreira and contributors') + ' · ' +
@@ -1038,9 +1038,7 @@ function changeSpoilers() {
 const clickActions = {
   'studio-open': () => {
     closeUtility();
-    nav('welcome');
-    scrollTo(0,0);
-    showLeonidaArrival(true,true);
+    showLeonidaArrival(true);
   },
   'drawer-link': link => {
     closeUtility();
@@ -1076,7 +1074,7 @@ const clickActions = {
     }
     nav(id);
   },
-  'studio-replay': () => showLeonidaArrival(true,true),
+  'studio-replay': () => showLeonidaArrival(true),
   skip: () => leaveWelcome(),
   'skip-content': () => main.focus(),
   explore: (button, id) => {

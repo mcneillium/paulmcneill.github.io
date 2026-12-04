@@ -1,7 +1,7 @@
 /* Pause and Game menu layout referenced from GTA Base's retail gameplay captures. */
 const pauseSections = [
   ['Map','map','discover'],
-  ['Replay GTA VI intro','intro','welcome'],
+  ['Replay character opening','intro','welcome'],
   ['Game','game',[
     ['Guides','guides'],['My Session','session'],['Cheat codes','cheats'],['Routes','routes'],
     ['GTA Online','online'],['Friends','friends'],['Profiles','profiles'],['Radio','radio'],

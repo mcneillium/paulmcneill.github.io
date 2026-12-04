@@ -24,8 +24,7 @@ function routeStreetFiles(trail) {
   return [...result];
 }
 function routeStreetControls(){
-  if(packagedAndroid)return '<p class="discovery-trail-note">Street detail is included with this installation. Choose GTADB road map to use it.</p>';
-  if(!canInstallWeb)return '';
+  if(!packagedAndroid && !canInstallWeb)return '';
   return '<div class="route-street-controls"><button type="button" class="discovery-link" data-discovery="trail-download">Save street detail for these stops</button> <output aria-live="polite"></output></div>';
 }
 async function saveRouteStreets(trail,control,view){
@@ -36,19 +35,28 @@ async function saveRouteStreets(trail,control,view){
   let port,timer;
   try{
     status.textContent='Preparing maps and location photographs…';
-    const worker=await offlineWorker(),channel=new MessageChannel();
-    port=channel.port1;
-    await new Promise((resolve,reject)=>{
-      function resetTimeout(){clearTimeout(timer);timer=setTimeout(()=>reject(Error('Offline setup timed out. Reload the app and retry.')),45000);}
-      resetTimeout();
-      port.onmessage=({data})=>{
-        if(data.error){reject(Error(data.error));return;}
-        if(data.ok){resolve();return;}
+    if(packagedAndroid){
+      for(const [index,file] of files.entries()){
+        const response=await fetch(file+'?keepRoute=1',{cache:'no-store'});
+        if(!response.ok)throw Error('Reconnect and retry to finish saving these stops.');
+        await response.blob();
+        status.textContent='Saving street detail · '+(index+1)+' of '+files.length+' files';
+      }
+    }else{
+      const worker=await offlineWorker(),channel=new MessageChannel();
+      port=channel.port1;
+      await new Promise((resolve,reject)=>{
+        function resetTimeout(){clearTimeout(timer);timer=setTimeout(()=>reject(Error('Offline setup timed out. Reload the app and retry.')),45000);}
         resetTimeout();
-        status.textContent='Saving street detail · '+data.count+' of '+files.length+' files';
-      };
-      worker.postMessage({type:'route-street-detail',files},[channel.port2]);
-    });
+        port.onmessage=({data})=>{
+          if(data.error){reject(Error(data.error));return;}
+          if(data.ok){resolve();return;}
+          resetTimeout();
+          status.textContent='Saving street detail · '+data.count+' of '+files.length+' files';
+        };
+        worker.postMessage({type:'route-street-detail',files},[channel.port2]);
+      });
+    }
     const count=readableStops(trail).length;
     status.textContent='Saved for offline use around '+count+(count===1?' stop.':' stops.');
     if(discoveryView===view && control.isConnected){

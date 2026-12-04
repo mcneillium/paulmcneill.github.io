@@ -225,7 +225,7 @@ async function pocketModel(signal,engine) {
       const count = Number(document.documentElement.dataset.pocketParts) || 1;
       const modelFiles = count === 1 ? ['life/pocket/guide.gguf'] :
         Array.from({length:count}, (_, i) => 'life/pocket/guide-' + (i + 1) + '.bin');
-      const cache = engine!=='field' && !packagedAndroid && 'caches' in window ? await caches.open(pocketCache) : null;
+      const cache = engine!=='field' && 'caches' in window ? await caches.open(pocketCache) : null;
       if (cache) {
         for (const path of ['life/pocket/wllama.mjs', 'life/pocket/wllama.wasm', ...modelFiles])
           if (!(await cache.match(path))) await cache.add(path);
@@ -364,7 +364,7 @@ async function askDispatch(question) {
     turn.label = 'Guide lookup · AI unavailable';
     turn.answer =
       (engine === 'studio'
-        ? 'Choose Pocket AI to use the bundled model. '
+        ? 'Choose Pocket AI to download the model on first use. '
         : (engine==='field'?'Qwen':'Pocket AI')+' could not run on this device. ') +
       (turn.notes.map(n=>n.text).join('\n').slice(0,1300) || 'No matching reference was found.');
   } finally {
@@ -413,7 +413,7 @@ function renderDispatch() {
   const engines = [
     ...(isHosted ? [['studio', 'Studio AI · this PC']] : []),
     ...(location.protocol !== 'file:'
-      ? [['pocket', packagedAndroid ? 'Pocket AI · installed' : 'Pocket AI · 105 MB on first use']]
+      ? [['pocket', 'Pocket AI · 105 MB on first use']]
       : []),
     ...(fieldModelInstalled?[['field','Qwen2.5 · installed']]:[]),
     ['reference', 'Guide lookup'],

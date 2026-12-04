@@ -455,7 +455,7 @@ function renderRouteBook() {
         (trip.stops.length ? action('trip-postcard', 'Export route postcard') : '') +
         action('trip-delete', 'Delete route', 'quiet')
       : '<h2>Carry a route</h2><p>Save an itinerary, mark places as you visit and take its map regions offline.</p>') +
-    (packagedAndroid?'<p class="fine">All six map regions are installed for offline use.</p>':'')+'<label class="route-upload">Import route postcard<input type="file" accept="image/png,.png" id="trip-file"></label><p class="fine">An original Leonida Life postcard carries its stop order and visited places.</p>' +
+    (packagedAndroid?'<p class="fine">The regional atlas works offline. Save street detail on a route to carry its close-ups and stop photos.</p>':'')+'<label class="route-upload">Import route postcard<input type="file" accept="image/png,.png" id="trip-file"></label><p class="fine">An original Leonida Life postcard carries its stop order and visited places.</p>' +
     installAction('quiet') +
     '</aside></div></div>';
   chartResize.observe(main.querySelector('.plot-window'));

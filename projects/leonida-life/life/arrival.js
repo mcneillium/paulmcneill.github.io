@@ -5,61 +5,76 @@ function rooftopPicture(className,small=false) {
     '<img src="'+root+'landscape-screen.webp" srcset="'+variants('landscape')+'" sizes="100vw" fetchpriority="high" alt="Jason and Lucia overlooking Vice City at sunset"></picture>';
 }
 
+const loadingCast = [
+  ['lucia','Lucia','Caminos',true], ['jason','Jason','Duval',true],
+  ['boobie','Boobie','Ike',false], ['cal','Cal','Hampton',false],
+];
 let endStudioIntro;
-function showLeonidaArrival(replay=false,full=false) {
-  endStudioIntro?.();
-  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function showLeonidaArrival(replay=false) {
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
   if(!replay){
-    if(reducedMotion.matches)return;
+    if(motion.matches)return;
     try {
-      if(localStorage.getItem('leonida.arrival.glass'))return;
-      localStorage.setItem('leonida.arrival.glass','1');
-    } catch {return;}
+      if(sessionStorage.getItem('leonida.cast.seen'))return;
+      sessionStorage.setItem('leonida.cast.seen','1');
+    }catch { /* The opening can also run without device storage. */ }
   }
-  const card=document.createElement(full?'dialog':'div');
-  card.className=full?'vi-screening':'arrival-card';
-  if(full){
-    card.setAttribute('aria-label','GTA VI opening');
-    card.innerHTML='<video playsinline preload="auto" poster="life/assets/vi-opening.webp" aria-label="GTA VI opening, with music"></video>'+
-      '<p role="status" hidden>The opening could not be played.</p><div class="intro-film-controls">'+
-      '<button type="button" data-film-retry hidden>Play intro</button><button type="button" autofocus data-film-close>Skip intro</button></div>';
-  }else{
-    card.setAttribute('aria-hidden','true');
-    card.innerHTML='<img class="vi-arrival-art" src="life/assets/vi-opening.webp" alt="" width="960" height="540">';
-  }
-  document.body.append(card);
-  const video=card.querySelector('video');
-  const events=new AbortController();
-  const listen=(target,type,fn)=>target.addEventListener(type,fn,{signal:events.signal});
-  let timeout;
-  function dismiss(){
-    events.abort();clearTimeout(timeout);
-    if(video){video.pause();video.removeAttribute('src');video.load();card.close();}
-    card.remove();endStudioIntro=null;
-  }
-  endStudioIntro=dismiss;
-  for(const type of ['hashchange','pagehide'])listen(window,type,dismiss);
-  listen(reducedMotion,'change',dismiss);
-  if(full){
-    const retry=card.querySelector('[data-film-retry]'),status=card.querySelector('[role=status]');
-    card.showModal();
-    video.volume=state.audio.cues;
-    video.muted=state.audio.mute || !state.audio.cues;
-    function play(){
-      status.hidden=true;retry.hidden=true;
-      if(!video.getAttribute('src') || video.error)video.src='life/assets/vi-opening.mp4';
-      video.play().catch(()=>{if(card.isConnected){retry.hidden=false;status.hidden=false;}});
+  document.querySelector('.cast-arrival [data-enter]')?.click();
+  const dialog=document.createElement('dialog');
+  dialog.className='cast-arrival';
+  dialog.setAttribute('aria-label','Leonida Life character opening');
+  dialog.innerHTML='<div class="cast-frames" aria-hidden="true"></div><div class="cast-shade"></div>'+
+    '<header><img alt="ELPABLO Studios" src="Studio-Kit/assets/studio/studio-lockup.svg"><button type="button" data-sound aria-pressed="false">Music off</button></header>'+
+    '<section><img class="cast-wordmark" src="life/assets/leonida-life.svg" alt="Leonida Life"><h2></h2>'+
+    '<button type="button" data-next aria-label="Next character portrait"><span></span> &nbsp; →</button></section>'+
+    '<footer><button type="button" data-enter autofocus>Enter companion &nbsp; →</button><a href="#profiles">Profiles</a></footer>';
+  const frames=dialog.querySelector('.cast-frames'),title=dialog.querySelector('h2'),count=dialog.querySelector('[data-next] span');
+  const sound=dialog.querySelector('[data-sound]'),audio=new Audio();
+  const events=new AbortController(),on=(el,type,fn)=>el.addEventListener(type,fn,{signal:events.signal});
+  let index=0,advance,exitTimer,interacted=false;
+  function paint(){
+    const [key,first,last,wide]=loadingCast[index];
+    const frame=document.createElement('picture');
+    if(wide){
+      const source=document.createElement('source');source.media='(min-aspect-ratio: 1/1)';
+      source.srcset='life/assets/arrival-cast/'+key+'-wide.webp';frame.append(source);
     }
-    listen(video,'error',()=>{retry.hidden=false;status.hidden=false;});
-    listen(video,'ended',dismiss);
-    listen(retry,'click',play);
-    listen(card.querySelector('[data-film-close]'),'click',dismiss);
-    listen(card,'cancel',event=>{event.preventDefault();dismiss();});
-    play();
-  }else{
-    for(const type of ['pointerdown','keydown'])listen(window,type,dismiss);
-    timeout=setTimeout(dismiss,1350);
+    const img=new Image();img.alt='';img.src='life/assets/arrival-cast/'+key+'.webp';frame.append(img);
+    frames.append(frame);
+    while(frames.children.length>2)frames.firstElementChild.remove();
+    title.innerHTML=first+'<br><strong>'+last+'</strong>';
+    count.textContent=String(index+1).padStart(2,'0')+' / '+String(loadingCast.length).padStart(2,'0');
   }
+  function next(){index=(index+1)%loadingCast.length;paint();}
+  function hold(){interacted=true;clearTimeout(exitTimer);}
+  function dismiss(){
+    if(!dialog.isConnected)return;
+    events.abort();clearInterval(advance);clearTimeout(exitTimer);
+    audio.pause();audio.removeAttribute('src');audio.load();
+    dialog.close();dialog.remove();
+    if(endStudioIntro===dismiss)endStudioIntro=undefined;
+  }
+  function musicOff(){audio.pause();sound.textContent='Music off';sound.setAttribute('aria-pressed','false');}
+  on(sound,'click',async()=>{
+    hold();
+    if(!audio.paused){musicOff();return;}
+    if(!audio.getAttribute('src'))audio.src='life/assets/arrival-cast/opening.m4a';
+    audio.volume=typeof state!=='undefined' ? Math.min(.75,Math.max(.12,state.audio.cues)) : .55;
+    try{await audio.play();sound.textContent='Music on';sound.setAttribute('aria-pressed','true');}
+    catch{musicOff();if(dialog.isConnected)sound.textContent='Retry music';}
+  });
+  on(audio,'ended',musicOff);
+  on(dialog.querySelector('[data-enter]'),'click',dismiss);
+  on(dialog.querySelector('a'),'click',dismiss);
+  on(dialog.querySelector('[data-next]'),'click',()=>{hold();clearInterval(advance);next();});
+  on(dialog,'cancel',e=>{e.preventDefault();dismiss();});
+  on(document,'visibilitychange',()=>{if(document.hidden)musicOff();});
+  on(window,'hashchange',dismiss);on(window,'pagehide',dismiss);
+  on(motion,'change',()=>clearInterval(advance));
+  endStudioIntro=dismiss;
+  document.body.append(dialog);paint();dialog.showModal();
+  if(!motion.matches)advance=setInterval(next,3400);
+  if(!replay)exitTimer=setTimeout(()=>{if(!interacted)dismiss();},7000);
 }
 
 function revealSection(node){
