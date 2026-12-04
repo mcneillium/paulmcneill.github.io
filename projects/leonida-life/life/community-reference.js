@@ -30,7 +30,7 @@ function chapterReminders() {
 
 function vehiclePhotoChoices(name) {
   const base=vehiclePhotoIndex.images[vehiclePhotoIndex.models[name]];
-  const photos=[vehicleExtraPhotos[name],vehicleVariantPhotos[name],base].filter(Array.isArray);
+  const photos=[vehicleExtraPhotos[name],vehicleVariantPhotos[name],base,vehicleProfilePhoto(name)].filter(Array.isArray);
   return [...new Map(photos.map(photo=>[photo[0],photo])).values()].sort((a,b)=>
     Number(a[4].includes('illustration'))-Number(b[4].includes('illustration')) || b[2]*b[3]-a[2]*a[3]);
 }
@@ -38,14 +38,14 @@ function isHdVehiclePhoto(photo){return !!photo && !photo[4].includes('illustrat
 function matchedVehiclePhoto(name) {
   return vehiclePhotoChoices(name)[0];
 }
-function vehiclePhotoButton(name,photo) {
+function vehiclePhotoButton(name,photo,profileOnly=false) {
   if(!photo)return '';
-  return '<button type="button" class="garage-photo" data-car-photo="'+esc(name)+'" aria-label="Enlarge '+(photo[4].includes('illustration')?'illustration':'photograph')+' of '+esc(name)+'">'+
+  return '<button type="button" class="garage-photo" data-car-photo="'+esc(name)+'" '+(profileOnly?'data-profile-only ':'')+'aria-label="Enlarge '+(photo[4].includes('illustration')?'illustration':'photograph')+' of '+esc(name)+'">'+
     '<img src="'+esc(photo[1])+'" alt="" loading="lazy" decoding="async"><span>'+icon('search')+
     (isHdVehiclePhoto(photo)?' HD':'')+'</span></button>';
 }
 function openVehiclePhoto(button){
-  const name=button.dataset.carPhoto,photos=vehiclePhotoChoices(name);
+  const name=button.dataset.carPhoto,photos=button.hasAttribute('data-profile-only')?[vehicleProfilePhoto(name)].filter(Boolean):vehiclePhotoChoices(name);
   if(!photos.length)return;
   const [first]=photos;
   openUtility('capture',{vehicleImage:true,src:first[0],alt:name+' · '+first[4],naturalWidth:first[2],naturalHeight:first[3]});
@@ -66,6 +66,7 @@ function openVehiclePhoto(button){
 function garageMenu(){
   const destinations=[
     ['gallery','Illustrated vehicle studies','#catalog/group/Vehicle%20studies'],
+    ['gallery','Vehicle silhouettes','#database/profiles'],
     ['waypoint','Randy’s car locations','#guides/guide/randys-wish-list'],
     ['guide','How to scan a vehicle','#field/entry/vehicle-scan'],
     ['search','Vehicle photos and tuning ratings','#database/vehicles']

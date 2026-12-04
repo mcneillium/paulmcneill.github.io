@@ -38,18 +38,23 @@ function hdTiles(items) {
 function renderHdGallery() {
   const maps = fieldMapEditions;
   const requested = location.hash.split('/')[1];
-  const section = ['maps', 'landmarks','release','wallpapers','match'].includes(requested) ? requested : 'studio';
+  const section = ['maps', 'landmarks','release','wallpapers','match','scenes','trophies'].includes(requested) ? requested : 'studio';
   const collections = [['studio', 'Official gallery'], ['release','Rockstar photographs'], ['landmarks', 'Landmark photographs'], ['maps', 'Map editions'],['wallpapers','Wallpapers'],['match','Match a screenshot']];
+  collections.splice(1,0,['scenes','Only in Leonida'],['trophies','Trophy cabinet']);
   const tabs = '<nav class="hd-collections" aria-label="Image collections">' + collections.map(([id, name]) =>
     '<a href="#hd/' + id + '" data-action="drawer-link"' + (id === section ? ' aria-current="page"' : '') + '>' +
     esc(name) + '</a>').join('') + '</nav>';
   const header = '<div class="page-shell hd-page">' + pageHeading('FIELD PHOTOGRAPHY & CARTOGRAPHY', 'Leonida in HD',
+    section === 'scenes' ? 'Open a Rockstar scene at its original size or play an animation from the GTA VI website.' :
+    section === 'trophies' ? 'Find an award, read its requirement and record it for this playthrough.' :
     section === 'maps' ? 'Inspect the road network, compare mapping editions and explore a satellite mosaic at its original scale.' :
     section === 'landmarks' ? 'Find a place by its sign, frontage or surroundings, then open the same position in the Field Atlas.' :
     section === 'release' ? 'Explore Rockstar’s location, character and edition photographs and zoom into each full-resolution frame.' :
     section === 'wallpapers' ? 'Choose the original artwork composed for your phone or desktop.' : section==='match'?'Identify a saved frame and open its catalogue record.':
     'Tour the six regions in Rockstar’s photographs, wallpaper artwork and films.') + tabs;
   if(section==='match'){if(utilityKind==='hd' && utilityDialog.open)closeUtility();renderFrameSearch(header);return;}
+  if(section==='scenes'){renderPublisherScenes(header);return;}
+  if(section==='trophies'){if(utilityKind==='hd' && utilityDialog.open)closeUtility();renderTrophyCabinet(header);return;}
   if (section === 'maps') {
     main.innerHTML = header + '<div class="hd-grid hd-map-grid">' + hdTiles(maps) + '</div>' +
       '<p class="hd-return"><a class="button" href="#discover">Open Field Atlas</a></p></div>';
@@ -410,9 +415,10 @@ function mountFieldImage(item) {
   const position = hdSurveyPoint(item);
   const mapLink = position && validDiscoveryPoint(...position) ? '<a href="#discover/point/' +
     position.map(discoveryNumber).join('/') + '" data-action="drawer-link">Show in Field Atlas</a>' : '';
+  const sceneRegion=item.collection==='scenes' && regions.find(r=>r.title===item.region || (item.region==='Mount Kalaga' && r.id==='mount-kalaga-national-park'));
   caption.innerHTML = kicker(item.region) + '<h3>' + esc(item.title) + '</h3><p>' + esc(item.caption) +
     '</p><p class="fine">' + esc(item.author) + ' · ' + hdDimensions(item).join(' × ') + ' px</p>' +
-    '<div class="hd-links">' + mapLink + '<a href="#assistant/image/'+encodeURIComponent(item.id)+'" data-action="drawer-link">Ask Dispatch about this image</a>' +
+    '<div class="hd-links">' + mapLink + (sceneRegion?'<a href="#atlas/'+sceneRegion.id+'" data-action="drawer-link">Open region in the atlas</a>':'') + '<a href="#assistant/image/'+encodeURIComponent(item.id)+'" data-action="drawer-link">Ask Dispatch about this image</a>' +
     (isMap ? '' : item.collection==='wallpapers'?wallpaperActions(item):sourceLink(item.original, 'View original photograph', 'media')) +
     '</div><details class="hd-attribution"><summary>' + (item.license?'Image credit and licence':'Image credit') + '</summary>' +
     (item.license ? '<p>' + esc(isMap ? 'GTA VI Map Tiles / cartography' : 'GTA VI Landmarks Data') +

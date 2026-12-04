@@ -90,6 +90,9 @@ function catalogIndex() {
   register('Cheat codes','App destinations','Controller inputs','#cheats',{},'cheats PS5 Xbox D-pad directions story codes');
   register('GTA Base library','App destinations','Game guides and photographs','#catalog/gtabase',{},'gtabase database archive');
   register('The classic cast','App destinations','Characters across the GTA series','#legacy/cast',{},'portraits people protagonist archive');
+  register('Only in Leonida','App destinations','Rockstar scene archive','#hd/scenes',{},'regional film poster motion artwork official videos');
+  register('Trophy cabinet','App destinations','PlayStation trophies and Xbox achievements','#hd/trophies',{},'progress gamerscore requirements');
+  for(const trophy of trophyArchive)register(trophy.title,'Trophies',trophy.tier,'#hd/trophies/'+trophy.id,{trophy},trophy.requirement);
   legacyCityMapCatalog(register);
   legacyEarlyCatalog(register);
   leonidaPeopleCatalog(register);
@@ -137,6 +140,9 @@ function catalogIndex() {
       register(name,section,meta,'#database/'+section.toLowerCase()+'/q='+encodeURIComponent(name),{media});
     }
   }
+  for(const [name,,group,lead] of vehicleProfileRows)
+    register(name,'Vehicle silhouettes',group+(lead?' · community lead':''),'#database/profiles/q='+encodeURIComponent(name),
+      {media:vehicleCatalogImage(name)},'car vehicle side profile drawing illustration');
   for(const [set,source,cards] of cardSets) for(const [name,county,district,number] of cards)
     register(name,'Trading cards',set+' · '+district+' · '+county,'#catalog/card/'+cardRecordId(set,number),{set,source,number,county,district});
   for(const study of carStudies)
@@ -158,6 +164,7 @@ function catalogIndex() {
 }
 function catalogVisible(doc) {
   if(!state.spoilers) return true;
+  if(doc.data.trophy)return !doc.data.trophy.hidden;
   if(doc.data.base)return gtaBaseVisible(doc.data.base);
   if(doc.data.item) return allowed(doc.data.item,state);
   if(doc.data.pin) return publicDiscoveryKinds.has(doc.data.pin.kind);

@@ -753,6 +753,15 @@ function renderCredits() {
   legacyCityMapCredits(add);
   leonidaPeopleCredits(add);
   legacyEarlyCredits(add);
+  for(const [url,title] of fieldSourceDirectory)add(url,title);
+  for(const clip of publisherSequences){
+    add(clip.source,'Rockstar Games · GTA VI website motion artwork');
+    add(clip.original,'Rockstar Games · '+clip.title+' · original animation, reformatted for video playback');
+  }
+  for(const trophy of trophyArchive){
+    add(trophy.source,'GTA Base · trophy cabinet · award requirements, grades and Gamerscore');
+    if(!state.spoilers || !trophy.hidden)add(trophy.original,'Rockstar Games via GTA Base · '+trophy.title+' · award icon');
+  }
   for(const pair of Object.values(landmarkCounterparts)){
     add(pair.source,pair.title+' · photographed by '+pair.author+' · '+pair.licenseName);
     add(pair.original,pair.title+' · original photograph');

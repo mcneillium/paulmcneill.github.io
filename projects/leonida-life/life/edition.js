@@ -672,7 +672,7 @@ function renderTonight() {
 function storyTracker() {
   const complete = milestones.filter(([label, max]) => (state.milestones[slug(label)] || 0) >= max).length;
   return (
-    '<p id="story-count">' +
+    '<p><a class="button" href="#hd/trophies" data-action="drawer-link">Open trophy cabinet</a></p><p id="story-count">' +
     complete +
     ' of ' +
     milestones.length +

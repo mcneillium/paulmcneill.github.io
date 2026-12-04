@@ -39,17 +39,11 @@ function mountCarStudy() {
   };
 }
 
-const vehicleProfiles = {
-  "Gallivanter Baller ST-D": "baller-st-d",
-  "Bravado Banshee": "banshee",
-  "Grotti Itali RSX": "itali-rsx",
-  "Pfister Neon": "neon",
-  "Grotti Carbonizzare": "carbonizzare",
-  "Invetero Coquette D10": "coquette-d10",
-  "Vapid Sandking XL": "sandking-xl",
-  "JoBuilt Phantom": "phantom",
-  "HVY Bulldozer": "dozer",
-  "Maibatsu Sanchez": "sanchez",
-  "Crest Kayak": "crest-kayak",
-  "Mammoth Dodo": "dodo"
-};
+const vehicleProfileKey = name => name.replace(/[’‘]/g,"'").toLowerCase();
+const vehicleProfileByName = new Map(vehicleProfileRows.map(row=>[vehicleProfileKey(row[0]),row]));
+function vehicleProfilePhoto(name) {
+  const row=vehicleProfileByName.get(vehicleProfileKey(name));
+  if(!row)return null;
+  const path=ASSETS+'vehicle-profiles/'+row[1]+'.webp';
+  return [path,path,row[4],row[5],'Grind Coast · fan illustration','https://grindcoast.com/gta-6-vehicles-checklist'];
+}

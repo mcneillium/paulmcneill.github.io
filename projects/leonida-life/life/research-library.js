@@ -10,14 +10,15 @@ function vehicleCatalogImage(name) {
   if(vehiclePhotos[name]) return ['Studio-Kit/assets/ultimate-edition/'+vehiclePhotos[name],'Rockstar Games · game artwork'];
   const study=carStudies.find(item=>item.name===name);
   if(study) return [studyFile(study.id,'thumb'),'Grind Coast · fan illustration'];
-  if(vehicleProfiles[name]) return [ASSETS+'vehicle-profiles/'+vehicleProfiles[name]+'.webp','Grind Coast · fan illustration'];
+  const profile=vehicleProfilePhoto(name);
+  if(profile) return [profile[0],profile[4]];
   return null;
 }
 
 function researchView() {
-  const section = ['vehicles','wildlife','locations'].includes(location.hash.split('/')[1])
+  const section = ['vehicles','profiles','wildlife','locations'].includes(location.hash.split('/')[1])
     ? location.hash.split('/')[1] : 'vehicles';
-  const vehicles = section === 'vehicles', wildlife = section === 'wildlife';
+  const vehicles = section === 'vehicles', wildlife = section === 'wildlife', profiles=section==='profiles';
   const pins = discoveryRecords().rows;
   const byVehicle = new Map();
   if (vehicles) for (const row of pins) {
@@ -37,6 +38,9 @@ function researchView() {
     const image=photo?photo[1]:useCapture?discoveryCaptureBase+encodeURIComponent(capture.shot):media?.[0] || '';
     const credit=photo?photo[4]:useCapture?'Community map capture':media?.[1] || '';
     return {name,group,info:maker,stats,image,credit,locations,study,photo};
+  }) : profiles ? vehicleProfileRows.map(([name,,group,lead])=>{
+    const photo=vehicleProfilePhoto(name);
+    return {name,group,info:lead?'Community lead · identification pending':'',photo,image:photo[0],credit:photo[4]};
   }) : wildlife ? wildlifeResearch.map(row=>({...row,info:row.photo?.species || '',
     image:row.photo?ASSETS+'wildlife/'+row.photo.file:'',credit:row.photo?'Real-world species · '+row.photo.credit+' / iNaturalist · CC0':''})) :
     visiblePins.map(p=>({name:p.name,group:p.type,info:discoveryArea(p),image:p.shot?discoveryCaptureBase+encodeURIComponent(p.shot):'',
@@ -45,10 +49,10 @@ function researchView() {
   main.innerHTML='<section class="page-shell research-page">'+
     pageHeading('FIELD ENCYCLOPEDIA','Leonida database','Look up a model, identify an animal or find a place on the map.')+
     '<nav class="research-tabs" aria-label="Database collections">'+
-    [['vehicles','Vehicles'],['wildlife','Wildlife'],['locations','Locations']].map(([id,label])=>
+    [['vehicles','Vehicles'],['profiles','Vehicle silhouettes'],['wildlife','Wildlife'],['locations','Locations']].map(([id,label])=>
       '<a href="#database/'+id+'" '+(section===id?'aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav>'+
     '<p>'+ (vehicles?'The five tuning-menu ratings use a ten-point scale. Entries include named variants and vehicles identified in footage.' :
-      wildlife?'Study wildlife with binoculars. In water, swim near the animal for the study prompt. Species photographs are real-world identification references.' :
+      profiles?'Compare vehicle shapes by model or class. Tap a drawing to enlarge it.':wildlife?'Study wildlife with binoculars. In water, swim near the animal for the study prompt. Species photographs are real-world identification references.' :
       'Location photographs and coordinates open in the discovery map. Your spoiler settings apply here.')+'</p>'+
     '<div class="research-filters"><label>Search records<input type="search" maxlength="100"></label><label>Category<select>'+
     choices([['','All categories'],...groups.map(g=>[g,g])],'')+'</select></label><label><input class="photos-only" type="checkbox"> With pictures</label>'+(vehicles?'<label><input class="hd-photos" type="checkbox"> HD photos only</label>':'')+'</div>'+
@@ -70,7 +74,7 @@ function researchView() {
       (!query || normalise([r.name,r.info,r.group].join(' ')).includes(query)));
     page.querySelector('.research-count').textContent=found.length+' of '+records.length+' records';
     list.innerHTML=found.slice(0,limit).map(r=>'<li>'+
-      (r.photo?'<figure>'+vehiclePhotoButton(r.name,r.photo)+'<figcaption>'+esc(r.credit)+'</figcaption></figure>':r.image?'<figure><img loading="lazy" src="'+esc(r.image)+'" alt="'+esc((wildlife?'Real-world photograph of ':'')+r.name)+'"><figcaption>'+esc(r.credit)+'</figcaption></figure>':'')+
+      (r.photo?'<figure>'+vehiclePhotoButton(r.name,r.photo,profiles)+'<figcaption>'+esc(r.credit)+'</figcaption></figure>':r.image?'<figure><img loading="lazy" src="'+esc(r.image)+'" alt="'+esc((wildlife?'Real-world photograph of ':'')+r.name)+'"><figcaption>'+esc(r.credit)+'</figcaption></figure>':'')+
       '<div><small>'+esc(r.group)+'</small><h2>'+esc(r.name)+'</h2>'+(r.info?'<p>'+esc(r.info)+'</p>':'')+
       (r.stats?'<dl>'+r.stats.map((v,i)=>'<div><dt>'+ratingLabels[i]+'</dt><dd>'+v.toFixed(1)+'</dd></div>').join('')+'</dl>':'')+
       (r.study?catalogAnchor('#catalog/study/'+r.study.id,'View all five illustrations'):'')+
