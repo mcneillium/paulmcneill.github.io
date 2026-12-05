@@ -1,24 +1,25 @@
-/* Pause and Game menu layout referenced from GTA Base's retail gameplay captures. */
+/* Pause menu: the app's own menu, laid out as a rail of sections. It carries the Leonida Life wordmark,
+   not the game's mark, and neutral control labels rather than console button symbols. */
 const pauseSections = [
   ['Map','map','discover'],
   ['Replay character opening','intro','welcome'],
-  ['Game','game',[
+  ['Playthrough','game',[
     ['Guides','guides'],['My Session','session'],['Cheat codes','cheats'],['Routes','routes'],
     ['GTA Online','online'],['Friends','friends'],['Profiles','profiles'],['Radio','radio'],
     ['Regional atlas','atlas'],['Tonight in Leonida','tonight']]],
-  ['Store','store',[
+  ['Shops','store',[
     ['Browse','catalog'],['Clothes','catalog/group/Clothes'],['Hairstyles','catalog/group/Hairstyles'],
     ['Cars','garage'],['Character wardrobe','wardrobe'],['GTA Base library','catalog/gtabase']]],
   ['Help','help',[
     ['Ask Dispatch','assistant'],['Field encyclopedia','field'],['Leonida database','database'],
-    ['The GTA legacy','legacy'],['Classic cheat book','classic-codes'],['Production style guide','style']]],
+    ['The GTA legacy','legacy'],['Classic cheat book','classic-codes']]],
   ['Photo Studio','photo',[
     ['Rockstar photographs','hd/release'],['Map editions','hd/maps'],['Landmark photographs','hd/landmarks'],
     ['Match a screenshot','hd/match'],['Gallery','gallery'],['HD gallery','hd'],['Wallpapers','hd/wallpapers'],
     ['In-game pause menu','!pause'],['In-game Game menu','!game']]],
   ['About ELPABLO Studios','studio','about'],
   ['Settings','settings',[
-    ['Colour scheme','@palette'],['Title font','@typeface'],['Spoiler settings','@spoilers'],
+    ['Colour scheme','@palette'],['Spoiler settings','@spoilers'],
     ['Sound settings','@sound'],['Voice studio','@narration'],['Install app','@install'],['Privacy','!privacy']]],
 ];
 const pauseCaptures={
@@ -40,10 +41,10 @@ const pauseLink=(label,path,cls='pause-row')=>'<a class="'+cls+'" data-action="d
 let activatePauseController;
 window.addEventListener('gamepadconnected',()=>activatePauseController?.());
 function pauseMenuShell(){
-  return '<div class="pause-rail"><div class="pause-sign" aria-hidden="true"></div><div id="pause-list"></div>'+
+  return '<div class="pause-rail"><div class="pause-sign" role="img" aria-label="Leonida Life"></div><div id="pause-list"></div>'+
     '<footer class="pause-credit">'+pauseLink('Credits','credits','')+'</footer></div>'+
     '<div class="pause-prompts" aria-label="Menu controls">'+pauseLink('Photo Studio','gallery','pause-photo-shortcut')+
-    '<button type="button" data-pause-select>Select <kbd>×</kbd></button><button type="button" data-pause-back>Back <kbd>○</kbd></button></div>';
+    '<button type="button" data-pause-select>Select</button><button type="button" data-pause-back>Back</button></div>';
 }
 function mountPauseMenu(){
   const list=utilityDialog.querySelector('#pause-list');

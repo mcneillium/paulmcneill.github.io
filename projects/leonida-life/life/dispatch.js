@@ -478,8 +478,16 @@ const dispatchActions = {
   },
   'dispatch-clear': () => {
     stopDispatch();
+    const cleared = dispatchTurns;
     dispatchTurns = [];
     dispatchRefresh();
+    // Same pattern as removing a route stop: the toast offers the conversation back.
+    if (cleared.length)
+      notifyUser('Conversation cleared.', () => {
+        if (!dispatchTurns.length) dispatchTurns = cleared;
+        dispatchRefresh();
+        notifyUser('Conversation restored.');
+      });
   },
 };
 document.addEventListener('submit', (e) => {

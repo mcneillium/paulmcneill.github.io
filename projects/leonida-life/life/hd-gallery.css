@@ -398,7 +398,7 @@ dialog[data-utility='hd'] {
 }
 .frame-search{max-width:56rem;margin:1.4rem auto;padding:clamp(1rem,3vw,2.2rem);border:1px solid var(--edge);border-radius:12px;background:var(--surface);color:var(--ll-bone)}
 .frame-search h2{font:700 2rem/1.1 var(--ll-display);margin:0}.frame-search p{max-width:66ch}
-.frame-file{display:grid;gap:.65rem;padding:1.2rem;border:1px dashed var(--ll-tide);border-radius:6px}
+.frame-file{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;padding:1.2rem;border:1px dashed var(--ll-tide);border-radius:6px}
 .frame-file input{max-width:100%;min-height:44px}.frame-file input::file-selector-button{min-height:44px;border:0;border-radius:4px;padding:.4rem 1rem;margin-right:.65rem;font:inherit;cursor:pointer}
 .frame-file small,.frame-result small{color:var(--ll-muted)}.frame-search output:not(:empty){display:block;margin-block:1rem}
 .frame-result{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center;gap:1rem;margin-block:1rem}

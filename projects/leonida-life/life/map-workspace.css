@@ -39,7 +39,7 @@
 .map-immersive[data-sheet=full] .mw-chips{opacity:0;pointer-events:none}
 
 /* Sheet */
-.mw-sheet{position:fixed;z-index:6;left:0;right:0;bottom:var(--nav-height);height:96px;display:flex;flex-direction:column;border-radius:24px 24px 0 0;background:var(--mw-glass);border:1px solid var(--sh-line);border-bottom:0;box-shadow:0 -14px 40px #0009;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);transition:height .34s var(--sh-ease),transform .34s var(--sh-ease);overflow:hidden;color:var(--sh-text)}
+.mw-sheet{position:fixed;z-index:6;left:0;right:0;bottom:calc(var(--nav-height) + var(--radio-safe));height:96px;display:flex;flex-direction:column;border-radius:24px 24px 0 0;background:var(--mw-glass);border:1px solid var(--sh-line);border-bottom:0;box-shadow:0 -14px 40px #0009;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);transition:height .34s var(--sh-ease),transform .34s var(--sh-ease);overflow:hidden;color:var(--sh-text)}
 .mw-sheet.is-dragging{transition:none}
 /* A phone on its side has little height to spare: the sheet rests as a slim handle and the scale steps aside. */
 @media (pointer:coarse) and (max-height:540px) and (orientation:landscape){
@@ -48,7 +48,16 @@
   .map-immersive[data-sheet=peek] .mw-peek small,.map-immersive .discovery-stage .discovery-scale{display:none}
   .map-immersive[data-sheet=half] .mw-sheet{height:calc((100svh - var(--nav-height)) * .62)}
   .map-immersive .mw-chips{top:calc(60px + var(--sh-safe-top))}
+  /* Five round controls do not fit in one column above the sheet: stack them three high, two across. */
+  .map-immersive .discovery-map-buttons{top:calc(106px + var(--sh-safe-top));grid-template-rows:repeat(3,46px);grid-auto-flow:column;direction:rtl}
+  .map-immersive .discovery-map-buttons button{direction:ltr}
+  /* An open record needs the room: a slimmer head, and the peek line shows only the name. */
+  .map-immersive:not([data-sheet=peek]) .mw-peek{min-height:36px}
+  .map-immersive:not([data-sheet=peek]) .mw-peek small{display:none}
+  .map-immersive .mw-tabs{margin-top:4px}.map-immersive .mw-tabs button{min-height:34px}
 }
+/* Resting sheet: only the grip and peek line show; the tab bar would otherwise peep out underneath. */
+.map-immersive[data-sheet=peek] .mw-tabs{visibility:hidden}
 .map-immersive[data-sheet=half] .mw-sheet{height:min(calc((100svh - var(--nav-height)) * .5),460px)}
 .map-immersive[data-sheet=full] .mw-sheet{height:calc(100svh - var(--nav-height) - 72px - var(--sh-safe-top))}
 .mw-head{flex:none;touch-action:none;cursor:grab}
@@ -58,9 +67,11 @@
 .mw-peek-text{flex:1;min-width:0;display:grid;gap:3px;text-align:left;cursor:pointer;color:inherit;padding:4px 0}
 .mw-peek-text strong{font:700 1.06rem/1.2 var(--ll-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mw-peek-text small{font:500 .78rem/1.2 var(--ll-body);color:var(--sh-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mw-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 12px 0;padding:4px;border-radius:16px;background:#ffffff12}
-.mw-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:12px;color:var(--sh-dim);font:650 .78rem/1 var(--ll-body);cursor:pointer;transition:background .15s,color .15s}
+.mw-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 12px 0;padding:4px;border-radius:16px;background:#ffffff12}
+.mw-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:40px;white-space:nowrap;border-radius:12px;color:var(--sh-dim);font:650 .78rem/1 var(--ll-body);cursor:pointer;transition:background .15s,color .15s}
 .mw-tabs .glyph{width:17px;height:17px}
+/* Very narrow screens (320px, or 200% zoom): the tabs keep their labels and drop the icons so the row never overflows. */
+@media (max-width:359px){.mw-tabs .glyph{display:none}.mw-tabs button{gap:4px}}
 .mw-tabs button[aria-selected=true]{background:#ffffff24;color:#fff}
 .mw-tabs b{font:700 .66rem/1 var(--ll-mono);padding:3px 5px;border-radius:7px;background:#ffffff1f}
 .mw-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px calc(20px + var(--sh-safe-bottom));scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
@@ -123,6 +134,8 @@ body[data-map-chrome=hidden] .map-immersive .discovery-stage .discovery-scale{bo
   .map-immersive[data-sheet=closed] .mw-panel-toggle .glyph{transform:rotate(180deg)}
   .map-immersive .discovery-map-buttons{top:16px;right:20px;transition:right .46s var(--sh-ease)}
   body[data-phone=open] .map-immersive .discovery-map-buttons{right:412px}
+  /* The radio bar moves out from behind the phone device. */
+  body[data-phone=open] #mini{right:412px}
   .map-immersive .discovery-stage .discovery-scale{left:auto;right:84px;bottom:16px}
   body[data-phone=open] .map-immersive .discovery-stage .discovery-scale{right:476px}
   body[data-map-chrome=hidden] .mw-exit{bottom:auto;top:16px}

@@ -24,7 +24,7 @@ const hubLibraryCount = hash => {
   const group = new URLSearchParams(hash.split('?')[1]).get('group');
   const rows = gtaBaseRows.filter(row => row[2] === 'en' && row[3] === 'GTA VI' && row[4] === group);
   const visible = rows.filter(gtaBaseVisible).length;
-  return !rows.length ? '' : visible < rows.length ? visible.toLocaleString('en-GB')+' shown · spoilers on' : visible.toLocaleString('en-GB')+' entries';
+  return !rows.length ? '' : visible < rows.length ? (visible ? visible.toLocaleString('en-GB')+' of '+rows.length.toLocaleString('en-GB')+' · rest hidden by spoiler setting' : rows.length.toLocaleString('en-GB')+' hidden by spoiler setting') : visible.toLocaleString('en-GB')+' entries';
 };
 let hubListState = {key:'', query:'', district:'', limit:60, hideFound:false};
 
@@ -40,7 +40,7 @@ function renderAppHub() {
     '<header class="hub-hero"><span class="hub-icon">'+phoneGlyph(app.icon)+'</span><div><p class="hub-brow">'+esc(app.category)+'</p><h1>'+esc(app.name)+'</h1><p>'+esc(app.description)+'</p></div>' +
     (total ? '<div class="hub-progress"><strong>'+found.toLocaleString('en-GB')+'<small> / '+total.toLocaleString('en-GB')+'</small></strong><span>found on this playthrough</span>'+hubMeter(found, total)+'</div>' : '') + '</header>' +
     (app.links?.length ? '<section class="hub-links" aria-label="Sections">'+app.links.map(([title, note, hash]) =>
-      '<a class="hub-link" href="'+esc(hash)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(note)+'</small></span><em>'+esc(hubLibraryCount(hash))+'</em>'+phoneGlyph('chevron')+'</a>').join('')+'</section>' : '') +
+      '<a class="hub-link" href="'+esc(hash)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(note)+'</small>'+(hubLibraryCount(hash) ? '<em>'+esc(hubLibraryCount(hash))+'</em>' : '')+'</span>'+phoneGlyph('chevron')+'</a>').join('')+'</section>' : '') +
     (sets.length ? '<section class="hub-sets" aria-labelledby="hub-sets-title"><h2 id="hub-sets-title">On the map</h2><ul>'+sets.map(entry =>
       '<li><a class="hub-set" href="#app/'+app.id+'/'+entry.index+'"><span class="hub-set-name"><strong>'+esc(entry.label)+'</strong><small>'+entry.found+' of '+entry.rows.length.toLocaleString('en-GB')+' found</small>'+hubMeter(entry.found, entry.rows.length)+'</span></a>' +
       '<a class="hub-map" href="'+esc(hubSetMapHash(entry.set))+'" aria-label="Show '+esc(entry.label)+' on the map">'+phoneGlyph('pin')+'<span>Map</span></a></li>').join('')+'</ul>' +
@@ -114,11 +114,11 @@ function renderSettings() {
       '<label><input type="checkbox" data-shell-dock="'+app.id+'"'+(dock.includes(app.id) ? ' checked' : '')+'><span>'+esc(app.name)+'</span></label>').join('')+'</div></div>' +
     ('vibrate' in navigator ? row('Haptic feedback', 'A short vibration on taps, where the device supports it.', toggle('haptics', prefs.haptics, 'Haptic feedback')) : '') +
     ('wakeLock' in navigator ? row('Keep the screen awake', 'Handy while the phone sits beside your controller.', toggle('wake', prefs.wake, 'Keep the screen awake')) : '') +
-    row('Colour scheme', '', open('Choose', 'data-preferences="palette"')) + row('Title font', '', open('Choose', 'data-preferences="typeface"')) + '</section>' +
+    row('Colour scheme', '', open('Choose', 'data-preferences="palette"')) + '</section>' +
     '<section class="set-group" aria-labelledby="set-game"><h2 id="set-game">Game</h2>' +
     row('Spoilers', 'Choose how far into the story the app may show.', open('Spoiler settings', 'data-preferences="spoilers"')) +
     row('Voice studio', 'Optional narration for guides.', open('Open', 'data-preferences="narration"')) +
-    row('Pause menu', 'The full menu of every section, styled after the in-game pause screen.', open('Open', 'data-action="menu"')) + '</section>' +
+    row('Pause menu', 'The full menu of every section.', open('Open', 'data-action="menu"')) + '</section>' +
     '<section class="set-group" aria-labelledby="set-profile"><h2 id="set-profile">Profiles and sharing</h2>' +
     row(profile ? 'Playthrough: '+esc(profile) : 'Playing as a guest', 'No sign-in needed. Progress is stored on this device. Profiles are optional and let several players share one device.', '<a class="button ghost" href="#profiles">Manage profiles</a>') +
     row('Friends', 'Share a progress card with a friend. Optional.', '<a class="button ghost" href="#friends">Open</a>') +
@@ -157,7 +157,8 @@ function renderSettings() {
       return;
     }
     if (!event.target.closest('[data-shell-share]')) return;
-    const url = location.origin + location.pathname;
+    // The packaged Android app and the local server have private addresses: share the public site instead.
+    const url = discoveryShareURL('');
     try {
       if (navigator.share) await navigator.share({title:'Leonida Life', text:'An unofficial GTA VI companion with an interactive map of Leonida.', url});
       else { await navigator.clipboard.writeText(url); notifyUser('Link copied.'); }

@@ -117,7 +117,7 @@ const discoveryNumber = value => Number(value.toFixed(2)).toString();
 const discoveryPinHref = id => '#discover/' + encodeURIComponent(openMapData.aliases[id] || id);
 
 function discoveryDefaults() {
-  return {theme:'field',district:'',query:'',layer:'Easter eggs',hide:false,photosOnly:false,limit:28,
+  return {theme:'field',district:'',query:'',layer:'Buildings and landmarks',hide:false,photosOnly:false,limit:28,
     x:discoveryWorld.x + discoveryWorld.w/2, y:discoveryWorld.y + discoveryWorld.h/2, zoom:1};
 }
 
@@ -221,6 +221,7 @@ function renderDiscoveryMap() {
     page.querySelector('#gtadb-map-credit').hidden=view.theme!=='gtadb-day';
     rememberDiscovery();
     discoveryPaintSoon();
+    mapWorkspaceSync();
   });
   on(page.querySelector('#discovery-district'),'change',event=>{
     view.district=event.target.value;
@@ -502,8 +503,8 @@ function discoveryDetails() {
     return;
   }
   if (!row) {
-    panel.innerHTML='<p class="discovery-hint">Select a pin for its location notes, coordinates and source. Right-click or hold the map to inspect a point and record a find.</p>'+
-      '<p class="discovery-attribution">Choose a pin to see its location details.</p>';
+    const hold=matchMedia('(pointer:coarse)').matches ? 'Hold' : 'Right-click';
+    panel.innerHTML='<p class="discovery-hint">Choose a pin to see its notes, coordinates and source. '+hold+' the map to check any other spot and record a find there.</p>';
     return;
   }
   const found=view.found.has(row.id), direct=discoveryPinHref(row.id);
@@ -621,7 +622,8 @@ function discoveryTrailAction(cmd,target) {
   const view=discoveryView,trail=activeDiscoveryTrail(),book=state.discoveryTrails;
   if (!validDiscoveryTrailBook(book)) {notifyUser('Could not read saved itineraries.');return;}
   if (cmd==='trail-open') {
-    const summary=view.page.querySelector('.discovery-trail-book');if(summary){summary.open=true;summary.querySelector('summary').focus();}
+    const summary=view.page.querySelector('.discovery-trail-book');
+    if(summary){summary.open=true;mapWorkspaceReveal('more');summary.querySelector('summary').focus();}
     return;
   }
   if (cmd==='trail-import') {
@@ -1024,7 +1026,6 @@ function paintDiscovery() {
   else drawDiscoveryRaster(v,c,g,dpr,()=>{if(discoveryView===v) discoveryPaintSoon();});
   if(v.theme==='street')streetDetail(c,g);
   c.lineJoin='round';c.textAlign='center';c.textBaseline='middle';
-  drawDiscoveryLabels(c,g,v.active,v.zoom>3,v.zoom>=9);
   const trail=v.previewTrail || activeDiscoveryTrail();
   const trailRows=(trail?.stops || []).map(id=>v.source.byId.get(id)).filter(Boolean);
   const trailSet=new Set(trailRows);
@@ -1059,6 +1060,10 @@ function paintDiscovery() {
     }
     if(n>1){c.fillStyle='#f7eee2';c.font='bold 10px system-ui';c.fillText(n>999?'999+':String(n),x,y+.5);}
   }
+  // Names go over the pins and clusters so a region name is never hidden by them; the trail, the
+  // selected pin and personal marks are drawn last, over the names.
+  c.textAlign='center';c.textBaseline='middle';
+  drawDiscoveryLabels(c,g,v.active,v.zoom>3,v.zoom>=9);
   trailRows.forEach((row,i)=>{
     const x=px(row.x),y=py(row.y);
     if(x< -15||x>g.w+15||y< -15||y>g.h+15)return;
@@ -1091,7 +1096,8 @@ function paintDiscovery() {
     const x=px(point.x),y=py(point.y);
     c.fillStyle='#72efcb';c.strokeStyle='#102629';c.lineWidth=2;
     c.beginPath();c.moveTo(x,y-8);c.lineTo(x+7,y);c.lineTo(x,y+8);c.lineTo(x-7,y);c.closePath();c.fill();c.stroke();
-    annotate(legendRows.get(key)[0],x,y-18,'#fff','bold 12px system-ui');
+    const label=legendRows.get(key)[0];
+    c.font='bold 12px system-ui';c.lineWidth=3;c.strokeStyle='#102629';c.strokeText(label,x,y-18);c.fillStyle='#fff';c.fillText(label,x,y-18);
   }
   v.hits=hits;
   const inView=v.page.querySelector('.map-in-view');

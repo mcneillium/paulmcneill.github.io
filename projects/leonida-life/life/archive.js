@@ -50,7 +50,7 @@ function renderPhotoGallery() {
     pageHeading(
       'ROCKSTAR GAMES MEDIA',
       'Gallery',
-      'Browse the official image collections supplied with this edition.',
+      'Browse the image collections supplied with this edition, each credited to its source.',
     ) +
     photoFilters() +
     '<div id="photo-results">' +

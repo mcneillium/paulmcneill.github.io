@@ -2,6 +2,9 @@ const friendEndpoint = 'https://leonida-life-friends.paulmartinmcneill.workers.d
 const friendToken = /^[A-Za-z0-9_-]{43}$/;
 const friendGroups = {missions:'Missions',objectives:'Mission objectives',steps:'Guide steps',finds:'Map finds',scans:'Vehicle scans'};
 const friendStorage = () => 'leonida-friends-v1:'+STATE_KEY;
+// The shape the Worker accepts; anything else from the network is refused before it is saved or shown.
+const validFriendCard = card => !!card && typeof card.name==='string' && card.name.length<=48 && Number.isSafeInteger(card.revision) &&
+  Object.keys(friendGroups).every(g=>Array.isArray(card[g]) && card[g].every(id=>typeof id==='string'));
 const friendBook = key => JSON.parse(localStorage.getItem(key) || '{"contacts":[]}');
 const writeFriendBook = (key,book) => localStorage.setItem(key,JSON.stringify(book));
 const friendBytes = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -99,7 +102,7 @@ function renderFriends() {
   const repaint=s=>{if(panel.isConnected){renderFriends();main.querySelector('.crew-status').textContent=s;}};
   async function loadContact(code){
     const card=await friendRequest('GET',code);
-    if(typeof card.name!=='string' || !Object.keys(friendGroups).every(g=>Array.isArray(card[g])))throw Error('Unrecognized progress card.');
+    if(!validFriendCard(card))throw Error('Unrecognized progress card.');
     const current=friendBook(key);
     if(current.sharing?.code===code)throw Error('This is your own code. Paste your friend’s code here.');
     const existing=current.contacts.find(c=>c.code===code);
@@ -116,6 +119,7 @@ function renderFriends() {
     perform(form.querySelector('button'),async()=>{
       if(form.dataset.crewForm==='start'){
         const name=form.elements.name.value.trim();if(!name)throw Error('Enter a display name.');
+        if(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069<>]/.test(name))throw Error('A display name cannot contain < or > or control characters.');
         const owner=friendBytes(crypto.getRandomValues(new Uint8Array(32)));
         const code=friendBytes(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(owner))));
         const current=friendBook(key);current.sharing={name,owner,code};writeFriendBook(key,current);
@@ -153,7 +157,7 @@ function renderFriends() {
     friendRequest('GET',selected.code).then(card=>{
       if(!panel.isConnected || key!==friendStorage())return;
       const current=friendBook(key),contact=current.contacts.find(c=>c.code===selected.code);
-      if(!contact || card.revision<=contact.card.revision)return;
+      if(!contact || !validFriendCard(card) || card.revision<=contact.card.revision)return;
       contact.card=card;writeFriendBook(key,current);
       renderFriendComparison(panel.querySelector('.crew-results'),card);
     }).catch(err=>{

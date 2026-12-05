@@ -240,6 +240,7 @@
 .drawer-shortcuts a{display:flex;align-items:center;gap:.65rem;padding:.8rem;color:inherit;font-weight:700;text-decoration:none;border:1px solid var(--edge);border-radius:.5rem}
 .drawer-shortcuts svg{width:24px;height:24px;color:var(--ll-signal)}
 .drawer-group summary,.preview-bank summary,.radio-page details summary{cursor:pointer;padding:1rem 0;font-weight:700}
+.radio-page .radio-source{margin:1.25rem 0}
 .drawer-group a{display:block;padding:.6rem;color:inherit}
 .radio-page{max-width:64rem}.air-dial{display:grid;gap:.4rem;margin:1rem 0}.air-dial select{width:100%;min-height:48px;font:inherit;padding:.6rem}
 .air-station{display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:clamp(1rem,4vw,3rem);align-items:center;border-block:1px solid var(--edge);padding:1.2rem 0}

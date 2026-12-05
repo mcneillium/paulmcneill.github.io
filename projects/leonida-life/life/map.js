@@ -86,7 +86,7 @@ function paintMap() {
   const percent = Math.round(state.map.z * 100);
   if (atlas.lastPercent !== percent) {
     atlas.lastPercent = percent;
-    atlas.footer.innerHTML = '<span>'+(atlas.surveyVisible?'STUDIO DISTRICT SURVEY · OCEAN BEACH':'ROCKSTAR GAMES · OFFICIAL PRINT MAP')+'</span><span>' + percent + '%</span>';
+    atlas.footer.innerHTML = '<span>'+(atlas.surveyVisible?'STUDIO DISTRICT SURVEY · OCEAN BEACH':'PRINT MAP · ROCKSTAR GAMES')+'</span><span>' + percent + '%</span>';
   }
 }
 function paintTiles({ width, height, scale, left, top }) {

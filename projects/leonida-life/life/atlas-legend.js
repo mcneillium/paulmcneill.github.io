@@ -84,7 +84,7 @@ function mountAtlasLegend(view){
       if(row[2]==='mark'){
         const mark=activeMark();
         content+='<p>'+ (mark?'Saved on this playthrough.':'Pan the map until the crosshair is over the position you want to save.')+'</p>'+actionable('save',mark?'Update to map centre':'Save map centre');
-        if(mark)content+=actionable('locate','Go to saved position');
+        if(mark)content+=actionable('locate','Go to saved position')+actionable('forget','Remove saved position');
       }else{
         content+='<p role="status">'+(view.matches.length?view.matches.length.toLocaleString()+' mapped locations':'No exact pin in this atlas edition.')+'</p>';
         content+=view.matches.slice(0,limit).map(r=>'<button type="button" data-pin-id="'+esc(r.id)+'">'+legendIcon(row[1])+'<span>'+esc(r.name)+'<small>'+esc(discoveryArea(r))+'</small></span><b aria-hidden="true">›</b></button>').join('');
@@ -131,7 +131,13 @@ function mountAtlasLegend(view){
         const previous=state.atlasMarks;
         state.atlasMarks={...previous,[sub]:{x:view.x,y:view.y}};
         if(!save()){state.atlasMarks=previous;list.querySelector('p').textContent='This position could not be saved on this device.';break;}
-        draw();list.querySelector('[data-l=locate]').focus();break;
+        draw();list.querySelector('[data-l=locate]').focus();discoveryPaintSoon();break;
+      case 'forget':{
+        const previous=state.atlasMarks,{[sub]:removed,...rest}=previous || {};
+        state.atlasMarks=rest;
+        if(!save()){state.atlasMarks=previous;list.querySelector('p').textContent='This position could not be removed on this device.';break;}
+        draw();list.querySelector('[data-l=save]').focus();discoveryPaintSoon();break;
+      }
       case 'locate':{
         const pos=activeMark();if(pos && validDiscoveryPoint(pos.x,pos.y)){view.x=pos.x;view.y=pos.y;view.zoom=Math.max(view.zoom,13);discoveryCameraChanged();}break;
       }

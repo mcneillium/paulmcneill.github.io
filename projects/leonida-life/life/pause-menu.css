@@ -59,11 +59,10 @@ body:not([data-view="discover"]):not([data-view="atlas"]) #utility-dialog[data-u
 }
 .pause-sign {
   flex: none;
-  width: clamp(64px,8vw,136px);
-  aspect-ratio: 65 / 50;
-  margin-left: max(calc(var(--pause-inset) * .57),env(safe-area-inset-left));
-  background: url('assets/gtabase/images/d08df24303b1cc565cee.webp') 1.2% 3.5% / 1280% auto no-repeat;
-  mix-blend-mode: lighten;
+  width: clamp(112px,12vw,190px);
+  aspect-ratio: 555 / 215;
+  margin-left: max(var(--pause-inset),env(safe-area-inset-left));
+  background: url('assets/leonida-life.svg') left center / contain no-repeat;
 }
 #pause-list {
   margin-top: clamp(24px,6dvh,80px);
@@ -142,7 +141,7 @@ body:not([data-view="discover"]):not([data-view="atlas"]) #utility-dialog[data-u
   font: 700 clamp(13px,1.2vw,19px)/1.1 var(--ll-display,Arial),sans-serif;
   cursor: pointer;
 }
-.pause-prompts kbd,.pause-photo-shortcut::after {
+.pause-photo-shortcut::after {
   display: inline-grid;
   place-items: center;
   width: 1.24em;
@@ -151,7 +150,7 @@ body:not([data-view="discover"]):not([data-view="atlas"]) #utility-dialog[data-u
   border-radius: 50%;
   font: 500 1em/1 Arial,sans-serif;
 }
-.pause-photo-shortcut::after { content: '□' }
+.pause-photo-shortcut::after { content: none }
 @media(max-width:820px),(pointer:coarse) and (max-width:1024px) and (max-height:540px) {
   #utility-dialog[data-utility="menu"] { --pause-width: min(77vw,350px); --pause-inset: 20px }
   .pause-prompts { gap: .25em; bottom: max(8px,env(safe-area-inset-bottom)); right: 10px }
@@ -160,7 +159,7 @@ body:not([data-view="discover"]):not([data-view="atlas"]) #utility-dialog[data-u
 }
 @media(max-height:530px) {
   .pause-rail { padding-top: max(7px,env(safe-area-inset-top)) }
-  .pause-sign { width: 52px }
+  .pause-sign { width: 92px }
   #pause-list { margin-top: 6px }
   #pause-list .pause-row { min-height: 44px }
   .pause-credit { padding-block: 0 }

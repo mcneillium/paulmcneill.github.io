@@ -63,7 +63,7 @@
 .mission-locations figcaption { margin-top:8px; }
 .mission-locations .sheet-locator { position:relative; height:180px; }
 .mission-field dd { overflow-wrap:anywhere; }
-.research-tabs { display:flex; gap:20px; border-bottom:1px solid var(--edge); margin:20px 0 14px; }
+.research-tabs { display:flex; flex-wrap:wrap; gap:0 20px; border-bottom:1px solid var(--edge); margin:20px 0 14px; }
 .research-tabs a { padding:10px 0; color:var(--ll-muted); text-decoration:none; }
 .research-tabs a[aria-current] { color:var(--ll-bone); border-bottom:3px solid var(--ll-signal); }
 .research-filters { display:flex; flex-wrap:wrap; align-items:end; gap:12px 20px; margin-top:24px; }
@@ -148,3 +148,6 @@ dialog[data-utility="capture"] { width:min(94vw,1250px); max-width:96vw; }
   .studio-portraits{grid-template-columns:593fr 960fr;gap:10px}
   .studio-portraits img:first-child{grid-column:1/-1}
 }
+/* The unofficial notice carried by Welcome, About and Credits (DESIGN_SYSTEM principle 5). */
+.unofficial-notice{max-width:60ch;margin:0 0 1em;font-size:.85rem;line-height:1.45;opacity:.88}
+.cinematic-opening .unofficial-notice{margin:0 0 14px;color:#fff4e5;font-size:.8rem;text-shadow:0 1px 3px #000b}

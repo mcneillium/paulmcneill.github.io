@@ -9,7 +9,6 @@ const basePublicField=/^(vehicle class|model year|manufacturer|style|era|weapon 
 const baseVisibleFields=data=>data.fields.filter(([label])=>!state.spoilers || basePublicField.test(label));
 const gtaBasePartLoads=new Map();
 window.leonidaGtaBaseParts=Object.create(null);
-window.leonidaGtaBaseWords=Object.create(null);
 
 function baseBundle(folder,prefix,versions,registry){
   const key=folder+'/'+prefix;
@@ -26,6 +25,18 @@ function baseBundle(folder,prefix,versions,registry){
   }
   return gtaBasePartLoads.get(key);
 }
+// The word index is data, not script: each part is gzip-compressed JSON (life/gtabase_words.py).
+function baseWordPart(prefix){
+  const key='words/'+prefix,version=gtaBaseWordVersions[prefix];
+  if(!version)return Promise.resolve({});
+  if(!gtaBasePartLoads.has(key)){
+    gtaBasePartLoads.set(key,fetch(ASSETS+'gtabase/'+key+'-'+version+'.dat').then(response=>{
+      if(!response.ok)throw Error('Unavailable');
+      return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
+    }).catch(error=>{gtaBasePartLoads.delete(key);throw error;}));
+  }
+  return gtaBasePartLoads.get(key);
+}
 function baseRecordData(id){
   return baseBundle('records',id.slice(0,2),gtaBaseVersions,window.leonidaGtaBaseParts).then(part=>part[id]);
 }
@@ -37,7 +48,7 @@ async function baseTextMatches(query){
     const prefix=((word.charCodeAt(0)*31+word.charCodeAt(1))%64).toString(16).padStart(2,'0');
     // One index part may be unavailable (blocked or not yet cached): search on the remaining words instead of failing outright.
     try{
-      const part=await baseBundle('words',prefix,gtaBaseWordVersions,window.leonidaGtaBaseWords);
+      const part=await baseWordPart(prefix);
       return Object.hasOwn(part,word)?part[word]:[];
     }catch{return null;}
   })).then(found=>found.filter(Boolean));

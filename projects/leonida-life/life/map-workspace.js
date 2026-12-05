@@ -2,7 +2,7 @@
 // this module rearranges its controls into a floating search bar, a control stack and one
 // sheet (bottom sheet on phones, side panel on wide screens), and remembers the map between apps.
 const MAP_MEMORY_KEY = 'leonida.map.v1';
-const mapQuickLayers = ['Easter eggs','Hidden packages','Collectible cards','Standout vehicles','Weapon pickups','Races','Stunts and stunt jumps','Safehouses','Shops and services','Food, bars and clubs','Random events','Treasures'];
+const mapQuickLayers = ['Buildings and landmarks','Easter eggs','Hidden packages','Collectible cards','Standout vehicles','Weapon pickups','Races','Stunts and stunt jumps','Safehouses','Shops and services','Food, bars and clubs','Random events','Treasures'];
 const mapStyles = [['field','Atlas'],['day','Daylight'],['night','After dark'],['street','Streets'],['gtadb-day','Road map']];
 const MAP_ZERO_PAD = Object.freeze({top:0, right:0, bottom:0, left:0});
 const mapLowLandscape = matchMedia('(pointer:coarse) and (max-height:540px) and (orientation:landscape)');
@@ -39,7 +39,9 @@ function mapPadTarget() {
   }
   const stage = ws.stage.clientHeight, low = mapLowLandscape.matches;
   const shown = page.dataset.sheet === 'peek' ? (low ? 58 : 96) : low ? stage * .62 : Math.min(stage * .5, 460);
-  return {top:64, right:0, left:0, bottom:Math.max(0, Math.min(shown, stage - (low ? 110 : 180)))};
+  // Keep a strip clear of the chips (and on a phone on its side, of the control stack) for the selected pin.
+  const top = low ? 104 : 64;
+  return {top, right:0, left:0, bottom:Math.max(0, Math.min(shown, stage - top - (low ? 46 : 116)))};
 }
 function mapPadSync(animate = true) {
   const ws = mapWorkspace;
@@ -95,6 +97,8 @@ function mapWorkspaceSync(pane) {
     view.point ? '<strong>Map point</strong><small>'+esc(view.point.x)+' / '+esc(view.point.y)+'</small>' :
     '<strong>'+count.toLocaleString('en-GB')+' '+(count === 1 ? 'location' : 'locations')+'</strong><small>'+esc(layerName || 'All locations')+(view.district ? ' · '+esc(view.district) : '')+'</small>';
   ws.sheet.querySelector('.mw-clear').hidden = !(row || view.point);
+  // A newly selected place opens at the top of its record, not wherever the last one was scrolled to.
+  if (row !== ws.row) { ws.row = row; if (row) ws.sheet.querySelector('.mw-body').scrollTop = 0; }
   ws.sheet.querySelector('[data-mw-tab=results] b').textContent = count > 999 ? '999+' : String(count);
   const active = [view.district, view.hide, view.photosOnly, view.legend].filter(Boolean).length;
   const badge = ws.page.querySelector('.mw-filter-count');
@@ -108,12 +112,17 @@ function mapWorkspaceSync(pane) {
     if (row || view.point) mapSheet(ws.page.dataset.sheet === 'peek' || ws.page.dataset.sheet === 'closed' ? 'half' : ws.page.dataset.sheet, 'info');
     else if (!phoneDesktop() && ws.page.dataset.tab === 'info') mapSheet('peek');
   }
-  // A shared itinerary arrives with a Save button: bring its panel forward once instead of leaving it behind a tab.
-  const shared = view.previewTrail || null;
-  if (shared !== ws.sharedTrail) {
-    ws.sharedTrail = shared;
-    if (shared) mapSheet(ws.page.dataset.sheet === 'full' ? 'full' : 'half', 'more');
+  // A shared itinerary or checklist, or the message for a link that could not be read, is written into
+  // the More tab: bring that tab forward once for each, instead of leaving it behind Results.
+  const notice = view.previewTrail || (view.invalidTrail ? 'invalid itinerary' : view.sharedChecklist === null ? 'invalid checklist' : view.sharedChecklist) || null;
+  if (notice !== ws.notice) {
+    ws.notice = notice;
+    if (notice) mapWorkspaceReveal('more');
   }
+}
+// Show one tab of the map panel, raising the sheet on a phone if it is collapsed.
+function mapWorkspaceReveal(tab) {
+  if (mapWorkspace) mapSheet(mapWorkspace.page.dataset.sheet === 'full' ? 'full' : 'half', tab);
 }
 
 function mountMapWorkspace(view) {

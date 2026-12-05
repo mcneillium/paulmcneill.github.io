@@ -45,43 +45,24 @@ function voicePanel(){
     '<label class="voice-field" id="voice-character-field" hidden>Character line<select id="voice-character"><option value="jason">Jason</option><option value="lucia">Lucia</option></select></label>'+
     '<p id="voice-script-note" hidden></p><label class="voice-field">Script<textarea id="voice-script" rows="4" maxlength="2000">'+esc(currentScript())+
     '</textarea></label><label class="voice-field">Narrator<select id="voice-select"></select></label>'+
-    '<details id="lucia-audition" hidden><summary>Compare Lucia voices</summary><p>“Keys are on the dash. I’ll meet you by the bridge.”</p>'+
-    '<div class="voice-actions"><button class="button" type="button" data-lucia-sample="lucia">Play Lucia Caminos</button>'+
-    '<button class="button" type="button" data-lucia-sample="lucia_gta6">Play Lucia GTA 6</button></div></details>'+
     '<div id="voice-provider-note" hidden><p id="voice-send-note"></p><label id="voice-access-label">Studio access code<input type="password" autocomplete="off" id="voice-access"></label></div>'+
     '<div class="voice-actions"><button class="button primary" id="voice-play" type="button">Read script</button><button class="button" id="voice-save" type="button">Save script</button><button class="button" id="voice-stop" type="button">Stop</button></div>'+
     '<p id="voice-status" role="status"></p><details class="voice-trailers"><summary>Hear the original performances</summary>'+
-    '<p>Hear Lucia and Jason in Rockstar’s original trailers. For your own script, choose a narrator above.</p><label>Official trailer<select id="performance"><option value="1">Lucia · Trailer 1</option><option value="2">Jason and Lucia · Trailer 2</option></select></label>'+
-    '<video id="performance-film" controls playsinline preload="none" aria-label="Original GTA VI trailer"></video></details>';
+    '<p>Lucia and Jason are heard in Rockstar Games’ trailers. For your own script, choose a narrator above.</p>'+outLink(VIDEO_SOURCE,'Open Rockstar Games videos')+'</details>';
 }
 function mountVoicePanel(){
   stopReading();
   const select=utilityDialog.querySelector('#voice-select'),status=utilityDialog.querySelector('#voice-status');
-  const player=utilityDialog.querySelector('#performance-film');
   const script=utilityDialog.querySelector('#voice-script');
   let linked={},providers={},needsCode=false,voices=[];
   const scene=utilityDialog.querySelector('#voice-scene'),character=utilityDialog.querySelector('#voice-character');
-  const audition=utilityDialog.querySelector('#lucia-audition');
   const drafts=new Map(),initial=script.value;
-  audition.onclick=async event=>{
-    const role=event.target.closest('[data-lucia-sample]')?.dataset.luciaSample;
-    if(!role)return;
-    stopReading();player.pause();
-    if(state.audio.mute){status.textContent='Turn off Mute all audio in Sound settings to listen.';return;}
-    const generation=voiceGeneration;
-    const name=role==='lucia'?'Lucia Caminos':'Lucia GTA 6';
-    const clip=new Audio(ASSETS+'voice-scenes/audition-'+role+'.mp3');voiceAudio=clip;
-    clip.onended=()=>{if(generation===voiceGeneration){stopReading();status.textContent=name+' sample finished.';}};
-    try{await clip.play();if(generation===voiceGeneration)status.textContent='Playing '+name+'.';}
-    catch{if(generation===voiceGeneration)status.textContent='Sample unavailable.';}
-  };
   let draftKey='page';
   function syncScene(useVoice){
     drafts.set(draftKey,script.value);const inScene=scene.value!=='';
     draftKey=inScene?scene.value+'/'+character.value:'page';
     script.value=drafts.get(draftKey)??state.voiceScripts?.[draftKey]??(scene.value==='custom'?'':inScene?sceneLine(Number(scene.value),character.value):initial);
     utilityDialog.querySelector('#voice-character-field').hidden=!inScene;
-    audition.hidden=!inScene || character.value!=='lucia';
     const note=utilityDialog.querySelector('#voice-script-note');note.hidden=!inScene;
     if(inScene)note.textContent='Original companion script. '+(linked[character.value]?'Character voice connected.':'Character voice unavailable. A device voice can preview this line.');
     if(useVoice && inScene){
@@ -103,22 +84,24 @@ function mountVoicePanel(){
   const endpoint=isHosted?'/api/narration':new URL('/narration',friendEndpoint).href;
   const options=()=>{
     const previous=select.value;
-    voices=window.speechSynthesis?.getVoices()||[];
+    // Only voices that run on the device: online browser voices send the script to the browser's maker.
+    voices=(window.speechSynthesis?.getVoices()||[]).filter(voice=>voice.localService);
     select.replaceChildren(new Option(window.LeonidaFiles?.readScript?'Android system voice':'Device default voice','device'));
     voices.forEach((voice,i)=>select.add(new Option(voice.name+' · '+voice.lang,String(i))));
     for(const [role,name] of Object.entries(linked)){
       const provider=providers[role]||'ElevenLabs';
-      const label=role==='lucia' && provider==='Fish Audio' && name==='Lucia'?'Lucia Caminos':name;
-      select.add(new Option(provider+' · '+label,'remote-'+role));
+      select.add(new Option(provider+' · '+name,'remote-'+role));
     }
     if([...select.options].some(o=>o.value===previous))select.value=previous;
   };
   options();
   const available=()=>{if(select.isConnected)options();};
   window.speechSynthesis?.addEventListener('voiceschanged',available);
-  const clean=()=>{stopReading();player.pause();window.speechSynthesis?.removeEventListener('voiceschanged',available);};
+  const clean=()=>{stopReading();window.speechSynthesis?.removeEventListener('voiceschanged',available);};
   utilityDialog.addEventListener('close',clean,{once:true});
-  if(location.protocol!=='file:') fetch(endpoint,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(cfg=>{
+  // Remote narration exists only in the Studio edition on the owner's PC. The web and Android editions send
+  // nothing beyond the optional friend card (privacy page and Play data safety), so they never ask the Worker.
+  if(isHosted) fetch(endpoint,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(cfg=>{
     if(cfg && select.isConnected){linked=cfg.voices || (cfg.voice?{studio:cfg.voice}:{});providers=cfg.providers||{};needsCode=!!cfg.accessCode;options();if(scene.value!=='')syncScene(true);}
   }).catch(()=>{});
   function updateReader(){
@@ -131,16 +114,9 @@ function mountVoicePanel(){
     stopReading();updateReader();
   };
   if(discoveryView?.legend || discoveryView?.active){scene.value=String(fieldScenes.length-1);syncScene(true);}
-  const selectFilm=()=>{
-    const trailer=utilityDialog.querySelector('#performance').value==='2'?'2':'1';
-    player.src='https://mcneillium.github.io/leonida-life-media/life/assets/films/grand-theft-auto-vi-trailer-'+trailer+'.mp4';
-  };
-  utilityDialog.querySelector('.voice-trailers').ontoggle=e=>{if(e.target.open&&!player.getAttribute('src'))selectFilm();else if(!e.target.open)player.pause();};
-  utilityDialog.querySelector('#performance').onchange=selectFilm;
-  player.onplay=()=>{stopReading();if(state.audio.mute)player.muted=true;};
-  utilityDialog.querySelector('#voice-stop').onclick=()=>{stopReading();player.pause();status.textContent='Stopped.';};
+  utilityDialog.querySelector('#voice-stop').onclick=()=>{stopReading();status.textContent='Stopped.';};
   utilityDialog.querySelector('#voice-play').onclick=async()=>{
-    stopReading();player.pause();const text=script.value.trim().slice(0,2000);
+    stopReading();const text=script.value.trim().slice(0,2000);
     if(!text){status.textContent='Enter a script to read.';script.focus();return;}
     if(state.audio.mute){status.textContent='Turn off Mute all audio in Sound settings to listen.';return;}
     const generation=voiceGeneration;

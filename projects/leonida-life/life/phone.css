@@ -18,7 +18,7 @@ body[data-shell=phone]{--bar:var(--sh-bar);background:#0d0a14}
 .shell-chip{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,var(--a),var(--b));color:#fff;box-shadow:inset 0 1px 0 #fff5,0 2px 6px #0006;flex:none}
 .shell-chip .glyph{width:18px;height:18px}
 .shell-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
-.shell-round{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--sh-text);background:#ffffff14;border:1px solid transparent;cursor:pointer;flex:none;transition:background .15s,transform .12s}
+.shell-round{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--sh-text);background:#ffffff14;border:1px solid transparent;cursor:pointer;flex:none;transition:background .15s,transform .12s}
 .shell-round:hover{background:#ffffff26}.shell-round:active{transform:scale(.92)}
 .shell-round[aria-current=page],.shell-round[aria-pressed=true]{background:linear-gradient(140deg,var(--sh-accent),var(--sh-accent-2));color:#1d0f1c}
 .shell-search{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px 0 12px;border-radius:19px;background:#ffffff12;border:1px solid var(--sh-line);color:var(--sh-dim);font:500 .88rem/1 var(--ll-body);cursor:pointer;min-width:190px}
@@ -50,7 +50,7 @@ kbd{font:600 .68rem/1 var(--ll-mono);padding:4px 6px;border-radius:6px;backgroun
 .phone-greet{padding:6px 4px 0;text-shadow:0 2px 12px #000a}
 .phone-greet p{margin:0;font:600 .9rem/1.2 var(--ll-body);opacity:.92}
 .phone-greet .phone-clock{font:700 clamp(3rem,15vw,4.4rem)/.95 var(--ll-display);letter-spacing:.01em;opacity:1}
-.phone-searchbar{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:23px;background:#ffffff24;-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid #ffffff2e;color:#fff;font:500 .95rem/1 var(--ll-body);cursor:pointer;flex:none;text-align:left}
+.phone-searchbar{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:23px;background:#0d0a1466;-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid #ffffff2e;color:#fff;font:500 .95rem/1 var(--ll-body);cursor:pointer;flex:none;text-align:left}
 .phone-searchbar span{flex:1;opacity:.85}.phone-searchbar .glyph{width:19px;height:19px}
 .phone-map-widget{display:flex;align-items:center;gap:12px;min-height:78px;padding:8px 12px 8px 8px;border-radius:22px;background:#120e1bb8;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid #ffffff2b;color:#fff;text-decoration:none;flex:none;touch-action:pan-x;transition:transform .15s}
 .phone-map-widget:active{transform:scale(.98)}
@@ -67,12 +67,14 @@ kbd{font:600 .68rem/1 var(--ll-mono);padding:4px 6px;border-radius:6px;backgroun
 .phone-pages::-webkit-scrollbar{display:none}
 .phone-grid{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:2px 4px;padding:2px 14px;min-height:0}
 .phone-app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:0;color:#fff;text-decoration:none;border-radius:18px;-webkit-tap-highlight-color:transparent}
-.phone-icon{position:relative;display:grid;place-items:center;width:clamp(44px,min(14.5cqw,8.2cqh),62px);aspect-ratio:1;border-radius:28%;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:inset 0 1.5px 0 #ffffff66,inset 0 -6px 12px #0003,0 6px 14px #0007;transition:transform .16s var(--sh-ease),filter .16s}
-.phone-icon .glyph{width:54%;height:54%;stroke-width:1.600;filter:drop-shadow(0 1px 1px #0005)}
+/* Round, flat icons with a bold white symbol and a faint rim, in the manner of the phone in the game (our own symbols and colours). */
+.phone-icon{position:relative;display:grid;place-items:center;width:clamp(44px,min(14.5cqw,8.2cqh),62px);aspect-ratio:1;border-radius:50%;background:linear-gradient(165deg,var(--a) -25%,var(--b) 115%);box-shadow:inset 0 0 0 2px #ffffff2e,0 4px 12px #0006;transition:transform .16s var(--sh-ease),filter .16s}
+.phone-icon .glyph{width:52%;height:52%;stroke-width:2.300}
 .phone-app:hover .phone-icon{transform:translateY(-2px) scale(1.04)}
 .phone-app:active .phone-icon{transform:scale(.9);filter:brightness(.82)}
-.phone-app[aria-current=page] .phone-icon{box-shadow:inset 0 1.5px 0 #ffffff66,0 0 0 2.5px #fff,0 6px 14px #0007}
-.phone-label{max-width:100%;font:600 .7rem/1.15 var(--ll-body);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px #000c}
+.phone-app[aria-current=page] .phone-icon{box-shadow:inset 0 0 0 2px #ffffff2e,0 0 0 3px #fff,0 4px 12px #0006}
+.phone-label{max-width:100%;padding:2px 7px;border-radius:999px;font:600 .7rem/1.15 var(--ll-body);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px #000c;transition:background .15s}
+.phone-app:is(:hover,:focus-visible) .phone-label{background:#151a26e6;text-shadow:none}
 .phone-flag{position:absolute;top:-5px;right:-9px;padding:3px 5px;border-radius:8px;background:#fff;color:#1b1026;font:800 .52rem/1 var(--ll-body);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 6px #0007}
 .phone-dots{display:flex;justify-content:center;gap:2px;flex:none}
 .phone-dots button{width:24px;height:20px;display:grid;place-items:center;cursor:pointer}
@@ -88,7 +90,8 @@ kbd{font:600 .68rem/1 var(--ll-mono);padding:4px 6px;border-radius:6px;backgroun
   body[data-view=phone] #topbar.shell-bar{position:fixed;inset:0 0 auto 0;height:calc(34px + var(--sh-safe-top));padding-inline:22px;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
   body[data-view=discover] #topbar.shell-bar{display:none}
   body[data-view=phone],body[data-view=discover]{overflow:hidden}
-  .phone-home-view{position:fixed;inset:0 0 var(--nav-height) 0}
+  /* --radio-safe makes room for the radio bar when a station preview is on. */
+  .phone-home-view{position:fixed;inset:0 0 calc(var(--nav-height) + var(--radio-safe)) 0}
   .phone-home-view .phone-home{padding-top:calc(40px + var(--sh-safe-top))}
   #phone-nav{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-height);padding:0 max(6px,env(safe-area-inset-right)) var(--sh-safe-bottom) max(6px,env(safe-area-inset-left));
     background:#0d0a14f2;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--sh-line)}
@@ -111,7 +114,12 @@ body[data-shell=phone] #main:focus,body[data-shell=phone] #main:focus-visible{ou
   .phone-icon{width:clamp(40px,11vh,52px)}
   body[data-shell=phone]{--nav-height:calc(46px + var(--sh-safe-bottom))}
   #phone-nav button{flex-direction:row;gap:8px;font-size:.74rem}
+  .phone-grid{row-gap:12px}
+  .phone-flag{top:0}
+  .phone-dock{max-width:440px;margin-inline:auto}
 }
+/* Touch screens have no keyboard shortcut to show. */
+@media (pointer:coarse){.phone-searchbar kbd{display:none}}
 
 /* Wide screens: a phone device that slides over the map */
 @media (min-width:821px) and (min-height:541px),(min-width:1025px),(min-width:821px) and (pointer:fine){
@@ -138,7 +146,7 @@ body[data-shell=phone] #main:focus,body[data-shell=phone] #main:focus-visible{ou
 .hub-hero{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,2.4vw,28px);align-items:center;padding:clamp(18px,3vw,34px);border-radius:28px;overflow:hidden;isolation:isolate;
   background:linear-gradient(135deg,color-mix(in srgb,var(--a) 38%,#14101d),color-mix(in srgb,var(--b) 30%,#14101d));border:1px solid #ffffff24;box-shadow:0 18px 50px -24px var(--b)}
 .hub-hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 55%,transparent),transparent);z-index:-1}
-.hub-icon{display:grid;place-items:center;width:clamp(60px,9vw,88px);aspect-ratio:1;border-radius:28%;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:inset 0 2px 0 #fff6,0 10px 24px #0007}
+.hub-icon{display:grid;place-items:center;width:clamp(60px,9vw,88px);aspect-ratio:1;border-radius:50%;background:linear-gradient(165deg,var(--a) -25%,var(--b) 115%);box-shadow:inset 0 0 0 2px #ffffff2e,0 10px 24px #0007}
 .hub-icon .glyph{width:54%;height:54%}
 .hub-brow{margin:0 0 4px;font:700 .7rem/1 var(--ll-body);letter-spacing:.2em;text-transform:uppercase;opacity:.8}
 .hub h1{margin:0;font:700 clamp(2.2rem,6vw,4rem)/.95 var(--ll-display);letter-spacing:.01em;text-transform:uppercase}
@@ -152,7 +160,7 @@ body[data-shell=phone] #main:focus,body[data-shell=phone] #main:focus-visible{ou
 .hub-link:hover{background:#ffffff1c;border-color:color-mix(in srgb,var(--a) 60%,transparent);transform:translateY(-1px)}
 .hub-link>span{display:grid;gap:3px;flex:1;min-width:0}
 .hub-link strong{font:700 1.02rem/1.2 var(--ll-body)}.hub-link small{font:400 .82rem/1.35 var(--ll-body);color:var(--sh-dim)}
-.hub-link em{font:600 .72rem/1 var(--ll-mono);font-style:normal;color:var(--sh-dim);white-space:nowrap}
+.hub-link em{font:600 .75rem/1.3 var(--ll-mono);font-style:normal;color:var(--sh-dim)}
 .hub-sets{margin-top:26px}
 .hub h2{margin:0 0 10px;font:700 .78rem/1 var(--ll-body);letter-spacing:.2em;text-transform:uppercase;color:var(--sh-dim)}
 .hub-sets ul,.hub-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -172,7 +180,7 @@ body[data-shell=phone] #main:focus,body[data-shell=phone] #main:focus-visible{ou
 .hub-list-progress{display:grid;gap:6px;max-width:420px;margin:8px 0 12px}.hub-list-progress strong{font:600 .84rem/1 var(--ll-body);color:var(--sh-dim)}
 .hub-list-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .hub-search{display:flex;align-items:center;gap:8px;flex:1 1 220px;height:44px;padding:0 14px;border-radius:22px;background:#ffffff14;border:1px solid var(--sh-line)}
-.hub-search input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:var(--sh-text);font:500 .95rem/1 var(--ll-body)}
+.hub-search input,.hub .hub-search input:focus-visible{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:var(--sh-text);font:500 .95rem/1 var(--ll-body)}
 .hub-search:focus-within{border-color:var(--ll-focus)}
 .hub-list-tools select{height:44px;padding:0 12px;border-radius:22px;background:#1c1726;border:1px solid var(--sh-line);color:var(--sh-text);font:500 .9rem/1 var(--ll-body);max-width:100%}
 .hub-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 .88rem/1 var(--ll-body);cursor:pointer}
@@ -210,9 +218,9 @@ body[data-shell=phone] #main:focus,body[data-shell=phone] #main:focus-visible{ou
 .set-switch input:checked+i::after{transform:translateX(20px)}
 .set-switch input:focus-visible+i{outline:2px solid var(--ll-focus);outline-offset:3px}
 .set-row input[type=range]{flex:0 1 220px;min-width:120px;accent-color:var(--sh-accent);height:32px}
-.set-walls{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
-.set-walls button{display:grid;gap:6px;justify-items:center;padding:0;color:var(--sh-dim);font:600 .72rem/1.2 var(--ll-body);cursor:pointer}
-.set-walls i{display:block;width:100%;aspect-ratio:9/14;border-radius:16px;background-color:#1b1230;background-position:center;background-size:cover;background-repeat:no-repeat;border:2px solid transparent;box-shadow:0 6px 16px #0007;transition:transform .15s,border-color .15s}
+.set-walls{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));align-items:start;gap:10px;width:100%}
+.set-walls button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:0;color:var(--sh-dim);font:600 .72rem/1.2 var(--ll-body);cursor:pointer}
+.set-walls i{display:block;flex:none;width:100%;aspect-ratio:9/14;border-radius:16px;background-color:#1b1230;background-position:center;background-size:cover;background-repeat:no-repeat;border:2px solid transparent;box-shadow:0 6px 16px #0007;transition:transform .15s,border-color .15s}
 .set-walls button:hover i{transform:translateY(-2px)}
 .set-walls button[aria-checked=true]{color:#fff}.set-walls button[aria-checked=true] i{border-color:var(--sh-accent)}
 .set-dock{display:flex;flex-wrap:wrap;gap:8px}
@@ -232,3 +240,7 @@ body[data-shell=phone] #main:focus,body[data-shell=phone] #main:focus-visible{ou
 @media (prefers-reduced-motion:reduce){
   #phone-device,.phone-icon,.shell-round,.hub-link,.set-switch i::after{transition:none!important}
 }
+/* Search sits near the top so the field stays put while results come and go. */
+#utility-dialog[data-utility="search"]{margin-top:min(10vh,88px);margin-bottom:auto}
+/* Voice studio: long voice names must not push the narrator list off a phone screen. */
+.voice-field select{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}

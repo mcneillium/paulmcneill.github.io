@@ -168,12 +168,12 @@ function mountRadioDirectory() {
     const tracks = row.tracks || [], hosts = row.hosts || [];
     panel.innerHTML = '<div class="air-station">'+(sample?picture(sample.art,'','air-cover',false):'<div class="air-wordmark" aria-hidden="true">'+esc(dialTitle)+'</div>')+
       '<div class="air-copy"><h2>'+esc(dialTitle)+'</h2>'+(hosts.length?'<p>'+esc(hosts.join(' · '))+'</p>':'')+
-      (sample?action('tune',sample.id===currentStation().id && radioPhase!=='idle'?stationAction():'Play official preview','',sample.id,'play'):'')+
-      (playlist && webRadio?'<button type="button" id="load-playlist" class="button">'+(editorial?'Official station playlist':'Community station playlist')+'</button>':'')+
+      (sample?outLink(MUSIC_SOURCE,'Hear the preview on Rockstar Games','button primary'):'')+
+      (playlist && webRadio?'<button type="button" id="load-playlist" class="button">'+(editorial?'Spotify editorial playlist':'Community station playlist')+'</button>':'')+
       '</div></div>'+
       (tracks.length?'<details class="air-tracks"><summary>Track list ('+tracks.length+')</summary><ol>'+tracks.map(([title,artist])=>'<li><strong>'+esc(title)+'</strong><span>'+esc(artist||'')+'</span></li>').join('')+'</ol></details>':'')+
       '<details class="own-recording"><summary>Play a full recording from your device</summary><label>Choose an audio file <input id="recording-file" type="file" accept="audio/*"></label></details>'+
-      (webRadio?'<button type="button" class="button" id="official-soundtrack">GTA official soundtrack playlist</button>':'');
+      (webRadio?'<button type="button" class="button" id="official-soundtrack">Soundtrack playlist on Spotify</button>':'');
     const load = panel.querySelector('#load-playlist');
     if (load) load.onclick = () => loadPlaylist(playlist, dialTitle, editorial ? 'Spotify editorial' : 'Community station playlist');
     const official = panel.querySelector('#official-soundtrack');

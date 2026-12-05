@@ -490,10 +490,10 @@ function updateVolume() {
   if (state.audio.mute) cuePlayer?.pause();
   save();
 }
+// Station previews are Rockstar Games' recordings. They play on Rockstar's music page, not in the app.
 function stationToggle(id) {
   const station = findItem('station', id) || currentStation();
-  const current = station.id === state.audio.station;
-  if (current && ['loading', 'playing'].includes(radioPhase)) {
+  if (['loading', 'playing'].includes(radioPhase)) {
     radioRequest++;
     clearTimeout(radioTimer);
     radioPhase = 'paused';
@@ -501,27 +501,9 @@ function stationToggle(id) {
     updateRadioUI();
     return;
   }
-  if (fullRadio) stopFullRadio();
-  const request = ++radioRequest;
-  if (!current || !player.getAttribute('src') || radioPhase === 'error') {
-    player.pause();
-    state.audio.station = station.id;
-    player.src = station.stream;
-  }
-  radioPhase = 'loading';
-  updateVolume();
-  updateRadioUI();
-  clearTimeout(radioTimer);
-  radioTimer = setTimeout(() => failRadio(request), 9500);
-  player
-    .play()
-    .then(() => {
-      if (request !== radioRequest) return;
-      clearTimeout(radioTimer);
-      radioPhase = 'playing';
-      updateRadioUI();
-    })
-    .catch(() => failRadio(request));
+  state.audio.station = station.id;
+  save();
+  window.open(MUSIC_SOURCE, '_blank', 'noopener');
 }
 function failRadio(request) {
   if (request !== radioRequest) return;
@@ -563,48 +545,8 @@ const stationAction = () =>
 function renderRadio() {
   main.innerHTML='<div class="page-shell radio-page">'+pageHeading('LEONIDA AIRWAVES','Radio','23 stations across Leonida.')+
     '<div class="air-dial"><label for="station-dial">Tune to a station</label><select id="station-dial"></select></div><section id="station-panel"></section>'+
-    '<details class="preview-bank"><summary>All seven official previews</summary><div id="local-tuner"></div></details>'+broadcastTabs()+'</div>';
+    '<p class="radio-source">Station previews are Rockstar Games’ recordings. '+outLink(MUSIC_SOURCE,'Hear them on Rockstar Games’ music page','')+'.</p>'+broadcastTabs()+'</div>';
   mountRadioDirectory();
-  renderTuner();
-}
-function renderTuner(){
-  const station=currentStation(),tuner=document.querySelector('#local-tuner');
-  if(!tuner)return;
-  const dialButton=document.querySelector('#station-panel [data-action="tune"]');
-  if(dialButton)dialButton.innerHTML=icon('play')+(dialButton.dataset.id===station.id && radioPhase!=='idle'?esc(stationAction()):'Play official preview');
-  tuner.innerHTML='<section class="radio-tuner"><div class="radio-art">' +
-    picture(station.art, '', '', false) +
-    '</div><div>' +
-    kicker('SELECTED STATION') +
-    '<h2>' +
-    esc(station.title) +
-    '</h2><p>' +
-    esc(station.category) +
-    '</p><div class="tuner-actions">' +
-    action('tune', stationAction(), 'primary', station.id, radioPhase === 'playing' ? 'pause' : 'play') +
-    '</div><p class="radio-status" role="status">' +
-    esc(stationStatus()) +
-    '</p></div></section>' +
-    '<div class="station-grid">' +
-    stations
-      .map(
-        (row) =>
-          '<button class="station-card" data-action="tune" data-id="' +
-          row.id +
-          '" aria-pressed="' +
-          (row === station) +
-          '">' +
-          picture(row.art) +
-          '<span><strong>' +
-          esc(row.title) +
-          '</strong><small>' +
-          esc(row.category) +
-          '</small></span>' +
-          icon(row === station && radioPhase === 'playing' ? 'pause' : 'play') +
-          '</button>',
-      )
-      .join('') +
-    '</div>';
 }
 function updateRadioUI() {
   const mini = document.querySelector('#mini');
@@ -631,21 +573,8 @@ function updateRadioUI() {
       state.audio.mute +
       '">' +
       icon('volume') +
-      '</button>';
-  if (route?.view === 'radio') {
-    const previous = document.activeElement?.dataset.id;
-    const wasStation = document.activeElement?.classList.contains('station-card');
-    renderTuner();
-    if (previous && (wasStation || document.activeElement===document.body))
-      main
-        .querySelector(
-          (wasStation ? '.station-card' : '.tuner-actions button') +
-            '[data-id="' +
-            CSS.escape(previous) +
-            '"]',
-        )
-        ?.focus({ preventScroll: true });
-  }
+      '</button>' +
+      (radioPhase === 'paused' || radioPhase === 'error' ? closeButton('radio-dismiss').replace('aria-label="Close"', 'aria-label="Close the radio bar"') : '');
 }
 const gallery = [
   [ASSETS + 'vice-dusk.webp', 'Vice City at dusk', ASSETS + 'vice-dusk-small.webp'],
@@ -663,7 +592,7 @@ function renderGallery() {
   if(photoGroup!=='Featured'||photoQuery)return renderPhotoGallery();
   main.innerHTML =
     '<div class="page-shell">' +
-    pageHeading('ROCKSTAR GAMES MEDIA', 'Gallery', 'Postcards, screenshots and character clips.') +
+    pageHeading('ROCKSTAR GAMES MEDIA', 'Gallery', 'Postcards, screenshots and character art.') +
     namedView('hd','Open HD gallery') +
     photoFilters() +
     '<div class="gallery-grid">' +
@@ -683,20 +612,18 @@ function renderGallery() {
     ['Jason Duval', 'Lucia Caminos']
       .map(
         (name) =>
-          '<figure><video controls playsinline preload="none" src="' +
-          KIT +
-          'clips/' +
-          slug(name) +
-          '-video-clip.mp4" poster="' +
+          '<figure><img src="' +
           ASSETS +
           slug(name) +
-          '.webp"></video><figcaption>' +
-          name +
-          ' · official character clip</figcaption></figure>',
+          '.webp" alt=""><figcaption>' +
+          esc(name) +
+          ' · ' +
+          outLink(VIDEO_SOURCE, 'character clip on Rockstar Games', '') +
+          '</figcaption></figure>',
       )
       .join('') +
     '</div><p>' +
-    namedView('hd', 'Watch trailers in the film room') +
+    namedView('hd', 'Trailers in the film room') +
     '</p></div>';
 }
 function renderCredits() {
@@ -707,9 +634,10 @@ function renderCredits() {
     '<img class="credits-logo" src="' +
     ASSETS +
     'studio-signature.svg" alt="ELPABLO Studios"><h2>Created by ELPABLO Studios</h2>' +
+    '<p class="unofficial-notice">Leonida Life is an unofficial fan companion by ELPABLOAWAKENS STUDIOS. It is not affiliated with, or endorsed by, Rockstar Games or Take-Two Interactive.</p>' +
     menuLink('about','About ELPABLO Studios') +
     '<p>Leonida Life’s interface, studio identity and companion glyphs are studio work. Grand Theft Auto VI, the map, game art and music assets belong to Rockstar Games / Take-Two and their respective rightsholders.</p>' +
-    '<ul><li>Character opening photographs by Rockstar Games. Music excerpt from the GTA VI opening soundtrack, captured by '+credit('https://szinas.com/en/izklaide/what-the-gta-vi-intro-looks-like-flamingos-jaguar-rockstar-logo/','S Ziņas')+' and cross-checked against '+credit('https://en.gamespark.jp/article/2026/11/19/2459.html','Game*Spark’s PS5 capture')+'.</li><li>' +
+    '<ul><li>Character opening photographs by Rockstar Games. The opening’s music is an original score generated by the app.</li><li>' +
     credit(ART_SOURCE, 'Rockstar artwork and print map') +
     '</li><li>' + communityCredit(credit) +
     '</li><li>' + credit(discoverySource,'Open GTA 6 Map · fbritoferreira and contributors') + ' · ' +
@@ -733,7 +661,7 @@ function renderCredits() {
       'Barlow Condensed, Inter and IBM Plex Mono · SIL OFL',
     ) +
     '</li><li><a href="review/asset-provenance.json">Local asset provenance ↗</a></li><li><a href="#style" data-action="nav" data-id="style">Production style guide ↗</a></li></ul>' +
-    '<h2>Appearance and narration</h2><p>Game-inspired colour and type presets by ELPABLO Studios. Studio shopping illustrations are approximate. Voice performances in the original trailers are from Rockstar Games. Script narration uses the selected narrator.</p><p>Additional typefaces licensed under the SIL Open Font License: <a href="life/assets/type/bungee-OFL.txt">Bungee</a>, <a href="life/assets/type/monoton-OFL.txt">Monoton</a> and <a href="life/assets/type/unifrakturmaguntia-OFL.txt">UnifrakturMaguntia</a>.</p>' +
+    '<h2>Appearance and narration</h2><p>Game-inspired colour presets by ELPABLO Studios. Studio shopping illustrations are approximate. Voice performances in the original trailers are from Rockstar Games. Script narration uses the selected narrator.</p><p>Additional typefaces licensed under the SIL Open Font License: <a href="life/assets/type/bungee-OFL.txt">Bungee</a>, <a href="life/assets/type/monoton-OFL.txt">Monoton</a> and <a href="life/assets/type/unifrakturmaguntia-OFL.txt">UnifrakturMaguntia</a>.</p>' +
     communityCredits() + '<p>GTA 6 hash database · NotHGM and contributors. <a href="life/assets/reference-data-notices.txt">Bundled data and licence notices</a></p>' +
     '<p>The Ocean Beach street survey and entrance illustration interpret the official print map and a storefront observation.</p>'+credit(shopSource,'Ocean Beach storefront evidence')+
     '<h2>Source catalogue</h2><p>Find the research behind a guide, map record, wardrobe entry or photograph. Story credits follow your spoiler settings.</p>' +
@@ -888,7 +816,7 @@ function renderStyleGuide() {
     '<span>' +
     esc(currentStation().title) +
     '<small>Radio preview</small></span>' +
-    action('tune', 'Play preview', '', '', 'play') +
+    outLink(MUSIC_SOURCE, 'Hear previews on Rockstar Games') +
     '</div><p class="radio-status">Connecting…</p><p class="radio-status">Preview unavailable. Station credits.</p>' +
     '<table><thead><tr><th>Action</th><th>Kenney cue</th></tr></thead><tbody>' +
     Object.entries(cueFiles)
@@ -998,6 +926,7 @@ function openUtility(kind, data = null) {
   if (restoreToast) utilityDialog.append(toast);
   if (!utilityDialog.open) utilityDialog.showModal();
   if (kind==='menu' && mobileNavigation.matches && !drawerDrag?.opening) rememberDrawer();
+  else if (kind==='search' && mobileNavigation.matches) rememberDrawer('search');
   utilityDialog.scrollTop = 0;
   if (kind === 'menu') mountPauseMenu();
   else if (kind === 'search') utilityDialog.querySelector('input').focus();
@@ -1212,6 +1141,13 @@ const clickActions = {
     }
   },
   tune: (_, id) => stationToggle(id),
+  'radio-dismiss': () => {
+    radioRequest++;
+    clearTimeout(radioTimer);
+    player.pause();
+    radioPhase = 'idle';
+    updateRadioUI();
+  },
   mute: () => {
     state.audio.mute = !state.audio.mute;
     updateVolume();

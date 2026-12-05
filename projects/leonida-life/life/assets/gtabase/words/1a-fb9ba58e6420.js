@@ -1,1 +1,0 @@
-window.leonidaGtaBaseWords["1a"]=fetch(new URL("1a-fb9ba58e6420.dat",document.currentScript.src)).then(r=>{if(!r.ok)throw Error("Unavailable");return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json()}).catch(e=>{gtaBasePartLoads.delete("words/1a");throw e});

@@ -10,7 +10,7 @@
 //   flag     short label shown on the icon (for example Preview)
 //   page     launcher page (1 or 2)
 // Shown in Settings. Keep in step with versionName in android/build.gradle and the CHANGELOG entry.
-const leonidaVersion = '2.0.0 beta';
+const leonidaVersion = '2.0.1 beta';
 const phoneGlyphs = {
   map:'<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/>',
   vehicles:'<path d="m3 13 2-5.500A2 2 0 0 1 6.900 6h10.200A2 2 0 0 1 19 7.500L21 13v5h-3v-2H6v2H3zm0 0h18"/><path d="M7 14.500h.010M17 14.500h.010"/>',
@@ -115,7 +115,7 @@ const phoneApps = [
     description:'The station directory with hosts, genres and track lists.',keywords:'stations music tracks songs dj playlist'},
   {id:'guides',name:'Guides',icon:'guides',route:'#guides',category:'Story',palette:['#ffe08a','#c98a1e'],page:1,
     description:'Walkthroughs and how-to guides with progress tracking.',keywords:'walkthrough help how to completion checklist tips'},
-  {id:'search',name:'Search',icon:'search',route:'#phone',action:'search',category:'System',palette:['#e8edf2','#8794a3'],page:1,
+  {id:'search',name:'Search',icon:'search',route:'#phone',action:'search',category:'System',palette:['#4a505c','#15171d'],page:1,
     description:'Search every guide, place, vehicle, item and station.',keywords:'find look up'},
   {id:'settings',name:'Settings',icon:'settings',route:'#settings',category:'System',palette:['#9aa5b1','#454e5a'],page:1,
     description:'Sound, opening, wallpaper, spoilers, install and profiles.',keywords:'preferences options music volume wallpaper profile account sync install privacy spoilers'},
@@ -134,7 +134,7 @@ const phoneApps = [
   {id:'dispatch',name:'Dispatch',icon:'dispatch',route:'#assistant',category:'Reference',palette:['#8fd0ff','#2e63c9'],page:2,
     description:'Ask a question and get answers from the companion library.',keywords:'ask assistant help question answers'},
   {id:'photos',name:'Photos',icon:'photos',route:'#hd',category:'Media',palette:['#ffd9a0','#e0603a'],page:2,
-    description:'Official screenshots, artwork, wallpapers and map editions.',keywords:'gallery screenshots artwork wallpapers pictures images'},
+    description:'Rockstar Games screenshots and artwork, wallpapers and map editions.',keywords:'gallery screenshots artwork wallpapers pictures images'},
   {id:'trophies',name:'Trophies',icon:'trophies',route:'#hd/trophies',category:'Reference',palette:['#ffe27a','#c7901a'],page:2,
     description:'PlayStation trophies and Xbox achievements with requirements.',keywords:'achievements platinum gamerscore requirements'},
   {id:'tonight',name:'Tonight',icon:'tonight',route:'#tonight',category:'Personal',palette:['#8b7bff','#2a1f8f'],page:2,

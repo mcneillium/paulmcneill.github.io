@@ -74,7 +74,7 @@ function researchView() {
       (!query || normalise([r.name,r.info,r.group].join(' ')).includes(query)));
     page.querySelector('.research-count').textContent=found.length+' of '+records.length+' records';
     list.innerHTML=found.slice(0,limit).map(r=>'<li>'+
-      (r.photo?'<figure>'+vehiclePhotoButton(r.name,r.photo,profiles)+'<figcaption>'+esc(r.credit)+'</figcaption></figure>':r.image?'<figure><img loading="lazy" src="'+esc(r.image)+'" alt="'+esc((wildlife?'Real-world photograph of ':'')+r.name)+'"><figcaption>'+esc(r.credit)+'</figcaption></figure>':'')+
+      (Array.isArray(r.photo)?'<figure>'+vehiclePhotoButton(r.name,r.photo,profiles)+'<figcaption>'+esc(r.credit)+'</figcaption></figure>':r.image?'<figure><img loading="lazy" src="'+esc(r.image)+'" alt="'+esc((wildlife?'Real-world photograph of ':'')+r.name)+'"><figcaption>'+esc(r.credit)+'</figcaption></figure>':'')+
       '<div><small>'+esc(r.group)+'</small><h2>'+esc(r.name)+'</h2>'+(r.info?'<p>'+esc(r.info)+'</p>':'')+
       (r.stats?'<dl>'+r.stats.map((v,i)=>'<div><dt>'+ratingLabels[i]+'</dt><dd>'+v.toFixed(1)+'</dd></div>').join('')+'</dl>':'')+
       (r.study?catalogAnchor('#catalog/study/'+r.study.id,'View all five illustrations'):'')+

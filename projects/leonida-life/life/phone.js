@@ -52,7 +52,7 @@ function phoneHomeMarkup() {
   return '<div class="phone-home" data-wallpaper="'+phoneWallpaper()+'">' +
     '<div class="phone-wall" aria-hidden="true"></div>' +
     '<header class="phone-greet"><p data-phone-date>'+esc(date)+'</p><p class="phone-clock" data-phone-clock>'+clock+'</p></header>' +
-    '<button type="button" class="phone-searchbar" data-action="search">'+phoneGlyph('search')+'<span>Search Leonida</span><kbd>/</kbd></button>' +
+    '<button type="button" class="phone-searchbar" data-action="search">'+phoneGlyph('search')+'<span>Search Leonida</span><kbd>Ctrl K</kbd></button>' +
     '<a class="phone-map-widget" href="#discover" data-action="phone-map" aria-label="Open the map. '+progress.found+' of '+progress.total.toLocaleString('en-GB')+' locations found.">' +
     '<span class="phone-map-art" aria-hidden="true" style="background-position:'+(x * 100).toFixed(1)+'% '+(y * 100).toFixed(1)+'%"><i></i></span>' +
     '<span class="phone-map-copy"><small>Map</small><strong>'+(memory ? 'Pick up where you left off' : 'Explore Leonida')+'</strong>' +
@@ -124,7 +124,8 @@ function syncPhoneShell() {
   const device = phoneShell.device;
   device.inert = !open;
   device.setAttribute('aria-hidden', String(!open));
-  if (open && !device.querySelector('.phone-home')) drawPhoneDevice();
+  // Redraw when the device is opened over a different page, or after a save changed its counts.
+  if (open && (!device.querySelector('.phone-home') || phoneShell.deviceStale || phoneShell.deviceHash !== location.hash)) drawPhoneDevice();
   document.querySelector('.shell-phone-toggle')?.setAttribute('aria-pressed', String(open));
   window.dispatchEvent(new CustomEvent('leonida:shell'));
 }
@@ -132,6 +133,8 @@ function drawPhoneDevice() {
   const screen = phoneShell.device.querySelector('.phone-screen');
   screen.innerHTML = phoneStatusMarkup() + phoneHomeMarkup();
   wirePhoneHome(screen);
+  phoneShell.deviceStale = false;
+  phoneShell.deviceHash = location.hash;
 }
 function refreshPhoneHome() {
   if (route?.view === 'phone' && !phoneDesktop()) renderPhoneHome();
@@ -218,6 +221,12 @@ function mountPhoneShell() {
     if (phoneDesktop() && route.view === 'phone') { setShellPref('phone', 'open'); navigate('#discover', true); return; }
     renderShellHeader();
   });
+  // A save (a find ticked on the map, say) changes the device's counts: redraw it now if it is open and
+  // not being used, otherwise the next time it is shown.
+  document.addEventListener('life-saved', () => {
+    phoneShell.deviceStale = true;
+    if (phoneDesktop() && phoneOpen() && !phoneShell.device.contains(document.activeElement)) drawPhoneDevice();
+  });
   window.addEventListener('leonida:prefs', event => {
     if (['wallpaper','dock'].includes(event.detail.key)) refreshPhoneHome();
     if (event.detail.key === 'wake') phoneWakeLock();
@@ -243,7 +252,8 @@ function mountPhoneShell() {
   }).catch(() => {});
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || document.querySelector('dialog[open]')) return;
-    if (event.target.matches?.('input,select,textarea,[contenteditable=true]')) return;
+    // Typing fields keep their keys; a ticked checkbox, a radio or a slider does not need P, M or H.
+    if (event.target.matches?.('input:not([type=checkbox],[type=radio],[type=range]),select,textarea,[contenteditable=true]')) return;
     const key = event.key.toLowerCase();
     if (key === 'p' && phoneDesktop()) { event.preventDefault(); setPhoneOpen(!phoneOpen()); }
     else if (key === 'm') { event.preventDefault(); phoneGoMap(); }

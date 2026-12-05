@@ -2,6 +2,9 @@ const ASSETS = 'life/assets/';
 const KIT = 'Studio-Kit/assets/';
 const ART_SOURCE = 'https://www.rockstargames.com/VI/media/artwork-wallpapers';
 const MUSIC_SOURCE = 'https://www.rockstargames.com/VI/music';
+// Trailers, character clips and station previews are Rockstar's recordings. The app links to Rockstar's pages for them
+// instead of storing or playing them (KNOWN_ISSUES.md, "Game marks").
+const VIDEO_SOURCE = 'https://www.rockstargames.com/VI/media/videos';
 const GAME = 'GTA VI';
 const PLATFORMS = 'PlayStation 5 · Xbox Series X|S';
 const MAP = { revision: 'rockstar-print-2026-11-crop1', width: 5379, height: 7504, tile: 768 };
@@ -692,7 +695,6 @@ const stations = [
   type: 'station',
   source: MUSIC_SOURCE,
   art: KIT + 'radio/' + id + '.webp',
-  stream: ASSETS + 'radio/' + id + '.mp3',
   aliases: id === 'afrobank-fm' ? ['Afro Bank FM'] : [],
 }));
 const library = [...regions, ...places, ...companionGuides, ...missions, ...stations];

@@ -4,11 +4,15 @@
 // Device-level shell preferences. They belong to the device, not to a playthrough.
 const SHELL_KEY='leonida.shell.v1';
 const shellDefaults={music:true,musicVolume:.7,intro:true,haptics:true,wake:false,wallpaper:'vice-city',dock:['map','vehicles','cheats','search'],phone:'auto',platform:'ps5'};
+// Choices made this visit. When storage refuses a write (private browsing, a full disk) they still apply
+// until the page is closed.
+const shellVisit={};
 function shellPrefs(){
-  try{const saved=JSON.parse(localStorage.getItem(SHELL_KEY)||'{}');return {...shellDefaults,...(saved && typeof saved==='object' && !Array.isArray(saved)?saved:{})};}
-  catch{return {...shellDefaults};}
+  try{const saved=JSON.parse(localStorage.getItem(SHELL_KEY)||'{}');return {...shellDefaults,...(saved && typeof saved==='object' && !Array.isArray(saved)?saved:{}),...shellVisit};}
+  catch{return {...shellDefaults,...shellVisit};}
 }
 function setShellPref(key,value){
+  shellVisit[key]=value;
   const next={...shellPrefs(),[key]:value};
   try{localStorage.setItem(SHELL_KEY,JSON.stringify(next));}catch{/* Private browsing keeps the choice for this visit only. */}
   window.dispatchEvent(new CustomEvent('leonida:prefs',{detail:{key,value}}));
@@ -200,7 +204,9 @@ function showLeonidaArrival(replay=false) {
   const sound=dialog.querySelector('[data-sound]'),pause=dialog.querySelector('[data-pause]');
   const events=new AbortController(),on=(el,type,fn,options={})=>el.addEventListener(type,fn,{signal:events.signal,...options});
   const hold=7200;
-  let index=Math.floor(Math.random()*2)*2%scenes.length,timer=0,paused=false,queued=null,swipe=null;
+  // Start on Lucia or Jason. With reduced motion the slides wait for Next instead of advancing on their own.
+  let index=Math.floor(Math.random()*2)*2%scenes.length,timer=0,paused=motion.matches,queued=null,swipe=null;
+  if(paused){pause.setAttribute('aria-pressed','true');pause.setAttribute('aria-label','Resume the slideshow');}
   const file=(scene,wide)=>'life/assets/arrival-cast/scene-'+scene.id+(wide?'-wide':'')+'.webp';
   const wide=()=>innerWidth>=innerHeight;
   function preload(at){

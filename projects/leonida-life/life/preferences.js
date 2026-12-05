@@ -26,7 +26,9 @@ function activeLook(field) {
   return Object.hasOwn(studioLooks,value)?value:'studio';
 }
 function applyAppearance() {
-  const root=document.documentElement, scheme=activeLook('palette'), font=activeLook('typeface');
+  // Titles always use the studio face. The "Title font" setting (faces in the style of each release's logo)
+  // was withdrawn on 5 December 2026; a saved choice stays in the playthrough but is no longer applied.
+  const root=document.documentElement, scheme=activeLook('palette'), font='studio';
   const [ink,panel,accent,second]=studioLooks[scheme];
   const surface=scheme==='studio'?'#1b1e20':ink;
   for(const [key,val] of Object.entries({'--ll-ink':ink,'--ll-panel':panel,'--ll-asphalt':surface,'--surface':surface,
@@ -40,7 +42,7 @@ function appearancePanel(field) {
   const palette=field==='palette';
   return '<p>'+ (palette?'Choose a colour scheme inspired by a GTA release.':'Choose a GTA-inspired title style. The font family appears beside each game.')+'</p>'+
     '<fieldset class="era-options"><legend class="sr-only">'+(palette?'Colour scheme':'Title font')+'</legend>'+
-    [['pause','GTA VI · Pause menu'],['studio','ELPABLO Studios'],...legacyGames.map(g=>[g.id,g.title])].filter(([key])=>Object.hasOwn(studioLooks,key)).map(([key,title])=>{
+    [['pause','Graphite'],['studio','ELPABLO Studios'],...legacyGames.map(g=>[g.id,g.title])].filter(([key])=>Object.hasOwn(studioLooks,key)).map(([key,title])=>{
       const v=studioLooks[key],selected=activeLook(field)===key;
       const sample=palette?'<span class="era-swatches" aria-hidden="true">'+[v[1],v[2],v[3]].map(c=>'<i style="background:'+c+'"></i>').join('')+'</span>':
         '<span class="era-font" aria-hidden="true" style="font-family:'+esc(v[4])+',serif">Aa</span>';

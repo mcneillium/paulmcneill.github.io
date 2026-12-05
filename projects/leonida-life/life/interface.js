@@ -21,6 +21,8 @@ const action = (name, label, cls = '', id = '', symbol = '') =>
   (symbol ? icon(symbol) : '') +
   esc(label) +
   '</button>';
+const outLink = (url, label, cls = 'button') =>
+  '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>';
 function sourceLink(url, label, purpose = '') {
   let id;
   if (purpose === 'media') {
@@ -45,8 +47,7 @@ function openSourceRecord(button) {
   const film = broadcastCredits.find(row => row.watch && row.art && id === 'film:' + row.art.split('/').pop());
   let body;
   if (film) {
-    const file = film.art.split('/').pop().replace(/\.webp$/, '.mp4');
-    body = '<video controls playsinline preload="none" poster="'+esc(film.art)+'" src="'+esc('https://mcneillium.github.io/leonida-life-media/life/assets/films/'+file)+'"></video>';
+    body = '<img class="source-image" src="'+esc(film.art)+'" alt=""><p>Leonida Life does not store trailers. Watch this one on Rockstar Games’ site.</p><p>'+outLink(film.source||VIDEO_SOURCE,'Open Rockstar Games videos','button primary')+'</p>';
   } else if (photo) {
     body = '<img class="source-image" src="'+esc('https://mcneillium.github.io/leonida-life-media/life/assets/hd/'+photo.id+'-original.jpg')+'" alt="'+esc(photo.title)+'"><p>'+esc(photo.author)+'</p>';
   } else if (button.closest('.credits-page') && id.startsWith('https://')) {
@@ -58,10 +59,10 @@ function openSourceRecord(button) {
   } else return;
   sourceDialog.innerHTML='<div class="source-reader"><form method="dialog"><button class="button" autofocus>Close</button></form>'+
     kicker(film?'Film':photo?'Full resolution':'Source credit')+'<h2 id="source-title">'+esc(button.textContent)+'</h2>'+body+'<p role="status"></p></div>';
-  const medium=sourceDialog.querySelector('video,img');
+  const medium=photo&&sourceDialog.querySelector('img');
   if(medium) medium.addEventListener('error',()=>{const status=sourceDialog.querySelector('[role=status]');
     if(!status || !medium.isConnected) return;
-    status.textContent=photo?'The full-resolution photo is unavailable on this device. Close this viewer to return to the gallery preview.':'The film is unavailable on this device. Reconnect and open it again.';});
+    status.textContent='The full-resolution photo is unavailable on this device. Close this viewer to return to the gallery preview.';});
   sourceDialog.showModal();
 }
 document.addEventListener('click', event=>{
@@ -165,7 +166,9 @@ function applyRoute() {
     if(previous?.view==='assistant')stopDispatch();
     if (previous?.view === 'discover') unmountDiscoveryMap();
     if (previous) {
-      oldScroll[previous.view] = scrollY;
+      // Remembered per screen: every launcher app is view 'app' (and Photos and Trophies are both 'hd'),
+      // so a position is only restored on the same address it was left from.
+      oldScroll[previous.view] = {y: scrollY, hash: renderedRouteHash};
       if (atlas) atlasIndexScroll = atlas.index.scrollTop;
     }
     cancelTransition();
@@ -206,7 +209,8 @@ function applyRoute() {
     if(previous && next.view!=='welcome' && next.view!=='discover' && !animate && !phoneRevealApp(main.firstElementChild))revealSection(main.firstElementChild);
     phoneShell.launchFrom=null;
     if (atlas) atlas.index.scrollTop = atlasIndexScroll;
-    scrollTo(0, next.view==='welcome' || location.hash.startsWith('#catalog/style/')?0:oldScroll[next.view] || 0);
+    const kept = oldScroll[next.view];
+    scrollTo(0, next.view==='welcome' || location.hash.startsWith('#catalog/style/') || kept?.hash !== location.hash ? 0 : kept.y);
   }
   if (next.view === 'atlas' && (regionChanged || resetRegion)) {
     renderAtlasPanels();
@@ -302,6 +306,7 @@ function renderStudioAbout() {
   const illustration=(name,alt,width)=>'<img src="life/assets/studio-'+name+'.webp" width="'+width+'" height="1280" alt="'+alt+'">';
   main.innerHTML='<article class="studio-about"><header><img class="about-signature" src="life/assets/studio-signature.svg" alt="ELPABLO Studios">'+
     '<h1>Behind the studio</h1><p>I built Leonida Life for the way I play GTA. My console runs the game. My phone keeps the map open, remembers the next stop and lets me tick things off as I go.</p>'+
+    '<p class="unofficial-notice">Leonida Life is an unofficial fan companion by ELPABLOAWAKENS STUDIOS. It is not affiliated with, or endorsed by, Rockstar Games or Take-Two Interactive.</p>'+
     '<a class="button ghost" href="#welcome" data-action="studio-open">Replay character opening</a></header>'+
     '<div class="studio-portraits" role="group" aria-label="Personal illustrations from ELPABLO Studios">'+
     illustration('sunset','Two people wearing sunglasses on a palm-lined beach at sunset',960)+
@@ -315,20 +320,18 @@ function renderIntro() {
     '<div class="opening-inner"><div class="opening-meta"><span>' +
     icon('waypoint') +
     ' VICE CITY</span>' +
-    '<div class="intro-controls">'+action('skip','Skip intro','ghost')+action('studio-replay','Play GTA VI intro', 'ghost', '', 'play')+'</div>' +
+    '<div class="intro-controls">'+action('skip','Skip intro','ghost')+action('studio-replay','Replay the opening', 'ghost', '', 'play')+'</div>' +
     '</div><div class="hero-copy">' +
     '<img class="studio-signature" src="' +
     ASSETS +
     'studio-signature.svg" alt="ELPABLO Studios">' +
     '<h1 class="beta-name"><span class="sr-only">Leonida Life</span><img class="life-wordmark" src="life/assets/leonida-life.svg" alt=""></h1>' +
-    '<p class="hero-deck">GTA VI Companion App</p>' +
+    '<p class="hero-deck">Unofficial fan companion for GTA VI</p>' +
+    '<p class="unofficial-notice">Not affiliated with Rockstar Games or Take-Two Interactive.</p>' +
     '<div class="hero-actions">' +
     action('nav', 'Open the map', 'primary', 'discover', 'atlas') +
     action('nav', 'Browse catalog', 'ghost', 'catalog') + installAction('ghost') +
     '</div></div>' +
-    '<img class="game-mark" src="' +
-    KIT +
-    'artwork/game-logo.webp" alt="Grand Theft Auto VI">' +
     '</div></section><nav class="field-doors" aria-label="Explore the companion">' +
     menuLink('about','About ELPABLO Studios') + menuLink('routes','Plan a route') + menuLink('guides','Mission library') + menuLink('legacy','Explore the GTA legacy') + menuLink('assistant','Ask Dispatch') + menuLink('online','GTA Online preview') +
     '</nav><section class="postcard-section" aria-labelledby="postcards-title"><div class="section-line"><div>' +
@@ -518,7 +521,7 @@ function renderAtlasSheet() {
     atlas.sheet.innerHTML =
       sheetBar +
       '<div class="sheet-body region-sheet"><div class="sheet-summary"><div>' +
-      kicker(region ? region.district : 'OFFICIAL PRINT MAP') +
+      kicker(region ? region.district : 'ROCKSTAR GAMES PRINT MAP') +
       '<h2>' +
       esc(region?.title || 'Explore Leonida') +
       '</h2></div>' +
@@ -526,7 +529,7 @@ function renderAtlasSheet() {
       icon('atlas') +
       '</button></div>' +
       '<p>' +
-      esc(region?.summary || 'Choose a region or browse the official map.') +
+      esc(region?.summary || 'Choose a region or browse the print map.') +
       '</p>' +
       '<button class="button compact sheet-places" type="button" data-action="sheet" aria-expanded="' +
       expanded +
@@ -865,6 +868,10 @@ function initialise() {
       '',
       pathFor(view, view === 'atlas' ? findItem('place', state.map.selected) : null),
     );
+  } else if (history.state === null) {
+    // A deep link or shortcut opened as the tab's first page: mark it as the app's own first entry,
+    // so Back from here goes to the home screen instead of doing nothing.
+    history.replaceState({ life: true, depth: 0 }, '');
   }
   mountPhoneShell();
   const entry = readRoute();

@@ -2,14 +2,16 @@ const mobileNavigation = matchMedia('(max-width: 820px), (pointer: coarse) and (
 // Give Android Back one history entry for the open panel. Following a destination
 // consumes that entry in navigate(), so Back then returns to the original page.
 let drawerOrigin='';
-function rememberDrawer() {
+// The menu drawer and Search each get a history entry, so the system Back button closes them
+// instead of changing the page underneath.
+function rememberDrawer(kind='menu') {
   drawerOrigin=location.href;
-  if (!history.state?.studioDrawer) history.pushState({...history.state,studioDrawer:true},'',location.href);
+  if (!history.state?.studioDrawer) history.pushState({...history.state,studioDrawer:true,drawerKind:kind},'',location.href);
 }
 window.addEventListener('popstate',event=>{
   if (event.state?.studioDrawer && mobileNavigation.matches) {
     event.stopImmediatePropagation();
-    openUtility('menu');
+    openUtility(event.state.drawerKind==='search'?'search':'menu');
   } else if (drawerOrigin && drawerOrigin===location.href) {
     event.stopImmediatePropagation();
     if (utilityDialog.open && utilityKind==='menu' && utilityDialog.dataset.pauseGroup) {
@@ -29,7 +31,7 @@ utilityDialog.addEventListener('close',()=>{
 function restoreMobileDrawer() {
   if (history.state?.studioDrawer) {
     drawerOrigin=location.href;
-    openUtility('menu');
+    openUtility(history.state.drawerKind==='search'?'search':'menu');
   }
 }
 mobileNavigation.addEventListener('change',()=>{

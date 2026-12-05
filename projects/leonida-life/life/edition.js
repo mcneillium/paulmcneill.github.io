@@ -378,11 +378,7 @@ function entryDetail(item) {
   const linked = state.looks.flatMap((l) => l.pieces.map(wardrobeItem).filter((g) => g.store === item.store));
   const body =
     (b?.file
-      ? '<video controls playsinline preload="none" poster="' +
-        esc(b.art) +
-        '" src="' +
-        esc(b.file) +
-        '"></video>'
+      ? '<img class="source-image" src="' + esc(b.art) + '" alt=""><p>' + outLink(b.source || VIDEO_SOURCE, 'Watch on Rockstar Games') + '</p>'
       : '') +
     (b?.watch ? sourceLink(b.watch, 'Watch film', 'media') : '') +
     (item.garment
@@ -391,7 +387,7 @@ function entryDetail(item) {
         action('entry', 'Where to buy', '', 'shop-' + wardrobeItem(item.garment).store) +
         '</div>'
       : '') +
-    (item.preview ? action('preview-entry', 'Play station preview', 'primary', item.preview) : '') +
+    (item.preview ? outLink(MUSIC_SOURCE, 'Hear the preview on Rockstar Games', 'button primary') : '') +
     (b?.hosts?.length ? '<h3>Microphone</h3><p>' + b.hosts.map(esc).join(' · ') + '</p>' : '') +
     (b?.tracks?.length
       ? '<details class="source-box"><summary>' +
@@ -783,7 +779,7 @@ function renderProfiles() {
               ' ' +
               action('reset-code', 'Change email')
             : '')
-        : canInstallWeb ? '<p>This edition saves playthroughs on this device. Export a playthrough or route postcard to take it to another device.</p>' : '<p>Open <strong>Launch Leonida Life Studio.cmd</strong> for private accounts and sync. Transfer your current file save with Export this playthrough.</p>') +
+        : canInstallWeb || packagedAndroid ? '<p>This edition saves playthroughs on this device. Export a playthrough or route postcard to take it to another device.</p>' : '<p>Open <strong>Launch Leonida Life Studio.cmd</strong> for private accounts and sync. Transfer your current file save with Export this playthrough.</p>') +
     '<p class="fine" id="sync-status" role="status">' +
     esc(syncStatus) +
     '</p></aside></div></div>';
@@ -821,10 +817,6 @@ const editionActions = {
     paintMap();
     save();
     renderAtlasSheet();
-  },
-  'preview-entry': (_, id) => {
-    stationToggle(id);
-    notifyUser('Station preview selected.');
   },
   'browse-kind': (_, id) => {
     fieldKind = id;

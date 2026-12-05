@@ -39,7 +39,7 @@ function renderHdGallery() {
   const maps = fieldMapEditions;
   const requested = location.hash.split('/')[1];
   const section = ['maps', 'landmarks','release','wallpapers','match','scenes','trophies'].includes(requested) ? requested : 'studio';
-  const collections = [['studio', 'Official gallery'], ['release','Rockstar photographs'], ['landmarks', 'Landmark photographs'], ['maps', 'Map editions'],['wallpapers','Wallpapers'],['match','Match a screenshot']];
+  const collections = [['studio', 'Featured'], ['release','Rockstar photographs'], ['landmarks', 'Landmark photographs'], ['maps', 'Map editions'],['wallpapers','Wallpapers'],['match','Match a screenshot']];
   collections.splice(1,0,['scenes','Only in Leonida'],['trophies','Trophy cabinet']);
   const tabs = '<nav class="hd-collections" aria-label="Image collections">' + collections.map(([id, name]) =>
     '<a href="#hd/' + id + '" data-action="drawer-link"' + (id === section ? ' aria-current="page"' : '') + '>' +
@@ -108,7 +108,7 @@ function renderHdGallery() {
     '<section class="hd-orbit"><div><h2>Florida from space</h2><p>A real-world reference from NASA’s astronaut photography collection. Follow the light along the coast from Miami towards the Keys.</p></div>' +
     hdTiles(hdPhotos.slice(8, 9)) +
     '</section>' +
-    '<section><h2>Film room</h2><p>Four trailers in 720p and the complete 26-minute extended look in 360p. Choose a film to play here.</p><div class="hd-links">' +
+    '<section><h2>Film room</h2><p>Rockstar Games’ trailers. Each one opens on Rockstar’s own site.</p><div class="hd-links">' +
     films.map(row => sourceLink(row.watch,row.title, 'media')).join('') +
     '</div></section>' +
     catalogAnchor('#catalog/group/Wallpapers','Browse wallpapers','class="button"') + ' ' + namedView('gallery', 'All gallery collections') +
