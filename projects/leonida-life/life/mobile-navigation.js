@@ -84,6 +84,8 @@ window.addEventListener('touchstart',event=>{
   const touch=event.touches[0];
   if (!(target instanceof Element) || touch.clientX<24 || touch.clientX>innerWidth-24) return;
   const opening=!utilityDialog.open;
+  // The phone launcher replaced the edge-swipe drawer; the pause menu opens from Settings.
+  if (opening && document.body.dataset.shell==='phone') return;
   if (opening) {
     if (document.querySelector('dialog[open]')) return;
     const handle=target.closest('.menu-button,.dock-menu');

@@ -4,8 +4,12 @@ const canInstallWeb =
 let installPrompt = null;
 let installFinished = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 let shellRegistration;
-if (canInstallWeb) {
+// Development: set localStorage 'leonida.dev.nosw' to work without the offline cache.
+const offlineShellOff = (() => { try { return !!localStorage.getItem('leonida.dev.nosw'); } catch { return false; } })();
+if (canInstallWeb && !offlineShellOff) {
   shellRegistration = navigator.serviceWorker.register('offline.js').catch(() => null);
+} else if (canInstallWeb) {
+  navigator.serviceWorker.getRegistrations().then(list => list.forEach(item => item.unregister())).catch(() => {});
 }
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault();

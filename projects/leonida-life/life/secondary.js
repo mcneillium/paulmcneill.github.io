@@ -1395,7 +1395,7 @@ for (const dialog of [detailDialog, utilityDialog])
       else closeUtility();
     }
   });
-Object.assign(clickActions,editionActions,tripActions,museumActions,dispatchActions,flagActions,hdActions);
+Object.assign(clickActions,editionActions,tripActions,museumActions,dispatchActions,flagActions,hdActions,phoneActions);
 function startCompanion() {
   initialise();
   initEdition();

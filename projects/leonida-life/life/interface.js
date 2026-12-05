@@ -89,7 +89,7 @@ const primaryViews = {
   radio: ['Radio', 'radio'],
 
 };
-const entryViews = new Set(['welcome','about','atlas','session', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database','friends','online','cheats']);
+const entryViews = new Set(['phone','settings','app','welcome','about','atlas','session', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database','friends','online','cheats']);
 let route = null;
 const detailInvokers = new Map();
 let dismissedItem = null;
@@ -110,7 +110,8 @@ function readRoute() {
   const aliases = { home: 'welcome', missions: 'guides', media: 'gallery' };
   const rawView = aliases[raw] || raw;
   const explicit = entryViews.has(rawView);
-  const view = explicit ? rawView : state.intro ? state.lastView : 'welcome';
+  const home = mobileNavigation.matches ? 'phone' : 'discover';
+  const view = explicit ? rawView : state.intro && entryViews.has(state.lastView) && state.lastView !== 'app' && state.lastView !== 'settings' ? state.lastView : home;
   const region =
     view === 'atlas' ? (findItem('region', parts[0]) ? parts.shift() : explicit ? '' : state.map.region) : '';
   const [type, id] = parts;
@@ -121,7 +122,8 @@ function navigate(hash, replace = false, meta = {}) {
   if (location.hash === hash && !replace) return;
   const method = replace || history.state?.studioDrawer ? 'replaceState' : 'pushState';
   if (history.state?.studioDrawer) drawerOrigin='';
-  history[method]({ life: true, ...meta }, '', hash);
+  const depth = (history.state?.depth || 0) + (method === 'pushState' ? 1 : 0);
+  history[method]({ life: true, depth, ...meta }, '', hash);
   applyRoute();
 }
 function nav(view, replace = false) {
@@ -150,6 +152,11 @@ function leaveWelcome(id, invoker) {
 }
 let renderedRouteHash;
 function applyRoute() {
+  // On wide screens the launcher is the phone device over the map, not a screen of its own.
+  if (location.hash.split('/')[0] === '#phone' && !mobileNavigation.matches) {
+    setShellPref('phone', 'open');
+    history.replaceState(history.state, '', '#discover');
+  }
   const next = readRoute();
   const previous = route;
   if (previous?.view !== next.view) {
@@ -188,13 +195,16 @@ function applyRoute() {
   if (next.view === 'assistant' && previous?.view === 'assistant') renderDispatch();
   if (next.view==='routes' && previous?.view==='routes')renderRouteBook();
   if (next.view === 'friends' && previous?.view === 'friends') renderFriends();
+  if (next.view === 'app' && previous?.view === 'app') { renderHeader(); renderAppHub(); phoneRevealApp(main.firstElementChild); scrollTo(0, 0); }
+  if (next.view === previous?.view && ['catalog','hd'].includes(next.view)) renderHeader();
   if (next.view===previous?.view && ['garage','classic-codes'].includes(next.view)) renderReferenceCollection(next.view);
   if (next.view !== 'welcome') state.intro = true;
   if (next.view !== 'welcome' && entryViews.has(next.view)) state.lastView = next.view;
   if (previous?.view !== next.view) {
     renderHeader();
     renderView();
-    if(previous && next.view!=='welcome' && !animate)revealSection(main.firstElementChild);
+    if(previous && next.view!=='welcome' && next.view!=='discover' && !animate && !phoneRevealApp(main.firstElementChild))revealSection(main.firstElementChild);
+    phoneShell.launchFrom=null;
     if (atlas) atlas.index.scrollTop = atlasIndexScroll;
     scrollTo(0, next.view==='welcome' || location.hash.startsWith('#catalog/style/')?0:oldScroll[next.view] || 0);
   }
@@ -237,36 +247,13 @@ function applyRoute() {
 }
 function renderHeader() {
   applyAppearance();
-  const bar = document.querySelector('#topbar');
-  const view = route.view;
-  bar.innerHTML =
-    '<a class="brand" href="#welcome" data-action="studio-open" aria-label="Replay character opening" title="Replay character opening">' +
-    '<img class="brand-emblem" src="life/assets/studio-mark.svg" alt=""><span>GTA VI Companion App<small>ELPABLO Studios · Replay intro</small></span></a>' +
-    '<nav class="primary-nav" aria-label="Main navigation">' +
-    Object.entries(primaryViews)
-      .map(
-        ([id, [label, glyph]]) =>
-          '<a href="' +
-          pathFor(id) +
-          '" data-action="nav" data-id="' +
-          id +
-          '" ' +
-          (view === id ? 'aria-current="page"' : '') +
-          '>' +
-          icon(glyph) +
-          esc(label) +
-          '</a>',
-      )
-      .join('') +
-    '<button type="button" class="dock-menu" data-action="menu" aria-label="More destinations" aria-haspopup="dialog" aria-controls="utility-dialog"><span class="dock-dots" aria-hidden="true">•••</span>More</button></nav><div class="header-actions">' +
-    '<button type="button" class="header-button era-tool" data-preferences="palette" aria-label="Change colour scheme" title="Colour scheme" aria-haspopup="dialog"><span class="palette-wheel" aria-hidden="true"></span></button>'+
-    '<button type="button" class="header-button era-tool" data-preferences="typeface" aria-label="Change font" title="Font" aria-haspopup="dialog"><span class="font-symbol" aria-hidden="true">Aa</span></button>'+
-    action('search', 'Search', 'header-button', '', 'search') +
-    '<button class="header-button menu-button" data-action="menu" aria-haspopup="dialog" aria-controls="utility-dialog" aria-label="Studio menu"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></button></div>';
-  document.body.dataset.view = view;
+  renderShellHeader();
 }
 function renderView() {
   switch (route.view) {
+    case 'phone': renderPhoneHome(); break;
+    case 'settings': renderSettings(); break;
+    case 'app': renderAppHub(); break;
     case 'discover': renderDiscoveryMap(); break;
     case 'routes': renderRouteBook(); break;
     case 'catalog': renderCatalog(); break;
@@ -871,14 +858,15 @@ function restoreDetailFocus() {
 function initialise() {
   document.querySelector('#storage-warning').textContent = storageProblem;
   if (!location.hash || location.hash === '#main') {
-    const view = state.intro ? readRoute().view : 'discover';
-    if(view==='discover')showLeonidaArrival();
+    const view = readRoute().view;
+    showLeonidaArrival();
     history.replaceState(
       { life: true },
       '',
       pathFor(view, view === 'atlas' ? findItem('place', state.map.selected) : null),
     );
   }
+  mountPhoneShell();
   const entry = readRoute();
   if (entry.detail && !history.state?.detail) {
     const deepLink = location.hash;
@@ -896,7 +884,7 @@ function initialise() {
     // A second render would replace the input after the player focused it.
     if(renderedRouteHash===location.hash)return;
     const next = readRoute();
-    if (['friends','database','garage','classic-codes','discover','legacy','hd','assistant','routes'].includes(next.view) || next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
+    if (['app','friends','database','garage','classic-codes','discover','legacy','hd','assistant','routes'].includes(next.view) || next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
       applyRoute();
   });
   detailDialog.addEventListener('cancel', (event) => {

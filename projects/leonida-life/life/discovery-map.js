@@ -126,6 +126,7 @@ function rememberDiscovery() {
   if (!view || !location.hash.startsWith('#discover')) return;
   const {theme,district,query,layer,legend,hide,photosOnly,limit,x,y,zoom} = view;
   history.replaceState({...history.state,discovery:{theme,district,query,layer,legend,hide,photosOnly,limit,x,y,zoom}},'');
+  rememberMapMemory();
 }
 
 function unmountDiscoveryMap() {
@@ -134,6 +135,7 @@ function unmountDiscoveryMap() {
   discoveryView.resize.disconnect();
   discoveryView.abort.abort();
   cancelAnimationFrame(discoveryView.frame);
+  cancelAnimationFrame(discoveryView.motion);
   clearTimeout(discoveryView.rememberTimer);
   clearTimeout(discoveryView.pressTimer);
   discoveryView = null;
@@ -202,7 +204,6 @@ function renderDiscoveryMap() {
     rememberDiscovery();
     navigate('#discover/point/'+x+'/'+y);
     page.querySelector('#discovery-coordinate-heading')?.focus({preventScroll:true});
-    if (matchMedia('(max-width:760px)').matches) page.querySelector('.discovery-stage').scrollIntoView({block:'center'});
   });
   on(page,'change',event=>{
     if (event.target.id==='discovery-trail-select') discoverySetActiveTrail(event.target.value);
@@ -236,10 +237,16 @@ function renderDiscoveryMap() {
   on(canvas,'pointerdown',discoveryDown); on(canvas,'pointermove',discoveryMove);
   on(canvas,'pointerup',discoveryUp);
   // Pointer handlers select the marker. A second, synthetic tap can land on a newly opened result.
-  on(canvas,'touchend',event=>event.preventDefault(),{passive:false});
+  on(canvas,'touchend',event=>{if(event.cancelable)event.preventDefault();},{passive:false});
   for(const event of ['pointercancel','lostpointercapture']) on(canvas,event,e=>{clearTimeout(view.pressTimer);view.pointers.delete(e.pointerId);});
   on(canvas,'contextmenu',e=>{e.preventDefault();clearTimeout(view.pressTimer);discoveryInspect(discoveryPixel(e));});
-  on(canvas,'wheel',e=>{e.preventDefault();discoveryZoom(Math.exp(-Math.sign(e.deltaY)*.21),discoveryPixel(e));},{passive:false});
+  // Wheel notches, trackpad scrolls and trackpad pinches (reported with ctrlKey) all zoom in proportion.
+  on(canvas,'wheel',e=>{
+    e.preventDefault();discoveryStopMotion();
+    const delta=clamp(e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?320:1),-360,360);
+    discoveryZoom(Math.exp(-delta*(e.ctrlKey?.0105:.0021)),discoveryPixel(e));
+  },{passive:false});
+  on(canvas,'dblclick',e=>{e.preventDefault();discoveryZoomTo(e.shiftKey?.5:2,discoveryPixel(e));});
   on(canvas,'keydown',discoveryKey);
   on(window,'online',()=>{
     for (const [key,img] of view.rasters) if(img.complete && !img.naturalWidth) view.rasters.delete(key);
@@ -248,6 +255,7 @@ function renderDiscoveryMap() {
   });
   view.resize = new ResizeObserver(discoveryPaintSoon);
   view.resize.observe(canvas);
+  mountMapWorkspace(view);
   syncDiscoveryRoute();
 }
 
@@ -258,7 +266,9 @@ function syncDiscoveryRoute() {
   const route = discoveryRoute();
   const stored = history.state?.discovery;
   const baseline = discoveryDefaults();
-  const previous = stored || route.camera || baseline;
+  // Returning to the plain map restores the last camera and filters; a deep link keeps only the map style.
+  const memory = mapMemory()?.view, plain = !location.hash.slice(1).split('/')[1];
+  const previous = stored || route.camera || (memory ? plain ? {...baseline,...memory} : {...baseline,theme:memory.theme} : baseline);
   view.query = typeof previous.query === 'string' ? previous.query.slice(0,120) : '';
   view.layer = previous.layer === '' || view.layers.includes(previous.layer) ? previous.layer : baseline.layer;
   view.legend=typeof legendRows.get(previous.legend)?.[2]==='function'?previous.legend:'';
@@ -342,17 +352,20 @@ function discoveryRefresh() {
   discoveryDetails();
   discoveryTrailPanel();
   discoveryPaintSoon();
+  mapWorkspaceSync();
 }
 
 function discoveryPane(pane) {
   const page=discoveryView.page;
-  page.dataset.pane=pane;
+  // The workspace shows the map and its sheet together, so the old one-pane-at-a-time switch only labels the state there.
+  page.dataset.pane=page.classList.contains('map-immersive')?'both':pane;
   for(const button of page.querySelectorAll('[data-pane-choice]'))
     button.setAttribute('aria-pressed',String(button.dataset.paneChoice===pane));
   if(pane==='map') {
     if(discoveryView.pendingFit) discoveryFit(discoveryView.pendingFit);
     discoveryPaintSoon();
   }
+  mapWorkspaceSync(pane);
 }
 function discoveryResults() {
   const view=discoveryView, rows=view.stack || view.matches;
@@ -371,6 +384,7 @@ function discoveryResults() {
         esc([row.type,discoveryArea(row)].filter(Boolean).join(' · '))+'</small></span></a></li>';
     }).join('')+'</ol>':'<p class="discovery-empty">No matches. Try a shorter search or another layer.</p>')+
     (rows.length>view.limit?'<button type="button" class="discovery-more" data-discovery="more">Show more locations</button>':'');
+  mapWorkspaceSync();
 }
 
 function discoverySelect(row) {
@@ -389,7 +403,6 @@ function discoverySelect(row) {
   discoveryPane('map');
   const title=view.page.querySelector('#discovery-record-heading');
   title?.focus({preventScroll:true});
-  if (matchMedia('(max-width:760px)').matches) title?.scrollIntoView({block:'nearest'});
 }
 
 function discoveryDirections(row,other) {
@@ -703,8 +716,8 @@ async function discoveryClick(event) {
       view.limit+=28;discoveryResults();rememberDiscovery();
       view.page.querySelectorAll('.discovery-result')[view.limit-28]?.focus({preventScroll:true});break;
     }
-    case 'in': discoveryZoom(1.6);break;
-    case 'out': discoveryZoom(1/1.6);break;
+    case 'in': discoveryZoomTo(1.8);break;
+    case 'out': discoveryZoomTo(1/1.8);break;
     case 'fit': discoveryFit(view.matches);break;
   }
 }
@@ -713,7 +726,10 @@ function discoveryGeometry() {
   const {canvas,x,y,zoom}=discoveryView;
   const w=canvas.clientWidth,h=canvas.clientHeight;
   const scale=Math.min(w/discoveryWorld.w,h/discoveryWorld.h)*zoom;
-  return {w,h,scale,left:w/2-x*scale,top:h/2-y*scale};
+  // The camera centres on the part of the canvas that panels do not cover.
+  const pad=mapFocusPad(),fw=Math.max(80,w-pad.left-pad.right),fh=Math.max(80,h-pad.top-pad.bottom);
+  const cx=pad.left+fw/2,cy=pad.top+fh/2;
+  return {w,h,scale,left:cx-x*scale,top:cy-y*scale,cx,cy,fw,fh};
 }
 function discoveryClamp() {
   const v=discoveryView;
@@ -726,15 +742,53 @@ function discoveryCameraChanged() {
 }
 function discoveryZoom(factor, pixel) {
   const v=discoveryView,g=discoveryGeometry();if (!g.scale) return;
-  const [px,py]=pixel || [g.w/2,g.h/2];
+  const [px,py]=pixel || [g.cx,g.cy];
   const gx=(px-g.left)/g.scale,gy=(py-g.top)/g.scale;
   v.zoom=clamp(v.zoom*factor,.75,192);
   const next=discoveryGeometry();
-  v.x=gx-(px-g.w/2)/next.scale;v.y=gy-(py-g.h/2)/next.scale;discoveryCameraChanged();
+  v.x=gx-(px-g.cx)/next.scale;v.y=gy-(py-g.cy)/next.scale;discoveryCameraChanged();
+}
+function discoveryStopMotion() {
+  const v=discoveryView;if(!v||!v.motion)return;
+  cancelAnimationFrame(v.motion);v.motion=0;
+}
+// Eased zoom about a screen point, for buttons, keys and double taps.
+function discoveryZoomTo(factor, pixel, ms=240) {
+  const v=discoveryView,g=discoveryGeometry();if(!g.scale)return;
+  discoveryStopMotion();
+  if(reduced.matches){discoveryZoom(factor,pixel);return;}
+  const [px,py]=pixel || [g.cx,g.cy],gx=(px-g.left)/g.scale,gy=(py-g.top)/g.scale;
+  const from=v.zoom,to=clamp(from*factor,.75,192),start=performance.now();
+  const step=now=>{
+    if(discoveryView!==v)return;
+    const t=Math.min(1,(now-start)/ms),e=1-(1-t)**3;
+    v.zoom=from*(to/from)**e;
+    const next=discoveryGeometry();
+    v.x=gx-(px-next.cx)/next.scale;v.y=gy-(py-next.cy)/next.scale;
+    discoveryCameraChanged();
+    v.motion=t<1?requestAnimationFrame(step):0;
+  };
+  v.motion=requestAnimationFrame(step);
+}
+// Carry a released drag on with decaying speed (pixels per millisecond).
+function discoveryFling(vx,vy) {
+  const v=discoveryView;discoveryStopMotion();
+  if(reduced.matches)return;
+  let last=performance.now();
+  const step=now=>{
+    if(discoveryView!==v)return;
+    const dt=Math.min(34,now-last),scale=discoveryGeometry().scale;last=now;
+    if(!scale)return;
+    v.x-=vx*dt/scale;v.y-=vy*dt/scale;
+    const decay=Math.exp(-dt/300);vx*=decay;vy*=decay;
+    discoveryCameraChanged();
+    v.motion=Math.hypot(vx,vy)>.025?requestAnimationFrame(step):0;
+  };
+  v.motion=requestAnimationFrame(step);
 }
 function discoveryFit(rows) {
   const v=discoveryView;
-  const {w,h,scale}=discoveryGeometry();
+  const {fw:w,fh:h,scale}=discoveryGeometry();
   if (!scale) {
     // The phone's results pane hides the canvas until the player switches back to Map.
     v.pendingFit=rows;
@@ -755,8 +809,9 @@ function discoveryPixel(event) {
 }
 function discoveryDown(e) {
   if(e.button!==0) return;
+  discoveryStopMotion();
   const v=discoveryView,p=discoveryPixel(e);v.canvas.setPointerCapture(e.pointerId);
-  v.pointers.set(e.pointerId,{p,start:p,drag:false});
+  v.pointers.set(e.pointerId,{p,start:p,drag:false,trace:[[e.timeStamp,p[0],p[1]]]});
   clearTimeout(v.pressTimer);
   if(e.pointerType==='touch' && v.pointers.size===1) v.pressTimer=setTimeout(()=>{
     const finger=v.pointers.get(e.pointerId);
@@ -780,6 +835,8 @@ function discoveryMove(e) {
     if(!f.drag && Math.hypot(p[0]-f.start[0],p[1]-f.start[1])<4) return;
     const origin=f.drag ? before : f.start;f.drag=true;
     v.x-=(p[0]-origin[0])/g.scale; v.y-=(p[1]-origin[1])/g.scale;
+    f.trace.push([e.timeStamp,p[0],p[1]]);
+    while(f.trace.length>2 && e.timeStamp-f.trace[0][0]>90) f.trace.shift();
   }
   discoveryCameraChanged();
 }
@@ -787,10 +844,25 @@ function discoveryUp(e) {
   const v=discoveryView,f=v.pointers.get(e.pointerId);if(!f) return;
   clearTimeout(v.pressTimer);
   v.pointers.delete(e.pointerId);
-  if(f.drag) return;
+  if(f.drag) {
+    const first=f.trace[0],span=e.timeStamp-first[0];
+    if(!v.pointers.size && f.trace.length>1 && span>12 && e.timeStamp-f.trace.at(-1)[0]<60) {
+      const vx=(f.p[0]-first[1])/span,vy=(f.p[1]-first[2])/span;
+      if(Math.hypot(vx,vy)>.28) discoveryFling(vx,vy);
+    }
+    return;
+  }
   const [px,py]=discoveryPixel(e);
-  const hit=v.hits.map(h=>({h,d:Math.hypot(h.px-px,h.py-py)})).filter(c=>c.d<20).sort((a,b)=>a.d-b.d)[0]?.h;
-  if(!hit)return;
+  const hit=v.hits.map(h=>({h,d:Math.hypot(h.px-px,h.py-py)})).filter(c=>c.d<(e.pointerType==='mouse'?20:26)).sort((a,b)=>a.d-b.d)[0]?.h;
+  if(!hit) {
+    // A second tap in the same place zooms in; mice use the dblclick event instead.
+    if(e.pointerType!=='mouse') {
+      const prior=v.lastTap;
+      if(prior && e.timeStamp-prior[0]<330 && Math.hypot(px-prior[1],py-prior[2])<34) {v.lastTap=null;discoveryZoomTo(2.2,[px,py]);}
+      else v.lastTap=[e.timeStamp,px,py];
+    }
+    return;
+  }
   if(hit.rows.length===1) return discoverySelect(hit.rows[0]);
   const same=hit.rows.every(row=>Math.hypot(row.x-hit.rows[0].x,row.y-hit.rows[0].y)<.07);
   if (same || v.zoom>=80) {
@@ -805,8 +877,8 @@ function discoveryKey(e) {
   switch(e.key) {
     case 'ArrowLeft':v.x-=step;break;case 'ArrowRight':v.x+=step;break;
     case 'ArrowUp':v.y-=step;break;case 'ArrowDown':v.y+=step;break;
-    case '+':case '=':discoveryZoom(1.6);break;case '-':discoveryZoom(1/1.6);break;
-    case 'Enter':discoveryInspect([g.w/2,g.h/2]);e.preventDefault();return;
+    case '+':case '=':discoveryZoomTo(1.8);e.preventDefault();return;case '-':discoveryZoomTo(1/1.8);e.preventDefault();return;
+    case 'Enter':discoveryInspect([g.cx,g.cy]);e.preventDefault();return;
     case 'Home':discoveryFit(v.matches);break;default:return;
   }
   e.preventDefault();discoveryCameraChanged();

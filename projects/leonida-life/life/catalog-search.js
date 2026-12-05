@@ -87,6 +87,7 @@ function catalogIndex() {
       terms.get(word).push(id,weight);
     }
   };
+  for(const app of phoneApps) if(!app.action) register(app.name,'Apps',app.description,app.route,{},app.keywords);
   register('Cheat codes','App destinations','Controller inputs','#cheats',{},'cheats PS5 Xbox D-pad directions story codes');
   register('GTA Base library','App destinations','Game guides and photographs','#catalog/gtabase',{},'gtabase database archive');
   register('The classic cast','App destinations','Characters across the GTA series','#legacy/cast',{},'portraits people protagonist archive');

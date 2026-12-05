@@ -30,17 +30,33 @@
   ],
   "shortcuts": [
     {
-      "name": "Search the map",
+      "name": "Map",
+      "short_name": "Map",
+      "description": "Open the Leonida map",
       "url": "./play.html#discover"
     },
     {
-      "name": "Route book",
-      "url": "./play.html#routes"
+      "name": "Phone home",
+      "short_name": "Home",
+      "description": "Open the in-game phone",
+      "url": "./play.html#phone"
+    },
+    {
+      "name": "Cheat codes",
+      "short_name": "Cheats",
+      "url": "./play.html#cheats"
     },
     {
       "name": "My Session",
+      "short_name": "Session",
       "url": "./play.html#session"
     }
+  ],
+  "orientation": "any",
+  "categories": [
+    "games",
+    "entertainment",
+    "utilities"
   ],
   "screenshots": [
     {

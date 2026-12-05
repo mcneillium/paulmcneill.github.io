@@ -9021,6 +9021,1052 @@ function setSheet(sheet) {
 }
 
 ;
+// Central registry for the in-game phone. Every launcher icon, dock entry, hub screen
+// and "Apps" search result is drawn from this table; add an app here and nowhere else.
+//
+// Fields: id, name, icon (key in phoneGlyphs), route (hash the app opens), description,
+// category, palette [from, to], keywords (search), and optional:
+//   hub      open the generated hub screen (#app/<id>) built from `links` and `sets`
+//   links    [title, note, hash] rows that open existing sections of the companion
+//   sets     map-backed collections: ['layer', <map layer>] or ['type', <pin type>, <label>]
+//   action   click action to run instead of following the route
+//   flag     short label shown on the icon (for example Preview)
+//   page     launcher page (1 or 2)
+// Shown in Settings. Keep in step with versionName in android/build.gradle and the CHANGELOG entry.
+const leonidaVersion = '2.0.0 beta';
+const phoneGlyphs = {
+  map:'<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/>',
+  vehicles:'<path d="m3 13 2-5.500A2 2 0 0 1 6.900 6h10.200A2 2 0 0 1 19 7.500L21 13v5h-3v-2H6v2H3zm0 0h18"/><path d="M7 14.500h.010M17 14.500h.010"/>',
+  weapons:'<circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/>',
+  cheats:'<path d="M7 8h10a5 5 0 0 1 5 5v1a3 3 0 0 1-5.600 1.500L15.500 14h-7l-.900 1.500A3 3 0 0 1 2 14v-1a5 5 0 0 1 5-5zm0 2.500v3M5.500 12h3"/><path d="M16 11h.010M18 13h.010"/>',
+  eggs:'<path d="M12 3c3.500 0 6.500 5 6.500 9.500a6.500 6.500 0 0 1-13 0C5.500 8 8.500 3 12 3z"/><path d="m6 12.500 2.500 2 3.500-3 3.500 3 2.500-2"/>',
+  secrets:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2"/>',
+  collectibles:'<path d="M6 3h12l4 6-10 12L2 9zM2 9h20M9 3 7 9l5 12 5-12-2-6"/>',
+  missions:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+  characters:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.600a3.500 3.500 0 0 1 0 6.800m2 3.100a6.500 6.500 0 0 1 3.500 5.500"/>',
+  properties:'<path d="m3 11 9-8 9 8M5 9.500V21h14V9.500M10 21v-6h4v6"/>',
+  businesses:'<path d="m3 9 1.500-5h15L21 9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v9h14v-9M9 21v-5h6v5"/>',
+  activities:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.600 5.600c3 2.500 3 10.300 0 12.800M18.400 5.600c-3 2.500-3 10.300 0 12.800"/>',
+  radio:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="m7 8 9-5"/><circle cx="8.500" cy="14" r="2.500"/><path d="M14 12h4m-4 4h4"/>',
+  guides:'<path d="M4 4.500A2.500 2.500 0 0 1 6.500 2H20v15H6.500A2.500 2.500 0 0 0 4 19.500zm0 15A2.500 2.500 0 0 0 6.500 22H20v-5M8 6.500h8m-8 4h5"/>',
+  search:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5.500 5.500"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.900 4.900 7 7m10 10 2.100 2.100M4.900 19.100 7 17m10-10 2.100-2.100"/>',
+  scores:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 10v4m12-4v4"/>',
+  wildlife:'<circle cx="6" cy="10" r="2"/><circle cx="10" cy="5.500" r="2"/><circle cx="14" cy="5.500" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 11c-3 0-5.500 3-5.500 5.500 0 2 1.500 3 3 3 1 0 1.500-.500 2.500-.500s1.500.500 2.500.500c1.500 0 3-1 3-3 0-2.500-2.500-5.500-5.500-5.500z"/>',
+  wardrobe:'<path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
+  saved:'<path d="M6 3h12v18l-6-4.500L6 21z"/>',
+  routes:'<circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="6" r="2.500"/><path d="M8.500 18H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.500"/>',
+  dispatch:'<path d="M4 5h16v11H9l-5 4zm4 4h8m-8 3.500h5"/>',
+  photos:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.500" r="3.500"/>',
+  trophies:'<path d="M8 3h8v6a4 4 0 0 1-8 0zm0 2H4v1a4 4 0 0 0 4 4m8-5h4v1a4 4 0 0 1-4 4m-4 3v4m-4 4h8"/>',
+  tonight:'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>',
+  field:'<circle cx="12" cy="12" r="9"/><path d="m15.500 8.500-2 5-5 2 2-5z"/>',
+  database:'<ellipse cx="12" cy="5.500" rx="8" ry="3"/><path d="M4 5.500v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6m-16 6v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6"/>',
+  legacy:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
+  friends:'<path d="M12 20s-7-4.300-7-9.500A3.500 3.500 0 0 1 12 8a3.500 3.500 0 0 1 7 2.500c0 5.200-7 9.500-7 9.500z"/>',
+  online:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18m0-18c-3 3-3 15 0 18"/>',
+  classic:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.500" cy="11.500" r="2"/><circle cx="15.500" cy="11.500" r="2"/><path d="M8.500 13.500h7M7 19l1.500-2.500h7L17 19"/>',
+  about:'<path d="m12 3 2.700 5.700 6.300.800-4.600 4.400 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.500l6.300-.800z"/>',
+  home:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',
+  back:'<path d="m14.500 5-7 7 7 7"/>',
+  phone:'<rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M10.500 18.500h3"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  chevron:'<path d="m9 5 7 7-7 7"/>',
+  check:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+  pin:'<path d="M12 21s-6.500-6.200-6.500-11a6.500 6.500 0 0 1 13 0c0 4.800-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>',
+  layers:'<path d="m12 3 9 5-9 5-9-5zm-9 9.500 9 5 9-5M3 17l9 5 9-5"/>',
+  filter:'<path d="M4 6h16M7 12h10m-7 6h4"/>',
+  expand:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+  contract:'<path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>',
+  plus:'<path d="M12 5v14m-7-7h14"/>',
+  minus:'<path d="M5 12h14"/>',
+  fit:'<path d="M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4"/><circle cx="12" cy="12" r="2.500"/>',
+  share:'<path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v8h14v-8"/>',
+  list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.010M4 12h.010M4 18h.010"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9.500v.100"/>',
+  more:'<path d="M5 12h.010M12 12h.010M19 12h.010"/>',
+  music:'<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>',
+  signal:'<path d="M3 20h2v-4H3zm5 0h2v-7H8zm5 0h2V9h-2zm5 0h2V4h-2z" fill="currentColor" stroke="none"/>',
+  offline:'<path d="M3 20h2v-4H3zm5 0h2v-7H8z" fill="currentColor" stroke="none"/><path d="m14 10 6 6m0-6-6 6"/>',
+};
+const phoneGlyph = (key, cls='') =>
+  '<svg class="glyph '+cls+'" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round">'+(phoneGlyphs[key] || '')+'</svg>';
+
+const gtaBaseGroup = group => '#catalog/gtabase?'+new URLSearchParams({lang:'en',game:'GTA VI',group});
+
+const phoneApps = [
+  {id:'map',name:'Map',icon:'map',route:'#discover',category:'Explore',palette:['#22c1a9','#0c6478'],page:1,
+    description:'The interactive map of Leonida with every tracked location.',keywords:'atlas pins locations leonida vice city navigate world'},
+  {id:'vehicles',name:'Vehicles',icon:'vehicles',route:'#app/vehicles',hub:true,category:'Reference',palette:['#ff8a4c','#c2321f'],page:1,
+    description:'Cars, bikes, boats and aircraft, plus where the standout ones are parked.',keywords:'cars garage bikes boats planes helicopters standout mod shop pay n spray',
+    links:[['Garage','Photographed cars with studies and where to find them','#garage'],['Vehicle catalogue','Reference entries for every recorded vehicle',gtaBaseGroup('Vehicles')]],
+    sets:[['layer','Standout vehicles'],['type','Mod shop','Mod shops'],['type',"Pay 'n' Spray","Pay 'n' Spray"],['type','Car wash','Car washes'],['type','Vehicle rental','Vehicle rentals'],['type','Garage','Garages'],['type','Gas station','Gas stations'],['type','EV charger','EV chargers']]},
+  {id:'weapons',name:'Weapons',icon:'weapons',route:'#app/weapons',hub:true,category:'Reference',palette:['#8d99a6','#2c3440'],page:1,
+    description:'The weapon catalogue, pickups on the map, Ammu-Nation and ranges.',keywords:'guns ammu-nation ammunition pickups shooting range melee rifles pistols',
+    links:[['Weapon catalogue','Reference entries for every recorded weapon',gtaBaseGroup('Weapons')]],
+    sets:[['layer','Weapon pickups'],['type','Ammu-Nation','Ammu-Nation stores'],['layer','Shooting ranges']]},
+  {id:'cheats',name:'Cheats',icon:'cheats',route:'#cheats',category:'Reference',palette:['#b46bff','#5a1fb8'],page:1,
+    description:'Controller cheat codes for PlayStation and Xbox, ready to read off.',keywords:'codes controller inputs playstation xbox ps5 dpad'},
+  {id:'eggs',name:'Easter Eggs',icon:'eggs',route:'#app/eggs',hub:true,category:'Explore',palette:['#ffd15c','#e0782a'],page:1,
+    description:'Community-reported Easter eggs with clues and map positions.',keywords:'easter egg hidden reference nod secrets mystery',
+    sets:[['layer','Easter eggs']]},
+  {id:'secrets',name:'Secrets',icon:'secrets',route:'#app/secrets',hub:true,category:'Explore',palette:['#43d6c2','#1a5f8c'],page:1,
+    description:'Treasure, dive sites, meteorites, bottles and other hidden finds.',keywords:'treasure underwater dive meteorite message bottle kenton hidden mystery',
+    sets:[['layer','Treasures'],['layer','Underwater discoveries'],['layer','Meteorites'],['layer','Messages in a bottle'],['layer','Kenton sets']]},
+  {id:'collectibles',name:'Collectibles',icon:'collectibles',route:'#app/collectibles',hub:true,category:'Explore',palette:['#ff6fa8','#b01f6a'],page:1,
+    description:'Every tracked collectible set. Tick them off as you find them.',keywords:'hidden packages cards flamingos magazines murals street art playlists book swaps waink collect checklist 100%',
+    sets:[['layer','Hidden packages'],['layer','Collectible cards'],['layer','Cocaine flamingos'],['layer','Magazines, books and comics'],['layer','WAiNK scans'],['layer','Ahol Street Art'],['layer','1010 murals'],['layer','Unique playlists'],['layer','Book swaps'],['type','Luxury Watch','Luxury watches'],['type','Scoop Container','Scoop containers'],['type','Yellow Loot Box','Yellow loot boxes']]},
+  {id:'missions',name:'Missions',icon:'missions',route:'#app/missions',hub:true,category:'Story',palette:['#ffb347','#d4502a'],page:1,
+    description:'Walkthroughs, the mission catalogue, strangers and random events.',keywords:'story walkthrough chapters strangers freaks random events objectives gold',
+    links:[['Mission walkthroughs','Step-by-step guides with spoiler control','#guides'],['Mission catalogue','Reference entries for every recorded mission',gtaBaseGroup('Missions')],['Strangers','Side characters who hand out work',gtaBaseGroup('Strangers')]],
+    sets:[['layer','Random events'],['layer','Gang operations']]},
+  {id:'characters',name:'Characters',icon:'characters',route:'#app/characters',hub:true,category:'Story',palette:['#6fb8ff','#2a4fc2'],page:1,
+    description:'The cast of Leonida, from Jason and Lucia to the strangers you meet.',keywords:'cast people jason lucia boobie cal raul brian dre quan real dimez protagonists strangers',
+    links:[['Character catalogue','Reference entries for the recorded cast',gtaBaseGroup('Characters')],['Strangers','Side characters and their requests',gtaBaseGroup('Strangers')],['Character wardrobe','Outfits and looks for Jason and Lucia','#wardrobe'],['The classic cast','Protagonists across the series','#legacy/cast']]},
+  {id:'properties',name:'Properties',icon:'properties',route:'#app/properties',hub:true,category:'Explore',palette:['#7fdc8a','#1f8a5a'],page:1,
+    description:'Safehouses, garages and hotels, with the property catalogue.',keywords:'safehouse garage hotel home apartment storage real estate',
+    links:[['Property catalogue','Reference entries for recorded properties',gtaBaseGroup('Properties')]],
+    sets:[['type','Safehouse','Safehouses'],['type','Garage','Garages'],['layer','Hotels']]},
+  {id:'businesses',name:'Businesses',icon:'businesses',route:'#app/businesses',hub:true,category:'Explore',palette:['#f5c542','#b8791a'],page:1,
+    description:'Shops, services, food, bars and clubs across the state.',keywords:'shops stores clothes hair tattoo electronics food bars clubs nightclub atm gas',
+    links:[['Shop catalogue','Clothes, hairstyles and items with prices where recorded','#catalog']],
+    sets:[['type','Clothes shop','Clothes shops'],['type','Shoe shop','Shoe shops'],['type','Hair salon','Hair salons'],['type','Tattoo parlour','Tattoo parlours'],['type','Electronics','Electronics stores'],['type','Nightclub','Nightclubs'],['type','Bar','Bars'],['type','Food and drink','Restaurants'],['type','Café and takeout','Cafés and takeout'],['type','Street food','Street food'],['type','Convenience store','Convenience stores'],['type','Liquor store','Liquor stores'],['type','ATM','ATMs']]},
+  {id:'activities',name:'Activities',icon:'activities',route:'#app/activities',hub:true,category:'Explore',palette:['#5ee0ff','#1b74c9'],page:1,
+    description:'Races, stunts, sports and pastimes with their map positions.',keywords:'races stunt jumps base jump golf gym basketball fishing hunting pool arcade drone meditation',
+    sets:[['layer','Races'],['layer','Stunts and stunt jumps'],['layer','Drone time trials'],['layer','BASE jumps and parachuting'],['layer','Under the bridge'],['layer','Knife flights'],['layer','Basketball hoops'],['layer','Video games, pool and mini golf'],['layer','Fishing spots'],['layer','Hunting'],['layer','Meditation spots'],['type','Gym','Gyms'],['type','Golf','Golf courses']]},
+  {id:'radio',name:'Radio',icon:'radio',route:'#radio',category:'Media',palette:['#ff5f8f','#7a1fd0'],page:1,
+    description:'The station directory with hosts, genres and track lists.',keywords:'stations music tracks songs dj playlist'},
+  {id:'guides',name:'Guides',icon:'guides',route:'#guides',category:'Story',palette:['#ffe08a','#c98a1e'],page:1,
+    description:'Walkthroughs and how-to guides with progress tracking.',keywords:'walkthrough help how to completion checklist tips'},
+  {id:'search',name:'Search',icon:'search',route:'#phone',action:'search',category:'System',palette:['#e8edf2','#8794a3'],page:1,
+    description:'Search every guide, place, vehicle, item and station.',keywords:'find look up'},
+  {id:'settings',name:'Settings',icon:'settings',route:'#settings',category:'System',palette:['#9aa5b1','#454e5a'],page:1,
+    description:'Sound, opening, wallpaper, spoilers, install and profiles.',keywords:'preferences options music volume wallpaper profile account sync install privacy spoilers'},
+
+  {id:'scores',name:'Scores',icon:'scores',route:'#app/scores',hub:true,category:'Explore',palette:['#7be08a','#187a4a'],page:2,
+    description:'Stores, safes, banks and other places to make money.',keywords:'robbery heist stick up bank vault safe atm smash grab fence payday crime money',
+    sets:[['layer','Stores to stick up'],['layer','Safes'],['layer','Towable ATMs'],["layer","Smash 'n' Grabs"],['layer','Banks and vaults'],['layer','Payday loans'],['type','Fence','Fences']]},
+  {id:'wildlife',name:'Wildlife',icon:'wildlife',route:gtaBaseGroup('Animals'),category:'Reference',palette:['#b6d96a','#4f7a1f'],page:2,
+    description:'Reference entries for the animals of Leonida.',keywords:'animals fauna birds fish alligator hunting'},
+  {id:'wardrobe',name:'Wardrobe',icon:'wardrobe',route:'#wardrobe',category:'Reference',palette:['#ff9ecb','#9a3fd1'],page:2,
+    description:'Outfits and looks for Jason and Lucia.',keywords:'clothes outfits style looks hair tattoos'},
+  {id:'saved',name:'My Session',icon:'saved',route:'#session',category:'Personal',palette:['#ffcf70','#d9722b'],page:2,
+    description:'Your saved guides, progress and notes for this playthrough.',keywords:'saved bookmarks favourites progress notes playthrough'},
+  {id:'routes',name:'Routes',icon:'routes',route:'#routes',category:'Personal',palette:['#74e3c9','#1c7f8f'],page:2,
+    description:'Plan multi-stop runs and keep them for later.',keywords:'itinerary trail plan stops route book'},
+  {id:'dispatch',name:'Dispatch',icon:'dispatch',route:'#assistant',category:'Reference',palette:['#8fd0ff','#2e63c9'],page:2,
+    description:'Ask a question and get answers from the companion library.',keywords:'ask assistant help question answers'},
+  {id:'photos',name:'Photos',icon:'photos',route:'#hd',category:'Media',palette:['#ffd9a0','#e0603a'],page:2,
+    description:'Official screenshots, artwork, wallpapers and map editions.',keywords:'gallery screenshots artwork wallpapers pictures images'},
+  {id:'trophies',name:'Trophies',icon:'trophies',route:'#hd/trophies',category:'Reference',palette:['#ffe27a','#c7901a'],page:2,
+    description:'PlayStation trophies and Xbox achievements with requirements.',keywords:'achievements platinum gamerscore requirements'},
+  {id:'tonight',name:'Tonight',icon:'tonight',route:'#tonight',category:'Personal',palette:['#8b7bff','#2a1f8f'],page:2,
+    description:'A short plan for your next session in Leonida.',keywords:'plan session suggestions evening'},
+  {id:'field',name:'Field Guide',icon:'field',route:'#field',category:'Reference',palette:['#f0b86a','#8a5a1f'],page:2,
+    description:'The field encyclopedia of Leonida.',keywords:'encyclopedia lore world notes'},
+  {id:'database',name:'Database',icon:'database',route:'#database',category:'Reference',palette:['#9fe0e0','#2b7a8a'],page:2,
+    description:'Research notes on vehicles, wildlife and more.',keywords:'research data tables records'},
+  {id:'legacy',name:'Legacy',icon:'legacy',route:'#legacy',category:'Media',palette:['#e0a0ff','#6a2a9a'],page:2,
+    description:'The earlier games, their maps and their casts.',keywords:'history series gta iii vice city san andreas iv v'},
+  {id:'classic',name:'Classic Codes',icon:'classic',route:'#classic-codes',category:'Reference',palette:['#ff9d6e','#a03a2a'],page:2,
+    description:'Cheat books from the earlier games.',keywords:'old cheats classic codes gta iii vice city san andreas'},
+  {id:'friends',name:'Friends',icon:'friends',route:'#friends',category:'Personal',palette:['#ff8f9f','#c22a5a'],page:2,
+    description:'Share a progress card with a friend. Optional.',keywords:'share progress card compare social'},
+  {id:'online',name:'Online',icon:'online',route:'#online',category:'Story',palette:['#7af0c0','#147a6a'],page:2,flag:'Preview',
+    description:'What is known so far about GTA Online in Leonida.',keywords:'gta online multiplayer preview'},
+  {id:'about',name:'About',icon:'about',route:'#about',category:'System',palette:['#ffc9a0','#c2562a'],page:2,
+    description:'Who made Leonida Life, sources and credits.',keywords:'credits studio elpablo sources licence'},
+];
+const phoneAppById = new Map(phoneApps.map(app => [app.id, app]));
+
+// Which app owns a view, so the app bar can show the right name and icon.
+const phoneViewOwners = {discover:'map',atlas:'map',garage:'vehicles',cheats:'cheats',radio:'radio',guides:'guides',settings:'settings',
+  profiles:'settings',wardrobe:'wardrobe',session:'saved',routes:'routes',assistant:'dispatch',hd:'photos',gallery:'photos',tonight:'tonight',
+  field:'field',database:'database',legacy:'legacy','classic-codes':'classic',friends:'friends',online:'online',about:'about',credits:'about',style:'about'};
+function phoneAppForRoute() {
+  const hash = location.hash;
+  if (route?.view === 'app') return phoneAppById.get(hash.split('/')[1]) || null;
+  if (route?.view === 'catalog') {
+    const group = hash.includes('?') ? new URLSearchParams(hash.split('?')[1]).get('group') : '';
+    const owner = {Vehicles:'vehicles',Weapons:'weapons',Missions:'missions',Characters:'characters',Strangers:'characters',Properties:'properties',Animals:'wildlife'}[group];
+    return owner ? phoneAppById.get(owner) : {id:'catalog',name:'Catalogue',icon:'businesses',palette:['#f5c542','#b8791a'],route:'#catalog'};
+  }
+  if (route?.view === 'hd' && hash.startsWith('#hd/trophies')) return phoneAppById.get('trophies');
+  return phoneAppById.get(phoneViewOwners[route?.view]) || null;
+}
+
+;
+// Full-screen map workspace. The discovery map keeps its renderer, data and deep links;
+// this module rearranges its controls into a floating search bar, a control stack and one
+// sheet (bottom sheet on phones, side panel on wide screens), and remembers the map between apps.
+const MAP_MEMORY_KEY = 'leonida.map.v1';
+const mapQuickLayers = ['Easter eggs','Hidden packages','Collectible cards','Standout vehicles','Weapon pickups','Races','Stunts and stunt jumps','Safehouses','Shops and services','Food, bars and clubs','Random events','Treasures'];
+const mapStyles = [['field','Atlas'],['day','Daylight'],['night','After dark'],['street','Streets'],['gtadb-day','Road map']];
+const MAP_ZERO_PAD = Object.freeze({top:0, right:0, bottom:0, left:0});
+const mapLowLandscape = matchMedia('(pointer:coarse) and (max-height:540px) and (orientation:landscape)');
+let mapWorkspace = null;
+
+function mapMemory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(MAP_MEMORY_KEY) || 'null');
+    return saved && typeof saved === 'object' && saved.view && typeof saved.view === 'object' ? saved : null;
+  } catch { return null; }
+}
+function rememberMapMemory() {
+  const view = discoveryView;
+  if (!view || !location.hash.startsWith('#discover')) return;
+  const {theme, district, query, layer, legend, hide, photosOnly, limit, x, y, zoom} = view;
+  // A shared view link is a one-off; coming back should restore the camera, not replay the link.
+  const hash = /^#discover\/(view|checklist)\//.test(location.hash) ? '#discover' : location.hash;
+  try { localStorage.setItem(MAP_MEMORY_KEY, JSON.stringify({hash, view:{theme, district, query, layer, legend, hide, photosOnly, limit, x, y, zoom}})); }
+  catch { /* The map still works without device storage. */ }
+}
+
+// The part of the canvas not covered by the sheet, the search bar or the phone.
+function mapFocusPad() {
+  const ws = mapWorkspace;
+  if (!ws || discoveryView?.legendDialog?.open) return MAP_ZERO_PAD;
+  return ws.pad;
+}
+function mapPadTarget() {
+  const ws = mapWorkspace, page = ws.page;
+  if (document.body.dataset.mapChrome === 'hidden') return MAP_ZERO_PAD;
+  if (phoneDesktop()) {
+    const panel = page.dataset.sheet === 'closed' ? 0 : ws.sheet.offsetWidth + 32;
+    return {top:0, bottom:0, left:panel, right:phoneOpen() ? phoneShell.device.offsetWidth + 40 : 0};
+  }
+  const stage = ws.stage.clientHeight, low = mapLowLandscape.matches;
+  const shown = page.dataset.sheet === 'peek' ? (low ? 58 : 96) : low ? stage * .62 : Math.min(stage * .5, 460);
+  return {top:64, right:0, left:0, bottom:Math.max(0, Math.min(shown, stage - (low ? 110 : 180)))};
+}
+function mapPadSync(animate = true) {
+  const ws = mapWorkspace;
+  if (!ws) return;
+  const from = {...ws.pad}, to = mapPadTarget();
+  cancelAnimationFrame(ws.padFrame);
+  if (!animate || reduced.matches || ['top','right','bottom','left'].every(side => Math.abs(from[side] - to[side]) < 2)) {
+    ws.pad = {...to}; discoveryPaintSoon(); return;
+  }
+  const start = performance.now();
+  const step = now => {
+    if (mapWorkspace !== ws) return;
+    const t = Math.min(1, (now - start) / 260), e = 1 - (1 - t) ** 3;
+    for (const side of ['top','right','bottom','left']) ws.pad[side] = from[side] + (to[side] - from[side]) * e;
+    discoveryPaintSoon();
+    if (t < 1) ws.padFrame = requestAnimationFrame(step);
+  };
+  ws.padFrame = requestAnimationFrame(step);
+}
+
+function mapSheet(state, tab) {
+  const ws = mapWorkspace;
+  if (!ws) return;
+  const page = ws.page;
+  if (tab) {
+    page.dataset.tab = tab;
+    for (const button of ws.sheet.querySelectorAll('[role=tab]')) {
+      const on = button.dataset.mwTab === tab;
+      button.setAttribute('aria-selected', String(on)); button.tabIndex = on ? 0 : -1;
+    }
+    for (const panel of ws.sheet.querySelectorAll('[role=tabpanel]')) panel.hidden = panel.dataset.mwPanel !== tab;
+  }
+  if (state) {
+    if (phoneDesktop() && state !== 'closed') state = 'half';
+    if (!phoneDesktop() && state === 'closed') state = 'peek';
+    page.dataset.sheet = state;
+    ws.sheet.style.height = '';
+    const grip = ws.sheet.querySelector('.mw-grip');
+    grip.setAttribute('aria-expanded', String(state !== 'peek' && state !== 'closed'));
+    ws.page.querySelector('[data-mw=panel]')?.setAttribute('aria-pressed', String(state !== 'closed'));
+  }
+  mapPadSync();
+}
+// Called by the map whenever its selection, results or pane change.
+function mapWorkspaceSync(pane) {
+  const ws = mapWorkspace, view = discoveryView;
+  if (!ws || !view || view.page !== ws.page) return;
+  const row = view.active, count = (view.stack || view.matches).length;
+  const peek = ws.sheet.querySelector('.mw-peek-text');
+  const layerName = view.legend ? legendRows.get(view.legend)?.[0] : view.layer || (view.query ? '“'+view.query+'”' : 'All locations');
+  peek.innerHTML = row ? '<strong>'+esc(row.name)+'</strong><small>'+esc([row.type, discoveryArea(row)].filter(Boolean).join(' · '))+'</small>' :
+    view.previewTrail ? '<strong>'+esc(view.previewTrail.name)+'</strong><small>Shared itinerary</small>' :
+    view.point ? '<strong>Map point</strong><small>'+esc(view.point.x)+' / '+esc(view.point.y)+'</small>' :
+    '<strong>'+count.toLocaleString('en-GB')+' '+(count === 1 ? 'location' : 'locations')+'</strong><small>'+esc(layerName || 'All locations')+(view.district ? ' · '+esc(view.district) : '')+'</small>';
+  ws.sheet.querySelector('.mw-clear').hidden = !(row || view.point);
+  ws.sheet.querySelector('[data-mw-tab=results] b').textContent = count > 999 ? '999+' : String(count);
+  const active = [view.district, view.hide, view.photosOnly, view.legend].filter(Boolean).length;
+  const badge = ws.page.querySelector('.mw-filter-count');
+  badge.textContent = active || ''; badge.hidden = !active;
+  for (const chip of ws.chips.querySelectorAll('[data-mw-layer]'))
+    chip.setAttribute('aria-pressed', String(chip.dataset.mwLayer === view.layer && !view.query && !view.legend));
+  for (const button of ws.sheet.querySelectorAll('[data-mw-style]'))
+    button.setAttribute('aria-checked', String(button.dataset.mwStyle === view.theme));
+  if (pane === 'list') mapSheet(ws.page.dataset.sheet === 'full' ? 'full' : 'half', 'results');
+  else if (pane === 'map') {
+    if (row || view.point) mapSheet(ws.page.dataset.sheet === 'peek' || ws.page.dataset.sheet === 'closed' ? 'half' : ws.page.dataset.sheet, 'info');
+    else if (!phoneDesktop() && ws.page.dataset.tab === 'info') mapSheet('peek');
+  }
+  // A shared itinerary arrives with a Save button: bring its panel forward once instead of leaving it behind a tab.
+  const shared = view.previewTrail || null;
+  if (shared !== ws.sharedTrail) {
+    ws.sharedTrail = shared;
+    if (shared) mapSheet(ws.page.dataset.sheet === 'full' ? 'full' : 'half', 'more');
+  }
+}
+
+function mountMapWorkspace(view) {
+  const page = view.page, q = selector => page.querySelector(selector);
+  const stage = q('.discovery-stage'), search = q('#discovery-search');
+  page.classList.add('map-immersive');
+  q('#discovery-heading').classList.add('sr-only');
+
+  const bar = document.createElement('div');
+  bar.className = 'mw-search';
+  bar.innerHTML = '<span class="mw-search-glyph" aria-hidden="true">'+phoneGlyph('search')+'</span>' +
+    '<button type="button" class="mw-icon" data-mw="filters" aria-label="Filters and map style">'+phoneGlyph('filter')+'<b class="mw-filter-count" hidden></b></button>';
+  search.placeholder = 'Search the map';
+  search.setAttribute('aria-label', 'Search the map');
+  search.setAttribute('enterkeyhint', 'search');
+  bar.querySelector('.mw-search-glyph').after(search);
+
+  const chips = document.createElement('div');
+  chips.className = 'mw-chips';
+  chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Quick layers');
+  chips.innerHTML = '<button type="button" data-mw-layer="" aria-pressed="false">All</button>' +
+    mapQuickLayers.filter(layer => view.layers.includes(layer)).map(layer => '<button type="button" data-mw-layer="'+esc(layer)+'" aria-pressed="false">'+esc(layer)+'</button>').join('');
+
+  const controls = q('.discovery-map-buttons');
+  controls.innerHTML = '<button type="button" data-discovery="in" aria-label="Zoom in">'+phoneGlyph('plus')+'</button>' +
+    '<button type="button" data-discovery="out" aria-label="Zoom out">'+phoneGlyph('minus')+'</button>' +
+    '<button type="button" data-discovery="fit" aria-label="Fit all matching locations">'+phoneGlyph('fit')+'</button>' +
+    '<button type="button" data-mw="legend" aria-label="Map legend">'+phoneGlyph('layers')+'</button>' +
+    '<button type="button" data-mw="immersive" aria-label="Full-screen map" aria-pressed="false">'+phoneGlyph('expand')+'</button>';
+
+  const sheet = document.createElement('section');
+  sheet.className = 'mw-sheet';
+  sheet.setAttribute('aria-label', 'Map panel');
+  const tabs = [['info','Info','info'],['results','Results','list'],['filters','Filters','filter'],['more','More','more']];
+  sheet.innerHTML = '<div class="mw-head"><button type="button" class="mw-grip" data-mw="peek" aria-label="Resize the map panel" aria-expanded="false"><i aria-hidden="true"></i></button>' +
+    '<div class="mw-peek"><button type="button" class="mw-peek-text" data-mw="peek"></button><button type="button" class="mw-icon mw-clear" data-mw="clear" aria-label="Clear selection" hidden>'+phoneGlyph('close')+'</button></div>' +
+    '<div class="mw-tabs" role="tablist" aria-label="Map panel sections">'+tabs.map(([id, label, glyph]) =>
+      '<button type="button" role="tab" id="mw-tab-'+id+'" data-mw-tab="'+id+'" aria-controls="mw-panel-'+id+'" aria-selected="false" tabindex="-1">'+phoneGlyph(glyph)+'<span>'+label+'</span>'+(id === 'results' ? '<b></b>' : '')+'</button>').join('')+'</div></div>' +
+    '<div class="mw-body">'+tabs.map(([id]) => '<div role="tabpanel" id="mw-panel-'+id+'" data-mw-panel="'+id+'" aria-labelledby="mw-tab-'+id+'" tabindex="-1" hidden></div>').join('')+'</div>';
+  const panel = id => sheet.querySelector('[data-mw-panel='+id+']');
+  panel('info').append(q('#shop-map-context'), q('#discovery-detail'));
+  panel('results').append(q('.legend-clear'), q('#discovery-results'), q('.map-in-view'));
+  const styleGroup = document.createElement('div');
+  styleGroup.className = 'mw-styles';
+  styleGroup.setAttribute('role', 'radiogroup'); styleGroup.setAttribute('aria-label', 'Map style');
+  styleGroup.innerHTML = '<h3>Map style</h3><div>'+mapStyles.map(([id, label]) => '<button type="button" role="radio" aria-checked="false" data-mw-style="'+id+'"><i data-style="'+id+'" aria-hidden="true"></i><span>'+label+'</span></button>').join('')+'</div>';
+  const extra = q('.discovery-extra');
+  extra.open = true;
+  const filterTitle = document.createElement('h3'); filterTitle.textContent = 'Filters';
+  panel('filters').append(styleGroup, filterTitle, extra);
+  const links = document.createElement('p');
+  links.className = 'mw-links';
+  links.innerHTML = '<a href="#atlas" data-action="nav" data-id="atlas">Regional atlas</a><a href="#hd/maps">Full-resolution map editions</a>';
+  panel('more').append(q('#discovery-trails'), q('.map-checklist'), q('#street-legend'), q('.discovery-credit'), links);
+  const toggle = document.createElement('button');
+  toggle.type = 'button'; toggle.className = 'mw-panel-toggle'; toggle.dataset.mw = 'panel';
+  toggle.setAttribute('aria-label', 'Show or hide the map panel'); toggle.setAttribute('aria-pressed', 'true');
+  toggle.innerHTML = phoneGlyph('back');
+  const exit = document.createElement('button');
+  exit.type = 'button'; exit.className = 'mw-exit'; exit.dataset.mw = 'immersive';
+  exit.innerHTML = phoneGlyph('contract')+'<span>Exit full screen</span>';
+  page.append(bar, chips, sheet, toggle, exit);
+
+  const ws = mapWorkspace = {page, stage, sheet, chips, pad:{top:0, right:0, bottom:0, left:0}, padFrame:0};
+  page.dataset.sheet = phoneDesktop() ? 'half' : 'peek';
+  mapSheet(null, 'results');
+  ws.pad = {...mapPadTarget()};
+  const on = (node, type, fn, options = {}) => node.addEventListener(type, fn, {signal:view.abort.signal, ...options});
+  const setLayer = value => { const select = q('#discovery-layer'); select.value = value; select.dispatchEvent(new Event('change', {bubbles:true})); };
+  const setImmersive = hidden => {
+    if (hidden) document.body.dataset.mapChrome = 'hidden'; else delete document.body.dataset.mapChrome;
+    for (const button of page.querySelectorAll('[data-mw=immersive]')) button.setAttribute('aria-pressed', String(hidden));
+    if (hidden) document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(() => {});
+    else if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    mapPadSync();
+  };
+  on(page, 'click', event => {
+    const layer = event.target.closest('[data-mw-layer]');
+    if (layer) {
+      phoneTap();
+      if (view.query) { view.query = ''; search.value = ''; }
+      setLayer(layer.dataset.mwLayer);
+      if (view.matches.length && layer.dataset.mwLayer) discoveryFit(view.matches);
+      return;
+    }
+    const style = event.target.closest('[data-mw-style]');
+    if (style) { const select = q('#discovery-theme'); select.value = style.dataset.mwStyle; select.dispatchEvent(new Event('change', {bubbles:true})); mapWorkspaceSync(); return; }
+    const tab = event.target.closest('[data-mw-tab]');
+    if (tab) { mapSheet(page.dataset.sheet === 'peek' || page.dataset.sheet === 'closed' ? 'half' : null, tab.dataset.mwTab); return; }
+    const command = event.target.closest('[data-mw]')?.dataset.mw;
+    if (command === 'filters') mapSheet(page.dataset.sheet === 'full' ? 'full' : 'half', 'filters');
+    else if (command === 'legend') q('.legend-launch')?.click();
+    else if (command === 'immersive') setImmersive(document.body.dataset.mapChrome !== 'hidden');
+    else if (command === 'panel') mapSheet(page.dataset.sheet === 'closed' ? 'half' : 'closed');
+    else if (command === 'peek') mapSheet(page.dataset.sheet === 'peek' ? 'half' : page.dataset.sheet === 'half' && !phoneDesktop() ? 'full' : 'peek');
+    else if (command === 'clear') { discoveryFilterChanged(); if (!phoneDesktop()) mapSheet('peek', 'results'); }
+  });
+  on(sheet.querySelector('.mw-tabs'), 'keydown', event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    const all = [...sheet.querySelectorAll('[role=tab]')], index = all.indexOf(document.activeElement);
+    const next = all[(index + (event.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length];
+    next.focus(); next.click(); event.preventDefault();
+  });
+  on(search, 'focus', () => { if (!phoneDesktop() && search.value) mapSheet('full', 'results'); });
+  on(search, 'input', () => { if (!phoneDesktop() && search.value) mapSheet('full', 'results'); });
+  on(document, 'fullscreenchange', () => { if (!document.fullscreenElement && document.body.dataset.mapChrome === 'hidden') setImmersive(false); });
+  on(document, 'keydown', event => {
+    if (event.key === 'Escape' && document.body.dataset.mapChrome === 'hidden' && !document.querySelector('dialog[open]')) { setImmersive(false); event.preventDefault(); }
+  });
+  on(window, 'leonida:shell', () => mapPadSync());
+  on(window, 'resize', () => { if (phoneDesktop() && page.dataset.sheet !== 'closed') page.dataset.sheet = 'half'; else if (!phoneDesktop() && page.dataset.sheet === 'closed') page.dataset.sheet = 'peek'; mapPadSync(false); });
+
+  // Drag the sheet between its three heights. A flick picks the next height in that direction.
+  const head = sheet.querySelector('.mw-head');
+  let drag = null;
+  const heights = () => ({peek:96, half:Math.min(stage.clientHeight * .5, 460), full:stage.clientHeight - 72});
+  on(head, 'pointerdown', event => {
+    if (phoneDesktop() || event.button !== 0 || event.target.closest('.mw-tabs,.mw-clear')) return;
+    drag = {id:event.pointerId, y:event.clientY, start:sheet.getBoundingClientRect().height, moved:false, last:event.clientY, speed:0, time:event.timeStamp};
+  });
+  on(head, 'pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dy = event.clientY - drag.y;
+    if (!drag.moved && Math.abs(dy) < 6) return;
+    if (!drag.moved) { drag.moved = true; head.setPointerCapture(event.pointerId); sheet.classList.add('is-dragging'); }
+    const elapsed = Math.max(1, event.timeStamp - drag.time);
+    drag.speed = (event.clientY - drag.last) / elapsed; drag.last = event.clientY; drag.time = event.timeStamp;
+    const h = heights();
+    sheet.style.height = Math.max(h.peek - 20, Math.min(h.full, drag.start - dy))+'px';
+  });
+  const release = event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const moved = drag.moved, speed = drag.speed;
+    drag = null;
+    if (!moved) return;
+    sheet.classList.remove('is-dragging');
+    const h = heights(), now = sheet.getBoundingClientRect().height, order = ['peek','half','full'];
+    let state = order.reduce((best, name) => Math.abs(h[name] - now) < Math.abs(h[best] - now) ? name : best, 'peek');
+    if (Math.abs(speed) > .45) state = order[Math.max(0, Math.min(2, order.indexOf(page.dataset.sheet) + (speed < 0 ? 1 : -1)))];
+    mapSheet(state);
+    // The click that follows a drag must not toggle the sheet again.
+    const swallow = click => click.stopPropagation();
+    head.addEventListener('click', swallow, {capture:true, once:true});
+    setTimeout(() => head.removeEventListener('click', swallow, true), 80);
+  };
+  on(head, 'pointerup', release); on(head, 'pointercancel', release);
+  on(sheet.querySelector('.mw-grip'), 'keydown', event => {
+    const order = ['peek','half','full'], index = order.indexOf(page.dataset.sheet);
+    if (event.key === 'ArrowUp') { mapSheet(order[Math.min(2, index + 1)]); event.preventDefault(); }
+    else if (event.key === 'ArrowDown') { mapSheet(order[Math.max(0, index - 1)]); event.preventDefault(); }
+  });
+  view.abort.signal.addEventListener('abort', () => {
+    cancelAnimationFrame(ws.padFrame);
+    if (document.body.dataset.mapChrome) { delete document.body.dataset.mapChrome; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); }
+    if (mapWorkspace === ws) mapWorkspace = null;
+  });
+}
+
+;
+// The in-game phone: status bar, launcher, dock and the navigation chrome around every app.
+// Phones and small tablets become the phone (no drawn bezel). Larger screens get a
+// phone device that slides over the map, toggled with P and remembered between visits.
+const phoneWallpapers = [
+  ['vice-city','Vice City'],['leonida-keys','Leonida Keys'],['grassrivers','Grassrivers'],['port-gellhorn','Port Gellhorn'],
+  ['ambrosia','Ambrosia'],['mount-kalaga','Mount Kalaga'],['night','Night drive'],
+];
+const phoneShell = {overlay:false, launchFrom:null, wake:null, battery:null, device:null, nav:null};
+const phoneDesktop = () => !mobileNavigation.matches;
+// Until the player chooses, the phone starts open only where it leaves room for the map.
+const phonePinned = () => { const choice = shellPrefs().phone; return choice === 'auto' ? innerWidth >= 1280 : choice === 'open'; };
+const phoneOpen = () => phoneDesktop() && (route?.view === 'discover' ? phonePinned() : phoneShell.overlay);
+
+function phoneTap(ms = 8) {
+  if (shellPrefs().haptics && navigator.userActivation?.hasBeenActive !== false) try { navigator.vibrate?.(ms); } catch { /* Vibration is optional. */ }
+}
+function phoneWallpaper() {
+  const choice = shellPrefs().wallpaper;
+  return phoneWallpapers.some(([id]) => id === choice) ? choice : 'vice-city';
+}
+function phoneDock() {
+  const dock = shellPrefs().dock;
+  const valid = (Array.isArray(dock) ? dock : []).filter(id => phoneAppById.has(id)).slice(0, 4);
+  return valid.length ? valid : shellDefaults.dock;
+}
+function phoneTime() {
+  const now = new Date();
+  return {clock: now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+    date: now.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'})};
+}
+function phoneStatusMarkup() {
+  const {clock} = phoneTime(), battery = phoneShell.battery;
+  const level = battery ? Math.round(battery.level * 100) : null;
+  return '<div class="phone-status"><time data-phone-clock>'+clock+'</time><span class="phone-carrier">Leonida Life</span>' +
+    '<span class="phone-status-icons"><span data-phone-network title="'+(navigator.onLine ? 'Online' : 'Offline: saved content only')+'">'+phoneGlyph(navigator.onLine ? 'signal' : 'offline')+'</span>' +
+    (level === null ? '' : '<span class="phone-battery" title="Device battery '+level+'%"><i style="width:'+level+'%"></i></span>') + '</span></div>';
+}
+function phoneAppIcon(app, extra = '') {
+  const current = phoneAppForRoute()?.id === app.id && route?.view !== 'phone';
+  return '<a class="phone-app'+extra+'" href="'+esc(app.route)+'" data-action="phone-launch" data-id="'+app.id+'" style="--a:'+app.palette[0]+';--b:'+app.palette[1]+'"' +
+    (current ? ' aria-current="page"' : '')+' title="'+esc(app.description)+'"><span class="phone-icon">'+phoneGlyph(app.icon) +
+    (app.flag ? '<b class="phone-flag">'+esc(app.flag)+'</b>' : '')+'</span><span class="phone-label">'+esc(app.name)+'</span></a>';
+}
+function phoneFoundSummary() {
+  const total = discoveryRecords().rows.length, found = new Set(state.discoveryFound || []).size;
+  return {total, found, share: total ? found / total : 0};
+}
+function phoneHomeMarkup() {
+  const {clock, date} = phoneTime(), progress = phoneFoundSummary(), memory = mapMemory()?.view;
+  const world = discoveryWorld, x = memory ? (memory.x - world.x) / world.w : .5, y = memory ? (memory.y - world.y) / world.h : .5;
+  const pages = [1, 2].map(page => phoneApps.filter(app => app.page === page));
+  return '<div class="phone-home" data-wallpaper="'+phoneWallpaper()+'">' +
+    '<div class="phone-wall" aria-hidden="true"></div>' +
+    '<header class="phone-greet"><p data-phone-date>'+esc(date)+'</p><p class="phone-clock" data-phone-clock>'+clock+'</p></header>' +
+    '<button type="button" class="phone-searchbar" data-action="search">'+phoneGlyph('search')+'<span>Search Leonida</span><kbd>/</kbd></button>' +
+    '<a class="phone-map-widget" href="#discover" data-action="phone-map" aria-label="Open the map. '+progress.found+' of '+progress.total.toLocaleString('en-GB')+' locations found.">' +
+    '<span class="phone-map-art" aria-hidden="true" style="background-position:'+(x * 100).toFixed(1)+'% '+(y * 100).toFixed(1)+'%"><i></i></span>' +
+    '<span class="phone-map-copy"><small>Map</small><strong>'+(memory ? 'Pick up where you left off' : 'Explore Leonida')+'</strong>' +
+    '<span class="phone-meter"><i style="width:'+Math.max(1.5, progress.share * 100).toFixed(1)+'%"></i></span>' +
+    '<em>'+progress.found.toLocaleString('en-GB')+' of '+progress.total.toLocaleString('en-GB')+' locations found</em></span>' +
+    '<span class="phone-map-go" aria-hidden="true">'+phoneGlyph('expand')+'</span></a>' +
+    '<div class="phone-pages" tabindex="-1">' + pages.map((apps, index) =>
+      '<section class="phone-grid" aria-label="'+(index ? 'More apps' : 'Apps')+'">'+apps.map(app => phoneAppIcon(app)).join('')+'</section>').join('') + '</div>' +
+    '<div class="phone-dots" role="tablist" aria-label="App pages">'+pages.map((_, index) =>
+      '<button type="button" role="tab" data-phone-page="'+index+'" aria-selected="'+(index === 0)+'" aria-label="App page '+(index + 1)+'"></button>').join('')+'</div>' +
+    '<nav class="phone-dock" aria-label="Pinned apps">'+phoneDock().map(id => phoneAppIcon(phoneAppById.get(id), ' in-dock')).join('')+'</nav></div>';
+}
+function wirePhoneHome(root) {
+  const pages = root.querySelector('.phone-pages'), dots = [...root.querySelectorAll('[data-phone-page]')];
+  if (!pages) return;
+  pages.addEventListener('scroll', () => {
+    const index = Math.round(pages.scrollLeft / Math.max(1, pages.clientWidth));
+    dots.forEach((dot, i) => dot.setAttribute('aria-selected', String(i === index)));
+  }, {passive:true});
+  for (const dot of dots) dot.addEventListener('click', () =>
+    pages.scrollTo({left: pages.clientWidth * Number(dot.dataset.phonePage), behavior: reduced.matches ? 'auto' : 'smooth'}));
+  // A swipe up on the map card expands it, like pulling a card to full screen.
+  const widget = root.querySelector('.phone-map-widget');
+  let startY = null;
+  widget.addEventListener('pointerdown', event => { startY = event.clientY; });
+  widget.addEventListener('pointerup', event => {
+    if (startY !== null && startY - event.clientY > 36) { event.preventDefault(); phoneGoMap(); }
+    startY = null;
+  });
+}
+function renderPhoneHome() {
+  main.innerHTML = '<section class="phone-home-view" aria-label="Phone home screen"><h1 class="sr-only">Leonida Life</h1>'+phoneHomeMarkup()+'</section>';
+  wirePhoneHome(main);
+}
+
+// The top bar. On a phone it is the status bar (home) or an app bar; on wide screens a slim title bar.
+function renderShellHeader() {
+  const bar = document.querySelector('#topbar'), view = route.view, app = phoneAppForRoute();
+  const chip = app ? '<span class="shell-chip" style="--a:'+app.palette[0]+';--b:'+app.palette[1]+'">'+phoneGlyph(app.icon)+'</span>' : '';
+  const title = view === 'phone' ? 'Home' : app?.name || {welcome:'Welcome'}[view] || 'Leonida Life';
+  bar.className = 'topbar shell-bar';
+  if (phoneDesktop()) {
+    bar.innerHTML = '<a class="shell-brand" href="#discover" data-action="phone-home" title="Home (H)"><img src="life/assets/leonida-life.svg" alt="Leonida Life home"></a>' +
+      '<div class="shell-crumb">'+(view === 'discover' ? '' : '<button type="button" class="shell-round" data-action="phone-back" aria-label="Back">'+phoneGlyph('back')+'</button>') +
+      chip+'<strong>'+esc(title)+'</strong></div>' +
+      '<div class="shell-actions"><button type="button" class="shell-search" data-action="search">'+phoneGlyph('search')+'<span>Search</span><kbd>Ctrl K</kbd></button>' +
+      '<button type="button" class="shell-round" data-action="phone-map" aria-label="Map (M)" title="Map (M)"'+(view === 'discover' ? ' aria-current="page"' : '')+'>'+phoneGlyph('map')+'</button>' +
+      '<button type="button" class="shell-round shell-phone-toggle" data-action="phone-toggle" aria-label="Phone (P)" title="Phone (P)" aria-pressed="'+phoneOpen()+'">'+phoneGlyph('phone')+'</button></div>';
+  } else if (view === 'phone') {
+    bar.innerHTML = phoneStatusMarkup();
+  } else {
+    bar.innerHTML = '<button type="button" class="shell-round" data-action="phone-back" aria-label="Back">'+phoneGlyph('back')+'</button>' +
+      '<div class="shell-crumb">'+chip+'<strong>'+esc(title)+'</strong></div>' +
+      '<button type="button" class="shell-round" data-action="search" aria-label="Search">'+phoneGlyph('search')+'</button>';
+  }
+  document.body.dataset.view = view;
+  document.body.dataset.shell = 'phone';
+  syncPhoneShell();
+}
+function syncPhoneShell() {
+  if (!phoneShell.nav) return;
+  const view = route?.view, open = phoneOpen();
+  document.body.dataset.phone = open ? 'open' : 'closed';
+  document.body.dataset.form = phoneDesktop() ? 'desktop' : 'phone';
+  for (const button of phoneShell.nav.querySelectorAll('[data-nav]')) {
+    const current = button.dataset.nav === (view === 'phone' ? 'home' : view === 'discover' ? 'map' : '');
+    if (current) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
+  }
+  const device = phoneShell.device;
+  device.inert = !open;
+  device.setAttribute('aria-hidden', String(!open));
+  if (open && !device.querySelector('.phone-home')) drawPhoneDevice();
+  document.querySelector('.shell-phone-toggle')?.setAttribute('aria-pressed', String(open));
+  window.dispatchEvent(new CustomEvent('leonida:shell'));
+}
+function drawPhoneDevice() {
+  const screen = phoneShell.device.querySelector('.phone-screen');
+  screen.innerHTML = phoneStatusMarkup() + phoneHomeMarkup();
+  wirePhoneHome(screen);
+}
+function refreshPhoneHome() {
+  if (route?.view === 'phone' && !phoneDesktop()) renderPhoneHome();
+  if (phoneShell.device?.querySelector('.phone-home')) drawPhoneDevice();
+}
+function setPhoneOpen(open) {
+  if (!phoneDesktop()) return;
+  if (route?.view === 'discover') setShellPref('phone', open ? 'open' : 'closed');
+  else phoneShell.overlay = open;
+  syncPhoneShell();
+  if (open) phoneShell.device.querySelector('.phone-app')?.focus({preventScroll:true});
+}
+function phoneGoMap() {
+  const memory = mapMemory();
+  if (route?.view === 'discover') { if (!phoneDesktop()) return; return; }
+  state.intro = true;
+  navigate(memory?.hash?.startsWith('#discover') ? memory.hash : '#discover', false, memory?.view ? {discovery: memory.view} : {});
+}
+function phoneGoHome() {
+  state.intro = true;
+  if (phoneDesktop()) {
+    if (route?.view === 'discover') setPhoneOpen(true);
+    else { setShellPref('phone', 'open'); phoneGoMap(); }
+  } else if (route?.view !== 'phone') navigate('#phone');
+}
+function phoneBack() {
+  if (utilityDialog.open) return closeUtility();
+  if (history.state?.depth > 0 || (history.state === null && history.length > 1)) history.back();
+  else if (phoneDesktop()) phoneGoMap();
+  else navigate('#phone', true);
+}
+function phoneLaunch(link, id) {
+  const app = phoneAppById.get(id);
+  if (!app) return;
+  phoneTap();
+  if (app.action === 'search') return openUtility('search');
+  const box = link.querySelector('.phone-icon')?.getBoundingClientRect();
+  phoneShell.launchFrom = box ? [box.left + box.width / 2, box.top + box.height / 2] : null;
+  state.intro = true;
+  if (phoneDesktop() && route?.view !== 'discover') phoneShell.overlay = false;
+  if (app.id === 'map') { if (route?.view === 'discover') setPhoneOpen(false); else phoneGoMap(); return; }
+  if (location.hash === app.route) { syncPhoneShell(); return; }
+  navigate(app.route);
+}
+// Apps open from their icon: the incoming screen grows out of the point that was tapped.
+function phoneRevealApp(node) {
+  const from = phoneShell.launchFrom;
+  phoneShell.launchFrom = null;
+  if (!from || !node || reduced.matches || !node.animate) return false;
+  const box = node.getBoundingClientRect();
+  node.animate([{opacity:0, transform:'scale(.82)', transformOrigin:(from[0] - box.left)+'px '+(from[1] - box.top)+'px'},
+    {opacity:1, transform:'none', transformOrigin:(from[0] - box.left)+'px '+(from[1] - box.top)+'px'}],
+    {duration:300, easing:'cubic-bezier(.2,.85,.25,1)'});
+  return true;
+}
+
+async function phoneWakeLock() {
+  const wanted = shellPrefs().wake && 'wakeLock' in navigator && !document.hidden;
+  try {
+    if (wanted && !phoneShell.wake) {
+      phoneShell.wake = await navigator.wakeLock.request('screen');
+      phoneShell.wake.addEventListener('release', () => { phoneShell.wake = null; });
+    } else if (!wanted && phoneShell.wake) { await phoneShell.wake.release(); phoneShell.wake = null; }
+  } catch { phoneShell.wake = null; /* Refused, for example in battery saver. */ }
+}
+
+function mountPhoneShell() {
+  const nav = phoneShell.nav = document.createElement('nav');
+  nav.id = 'phone-nav';
+  nav.setAttribute('aria-label', 'Phone navigation');
+  nav.innerHTML = [['back','Back','back','phone-back'],['home','Home','home','phone-home'],['map','Map','map','phone-map'],['search','Search','search','search']]
+    .map(([key, label, glyph, act]) => '<button type="button" data-nav="'+key+'" data-action="'+act+'">'+phoneGlyph(glyph)+'<span>'+label+'</span></button>').join('');
+  const device = phoneShell.device = document.createElement('aside');
+  device.id = 'phone-device';
+  device.setAttribute('aria-label', 'Phone');
+  device.innerHTML = '<div class="phone-body"><span class="phone-island" aria-hidden="true"></span><div class="phone-screen"></div>' +
+    '<button type="button" class="phone-homebar" data-action="phone-toggle" aria-label="Put the phone away (P)"></button></div>';
+  document.body.append(nav, device);
+
+  mobileNavigation.addEventListener('change', () => {
+    if (!route) return;
+    phoneShell.overlay = false;
+    // The launcher is a screen of its own on a phone and a device over the map on wide screens.
+    if (phoneDesktop() && route.view === 'phone') { setShellPref('phone', 'open'); navigate('#discover', true); return; }
+    renderShellHeader();
+  });
+  window.addEventListener('leonida:prefs', event => {
+    if (['wallpaper','dock'].includes(event.detail.key)) refreshPhoneHome();
+    if (event.detail.key === 'wake') phoneWakeLock();
+  });
+  document.addEventListener('visibilitychange', phoneWakeLock);
+  for (const type of ['online','offline']) window.addEventListener(type, () => {
+    for (const node of document.querySelectorAll('[data-phone-network]')) {
+      node.innerHTML = phoneGlyph(navigator.onLine ? 'signal' : 'offline');
+      node.title = navigator.onLine ? 'Online' : 'Offline: saved content only';
+    }
+    if (!navigator.onLine) notifyUser('You are offline. Saved content still works.');
+  });
+  setInterval(() => {
+    const {clock, date} = phoneTime();
+    for (const node of document.querySelectorAll('[data-phone-clock]')) if (node.textContent !== clock) node.textContent = clock;
+    for (const node of document.querySelectorAll('[data-phone-date]')) if (node.textContent !== date) node.textContent = date;
+  }, 15000);
+  navigator.getBattery?.().then(battery => {
+    phoneShell.battery = battery;
+    const update = () => { if (route?.view === 'phone' && !phoneDesktop()) renderShellHeader(); };
+    battery.addEventListener('levelchange', update);
+    update();
+  }).catch(() => {});
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || document.querySelector('dialog[open]')) return;
+    if (event.target.matches?.('input,select,textarea,[contenteditable=true]')) return;
+    const key = event.key.toLowerCase();
+    if (key === 'p' && phoneDesktop()) { event.preventDefault(); setPhoneOpen(!phoneOpen()); }
+    else if (key === 'm') { event.preventDefault(); phoneGoMap(); }
+    else if (key === 'h') { event.preventDefault(); phoneGoHome(); }
+    else if (key === 'escape' && phoneDesktop() && phoneOpen() && route?.view !== 'discover') { event.preventDefault(); setPhoneOpen(false); }
+  });
+  phoneWakeLock();
+}
+
+const phoneActions = {
+  'phone-launch': phoneLaunch,
+  'phone-home': () => { phoneTap(); phoneGoHome(); },
+  'phone-map': () => { phoneTap(); if (phoneDesktop() && route?.view === 'discover') setPhoneOpen(false); else phoneGoMap(); },
+  'phone-back': () => { phoneTap(); phoneBack(); },
+  'phone-toggle': () => { phoneTap(); setPhoneOpen(!phoneOpen()); },
+};
+
+;
+// Hub screens for registry apps (#app/<id>) and the Settings app (#settings).
+// Hubs are generated from the registry: links open existing sections, and sets are
+// collections of real map pins with found tracking. Nothing here invents data.
+const hubWorldCentre = () => ({x:discoveryWorld.x + discoveryWorld.w / 2, y:discoveryWorld.y + discoveryWorld.h / 2});
+function hubSetRows([kind, value]) {
+  const rows = discoveryRecords().rows;
+  return kind === 'layer' ? rows.filter(row => discoveryLayer(row) === value) : rows.filter(row => row.type === value);
+}
+function hubSetMapHash([kind, value]) {
+  if (kind === 'type') return '#discover/search/'+encodeURIComponent(value);
+  const {x, y} = hubWorldCentre();
+  return '#discover/view/'+new URLSearchParams({x:String(x), y:String(y), z:'1', layer:value});
+}
+function hubSets(app) {
+  const found = new Set(state.discoveryFound || []);
+  return (app.sets || []).map((set, index) => {
+    const rows = hubSetRows(set);
+    return {index, set, label:set[2] || set[1], rows, found:rows.filter(row => found.has(row.id)).length};
+  }).filter(entry => entry.rows.length);
+}
+const hubMeter = (found, total) => '<span class="phone-meter" role="img" aria-label="'+found+' of '+total+' found"><i style="width:'+(total ? Math.max(found ? 2 : 0, found / total * 100) : 0).toFixed(1)+'%"></i></span>';
+const hubLibraryCount = hash => {
+  if (!hash.startsWith('#catalog/gtabase?') || typeof gtaBaseRows === 'undefined') return '';
+  const group = new URLSearchParams(hash.split('?')[1]).get('group');
+  const rows = gtaBaseRows.filter(row => row[2] === 'en' && row[3] === 'GTA VI' && row[4] === group);
+  const visible = rows.filter(gtaBaseVisible).length;
+  return !rows.length ? '' : visible < rows.length ? visible.toLocaleString('en-GB')+' shown · spoilers on' : visible.toLocaleString('en-GB')+' entries';
+};
+let hubListState = {key:'', query:'', district:'', limit:60, hideFound:false};
+
+function renderAppHub() {
+  const [, id, setIndex] = location.hash.slice(1).split('/');
+  const app = phoneAppById.get(id);
+  if (!app || !app.hub) { navigate(phoneDesktop() ? '#discover' : '#phone', true); return; }
+  const sets = hubSets(app);
+  const picked = setIndex !== undefined ? sets.find(entry => String(entry.index) === setIndex) : null;
+  if (picked) return renderHubList(app, picked);
+  const total = sets.reduce((sum, entry) => sum + entry.rows.length, 0), found = sets.reduce((sum, entry) => sum + entry.found, 0);
+  main.innerHTML = '<article class="hub" style="--a:'+app.palette[0]+';--b:'+app.palette[1]+'">' +
+    '<header class="hub-hero"><span class="hub-icon">'+phoneGlyph(app.icon)+'</span><div><p class="hub-brow">'+esc(app.category)+'</p><h1>'+esc(app.name)+'</h1><p>'+esc(app.description)+'</p></div>' +
+    (total ? '<div class="hub-progress"><strong>'+found.toLocaleString('en-GB')+'<small> / '+total.toLocaleString('en-GB')+'</small></strong><span>found on this playthrough</span>'+hubMeter(found, total)+'</div>' : '') + '</header>' +
+    (app.links?.length ? '<section class="hub-links" aria-label="Sections">'+app.links.map(([title, note, hash]) =>
+      '<a class="hub-link" href="'+esc(hash)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(note)+'</small></span><em>'+esc(hubLibraryCount(hash))+'</em>'+phoneGlyph('chevron')+'</a>').join('')+'</section>' : '') +
+    (sets.length ? '<section class="hub-sets" aria-labelledby="hub-sets-title"><h2 id="hub-sets-title">On the map</h2><ul>'+sets.map(entry =>
+      '<li><a class="hub-set" href="#app/'+app.id+'/'+entry.index+'"><span class="hub-set-name"><strong>'+esc(entry.label)+'</strong><small>'+entry.found+' of '+entry.rows.length.toLocaleString('en-GB')+' found</small>'+hubMeter(entry.found, entry.rows.length)+'</span></a>' +
+      '<a class="hub-map" href="'+esc(hubSetMapHash(entry.set))+'" aria-label="Show '+esc(entry.label)+' on the map">'+phoneGlyph('pin')+'<span>Map</span></a></li>').join('')+'</ul>' +
+      '<p class="hub-note">Positions are community-reported and credited in the map. Check individual reports in game.</p></section>' : '') +
+    (!sets.length && !app.links?.length ? '<p class="hub-note">Nothing is recorded for this app in the current edition.</p>' : '') + '</article>';
+}
+function renderHubList(app, entry) {
+  const key = app.id+'/'+entry.index;
+  if (hubListState.key !== key) hubListState = {key, query:'', district:'', limit:60, hideFound:false};
+  const districts = [...new Set(entry.rows.map(row => row.district).filter(Boolean))].sort();
+  main.innerHTML = '<article class="hub hub-list" style="--a:'+app.palette[0]+';--b:'+app.palette[1]+'">' +
+    '<header class="hub-list-head"><a class="hub-up" href="#app/'+app.id+'">'+phoneGlyph('back')+esc(app.name)+'</a><h1>'+esc(entry.label)+'</h1>' +
+    '<div class="hub-list-progress"></div>' +
+    '<div class="hub-list-tools"><label class="hub-search">'+phoneGlyph('search')+'<input type="search" maxlength="80" placeholder="Filter this list…" aria-label="Filter '+esc(entry.label)+'" value="'+esc(hubListState.query)+'"></label>' +
+    (districts.length > 1 ? '<select aria-label="District"><option value="">All districts</option>'+districts.map(d => '<option'+(d === hubListState.district ? ' selected' : '')+'>'+esc(d)+'</option>').join('')+'</select>' : '') +
+    '<label class="hub-toggle"><input type="checkbox"'+(hubListState.hideFound ? ' checked' : '')+'> Hide found</label>' +
+    '<a class="button hub-show" href="'+esc(hubSetMapHash(entry.set))+'">'+phoneGlyph('pin')+'Show all on map</a></div></header>' +
+    '<ol class="hub-rows"></ol><p class="hub-note">Positions are community-reported. Check individual reports in game.</p></article>';
+  const list = main.querySelector('.hub-rows'), progress = main.querySelector('.hub-list-progress');
+  const draw = () => {
+    const found = new Set(state.discoveryFound || []), query = normalise(hubListState.query);
+    const rows = entry.rows.filter(row => (!query || row.query.includes(query)) && (!hubListState.district || row.district === hubListState.district) && (!hubListState.hideFound || !found.has(row.id)));
+    const done = entry.rows.filter(row => found.has(row.id)).length;
+    progress.innerHTML = '<strong>'+done+' of '+entry.rows.length.toLocaleString('en-GB')+' found</strong>'+hubMeter(done, entry.rows.length);
+    list.innerHTML = rows.slice(0, hubListState.limit).map(row =>
+      '<li'+(found.has(row.id) ? ' class="is-found"' : '')+'><label class="hub-check"><input type="checkbox" data-hub-found="'+esc(row.id)+'"'+(found.has(row.id) ? ' checked' : '')+' aria-label="Found: '+esc(row.name)+'"><span aria-hidden="true">'+phoneGlyph('check')+'</span></label>' +
+      '<a class="hub-row" href="'+discoveryPinHref(row.id)+'"><strong>'+esc(row.name)+'</strong><small>'+esc([row.type !== entry.label ? row.type : '', discoveryArea(row)].filter(Boolean).join(' · ') || 'Leonida')+'</small></a>' +
+      '<a class="hub-map" href="'+discoveryPinHref(row.id)+'" aria-label="Show '+esc(row.name)+' on the map">'+phoneGlyph('pin')+'</a></li>').join('') +
+      (rows.length > hubListState.limit ? '<li class="hub-more"><button type="button" class="button" data-hub-more>Show more ('+(rows.length - hubListState.limit).toLocaleString('en-GB')+' left)</button></li>' : '') +
+      (rows.length ? '' : '<li class="hub-empty">No matches in this list.</li>');
+  };
+  draw();
+  main.querySelector('.hub-search input').addEventListener('input', event => { hubListState.query = event.target.value; hubListState.limit = 60; draw(); });
+  main.querySelector('.hub-list-tools select')?.addEventListener('change', event => { hubListState.district = event.target.value; hubListState.limit = 60; draw(); });
+  main.querySelector('.hub-toggle input').addEventListener('change', event => { hubListState.hideFound = event.target.checked; draw(); });
+  list.addEventListener('click', event => {
+    if (event.target.closest('[data-hub-more]')) { hubListState.limit += 60; draw(); }
+  });
+  list.addEventListener('change', event => {
+    const id = event.target.dataset.hubFound;
+    if (!id) return;
+    const previous = state.discoveryFound, next = new Set(previous);
+    if (event.target.checked) next.add(id); else next.delete(id);
+    state.discoveryFound = [...next];
+    if (!save()) { state.discoveryFound = previous; notifyUser('Could not save this on this device.'); }
+    else phoneTap(12);
+    const focus = id;
+    draw();
+    list.querySelector('[data-hub-found="'+CSS.escape(focus)+'"]')?.focus({preventScroll:true});
+  });
+}
+
+// Settings. Device preferences live in shellPrefs; playthrough settings keep their existing dialogs.
+function renderSettings() {
+  const prefs = shellPrefs(), dock = phoneDock();
+  const row = (title, note, control) => '<div class="set-row"><span><strong>'+title+'</strong>'+(note ? '<small>'+note+'</small>' : '')+'</span>'+control+'</div>';
+  const toggle = (key, on, label) => '<label class="set-switch"><input type="checkbox" role="switch" data-shell-pref="'+key+'"'+(on ? ' checked' : '')+' aria-label="'+label+'"><i aria-hidden="true"></i></label>';
+  const open = (label, attrs) => '<button type="button" class="button ghost" '+attrs+'>'+label+'</button>';
+  const profile = typeof activeProfile === 'function' ? activeProfile()?.name || '' : '';
+  main.innerHTML = '<article class="hub settings" style="--a:#9aa5b1;--b:#454e5a"><header class="hub-hero"><span class="hub-icon">'+phoneGlyph('settings')+'</span><div><p class="hub-brow">System</p><h1>Settings</h1><p>Everything here is saved on this device. No account is needed.</p></div></header>' +
+    '<section class="set-group" aria-labelledby="set-opening"><h2 id="set-opening">Opening and music</h2>' +
+    row('Play the opening on launch', 'The character and location sequence shown when the app starts.', toggle('intro', prefs.intro, 'Play the opening on launch')) +
+    row('Opening music', 'An original score generated on your device. Starts with the opening where the browser allows it.', toggle('music', prefs.music, 'Opening music')) +
+    row('Music volume', '', '<input type="range" min="0" max="1" step="0.05" value="'+prefs.musicVolume+'" data-shell-range="musicVolume" aria-label="Opening music volume">') +
+    row('Replay the opening', '', open('Play now', 'data-action="studio-replay"')) +
+    row('Interface sounds and radio', 'Volume for taps, cues and station previews.', open('Sound settings', 'data-preferences="sound"')) + '</section>' +
+    '<section class="set-group" aria-labelledby="set-phone"><h2 id="set-phone">Phone</h2>' +
+    '<div class="set-row set-stack"><span><strong>Wallpaper</strong></span><div class="set-walls" role="radiogroup" aria-label="Wallpaper">'+phoneWallpapers.map(([id, name]) =>
+      '<button type="button" role="radio" aria-checked="'+(phoneWallpaper() === id)+'" data-wallpaper="'+id+'" data-shell-wall="'+id+'"><i aria-hidden="true"></i><span>'+esc(name)+'</span></button>').join('')+'</div></div>' +
+    '<div class="set-row set-stack"><span><strong>Dock</strong><small>Choose up to four apps to keep at the bottom of the home screen.</small></span><div class="set-dock">'+phoneApps.map(app =>
+      '<label><input type="checkbox" data-shell-dock="'+app.id+'"'+(dock.includes(app.id) ? ' checked' : '')+'><span>'+esc(app.name)+'</span></label>').join('')+'</div></div>' +
+    ('vibrate' in navigator ? row('Haptic feedback', 'A short vibration on taps, where the device supports it.', toggle('haptics', prefs.haptics, 'Haptic feedback')) : '') +
+    ('wakeLock' in navigator ? row('Keep the screen awake', 'Handy while the phone sits beside your controller.', toggle('wake', prefs.wake, 'Keep the screen awake')) : '') +
+    row('Colour scheme', '', open('Choose', 'data-preferences="palette"')) + row('Title font', '', open('Choose', 'data-preferences="typeface"')) + '</section>' +
+    '<section class="set-group" aria-labelledby="set-game"><h2 id="set-game">Game</h2>' +
+    row('Spoilers', 'Choose how far into the story the app may show.', open('Spoiler settings', 'data-preferences="spoilers"')) +
+    row('Voice studio', 'Optional narration for guides.', open('Open', 'data-preferences="narration"')) +
+    row('Pause menu', 'The full menu of every section, styled after the in-game pause screen.', open('Open', 'data-action="menu"')) + '</section>' +
+    '<section class="set-group" aria-labelledby="set-profile"><h2 id="set-profile">Profiles and sharing</h2>' +
+    row(profile ? 'Playthrough: '+esc(profile) : 'Playing as a guest', 'No sign-in needed. Progress is stored on this device. Profiles are optional and let several players share one device.', '<a class="button ghost" href="#profiles">Manage profiles</a>') +
+    row('Friends', 'Share a progress card with a friend. Optional.', '<a class="button ghost" href="#friends">Open</a>') +
+    row('Back up or move progress', 'Export or import this playthrough as a file.', '<a class="button ghost" href="#session">My Session</a>') + '</section>' +
+    '<section class="set-group" aria-labelledby="set-app"><h2 id="set-app">App</h2>' +
+    row('Install Leonida Life', 'Add it to your home screen and use saved content offline.', open('Install', 'data-preferences="install"')) +
+    row('Share Leonida Life', '', open('Share', 'data-shell-share')) +
+    row('Privacy', '', '<a class="button ghost" href="life/privacy.html">Read</a>') +
+    row('About and credits', '', '<a class="button ghost" href="#about">Open</a>') +
+    row('Version', 'Leonida Life '+leonidaVersion+'. Saved data from earlier versions carries over.', '') +
+    '<p class="hub-note">Leonida Life is an unofficial fan companion by ELPABLOAWAKENS STUDIOS. It is not affiliated with, or endorsed by, Rockstar Games or Take-Two Interactive. Grand Theft Auto and related marks belong to their owners.</p></section></article>';
+  const page = main.querySelector('.settings');
+  page.addEventListener('change', event => {
+    const target = event.target;
+    if (target.dataset.shellPref) {
+      setShellPref(target.dataset.shellPref, target.checked);
+      if (target.dataset.shellPref === 'music' && !target.checked) leonidaScore.stop(.3);
+    } else if (target.dataset.shellDock) {
+      const picked = [...page.querySelectorAll('[data-shell-dock]:checked')].map(box => box.dataset.shellDock);
+      if (picked.length > 4) { target.checked = false; notifyUser('The dock holds four apps. Remove one first.'); return; }
+      if (!picked.length) { target.checked = true; notifyUser('Keep at least one app in the dock.'); return; }
+      setShellPref('dock', picked);
+    }
+  });
+  page.addEventListener('input', event => {
+    if (event.target.dataset.shellRange !== 'musicVolume') return;
+    const volume = Number(event.target.value);
+    setShellPref('musicVolume', volume);
+    leonidaScore.setVolume(volume);
+  });
+  page.addEventListener('click', async event => {
+    const wall = event.target.closest('[data-shell-wall]');
+    if (wall) {
+      setShellPref('wallpaper', wall.dataset.shellWall);
+      for (const button of page.querySelectorAll('[data-shell-wall]')) button.setAttribute('aria-checked', String(button === wall));
+      return;
+    }
+    if (!event.target.closest('[data-shell-share]')) return;
+    const url = location.origin + location.pathname;
+    try {
+      if (navigator.share) await navigator.share({title:'Leonida Life', text:'An unofficial GTA VI companion with an interactive map of Leonida.', url});
+      else { await navigator.clipboard.writeText(url); notifyUser('Link copied.'); }
+    } catch (error) { if (error?.name !== 'AbortError') notifyUser('Sharing is not available here.'); }
+  });
+}
+
+;
+// Generated by life/build-arrival-scenes.py from Rockstar Games release screenshots (https://www.rockstargames.com/VI/media/screenshots).
+const arrivalScenes = [{"id":"lucia","kind":"character","kicker":"Leonida · Vice City","first":"Lucia","last":"Caminos","focal":0.47,"accent":"#ff8fb1","move":"in-right","source":"rsg-release-lucia-caminos-02-original.jpg","sha256":"d0874cfff96846166a32b72ce40e6d44685e9880815bd13dbfe687330bfcd534","bytes":[126610,77608]},{"id":"vice-city","kind":"location","kicker":"Location","first":"Vice","last":"City","focal":0.5,"accent":"#ffb37a","move":"out-up","source":"rsg-release-vice-city-01-original.jpg","sha256":"6cf14b23ae2c205799067464904f8c9dc99f87935632ef6924b87f59af7a6225","bytes":[87000,52414]},{"id":"jason","kind":"character","kicker":"Leonida · Vice City","first":"Jason","last":"Duval","focal":0.56,"accent":"#ffc98a","move":"in-left","source":"rsg-release-jason-duval-04-original.jpg","sha256":"6263b9720a280588bb34cdbe959d02978ae984f1b541b19b276667f8b3a6943f","bytes":[93220,58354]},{"id":"leonida-keys","kind":"location","kicker":"Location","first":"Leonida","last":"Keys","focal":0.4,"accent":"#7fe3e0","move":"pan-right","source":"rsg-release-leonida-keys-01-original.jpg","sha256":"90bb51136148ee7c4c44750e54fb77cf1cb9790c584e904e0c5839094769e2e1","bytes":[168488,144340]},{"id":"boobie","kind":"character","kicker":"Vice City","first":"Boobie","last":"Ike","focal":0.58,"accent":"#ff9bd2","move":"in-right","source":"rsg-release-boobie-ike-03-original.jpg","sha256":"5b688149eb0403dd3875145a376698f4aeec0405d74d814bb32acdeb93064824","bytes":[79220,82142]},{"id":"grassrivers","kind":"location","kicker":"Location","first":"Grassrivers","last":"","focal":0.5,"accent":"#b9e07a","move":"out-down","source":"rsg-release-grassrivers-04-original.jpg","sha256":"c3585cf30edfe1760390eb0e2127fba9547f1341a8dc28a58af0ca279910d1c1","bytes":[295172,200314]},{"id":"cal","kind":"character","kicker":"Leonida Keys","first":"Cal","last":"Hampton","focal":0.55,"accent":"#8fd6ff","move":"in-left","source":"rsg-release-cal-hampton-03-original.jpg","sha256":"76848e909e95568ac650877676adde75841484ef7e1a01bb0efb94955f348f89","bytes":[116768,88390]},{"id":"port-gellhorn","kind":"location","kicker":"Location","first":"Port","last":"Gellhorn","focal":0.25,"accent":"#ffa56b","move":"pan-left","source":"rsg-release-port-gellhorn-01-original.jpg","sha256":"7775f041a852069d43e357d112d1715f471adc4c4346337e79aa33a7940a8425","bytes":[170156,121190]},{"id":"drequan","kind":"character","kicker":"Only Raw Records","first":"Dre'Quan","last":"Priest","focal":0.42,"accent":"#c9a2ff","move":"in-right","source":"rsg-release-drequan-priest-02-original.jpg","sha256":"19e59c9fab4ad5945dcfda4afed37785d46ab938018caa28c74780d311b4d27c","bytes":[65440,40472]},{"id":"ambrosia","kind":"location","kicker":"Location","first":"Ambrosia","last":"","focal":0.5,"accent":"#ffc46b","move":"out-up","source":"rsg-release-ambrosia-03-original.jpg","sha256":"0231137253b248160422658b6e51dfe7d6610544f336033ec8580cc72e66915c","bytes":[119000,120390]},{"id":"real-dimez","kind":"character","kicker":"Bae-Luxe and Roxy","first":"Real","last":"Dimez","focal":0.28,"accent":"#ff86c8","move":"in-left","source":"rsg-release-real-dimez-04-original.jpg","sha256":"14187594187ee69955eec1c611746d3f511e3fb2fe265bf65759cbbf1b1e376c","bytes":[138768,102260]},{"id":"mount-kalaga","kind":"location","kicker":"Location","first":"Mount","last":"Kalaga","focal":0.5,"accent":"#ff9d6e","move":"pan-right","source":"rsg-release-mount-kalaga-national-park-02-original.jpg","sha256":"828ad45819b4121f3a341b25cbc93cd6595099eb2d53068d1cef4f1853ab38d4","bytes":[64424,63088]},{"id":"raul","kind":"character","kicker":"Vice City","first":"Raul","last":"Bautista","focal":0.65,"accent":"#ffd08a","move":"in-right","source":"rsg-release-raul-bautista-03-original.jpg","sha256":"42dadc277aac447af90d906aaa606033201ae4523240c33c254618d5b764ded1","bytes":[86536,76860]},{"id":"brian","kind":"character","kicker":"Leonida Keys","first":"Brian","last":"Heder","focal":0.62,"accent":"#8fe0c0","move":"in-left","source":"rsg-release-brian-heder-02-original.jpg","sha256":"2a88e5f9e011d6aa0c400412ad04cb5f437378d16b257e24a2814951651d7784","bytes":[79640,74032]},{"id":"jason-and-lucia","kind":"character","kicker":"Leonida","first":"Jason","last":"& Lucia","focal":0.35,"accent":"#ffb0a0","move":"out-down","source":"rsg-release-jason-and-lucia-01-original.jpg","sha256":"a691183cb7a018f7f9ea0f98d3507a7d35a6e182a7a7d9809532d00972d7594f","bytes":[84768,78896]}];
+
+;
+// Cinematic opening. Self-contained: the hosted edition also inlines this file (with
+// arrival-scenes.js) into its fast-start shell, before the rest of the app exists.
+
+// Device-level shell preferences. They belong to the device, not to a playthrough.
+const SHELL_KEY='leonida.shell.v1';
+const shellDefaults={music:true,musicVolume:.7,intro:true,haptics:true,wake:false,wallpaper:'vice-city',dock:['map','vehicles','cheats','search'],phone:'auto',platform:'ps5'};
+function shellPrefs(){
+  try{const saved=JSON.parse(localStorage.getItem(SHELL_KEY)||'{}');return {...shellDefaults,...(saved && typeof saved==='object' && !Array.isArray(saved)?saved:{})};}
+  catch{return {...shellDefaults};}
+}
+function setShellPref(key,value){
+  const next={...shellPrefs(),[key]:value};
+  try{localStorage.setItem(SHELL_KEY,JSON.stringify(next));}catch{/* Private browsing keeps the choice for this visit only. */}
+  window.dispatchEvent(new CustomEvent('leonida:prefs',{detail:{key,value}}));
+  return next;
+}
+
+// "Leonida Nights": an original score generated in the browser with Web Audio.
+// No recording is shipped or streamed, so there is nothing to license.
+// One engine per page: the instant shell and the full app each include this file and must share the same score.
+const leonidaScore=window.leonidaScoreEngine||(window.leonidaScoreEngine=(()=>{
+  const tempo=92,beat=60/tempo,barLength=beat*4;
+  const chords=[[57,60,64,67,71],[53,57,60,64,67],[48,52,55,59,62],[55,59,62,66,69]];
+  const hz=note=>440*2**((note-69)/12);
+  let ctx,master,pump,reverb,delay,noise,timer=0,bar=0,nextBar=0,wanted=false,armed=null,listeners=new Set();
+  const status=()=>!wanted?'off':ctx?.state==='running'?'playing':'waiting';
+  const announce=()=>{for(const listener of listeners)listener(status());};
+  function build(){
+    const Engine=window.AudioContext||window.webkitAudioContext;
+    if(!Engine)return false;
+    ctx=new Engine({latencyHint:'playback'});
+    master=ctx.createGain();master.gain.value=0;
+    const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-14;limiter.ratio.value=5;
+    master.connect(limiter);limiter.connect(ctx.destination);
+    const length=Math.floor(ctx.sampleRate*2.8),impulse=ctx.createBuffer(2,length,ctx.sampleRate);
+    for(let channel=0;channel<2;channel++){
+      const data=impulse.getChannelData(channel);
+      for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length)**2.7;
+    }
+    reverb=ctx.createConvolver();reverb.buffer=impulse;
+    const wet=ctx.createGain();wet.gain.value=.34;reverb.connect(wet);wet.connect(master);
+    delay=ctx.createDelay(1.5);delay.delayTime.value=beat*.75;
+    const feedback=ctx.createGain();feedback.gain.value=.38;delay.connect(feedback);feedback.connect(delay);
+    const echo=ctx.createGain();echo.gain.value=.3;delay.connect(echo);echo.connect(master);echo.connect(reverb);
+    pump=ctx.createGain();pump.connect(master);pump.connect(reverb);
+    noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+    const grain=noise.getChannelData(0);for(let i=0;i<grain.length;i++)grain[i]=Math.random()*2-1;
+    ctx.onstatechange=announce;
+    return true;
+  }
+  function voice(type,frequency,start,end,detune=0){
+    const osc=ctx.createOscillator();osc.type=type;osc.frequency.value=frequency;osc.detune.value=detune;
+    osc.start(start);osc.stop(end);return osc;
+  }
+  function pad(notes,t){
+    const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.Q.value=.7;
+    filter.frequency.setValueAtTime(520,t);filter.frequency.linearRampToValueAtTime(1500,t+barLength*.55);filter.frequency.linearRampToValueAtTime(640,t+barLength);
+    const level=ctx.createGain();level.gain.setValueAtTime(0,t);level.gain.linearRampToValueAtTime(.085,t+.7);
+    level.gain.setValueAtTime(.085,t+barLength-.25);level.gain.linearRampToValueAtTime(0,t+barLength+.9);
+    filter.connect(level);level.connect(pump);
+    for(const note of notes)for(const cents of [-8,7])voice('sawtooth',hz(note),t,t+barLength+1,cents).connect(filter);
+  }
+  function bass(root,t){
+    for(const [offset,length] of [[0,.9],[1.5,.4],[2.5,.9],[3.5,.35]]){
+      const at=t+offset*beat,level=ctx.createGain();
+      level.gain.setValueAtTime(0,at);level.gain.linearRampToValueAtTime(.3,at+.02);level.gain.exponentialRampToValueAtTime(.001,at+length*beat+.12);
+      const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=420;
+      voice('sawtooth',hz(root-24),at,at+length*beat+.2).connect(filter);voice('sine',hz(root-24),at,at+length*beat+.2).connect(level);
+      filter.connect(level);level.connect(pump);
+    }
+  }
+  function arp(notes,t,variation){
+    const order=variation%2?[0,2,4,3,2,4,3,1]:[0,1,2,4,3,2,1,2];
+    order.forEach((index,step)=>{
+      const at=t+step*beat/2,level=ctx.createGain(),filter=ctx.createBiquadFilter();
+      filter.type='lowpass';filter.frequency.setValueAtTime(3400,at);filter.frequency.exponentialRampToValueAtTime(700,at+.22);
+      level.gain.setValueAtTime(0,at);level.gain.linearRampToValueAtTime(.06,at+.008);level.gain.exponentialRampToValueAtTime(.001,at+.26);
+      voice('square',hz(notes[index]+12),at,at+.3).connect(filter);filter.connect(level);level.connect(master);level.connect(delay);
+    });
+  }
+  function burst(t,type,frequency,gain,decay,target=master){
+    const source=ctx.createBufferSource();source.buffer=noise;
+    const filter=ctx.createBiquadFilter();filter.type=type;filter.frequency.value=frequency;
+    const level=ctx.createGain();level.gain.setValueAtTime(gain,t);level.gain.exponentialRampToValueAtTime(.001,t+decay);
+    source.connect(filter);filter.connect(level);level.connect(target);source.start(t);source.stop(t+decay+.05);
+    return level;
+  }
+  function drums(t,fill){
+    for(let step=0;step<4;step++){
+      const at=t+step*beat,osc=ctx.createOscillator(),level=ctx.createGain();
+      osc.frequency.setValueAtTime(128,at);osc.frequency.exponentialRampToValueAtTime(44,at+.13);
+      level.gain.setValueAtTime(.62,at);level.gain.exponentialRampToValueAtTime(.001,at+.26);
+      osc.connect(level);level.connect(master);osc.start(at);osc.stop(at+.3);
+      pump.gain.setValueAtTime(.5,at);pump.gain.linearRampToValueAtTime(1,at+beat*.82);
+      if(step%2)burst(at,'bandpass',1900,.2,.2).connect(reverb);
+    }
+    for(let step=0;step<8;step++)burst(t+step*beat/2,'highpass',7400,step%2?.05:.028,.045);
+    if(fill)for(let step=0;step<4;step++)burst(t+(3+step/4)*beat,'bandpass',1500+step*260,.13,.11);
+  }
+  function scheduleBar(index,t){
+    const notes=chords[index%4],phrase=Math.floor(index/4);
+    pad(notes,t);
+    if(index>=2)arp(notes,t,phrase);
+    if(index>=4)bass(notes[0],t);
+    if(index>=8 && phrase%8!==7)drums(t,index%4===3);
+    else pump.gain.setValueAtTime(1,t);
+  }
+  function pulse(){
+    if(!ctx || ctx.state!=='running')return;
+    if(nextBar<ctx.currentTime)nextBar=ctx.currentTime+.08;
+    while(nextBar<ctx.currentTime+.45){scheduleBar(bar++,nextBar);nextBar+=barLength;}
+  }
+  function level(volume,seconds){
+    const now=ctx.currentTime;master.gain.cancelScheduledValues(now);
+    master.gain.setValueAtTime(master.gain.value,now);master.gain.linearRampToValueAtTime(volume,now+seconds);
+  }
+  function begin(){
+    disarm();
+    if(!wanted || !ctx || ctx.state!=='running')return;
+    if(!timer){bar=0;nextBar=ctx.currentTime+.1;timer=setInterval(pulse,110);pulse();}
+    level(shellPrefs().musicVolume*.62,1.8);
+    announce();
+  }
+  function disarm(){
+    if(!armed)return;
+    for(const type of ['pointerdown','keydown','touchend'])document.removeEventListener(type,armed,true);
+    armed=null;
+  }
+  // Browsers that block audible autoplay release audio on the first real gesture.
+  function arm(){
+    if(armed)return;
+    armed=()=>{if(wanted && ctx)ctx.resume().then(begin,()=>{});};
+    for(const type of ['pointerdown','keydown','touchend'])document.addEventListener(type,armed,true);
+  }
+  async function start(){
+    wanted=true;
+    if(!ctx && !build()){wanted=false;announce();return 'off';}
+    try{await Promise.race([ctx.resume(),new Promise(resolve=>setTimeout(resolve,250))]);}catch{/* Rejected without a gesture. */}
+    if(!wanted)return status();
+    if(ctx.state==='running')begin();else{arm();announce();}
+    return status();
+  }
+  function stop(seconds=1.2){
+    wanted=false;disarm();
+    if(!ctx){announce();return;}
+    const engine=ctx;
+    if(engine.state==='running'){
+      level(0,seconds);
+      setTimeout(()=>{if(!wanted && ctx===engine){clearInterval(timer);timer=0;engine.suspend().catch(()=>{});}},seconds*1000+80);
+    }else{clearInterval(timer);timer=0;}
+    announce();
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(!ctx || !wanted)return;
+    if(document.hidden)ctx.suspend().catch(()=>{});else ctx.resume().then(begin,()=>{});
+  });
+  return {start,stop,status,setVolume(volume){if(ctx && wanted && ctx.state==='running')level(volume*.62,.2);},
+    watch(listener){listeners.add(listener);return()=>listeners.delete(listener);}};
+})());
+
 function rooftopPicture(className,small=false) {
   const root='https://mcneillium.github.io/leonida-life-media/life/assets/hd/jason-and-lucia-rooftop-';
   const variants=shape=>root+shape+'-screen.webp '+(shape==='portrait'?607:1080)+'w'+(small?'':', '+root+shape+'-detail.webp '+(shape==='portrait'?1440:2560)+'w');
@@ -9028,76 +10074,144 @@ function rooftopPicture(className,small=false) {
     '<img src="'+root+'landscape-screen.webp" srcset="'+variants('landscape')+'" sizes="100vw" fetchpriority="high" alt="Jason and Lucia overlooking Vice City at sunset"></picture>';
 }
 
-const loadingCast = [
-  ['lucia','Lucia','Caminos',true], ['jason','Jason','Duval',true],
-  ['boobie','Boobie','Ike',false], ['cal','Cal','Hampton',false],
-];
 let endStudioIntro;
 function showLeonidaArrival(replay=false) {
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const prefs=shellPrefs();
   if(!replay){
-    if(motion.matches)return;
+    if(!prefs.intro)return;
     try {
       if(sessionStorage.getItem('leonida.cast.seen'))return;
       sessionStorage.setItem('leonida.cast.seen','1');
     }catch { /* The opening can also run without device storage. */ }
   }
   document.querySelector('.cast-arrival [data-enter]')?.click();
+  const scenes=arrivalScenes,motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const glyph=path=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
+  const speaker='<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>';
   const dialog=document.createElement('dialog');
   dialog.className='cast-arrival';
-  dialog.setAttribute('aria-label','Leonida Life character opening');
-  dialog.innerHTML='<div class="cast-frames" aria-hidden="true"></div><div class="cast-shade"></div>'+
-    '<header><img alt="ELPABLO Studios" src="Studio-Kit/assets/studio/studio-lockup.svg"><button type="button" data-sound aria-pressed="false">Music off</button></header>'+
-    '<section><img class="cast-wordmark" src="life/assets/leonida-life.svg" alt="Leonida Life"><h2></h2>'+
-    '<button type="button" data-next aria-label="Next character portrait"><span></span> &nbsp; →</button></section>'+
-    '<footer><button type="button" data-enter autofocus>Enter companion &nbsp; →</button><a href="#profiles">Profiles</a></footer>';
-  const frames=dialog.querySelector('.cast-frames'),title=dialog.querySelector('h2'),count=dialog.querySelector('[data-next] span');
-  const sound=dialog.querySelector('[data-sound]'),audio=new Audio();
-  const events=new AbortController(),on=(el,type,fn)=>el.addEventListener(type,fn,{signal:events.signal});
-  let index=0,advance,exitTimer,interacted=false;
-  function paint(){
-    const [key,first,last,wide]=loadingCast[index];
-    const frame=document.createElement('picture');
-    if(wide){
-      const source=document.createElement('source');source.media='(min-aspect-ratio: 1/1)';
-      source.srcset='life/assets/arrival-cast/'+key+'-wide.webp';frame.append(source);
-    }
-    const img=new Image();img.alt='';img.src='life/assets/arrival-cast/'+key+'.webp';frame.append(img);
-    frames.append(frame);
-    while(frames.children.length>2)frames.firstElementChild.remove();
-    title.innerHTML=first+'<br><strong>'+last+'</strong>';
-    count.textContent=String(index+1).padStart(2,'0')+' / '+String(loadingCast.length).padStart(2,'0');
+  dialog.setAttribute('aria-label','Leonida Life opening');
+  dialog.innerHTML='<div class="cast-frames" aria-hidden="true"></div><div class="cast-grade" aria-hidden="true"></div><div class="cast-light" aria-hidden="true"></div><div class="cast-grain" aria-hidden="true"></div><div class="cast-shade" aria-hidden="true"></div>'+
+    '<header><img alt="ELPABLO Studios" src="Studio-Kit/assets/studio/studio-lockup.svg">'+
+    '<button type="button" class="cast-sound" data-sound aria-pressed="false">'+glyph(speaker+'<path class="cast-sound-on" d="M15.5 9a4.2 4.2 0 0 1 0 6m2.6-8.6a8 8 0 0 1 0 11.2"/><path class="cast-sound-off" d="m16 9.5 5 5m0-5-5 5"/>')+'<span>Music</span></button></header>'+
+    '<section class="cast-copy"><img class="cast-wordmark" src="life/assets/leonida-life.svg" alt="Leonida Life">'+
+    '<p class="cast-kicker"></p><h2></h2>'+
+    '<div class="cast-transport"><button type="button" data-prev aria-label="Previous scene">'+glyph('<path d="m14.5 6-6 6 6 6"/>')+'</button>'+
+    '<button type="button" data-pause aria-pressed="false" aria-label="Pause the slideshow">'+glyph('<path class="cast-pause-icon" d="M9 6v12m6-12v12"/><path class="cast-play-icon" d="m9 6 9 6-9 6z"/>')+'</button>'+
+    '<button type="button" data-next aria-label="Next scene">'+glyph('<path d="m9.5 6 6 6-6 6"/>')+'</button>'+
+    '<span class="cast-count" aria-live="off"></span></div>'+
+    '<div class="cast-pips" aria-hidden="true">'+scenes.map(()=>'<i></i>').join('')+'</div></section>'+
+    '<footer><button type="button" class="cast-enter" data-enter autofocus>Enter Leonida'+glyph('<path d="M5 12h14m-6-6 6 6-6 6"/>')+'</button>'+
+    '<label class="cast-skip"><input type="checkbox" data-skip-intro'+(prefs.intro?'':' checked')+'> Skip this opening next time</label>'+
+    '<small>Unofficial fan companion. Not affiliated with Rockstar Games or Take-Two Interactive.</small></footer>';
+  const frames=dialog.querySelector('.cast-frames'),title=dialog.querySelector('h2'),kicker=dialog.querySelector('.cast-kicker');
+  const count=dialog.querySelector('.cast-count'),pips=[...dialog.querySelectorAll('.cast-pips i')];
+  const sound=dialog.querySelector('[data-sound]'),pause=dialog.querySelector('[data-pause]');
+  const events=new AbortController(),on=(el,type,fn,options={})=>el.addEventListener(type,fn,{signal:events.signal,...options});
+  const hold=7200;
+  let index=Math.floor(Math.random()*2)*2%scenes.length,timer=0,paused=false,queued=null,swipe=null;
+  const file=(scene,wide)=>'life/assets/arrival-cast/scene-'+scene.id+(wide?'-wide':'')+'.webp';
+  const wide=()=>innerWidth>=innerHeight;
+  function preload(at){
+    const scene=scenes[(at+scenes.length)%scenes.length],image=new Image();
+    image.decoding='async';image.src=file(scene,wide());
+    return image;
   }
-  function next(){index=(index+1)%loadingCast.length;paint();}
-  function hold(){interacted=true;clearTimeout(exitTimer);}
+  function paint(){
+    const scene=scenes[index],frame=document.createElement('picture');
+    frame.className='cast-frame move-'+scene.move;
+    frame.style.setProperty('--focal',Math.round(scene.focal*100)+'%');
+    const source=document.createElement('source');source.media='(min-aspect-ratio: 1/1)';source.srcset=file(scene,true);
+    const image=new Image();image.alt='';image.decoding='async';image.src=file(scene,false);
+    frame.append(source,image);frames.append(frame);
+    // Keep the outgoing frame under the incoming one for the length of the crossfade.
+    while(frames.children.length>2)frames.firstElementChild.remove();
+    dialog.style.setProperty('--accent',scene.accent);
+    dialog.dataset.kind=scene.kind;
+    kicker.textContent=scene.kicker;
+    title.innerHTML='<span></span><strong></strong>';
+    title.firstChild.textContent=scene.first;title.lastChild.textContent=scene.last;
+    title.setAttribute('aria-label',scene.first+' '+scene.last.replace(/^& /,'and '));
+    count.textContent=String(index+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');
+    pips.forEach((pip,i)=>{pip.className=i<index?'is-done':i===index?'is-now':'';});
+    dialog.querySelector('.cast-copy').classList.remove('is-in');
+    void dialog.offsetWidth;
+    dialog.querySelector('.cast-copy').classList.add('is-in');
+    queued=preload(index+1);
+  }
+  function schedule(){
+    clearTimeout(timer);
+    dialog.classList.toggle('is-paused',paused);
+    if(paused)return;
+    timer=setTimeout(async()=>{
+      // Wait for the next frame so the crossfade never reveals a blank layer.
+      try{await Promise.race([queued?.decode?.(),new Promise(resolve=>setTimeout(resolve,2500))]);}catch{/* A missing frame falls back to the shade. */}
+      if(!dialog.isConnected || paused)return;
+      go(1,false);
+    },hold);
+  }
+  function go(step,manual=true){
+    index=(index+step+scenes.length)%scenes.length;
+    paint();schedule();
+    if(manual)tap();
+  }
+  function tap(){if(shellPrefs().haptics && navigator.userActivation?.hasBeenActive!==false)try{navigator.vibrate?.(8);}catch{/* Optional. */}}
+  function reflect(){
+    const state=leonidaScore.status();
+    sound.setAttribute('aria-pressed',String(state!=='off'));
+    sound.dataset.state=state;
+    sound.querySelector('span').textContent=state==='off'?'Music off':state==='waiting'?'Tap for music':'Music on';
+    sound.setAttribute('aria-label',state==='off'?'Turn opening music on':'Turn opening music off');
+  }
   function dismiss(){
     if(!dialog.isConnected)return;
-    events.abort();clearInterval(advance);clearTimeout(exitTimer);
-    audio.pause();audio.removeAttribute('src');audio.load();
-    dialog.close();dialog.remove();
+    events.abort();clearTimeout(timer);unwatch();
+    leonidaScore.stop(1.4);
+    dialog.classList.add('is-leaving');
+    const finish=()=>{if(dialog.open)dialog.close();dialog.remove();};
+    if(motion.matches)finish();else setTimeout(finish,420);
     if(endStudioIntro===dismiss)endStudioIntro=undefined;
   }
-  function musicOff(){audio.pause();sound.textContent='Music off';sound.setAttribute('aria-pressed','false');}
-  on(sound,'click',async()=>{
-    hold();
-    if(!audio.paused){musicOff();return;}
-    if(!audio.getAttribute('src'))audio.src='life/assets/arrival-cast/opening.m4a';
-    audio.volume=typeof state!=='undefined' ? Math.min(.75,Math.max(.12,state.audio.cues)) : .55;
-    try{await audio.play();sound.textContent='Music on';sound.setAttribute('aria-pressed','true');}
-    catch{musicOff();if(dialog.isConnected)sound.textContent='Retry music';}
+  const unwatch=leonidaScore.watch(reflect);
+  on(sound,'click',()=>{
+    tap();
+    if(leonidaScore.status()==='off'){setShellPref('music',true);leonidaScore.start();}
+    else{setShellPref('music',false);leonidaScore.stop(.5);}
   });
-  on(audio,'ended',musicOff);
-  on(dialog.querySelector('[data-enter]'),'click',dismiss);
-  on(dialog.querySelector('a'),'click',dismiss);
-  on(dialog.querySelector('[data-next]'),'click',()=>{hold();clearInterval(advance);next();});
-  on(dialog,'cancel',e=>{e.preventDefault();dismiss();});
-  on(document,'visibilitychange',()=>{if(document.hidden)musicOff();});
-  on(window,'hashchange',dismiss);on(window,'pagehide',dismiss);
-  on(motion,'change',()=>clearInterval(advance));
+  on(dialog.querySelector('[data-enter]'),'click',()=>{tap();dismiss();});
+  on(dialog.querySelector('[data-skip-intro]'),'change',event=>setShellPref('intro',!event.target.checked));
+  on(dialog.querySelector('[data-next]'),'click',()=>go(1));
+  on(dialog.querySelector('[data-prev]'),'click',()=>go(-1));
+  on(pause,'click',()=>{
+    paused=!paused;pause.setAttribute('aria-pressed',String(paused));
+    pause.setAttribute('aria-label',paused?'Resume the slideshow':'Pause the slideshow');schedule();
+  });
+  on(dialog,'cancel',event=>{event.preventDefault();dismiss();});
+  on(dialog,'keydown',event=>{
+    if(event.target.matches('input'))return;
+    if(event.key==='ArrowRight')go(1);else if(event.key==='ArrowLeft')go(-1);
+    else if(event.key===' ' && !event.target.matches('button')){event.preventDefault();pause.click();}
+  });
+  // A sideways swipe changes scene; anything else is left to the controls.
+  on(dialog,'pointerdown',event=>{if(event.pointerType!=='mouse' && !event.target.closest('button,label,a'))swipe=[event.clientX,event.clientY];});
+  on(dialog,'pointerup',event=>{
+    if(!swipe)return;
+    const dx=event.clientX-swipe[0],dy=event.clientY-swipe[1];swipe=null;
+    if(Math.abs(dx)>56 && Math.abs(dx)>Math.abs(dy)*1.6)go(dx<0?1:-1);
+  });
+  on(dialog,'pointercancel',()=>{swipe=null;});
+  // Depth: the artwork and the title drift in opposite directions with the pointer.
+  on(dialog,'pointermove',event=>{
+    if(motion.matches || event.pointerType!=='mouse')return;
+    dialog.style.setProperty('--drift-x',((event.clientX/innerWidth-.5)*-18).toFixed(1)+'px');
+    dialog.style.setProperty('--drift-y',((event.clientY/innerHeight-.5)*-12).toFixed(1)+'px');
+  });
+  on(document,'visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else schedule();});
+  on(window,'pagehide',dismiss);
+  on(window,'hashchange',dismiss);
   endStudioIntro=dismiss;
-  document.body.append(dialog);paint();dialog.showModal();
-  if(!motion.matches)advance=setInterval(next,3400);
-  if(!replay)exitTimer=setTimeout(()=>{if(!interacted)dismiss();},7000);
+  document.body.append(dialog);paint();dialog.showModal();schedule();reflect();
+  if(prefs.music)leonidaScore.start();
 }
 
 function revealSection(node){
@@ -9198,7 +10312,7 @@ const primaryViews = {
   radio: ['Radio', 'radio'],
 
 };
-const entryViews = new Set(['welcome','about','atlas','session', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database','friends','online','cheats']);
+const entryViews = new Set(['phone','settings','app','welcome','about','atlas','session', ...Object.keys(primaryViews), 'gallery', 'hd', 'discover', 'credits', 'style', 'wardrobe','profiles','field','tonight','routes','legacy','assistant','garage','classic-codes','database','friends','online','cheats']);
 let route = null;
 const detailInvokers = new Map();
 let dismissedItem = null;
@@ -9219,7 +10333,8 @@ function readRoute() {
   const aliases = { home: 'welcome', missions: 'guides', media: 'gallery' };
   const rawView = aliases[raw] || raw;
   const explicit = entryViews.has(rawView);
-  const view = explicit ? rawView : state.intro ? state.lastView : 'welcome';
+  const home = mobileNavigation.matches ? 'phone' : 'discover';
+  const view = explicit ? rawView : state.intro && entryViews.has(state.lastView) && state.lastView !== 'app' && state.lastView !== 'settings' ? state.lastView : home;
   const region =
     view === 'atlas' ? (findItem('region', parts[0]) ? parts.shift() : explicit ? '' : state.map.region) : '';
   const [type, id] = parts;
@@ -9230,7 +10345,8 @@ function navigate(hash, replace = false, meta = {}) {
   if (location.hash === hash && !replace) return;
   const method = replace || history.state?.studioDrawer ? 'replaceState' : 'pushState';
   if (history.state?.studioDrawer) drawerOrigin='';
-  history[method]({ life: true, ...meta }, '', hash);
+  const depth = (history.state?.depth || 0) + (method === 'pushState' ? 1 : 0);
+  history[method]({ life: true, depth, ...meta }, '', hash);
   applyRoute();
 }
 function nav(view, replace = false) {
@@ -9259,6 +10375,11 @@ function leaveWelcome(id, invoker) {
 }
 let renderedRouteHash;
 function applyRoute() {
+  // On wide screens the launcher is the phone device over the map, not a screen of its own.
+  if (location.hash.split('/')[0] === '#phone' && !mobileNavigation.matches) {
+    setShellPref('phone', 'open');
+    history.replaceState(history.state, '', '#discover');
+  }
   const next = readRoute();
   const previous = route;
   if (previous?.view !== next.view) {
@@ -9297,13 +10418,16 @@ function applyRoute() {
   if (next.view === 'assistant' && previous?.view === 'assistant') renderDispatch();
   if (next.view==='routes' && previous?.view==='routes')renderRouteBook();
   if (next.view === 'friends' && previous?.view === 'friends') renderFriends();
+  if (next.view === 'app' && previous?.view === 'app') { renderHeader(); renderAppHub(); phoneRevealApp(main.firstElementChild); scrollTo(0, 0); }
+  if (next.view === previous?.view && ['catalog','hd'].includes(next.view)) renderHeader();
   if (next.view===previous?.view && ['garage','classic-codes'].includes(next.view)) renderReferenceCollection(next.view);
   if (next.view !== 'welcome') state.intro = true;
   if (next.view !== 'welcome' && entryViews.has(next.view)) state.lastView = next.view;
   if (previous?.view !== next.view) {
     renderHeader();
     renderView();
-    if(previous && next.view!=='welcome' && !animate)revealSection(main.firstElementChild);
+    if(previous && next.view!=='welcome' && next.view!=='discover' && !animate && !phoneRevealApp(main.firstElementChild))revealSection(main.firstElementChild);
+    phoneShell.launchFrom=null;
     if (atlas) atlas.index.scrollTop = atlasIndexScroll;
     scrollTo(0, next.view==='welcome' || location.hash.startsWith('#catalog/style/')?0:oldScroll[next.view] || 0);
   }
@@ -9346,36 +10470,13 @@ function applyRoute() {
 }
 function renderHeader() {
   applyAppearance();
-  const bar = document.querySelector('#topbar');
-  const view = route.view;
-  bar.innerHTML =
-    '<a class="brand" href="#welcome" data-action="studio-open" aria-label="Replay character opening" title="Replay character opening">' +
-    '<img class="brand-emblem" src="life/assets/studio-mark.svg" alt=""><span>GTA VI Companion App<small>ELPABLO Studios · Replay intro</small></span></a>' +
-    '<nav class="primary-nav" aria-label="Main navigation">' +
-    Object.entries(primaryViews)
-      .map(
-        ([id, [label, glyph]]) =>
-          '<a href="' +
-          pathFor(id) +
-          '" data-action="nav" data-id="' +
-          id +
-          '" ' +
-          (view === id ? 'aria-current="page"' : '') +
-          '>' +
-          icon(glyph) +
-          esc(label) +
-          '</a>',
-      )
-      .join('') +
-    '<button type="button" class="dock-menu" data-action="menu" aria-label="More destinations" aria-haspopup="dialog" aria-controls="utility-dialog"><span class="dock-dots" aria-hidden="true">•••</span>More</button></nav><div class="header-actions">' +
-    '<button type="button" class="header-button era-tool" data-preferences="palette" aria-label="Change colour scheme" title="Colour scheme" aria-haspopup="dialog"><span class="palette-wheel" aria-hidden="true"></span></button>'+
-    '<button type="button" class="header-button era-tool" data-preferences="typeface" aria-label="Change font" title="Font" aria-haspopup="dialog"><span class="font-symbol" aria-hidden="true">Aa</span></button>'+
-    action('search', 'Search', 'header-button', '', 'search') +
-    '<button class="header-button menu-button" data-action="menu" aria-haspopup="dialog" aria-controls="utility-dialog" aria-label="Studio menu"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></button></div>';
-  document.body.dataset.view = view;
+  renderShellHeader();
 }
 function renderView() {
   switch (route.view) {
+    case 'phone': renderPhoneHome(); break;
+    case 'settings': renderSettings(); break;
+    case 'app': renderAppHub(); break;
     case 'discover': renderDiscoveryMap(); break;
     case 'routes': renderRouteBook(); break;
     case 'catalog': renderCatalog(); break;
@@ -9980,14 +11081,15 @@ function restoreDetailFocus() {
 function initialise() {
   document.querySelector('#storage-warning').textContent = storageProblem;
   if (!location.hash || location.hash === '#main') {
-    const view = state.intro ? readRoute().view : 'discover';
-    if(view==='discover')showLeonidaArrival();
+    const view = readRoute().view;
+    showLeonidaArrival();
     history.replaceState(
       { life: true },
       '',
       pathFor(view, view === 'atlas' ? findItem('place', state.map.selected) : null),
     );
   }
+  mountPhoneShell();
   const entry = readRoute();
   if (entry.detail && !history.state?.detail) {
     const deepLink = location.hash;
@@ -10005,7 +11107,7 @@ function initialise() {
     // A second render would replace the input after the player focused it.
     if(renderedRouteHash===location.hash)return;
     const next = readRoute();
-    if (['friends','database','garage','classic-codes','discover','legacy','hd','assistant','routes'].includes(next.view) || next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
+    if (['app','friends','database','garage','classic-codes','discover','legacy','hd','assistant','routes'].includes(next.view) || next.view !== route.view || next.region !== route.region || next.detail !== route.detail)
       applyRoute();
   });
   detailDialog.addEventListener('cancel', (event) => {
@@ -11788,8 +12890,12 @@ const canInstallWeb =
 let installPrompt = null;
 let installFinished = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 let shellRegistration;
-if (canInstallWeb) {
+// Development: set localStorage 'leonida.dev.nosw' to work without the offline cache.
+const offlineShellOff = (() => { try { return !!localStorage.getItem('leonida.dev.nosw'); } catch { return false; } })();
+if (canInstallWeb && !offlineShellOff) {
   shellRegistration = navigator.serviceWorker.register('offline.js').catch(() => null);
+} else if (canInstallWeb) {
+  navigator.serviceWorker.getRegistrations().then(list => list.forEach(item => item.unregister())).catch(() => {});
 }
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault();
@@ -16105,6 +17211,7 @@ function rememberDiscovery() {
   if (!view || !location.hash.startsWith('#discover')) return;
   const {theme,district,query,layer,legend,hide,photosOnly,limit,x,y,zoom} = view;
   history.replaceState({...history.state,discovery:{theme,district,query,layer,legend,hide,photosOnly,limit,x,y,zoom}},'');
+  rememberMapMemory();
 }
 
 function unmountDiscoveryMap() {
@@ -16113,6 +17220,7 @@ function unmountDiscoveryMap() {
   discoveryView.resize.disconnect();
   discoveryView.abort.abort();
   cancelAnimationFrame(discoveryView.frame);
+  cancelAnimationFrame(discoveryView.motion);
   clearTimeout(discoveryView.rememberTimer);
   clearTimeout(discoveryView.pressTimer);
   discoveryView = null;
@@ -16181,7 +17289,6 @@ function renderDiscoveryMap() {
     rememberDiscovery();
     navigate('#discover/point/'+x+'/'+y);
     page.querySelector('#discovery-coordinate-heading')?.focus({preventScroll:true});
-    if (matchMedia('(max-width:760px)').matches) page.querySelector('.discovery-stage').scrollIntoView({block:'center'});
   });
   on(page,'change',event=>{
     if (event.target.id==='discovery-trail-select') discoverySetActiveTrail(event.target.value);
@@ -16215,10 +17322,16 @@ function renderDiscoveryMap() {
   on(canvas,'pointerdown',discoveryDown); on(canvas,'pointermove',discoveryMove);
   on(canvas,'pointerup',discoveryUp);
   // Pointer handlers select the marker. A second, synthetic tap can land on a newly opened result.
-  on(canvas,'touchend',event=>event.preventDefault(),{passive:false});
+  on(canvas,'touchend',event=>{if(event.cancelable)event.preventDefault();},{passive:false});
   for(const event of ['pointercancel','lostpointercapture']) on(canvas,event,e=>{clearTimeout(view.pressTimer);view.pointers.delete(e.pointerId);});
   on(canvas,'contextmenu',e=>{e.preventDefault();clearTimeout(view.pressTimer);discoveryInspect(discoveryPixel(e));});
-  on(canvas,'wheel',e=>{e.preventDefault();discoveryZoom(Math.exp(-Math.sign(e.deltaY)*.21),discoveryPixel(e));},{passive:false});
+  // Wheel notches, trackpad scrolls and trackpad pinches (reported with ctrlKey) all zoom in proportion.
+  on(canvas,'wheel',e=>{
+    e.preventDefault();discoveryStopMotion();
+    const delta=clamp(e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?320:1),-360,360);
+    discoveryZoom(Math.exp(-delta*(e.ctrlKey?.0105:.0021)),discoveryPixel(e));
+  },{passive:false});
+  on(canvas,'dblclick',e=>{e.preventDefault();discoveryZoomTo(e.shiftKey?.5:2,discoveryPixel(e));});
   on(canvas,'keydown',discoveryKey);
   on(window,'online',()=>{
     for (const [key,img] of view.rasters) if(img.complete && !img.naturalWidth) view.rasters.delete(key);
@@ -16227,6 +17340,7 @@ function renderDiscoveryMap() {
   });
   view.resize = new ResizeObserver(discoveryPaintSoon);
   view.resize.observe(canvas);
+  mountMapWorkspace(view);
   syncDiscoveryRoute();
 }
 
@@ -16237,7 +17351,9 @@ function syncDiscoveryRoute() {
   const route = discoveryRoute();
   const stored = history.state?.discovery;
   const baseline = discoveryDefaults();
-  const previous = stored || route.camera || baseline;
+  // Returning to the plain map restores the last camera and filters; a deep link keeps only the map style.
+  const memory = mapMemory()?.view, plain = !location.hash.slice(1).split('/')[1];
+  const previous = stored || route.camera || (memory ? plain ? {...baseline,...memory} : {...baseline,theme:memory.theme} : baseline);
   view.query = typeof previous.query === 'string' ? previous.query.slice(0,120) : '';
   view.layer = previous.layer === '' || view.layers.includes(previous.layer) ? previous.layer : baseline.layer;
   view.legend=typeof legendRows.get(previous.legend)?.[2]==='function'?previous.legend:'';
@@ -16321,17 +17437,20 @@ function discoveryRefresh() {
   discoveryDetails();
   discoveryTrailPanel();
   discoveryPaintSoon();
+  mapWorkspaceSync();
 }
 
 function discoveryPane(pane) {
   const page=discoveryView.page;
-  page.dataset.pane=pane;
+  // The workspace shows the map and its sheet together, so the old one-pane-at-a-time switch only labels the state there.
+  page.dataset.pane=page.classList.contains('map-immersive')?'both':pane;
   for(const button of page.querySelectorAll('[data-pane-choice]'))
     button.setAttribute('aria-pressed',String(button.dataset.paneChoice===pane));
   if(pane==='map') {
     if(discoveryView.pendingFit) discoveryFit(discoveryView.pendingFit);
     discoveryPaintSoon();
   }
+  mapWorkspaceSync(pane);
 }
 function discoveryResults() {
   const view=discoveryView, rows=view.stack || view.matches;
@@ -16350,6 +17469,7 @@ function discoveryResults() {
         esc([row.type,discoveryArea(row)].filter(Boolean).join(' · '))+'</small></span></a></li>';
     }).join('')+'</ol>':'<p class="discovery-empty">No matches. Try a shorter search or another layer.</p>')+
     (rows.length>view.limit?'<button type="button" class="discovery-more" data-discovery="more">Show more locations</button>':'');
+  mapWorkspaceSync();
 }
 
 function discoverySelect(row) {
@@ -16368,7 +17488,6 @@ function discoverySelect(row) {
   discoveryPane('map');
   const title=view.page.querySelector('#discovery-record-heading');
   title?.focus({preventScroll:true});
-  if (matchMedia('(max-width:760px)').matches) title?.scrollIntoView({block:'nearest'});
 }
 
 function discoveryDirections(row,other) {
@@ -16682,8 +17801,8 @@ async function discoveryClick(event) {
       view.limit+=28;discoveryResults();rememberDiscovery();
       view.page.querySelectorAll('.discovery-result')[view.limit-28]?.focus({preventScroll:true});break;
     }
-    case 'in': discoveryZoom(1.6);break;
-    case 'out': discoveryZoom(1/1.6);break;
+    case 'in': discoveryZoomTo(1.8);break;
+    case 'out': discoveryZoomTo(1/1.8);break;
     case 'fit': discoveryFit(view.matches);break;
   }
 }
@@ -16692,7 +17811,10 @@ function discoveryGeometry() {
   const {canvas,x,y,zoom}=discoveryView;
   const w=canvas.clientWidth,h=canvas.clientHeight;
   const scale=Math.min(w/discoveryWorld.w,h/discoveryWorld.h)*zoom;
-  return {w,h,scale,left:w/2-x*scale,top:h/2-y*scale};
+  // The camera centres on the part of the canvas that panels do not cover.
+  const pad=mapFocusPad(),fw=Math.max(80,w-pad.left-pad.right),fh=Math.max(80,h-pad.top-pad.bottom);
+  const cx=pad.left+fw/2,cy=pad.top+fh/2;
+  return {w,h,scale,left:cx-x*scale,top:cy-y*scale,cx,cy,fw,fh};
 }
 function discoveryClamp() {
   const v=discoveryView;
@@ -16705,15 +17827,53 @@ function discoveryCameraChanged() {
 }
 function discoveryZoom(factor, pixel) {
   const v=discoveryView,g=discoveryGeometry();if (!g.scale) return;
-  const [px,py]=pixel || [g.w/2,g.h/2];
+  const [px,py]=pixel || [g.cx,g.cy];
   const gx=(px-g.left)/g.scale,gy=(py-g.top)/g.scale;
   v.zoom=clamp(v.zoom*factor,.75,192);
   const next=discoveryGeometry();
-  v.x=gx-(px-g.w/2)/next.scale;v.y=gy-(py-g.h/2)/next.scale;discoveryCameraChanged();
+  v.x=gx-(px-g.cx)/next.scale;v.y=gy-(py-g.cy)/next.scale;discoveryCameraChanged();
+}
+function discoveryStopMotion() {
+  const v=discoveryView;if(!v||!v.motion)return;
+  cancelAnimationFrame(v.motion);v.motion=0;
+}
+// Eased zoom about a screen point, for buttons, keys and double taps.
+function discoveryZoomTo(factor, pixel, ms=240) {
+  const v=discoveryView,g=discoveryGeometry();if(!g.scale)return;
+  discoveryStopMotion();
+  if(reduced.matches){discoveryZoom(factor,pixel);return;}
+  const [px,py]=pixel || [g.cx,g.cy],gx=(px-g.left)/g.scale,gy=(py-g.top)/g.scale;
+  const from=v.zoom,to=clamp(from*factor,.75,192),start=performance.now();
+  const step=now=>{
+    if(discoveryView!==v)return;
+    const t=Math.min(1,(now-start)/ms),e=1-(1-t)**3;
+    v.zoom=from*(to/from)**e;
+    const next=discoveryGeometry();
+    v.x=gx-(px-next.cx)/next.scale;v.y=gy-(py-next.cy)/next.scale;
+    discoveryCameraChanged();
+    v.motion=t<1?requestAnimationFrame(step):0;
+  };
+  v.motion=requestAnimationFrame(step);
+}
+// Carry a released drag on with decaying speed (pixels per millisecond).
+function discoveryFling(vx,vy) {
+  const v=discoveryView;discoveryStopMotion();
+  if(reduced.matches)return;
+  let last=performance.now();
+  const step=now=>{
+    if(discoveryView!==v)return;
+    const dt=Math.min(34,now-last),scale=discoveryGeometry().scale;last=now;
+    if(!scale)return;
+    v.x-=vx*dt/scale;v.y-=vy*dt/scale;
+    const decay=Math.exp(-dt/300);vx*=decay;vy*=decay;
+    discoveryCameraChanged();
+    v.motion=Math.hypot(vx,vy)>.025?requestAnimationFrame(step):0;
+  };
+  v.motion=requestAnimationFrame(step);
 }
 function discoveryFit(rows) {
   const v=discoveryView;
-  const {w,h,scale}=discoveryGeometry();
+  const {fw:w,fh:h,scale}=discoveryGeometry();
   if (!scale) {
     // The phone's results pane hides the canvas until the player switches back to Map.
     v.pendingFit=rows;
@@ -16734,8 +17894,9 @@ function discoveryPixel(event) {
 }
 function discoveryDown(e) {
   if(e.button!==0) return;
+  discoveryStopMotion();
   const v=discoveryView,p=discoveryPixel(e);v.canvas.setPointerCapture(e.pointerId);
-  v.pointers.set(e.pointerId,{p,start:p,drag:false});
+  v.pointers.set(e.pointerId,{p,start:p,drag:false,trace:[[e.timeStamp,p[0],p[1]]]});
   clearTimeout(v.pressTimer);
   if(e.pointerType==='touch' && v.pointers.size===1) v.pressTimer=setTimeout(()=>{
     const finger=v.pointers.get(e.pointerId);
@@ -16759,6 +17920,8 @@ function discoveryMove(e) {
     if(!f.drag && Math.hypot(p[0]-f.start[0],p[1]-f.start[1])<4) return;
     const origin=f.drag ? before : f.start;f.drag=true;
     v.x-=(p[0]-origin[0])/g.scale; v.y-=(p[1]-origin[1])/g.scale;
+    f.trace.push([e.timeStamp,p[0],p[1]]);
+    while(f.trace.length>2 && e.timeStamp-f.trace[0][0]>90) f.trace.shift();
   }
   discoveryCameraChanged();
 }
@@ -16766,10 +17929,25 @@ function discoveryUp(e) {
   const v=discoveryView,f=v.pointers.get(e.pointerId);if(!f) return;
   clearTimeout(v.pressTimer);
   v.pointers.delete(e.pointerId);
-  if(f.drag) return;
+  if(f.drag) {
+    const first=f.trace[0],span=e.timeStamp-first[0];
+    if(!v.pointers.size && f.trace.length>1 && span>12 && e.timeStamp-f.trace.at(-1)[0]<60) {
+      const vx=(f.p[0]-first[1])/span,vy=(f.p[1]-first[2])/span;
+      if(Math.hypot(vx,vy)>.28) discoveryFling(vx,vy);
+    }
+    return;
+  }
   const [px,py]=discoveryPixel(e);
-  const hit=v.hits.map(h=>({h,d:Math.hypot(h.px-px,h.py-py)})).filter(c=>c.d<20).sort((a,b)=>a.d-b.d)[0]?.h;
-  if(!hit)return;
+  const hit=v.hits.map(h=>({h,d:Math.hypot(h.px-px,h.py-py)})).filter(c=>c.d<(e.pointerType==='mouse'?20:26)).sort((a,b)=>a.d-b.d)[0]?.h;
+  if(!hit) {
+    // A second tap in the same place zooms in; mice use the dblclick event instead.
+    if(e.pointerType!=='mouse') {
+      const prior=v.lastTap;
+      if(prior && e.timeStamp-prior[0]<330 && Math.hypot(px-prior[1],py-prior[2])<34) {v.lastTap=null;discoveryZoomTo(2.2,[px,py]);}
+      else v.lastTap=[e.timeStamp,px,py];
+    }
+    return;
+  }
   if(hit.rows.length===1) return discoverySelect(hit.rows[0]);
   const same=hit.rows.every(row=>Math.hypot(row.x-hit.rows[0].x,row.y-hit.rows[0].y)<.07);
   if (same || v.zoom>=80) {
@@ -16784,8 +17962,8 @@ function discoveryKey(e) {
   switch(e.key) {
     case 'ArrowLeft':v.x-=step;break;case 'ArrowRight':v.x+=step;break;
     case 'ArrowUp':v.y-=step;break;case 'ArrowDown':v.y+=step;break;
-    case '+':case '=':discoveryZoom(1.6);break;case '-':discoveryZoom(1/1.6);break;
-    case 'Enter':discoveryInspect([g.w/2,g.h/2]);e.preventDefault();return;
+    case '+':case '=':discoveryZoomTo(1.8);e.preventDefault();return;case '-':discoveryZoomTo(1/1.8);e.preventDefault();return;
+    case 'Enter':discoveryInspect([g.cx,g.cy]);e.preventDefault();return;
     case 'Home':discoveryFit(v.matches);break;default:return;
   }
   e.preventDefault();discoveryCameraChanged();
@@ -17646,9 +18824,13 @@ async function baseTextMatches(query){
   if(!words.length || typeof gtaBaseWordVersions==='undefined')return new Set();
   const lists=await Promise.all(words.map(async word=>{
     const prefix=((word.charCodeAt(0)*31+word.charCodeAt(1))%64).toString(16).padStart(2,'0');
-    const part=await baseBundle('words',prefix,gtaBaseWordVersions,window.leonidaGtaBaseWords);
-    return Object.hasOwn(part,word)?part[word]:[];
-  }));
+    // One index part may be unavailable (blocked or not yet cached): search on the remaining words instead of failing outright.
+    try{
+      const part=await baseBundle('words',prefix,gtaBaseWordVersions,window.leonidaGtaBaseWords);
+      return Object.hasOwn(part,word)?part[word]:[];
+    }catch{return null;}
+  })).then(found=>found.filter(Boolean));
+  if(!lists.length)throw Error('Unavailable');
   lists.sort((a,b)=>a.length-b.length);
   const [first,...rest]=lists,others=rest.map(list=>new Set(list));
   return new Set(first.filter(i=>others.every(set=>set.has(i))).map(i=>gtaBaseRows[i][0]));
@@ -17904,6 +19086,7 @@ function catalogIndex() {
       terms.get(word).push(id,weight);
     }
   };
+  for(const app of phoneApps) if(!app.action) register(app.name,'Apps',app.description,app.route,{},app.keywords);
   register('Cheat codes','App destinations','Controller inputs','#cheats',{},'cheats PS5 Xbox D-pad directions story codes');
   register('GTA Base library','App destinations','Game guides and photographs','#catalog/gtabase',{},'gtabase database archive');
   register('The classic cast','App destinations','Characters across the GTA series','#legacy/cast',{},'portraits people protagonist archive');
@@ -18385,6 +19568,8 @@ window.addEventListener('touchstart',event=>{
   const touch=event.touches[0];
   if (!(target instanceof Element) || touch.clientX<24 || touch.clientX>innerWidth-24) return;
   const opening=!utilityDialog.open;
+  // The phone launcher replaced the edge-swipe drawer; the pause menu opens from Settings.
+  if (opening && document.body.dataset.shell==='phone') return;
   if (opening) {
     if (document.querySelector('dialog[open]')) return;
     const handle=target.closest('.menu-button,.dock-menu');
@@ -20122,7 +21307,7 @@ for (const dialog of [detailDialog, utilityDialog])
       else closeUtility();
     }
   });
-Object.assign(clickActions,editionActions,tripActions,museumActions,dispatchActions,flagActions,hdActions);
+Object.assign(clickActions,editionActions,tripActions,museumActions,dispatchActions,flagActions,hdActions,phoneActions);
 function startCompanion() {
   initialise();
   initEdition();

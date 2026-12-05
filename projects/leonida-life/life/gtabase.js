@@ -35,9 +35,13 @@ async function baseTextMatches(query){
   if(!words.length || typeof gtaBaseWordVersions==='undefined')return new Set();
   const lists=await Promise.all(words.map(async word=>{
     const prefix=((word.charCodeAt(0)*31+word.charCodeAt(1))%64).toString(16).padStart(2,'0');
-    const part=await baseBundle('words',prefix,gtaBaseWordVersions,window.leonidaGtaBaseWords);
-    return Object.hasOwn(part,word)?part[word]:[];
-  }));
+    // One index part may be unavailable (blocked or not yet cached): search on the remaining words instead of failing outright.
+    try{
+      const part=await baseBundle('words',prefix,gtaBaseWordVersions,window.leonidaGtaBaseWords);
+      return Object.hasOwn(part,word)?part[word]:[];
+    }catch{return null;}
+  })).then(found=>found.filter(Boolean));
+  if(!lists.length)throw Error('Unavailable');
   lists.sort((a,b)=>a.length-b.length);
   const [first,...rest]=lists,others=rest.map(list=>new Set(list));
   return new Set(first.filter(i=>others.every(set=>set.has(i))).map(i=>gtaBaseRows[i][0]));
