@@ -26,8 +26,6 @@
     <meta property="og:image:alt" content="Leonida Life on three phones: the home screen, the map of Leonida and a collectibles checklist" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Leonida Life","url":"https://leonidalife.app/","description":"A free, unofficial fan-made companion for Grand Theft Auto VI: interactive map, collectible checklists, cheats, guides and a 100% tracker.","applicationCategory":"GameApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"author":{"@type":"Organization","name":"ELPABLO Studios"}}</script>
-    <link rel="prefetch" href="./play.html" as="document" />
-    <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./life/assets/app-icon.svg" />
     <link rel="apple-touch-icon" href="./life/assets/app-180.png" />
     <style>@font-face {
@@ -242,6 +240,39 @@ button,
   color: var(--peach);
   margin: 0 0.35em;
 }
+/* The QR code (release/marketing/make-qr.py): for someone at a computer who wants the app on their phone. A phone
+   cannot scan its own screen, so it is left out on small screens. */
+.scan {
+  position: absolute;
+  right: var(--pad);
+  bottom: 3.6rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  max-width: 11.5rem;
+  padding: 0.9rem;
+  border-radius: 0.9rem;
+  background: #1b1422e6;
+  border: 1px solid #ffefdc55;
+  color: var(--paper);
+  text-align: center;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.scan img {
+  display: block;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+.scan strong {
+  display: block;
+}
+@media (max-width: 900px) {
+  .scan {
+    display: none;
+  }
+}
 .inside {
   padding: clamp(2rem, 4vw, 4.5rem) var(--pad);
 }
@@ -383,7 +414,7 @@ dialog h2 {
   }
 }
 </style>
-    <script defer src="./showcase/site.js"></script>
+    <script defer src="./showcase/showcase.js"></script>
   </head>
   <body>
     <a class="skip" href="#project">Skip to project</a>
@@ -409,11 +440,15 @@ dialog h2 {
             A full-screen map of Leonida with an in-game phone beside it. Track collectibles, look up vehicles, weapons and cheats, and plan routes. An unofficial fan companion.
           </p>
           <div class="actions">
-            <a class="primary" href="./play.html">Open web app</a
-            ><button class="secondary" id="install" type="button">Install app</button>
-            <a class="secondary" href="./play.html#online">GTA Online preview</a>
+            <a class="primary" href="https://leonidalife.app/play.html">Open web app</a
+            >
+            <a class="secondary" href="https://leonidalife.app/play.html#online">GTA Online preview</a>
           </div>
         </div>
+        <a class="scan" href="https://leonidalife.app/">
+          <img src="life/assets/qr-app.svg" width="132" height="132" alt="QR code that opens leonidalife.app" />
+          <span><strong>Scan to open it on your phone</strong>leonidalife.app</span>
+        </a>
         <p class="location">Vice City <span>/</span> Dusk</p>
       </section>
       <section id="inside" class="inside" aria-labelledby="inside-title">
@@ -425,31 +460,31 @@ dialog h2 {
           </nav>
         </div>
         <article class="exhibit" id="wardrobe">
-          <a class="preview" href="./play.html#catalog/style/meow-4b1bd4c3323cac6c" aria-label="Open the Marcus Blake Bandana in Abstract Pattern">
+          <a class="preview" href="https://leonidalife.app/play.html#catalog/style/meow-4b1bd4c3323cac6c" aria-label="Open the Marcus Blake Bandana in Abstract Pattern">
             <img loading="lazy" width="1104" height="690" src="showcase/wardrobe.webp" alt="Jason wearing the Abstract Pattern bandana, alongside its $175 shop price and collection checkbox">
           </a>
           <div class="story">
             <p class="eyebrow">Clothes &amp; hairstyles</p>
             <h3>Find Jason’s Marcus Blake Bandana</h3>
             <p>See Jason wearing Abstract Pattern, check the $175 Ultimate Edition offer at Stock 305 and open the shop on the map. Tick the bandana off when you pick it up.</p>
-            <p>Browse <a href="./play.html#catalog/group/Clothes">clothing by colourway</a> and <a href="./play.html#catalog/group/Hairstyles">hairstyles by character and salon</a>. For cars, landmarks and wildlife, <a href="./play.html#catalog/photos">browse the picture catalog</a>.</p>
-            <a class="text-link" href="./play.html#catalog/style/meow-4b1bd4c3323cac6c">Find the bandana</a>
+            <p>Browse <a href="https://leonidalife.app/play.html#catalog/group/Clothes">clothing by colourway</a> and <a href="https://leonidalife.app/play.html#catalog/group/Hairstyles">hairstyles by character and salon</a>. For cars, landmarks and wildlife, <a href="https://leonidalife.app/play.html#catalog/photos">browse the picture catalog</a>.</p>
+            <a class="text-link" href="https://leonidalife.app/play.html#catalog/style/meow-4b1bd4c3323cac6c">Find the bandana</a>
           </div>
         </article>
         <article class="exhibit" id="discover">
-          <a class="preview" href="./play.html#discover" aria-label="Explore the discovery map"><img
+          <a class="preview" href="https://leonidalife.app/play.html#discover" aria-label="Explore the discovery map"><img
             width="1104" height="690" src="showcase/discover.webp"
             alt="The Leonida map filling the window, with Ocean View Hotel selected in the side panel and the in-game phone docked on the right" /></a>
           <div class="story">
             <p class="eyebrow">Map and phone</p>
             <h3>The whole window is the map</h3>
-            <p>Pinch, drag and double-tap across 6,857 community map records. Search and filters float over the map, details slide up in a sheet you can flick away, and one tap hides everything but the map. The in-game phone opens Vehicles, Weapons, Cheats, Collectibles and the rest; on a handset the phone is the whole screen. Save your stops as an itinerary, <a href="./play.html#garage">track the vehicles you scan</a>, or <a href="./play.html#database">browse vehicle ratings and wildlife photos</a>.</p>
+            <p>Pinch, drag and double-tap across 6,857 community map records. Search and filters float over the map, details slide up in a sheet you can flick away, and one tap hides everything but the map. The in-game phone opens Vehicles, Weapons, Cheats, Collectibles and the rest; on a handset the phone is the whole screen. Save your stops as an itinerary, <a href="https://leonidalife.app/play.html#garage">track the vehicles you scan</a>, or <a href="https://leonidalife.app/play.html#database">browse vehicle ratings and wildlife photos</a>.</p>
             <p>Switch between Atlas, Daylight, After dark, Streets and the community road map. The map remembers where you left it when you open another app.</p>
-            <a class="text-link" href="./play.html#discover">Open the map</a>
+            <a class="text-link" href="https://leonidalife.app/play.html#discover">Open the map</a>
           </div>
         </article>
         <article class="exhibit" id="atlas">
-          <a class="preview" href="./play.html#atlas" aria-label="Open the atlas"
+          <a class="preview" href="https://leonidalife.app/play.html#atlas" aria-label="Open the atlas"
             ><img
               width="1104"
               height="690"
@@ -463,11 +498,11 @@ dialog h2 {
               Pick the Keys postcard and zoom into Key Lento. Open the guide, tick a step and return to the
               same spot on the map.
             </p>
-            <a class="text-link" href="./play.html#welcome">Choose a postcard</a>
+            <a class="text-link" href="https://leonidalife.app/play.html#welcome">Choose a postcard</a>
           </div>
         </article>
         <article class="exhibit" id="routes">
-          <a class="preview" href="./play.html#routes" aria-label="Open the route book"
+          <a class="preview" href="https://leonidalife.app/play.html#routes" aria-label="Open the route book"
             ><img
               loading="lazy"
               width="1104"
@@ -481,11 +516,11 @@ dialog h2 {
             <p>
               Put your stops in order and download the map for the trip. Send the route postcard to a friend and they can open the same stops on their phone.
             </p>
-            <a class="text-link" href="./play.html#routes">Plan a route</a>
+            <a class="text-link" href="https://leonidalife.app/play.html#routes">Plan a route</a>
           </div>
         </article>
         <article class="exhibit" id="legacy">
-          <a class="preview" href="./play.html#legacy" aria-label="Open the GTA legacy"
+          <a class="preview" href="https://leonidalife.app/play.html#legacy" aria-label="Open the GTA legacy"
             ><img
               loading="lazy"
               width="1104"
@@ -499,7 +534,7 @@ dialog h2 {
             <p>
               See how Vice City has changed across the series. Stamp your passport at each stop or ask Intel about a game. Its optional AI model downloads about 105 MB on first use.
             </p>
-            <a class="text-link" href="./play.html#legacy">Explore the GTA legacy</a>
+            <a class="text-link" href="https://leonidalife.app/play.html#legacy">Explore the GTA legacy</a>
           </div>
         </article>
       </section>
@@ -509,23 +544,7 @@ dialog h2 {
         <img src="./life/assets/studio-mark.svg" alt="" width="45" height="25"> Created by <strong>ELPABLO Studios</strong><br />Independent fan project, not made or endorsed by Rockstar Games or Take-Two Interactive.
         Grand Theft Auto and game imagery belong to their respective owners.
       </p>
-      <div><a href="./play.html#catalog/photos">Picture catalog</a><a href="./play.html#catalog/assets">Media archive</a><a href="./play.html#hd">HD gallery</a><a href="./play.html#credits">Credits</a><a href="./life/privacy.html">Privacy policy</a></div>
+      <div><a href="https://leonidalife.app/play.html#catalog/photos">Picture catalog</a><a href="https://leonidalife.app/play.html#catalog/assets">Media archive</a><a href="https://leonidalife.app/play.html#hd">HD gallery</a><a href="https://leonidalife.app/play.html#credits">Credits</a><a href="./life/privacy.html">Privacy policy</a></div>
     </footer>
-    <dialog id="install-help" aria-labelledby="install-title">
-      <div>
-        <img width="60" height="60" src="life/assets/app-192.png" alt="" />
-        <h2 id="install-title">Install Leonida Life</h2>
-        <p id="install-steps"></p>
-        <p>On Android? <a href="./play.html#app/beta">Join the Google Play test</a>: it takes three steps and about two minutes.</p>
-        <p id="offline-note">
-          Your installed app opens directly into the companion. Use the Route book to download the regions you
-          want offline.
-        </p>
-        <div class="actions">
-          <button class="primary" id="native-install" hidden>Install app</button>
-          <form method="dialog"><button class="secondary">Close</button></form>
-        </div>
-      </div>
-    </dialog>
   </body>
 </html>
