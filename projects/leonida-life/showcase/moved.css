@@ -1,5 +1,6 @@
 :root { color-scheme: dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #120d16; color: #f4eef6; }
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+body { margin: 0; min-height: 100vh; display: grid; justify-items: center; align-items: start; }
+main { margin-top: 6vh; }
 main { max-width: 34rem; padding: 2rem 1.25rem; line-height: 1.6; }
 img { border-radius: 16px; }
 h1 { font-size: 1.8rem; margin: 1rem 0 .5rem; }
@@ -10,3 +11,11 @@ a { color: #ffb3d1; }
 .primary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .note, .small { color: #c9bccf; }
 .small { font-size: .875rem; margin-top: 2.5rem; }
+#card-list { display: grid; gap: .75rem; margin: 1rem 0; }
+.plain, .danger { display: inline-flex; align-items: center; min-height: 44px; padding: .7rem 1.1rem; border-radius: 12px; font: inherit; font-weight: 600; cursor: pointer; }
+.plain { border: 1px solid #c9bccf; background: transparent; color: #f4eef6; }
+.danger { border: 0; background: #ffd0c7; color: #3a0b02; }
+.plain:focus-visible, .danger:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+button:disabled { opacity: .6; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; }
+[hidden] { display: none !important; }

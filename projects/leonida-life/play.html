@@ -3,12 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://leonida-life-friends.paulmartinmcneill.workers.dev; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://leonidalife.app/play.html" />
-    <link rel="stylesheet" href="./showcase/moved.css" />
+    <link rel="stylesheet" href="./showcase/moved.css?v=2" />
     <title>Leonida Life has moved to leonidalife.app</title>
-    <script defer src="./showcase/moved.js"></script>
+    <script defer src="./showcase/moved.js?v=2"></script>
   </head>
   <body>
     <main>
@@ -23,8 +24,24 @@
           <li>On leonidalife.app, open <a id="import" href="https://leonidalife.app/play.html#profiles">Settings</a>, and under "Transfer a playthrough" choose "Import a copy".</li>
         </ol>
         <div id="list"></div>
-        <p class="note">Nothing here is deleted. You can come back to this page to download it again.</p>
+        <p class="note">None of your progress is deleted unless you choose to remove it below. Until then you can come back to this page to download it again.</p>
         <p><a class="primary" id="open" href="https://leonidalife.app/play.html">Open leonidalife.app</a></p>
+      </section>
+      <section id="cards" hidden>
+        <h2>Stop sharing your old friend card</h2>
+        <p>You shared a friend card from this address. The app at leonidalife.app can't reach it, so stop it here. Your name and progress come off the studio's service straight away and the old code stops working. You can share a new card from leonidalife.app.</p>
+        <div id="card-list"></div>
+        <p class="note" id="card-status" role="status"></p>
+      </section>
+      <section id="remove" hidden>
+        <h2>Remove your progress from this address</h2>
+        <p>You can remove everything Leonida Life saved in this browser under this address: playthroughs, friends and settings. Your downloaded files and anything at leonidalife.app are not touched.</p>
+        <p><button class="plain" id="remove-ask" type="button">Remove my progress from this address</button></p>
+        <div id="remove-confirm" hidden>
+          <p id="remove-warning"></p>
+          <p class="row"><button class="danger" id="remove-yes" type="button">Yes, remove it</button> <button class="plain" id="remove-no" type="button">Keep it</button></p>
+        </div>
+        <p class="note" id="remove-status" role="status"></p>
       </section>
       <p class="small">Leonida Life is an unofficial fan companion by ELPABLO Studios, not made or endorsed by Rockstar Games or Take-Two Interactive. On Android, the Google Play test app keeps working as before.</p>
     </main>
