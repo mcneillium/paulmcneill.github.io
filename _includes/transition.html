@@ -35,12 +35,15 @@
 
     <div class="shift__bridge reveal">
       <h3 class="shift__subhead">I’ve helped teams through a shift like this <em>before.</em></h3>
-      <p class="section-lead">
-        Before AI, I moved small organisations off paper, spreadsheets and on-site
-        servers: email and files into Microsoft 365, servers into the cloud,
-        day-to-day records into cloud apps, and staff trained to use them. The same
-        mistakes are turning up again with AI, along with a few new ones.
-      </p>
+      <p class="section-lead">{{ t.cloud.lead | escape }}</p>
+      <div class="shift__paper">
+        <span class="shift__paper-label">Off paper at Platinum</span>
+        <ul class="shift__paper-list">
+          {%- for item in t.cloud.replaced %}
+          <li style="--delay: {{ forloop.index0 | times: 70 }}ms">{{ item }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
     </div>
 
     <div class="shift__compare">

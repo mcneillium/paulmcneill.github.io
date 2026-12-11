@@ -4,8 +4,15 @@
 #
 # Sources: Paul confirmed in December 2026 that his earlier work covered
 # Microsoft 365 moves, servers to cloud, paper/spreadsheet systems to cloud
-# apps, and staff training (no employers or figures given, so none are
-# attached here). Numbers in `proof` come from _data/cv.yml. Positioning
+# apps, and staff training; that he took Platinum Support & Care Services
+# from paper to fully cloud-based; and that he improved Industrial Temps'
+# cloud-based CRM. On 11 December 2026 he added: Platinum had 90+ staff, and
+# rotas, care plans, timesheets, policies and procedures, training and audits
+# all moved from paper to a bespoke hybrid cloud system built in-house.
+# Staff files and appraisals, incident records and quality monitoring are
+# records every NI domiciliary care agency must keep (Domiciliary Care
+# Agencies Regulations (NI) 2007, Schedule 4; RQIA minimum standards);
+# Paul asked for those to be filled in from research. Numbers in `proof` come from _data/cv.yml. Positioning
 # draws on a December 2026 review of how AI consultants present themselves:
 # very few state the cloud-to-AI parallel, and fewer say where it breaks.
 
@@ -26,6 +33,10 @@ story:
   moral: "Plenty of AI looks good in a demo. The value is in knowing when to trust it, and that's where I start."
   skills: ["Python", "Data pipelines", "LightGBM", "LSTM (PyTorch)", "Survival models", "Model evaluation", "Weather data", "Flask web app", "Regulatory reporting"]
   url: "/projects/leakage-intelligence-platform/"
+
+cloud:
+  lead: "Before AI, I took Platinum Support & Care Services, a domiciliary care company with more than 90 staff, from paper to the cloud. Everything that ran on paper moved into a bespoke, hybrid cloud system built in-house, and staff were trained to use it. Then at Industrial Temps I improved the cloud-based CRM and its reporting. The mistakes from those moves are turning up again with AI, along with a few new ones."
+  replaced: ["Rotas", "Care plans", "Timesheets", "Policies and procedures", "Training records", "Audits", "Staff files and appraisals", "Incident records", "Quality monitoring"]
 
 carries_over:
   - label: "Shadow tools"
@@ -63,11 +74,11 @@ differs:
 
 proof:
   - value: "40%"
-    label: "less administrative work after a central database and Power BI dashboards"
-    where: "Care provider, 2016–18"
+    label: "less administrative work at a 90+ staff care company, after a central database and Power BI dashboards"
+    where: "Platinum Support & Care Services, 2016–18"
   - value: "25%+"
     label: "better CRM data accuracy after bringing sources together and training staff"
-    where: "Recruitment agency, 2018–19"
+    where: "Industrial Temps, 2018–19"
   - value: "1,250+"
     label: "district metered areas forecast every week by the leakage platform I built"
     where: "UK water utility, 2025–"

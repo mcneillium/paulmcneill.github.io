@@ -38,9 +38,12 @@ be stated as fact.
   learning, cloud services and automation; full project lifecycles with GDPR
   and ethical compliance.
 - CRM Systems Coordinator, Industrial Temps, Belfast, 2018 to 2019: ran and
-  improved CRM systems and reporting, trained staff, automated processes.
+  improved the agency's cloud-based CRM systems and reporting, trained staff, automated processes.
 - IT and Database Systems Manager, Platinum Support and Care Services, 2016 to
-  2018: built a central Access database for staff, client and compliance data;
+  2018: took the company (domiciliary care, more than 90 staff) from paper to
+  the cloud. Rotas, care plans, timesheets, policies and procedures, training
+  records, audits, staff files and appraisals, incident records and quality
+  monitoring moved into a bespoke hybrid cloud system built in-house; built a central Access database for staff, client and compliance data;
   introduced Power BI dashboards.
 - Earlier: IT support, web design and e-commerce.
 - Volunteer: digital volunteer and technology adviser for the RSPB Rathlin
@@ -61,9 +64,11 @@ be stated as fact.
   actually do. He starts with one task and a small pilot, agrees how to judge
   it, and says so if AI is not the answer. No prices are published; enquiries
   go by email through "Get in touch".
-- Before AI, he moved small organisations off paper, spreadsheets and on-site
-  servers: email and files into Microsoft 365, servers into the cloud,
-  day-to-day records into cloud apps, with staff trained to use them. He sees
+- Before AI, he took Platinum Support and Care Services, a domiciliary care
+  company with more than 90 staff, from paper to a bespoke hybrid cloud system
+  built in-house, then improved the cloud-based CRM at Industrial Temps. The work covered email and files moving into Microsoft
+  365, servers into the cloud, day-to-day records into cloud apps, and staff
+  trained to use them. He sees
   the same mistakes returning with AI: staff using unapproved tools, adding
   AI to a broken process, running costs that creep up, and changes that do
   not stick without training.
@@ -73,9 +78,9 @@ be stated as fact.
   and AI changes how someone does their job, so he designs around the person
   doing the task.
 - Earlier results he cites: a central database and Power BI dashboards cut
-  administrative work by 40% at a care provider (2016 to 2018); bringing CRM
-  sources together and training staff raised data accuracy by over 25% at a
-  recruitment agency (2018 to 2019).
+  administrative work by 40% at Platinum Support and Care Services (2016 to
+  2018); bringing CRM sources together and training staff raised data accuracy
+  by over 25% at Industrial Temps (2018 to 2019).
 
 ## Voice (AI-powered AAC app)
 - Voice is an AAC app: a way to communicate for people who cannot rely on

@@ -33,7 +33,7 @@ roles:
     start: "2018"
     end: "2019"
     bullets:
-      - "Administered and optimised CRM systems and internal processes."
+      - "Administered and improved the agency's cloud-based CRM systems and internal processes."
       - "Trained staff and improved reporting accuracy by 25%+ through process automation."
 
   - role: "IT & Database Systems Manager"
@@ -42,6 +42,7 @@ roles:
     start: "2016"
     end: "2018"
     bullets:
+      - "Took a domiciliary care company of 90+ staff from paper to the cloud: rotas, care plans, timesheets, policies and procedures, training and audits moved into a bespoke hybrid cloud system built in-house."
       - "Built a central Access database integrating staff, clients, and compliance data."
       - "Implemented Power BI dashboards and streamlined data-driven reporting."
       - "Oversaw recruitment, IT infrastructure, and brand modernisation initiatives."

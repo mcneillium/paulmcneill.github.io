@@ -189,9 +189,11 @@ push('consulting.offer', 'consulting',
 if (data.transition) {
   const t = data.transition;
   push('consulting.cloud', 'consulting',
-    'From cloud to AI: before AI, Paul moved small organisations off paper, spreadsheets and ' +
-    'on-site servers: email and files into Microsoft 365, servers into the cloud, day-to-day ' +
-    'records into cloud apps, with staff trained to use them. What he says carries over to AI: ' +
+    'From cloud to AI (Platinum Support & Care Services 2016 to 2018, Industrial Temps 2018 ' +
+    `to 2019). In Paul's words: "${t.cloud ? t.cloud.lead : ''}" Moved off paper at Platinum: ` +
+    `${t.cloud ? t.cloud.replaced.join(', ') : ''}. Paul's wider cloud work also covered ` +
+    'email and files moving into Microsoft 365, servers into the cloud and day-to-day records ' +
+    'into cloud apps. What he says carries over to AI: ' +
     (t.carries_over || []).map(r => `${r.label}: ${r.now}`).join(' ') +
     ' Results then and now: ' +
     (t.proof || []).map(p => `${p.value} ${p.label} (${p.where})`).join('; ') + '.',
