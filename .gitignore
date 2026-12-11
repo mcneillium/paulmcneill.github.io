@@ -45,3 +45,7 @@ package-lock.json
 # Wrangler / Cloudflare Workers
 workers/**/.wrangler/
 workers/**/node_modules/
+Portfolio/
+
+# Private PhD plan, never commit
+phd-portfolio-plan.md
