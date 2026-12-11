@@ -1,7 +1,7 @@
 # Paul Martin McNeill: facts for the portfolio voice assistant
 
 Source: paulmartinmcneill.com (profile, education, experience, projects,
-research, CV and the Voice case study), 24 November 2026. Only what is here may
+research, CV, consultancy page and the Voice case study), 11 December 2026. Only what is here may
 be stated as fact.
 
 ## Who Paul is
@@ -50,6 +50,32 @@ be stated as fact.
 - Daily: Python, TypeScript, React, Node.js, Power BI, Pandas, Git, the OpenAI and Claude APIs.
 - Strong working knowledge (comfortable shipping in production): PyTorch, TensorFlow, scikit-learn, Hugging Face, MLflow, Kubernetes, GCP and Vertex AI, Jupyter, Java, LangChain, Next.js, PostgreSQL, Firebase, Docker, Azure, AWS, DAX and Power Query.
 - The projects on the site show where each was used.
+
+## Consultancy for businesses
+- Paul helps small and medium businesses in Northern Ireland and the UK adopt
+  AI and automate data work. The details are on paulmartinmcneill.com/consulting.
+- What he offers: automating recurring reports (joining spreadsheet and system
+  exports, checking for missing or duplicate records, a repeatable pipeline);
+  a searchable assistant built on a business's approved documents, tested
+  against real questions; and hands-on staff training on the work people
+  actually do. He starts with one task and a small pilot, agrees how to judge
+  it, and says so if AI is not the answer. No prices are published; enquiries
+  go by email through "Get in touch".
+- Before AI, he moved small organisations off paper, spreadsheets and on-site
+  servers: email and files into Microsoft 365, servers into the cloud,
+  day-to-day records into cloud apps, with staff trained to use them. He sees
+  the same mistakes returning with AI: staff using unapproved tools, adding
+  AI to a broken process, running costs that creep up, and changes that do
+  not stick without training.
+- Where he says AI is different: it is right only most of the time, so it has
+  to be measured on cases it has not seen and against a simple baseline; a
+  model can drift as the world changes, so checking continues after launch;
+  and AI changes how someone does their job, so he designs around the person
+  doing the task.
+- Earlier results he cites: a central database and Power BI dashboards cut
+  administrative work by 40% at a care provider (2016 to 2018); bringing CRM
+  sources together and training staff raised data accuracy by over 25% at a
+  recruitment agency (2018 to 2019).
 
 ## Voice (AI-powered AAC app)
 - Voice is an AAC app: a way to communicate for people who cannot rely on
@@ -167,4 +193,5 @@ be stated as fact.
 - Projects and case studies: the homepage.
 - Research: paulmartinmcneill.com/research
 - Live demos: paulmartinmcneill.com/lab
+- Consultancy for businesses: paulmartinmcneill.com/consulting
 - CV: paulmartinmcneill.com/cv (public version; printable). For the full CV, contact Paul through "Get in touch".

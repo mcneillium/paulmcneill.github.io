@@ -29,6 +29,8 @@ const expected = [
   ['Is Paul available for hire?', /^profile\.availability$/],
   ['How can I contact him?', /^profile\.contact$/],
   ['What is the Voice app?', /^demo\.voice$/],
+  ['Can Paul help my business adopt AI?', /^consulting\./],
+  ['Has he done cloud migrations before?', /^consulting\.cloud$/],
 ];
 
 for (const [question, want] of expected) {

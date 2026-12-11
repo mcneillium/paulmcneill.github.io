@@ -2,7 +2,7 @@
 /**
  * Build the chatbot knowledge base.
  *
- * Reads:  _data/{profile,experience,education,projects,foundations,skills,credentials,principles}.yml
+ * Reads:  _data/{profile,experience,education,projects,foundations,skills,credentials,principles,transition}.yml
  *         _posts/*.md (front matter + body)
  * Writes: workers/portfolio-bot/knowledge-base.json
  *
@@ -59,6 +59,7 @@ const data = {
   skills:      loadYaml(path.join(ROOT, '_data/skills.yml')),
   credentials: loadYaml(path.join(ROOT, '_data/credentials.yml')),
   principles:  loadYaml(path.join(ROOT, '_data/principles.yml')),
+  transition:  loadYaml(path.join(ROOT, '_data/transition.yml')),
 };
 
 const chunks = [];
@@ -165,6 +166,47 @@ push('certs', 'credentials',
     `Principle ${p.num}, ${p.title}: ${p.body}`,
     ['principle', 'how i work', 'approach', 'methodology', p.title]);
 });
+
+/* ------- consultancy: helping businesses adopt AI ------- */
+// The /consulting/ page (services) and the home page's "From cloud to AI"
+// section (_data/transition.yml). Keep the services text in step with
+// consulting/index.html.
+const strip = (h) => String(h || '').replace(/<[^>]+>/g, '');
+push('consulting.offer', 'consulting',
+  'Consultancy for businesses (/consulting/): Paul helps small and medium businesses in ' +
+  'Northern Ireland and the UK adopt AI and automate data work. Services: automating ' +
+  'recurring reports (connecting spreadsheet and system exports, checking for missing or ' +
+  'duplicate records, a repeatable pipeline with a list of exceptions); making internal ' +
+  'knowledge easier to use (a searchable assistant built on approved documents, tested ' +
+  'against real questions including ones the documents cannot answer); and hands-on staff ' +
+  'training on the work they actually do (clear instructions, what information can be ' +
+  'shared, spotting plausible mistakes). He starts with one task, agrees how to judge a ' +
+  'small pilot, and says so if AI is not the answer. No packages or prices are published; ' +
+  'enquiries go by email through "Get in touch".',
+  ['consultancy', 'consulting', 'consultant', 'business', 'businesses', 'sme', 'hire',
+    'services', 'help', 'adopt', 'adoption', 'automation', 'training', 'workshop', 'pilot',
+    'price', 'cost', 'freelance', 'client']);
+if (data.transition) {
+  const t = data.transition;
+  push('consulting.cloud', 'consulting',
+    'From cloud to AI: before AI, Paul moved small organisations off paper, spreadsheets and ' +
+    'on-site servers: email and files into Microsoft 365, servers into the cloud, day-to-day ' +
+    'records into cloud apps, with staff trained to use them. What he says carries over to AI: ' +
+    (t.carries_over || []).map(r => `${r.label}: ${r.now}`).join(' ') +
+    ' Results then and now: ' +
+    (t.proof || []).map(p => `${p.value} ${p.label} (${p.where})`).join('; ') + '.',
+    ['cloud', 'microsoft 365', 'office 365', 'migration', 'digital', 'transformation',
+      'transition', 'shift', 'business', 'consultancy', 'experience', 'history', 'before']);
+  push('consulting.differs', 'consulting',
+    'Where Paul says AI is different from the cloud shift: ' +
+    (t.differs || []).map(d => `${d.title}. ${d.body} (Example: ${d.proof.title}, ${d.proof.url})`).join(' '),
+    ['different', 'difference', 'risk', 'evaluate', 'evaluation', 'test', 'trust', 'drift',
+      'accuracy', 'business', 'consultancy', 'approach']);
+  if (t.story) push('consulting.story', 'consulting',
+    `${strip(t.story.hook)} ` + (t.story.beats || []).map(b => `${b.label}: ${b.text}`).join(' ') +
+    ` ${t.story.moral} Case study: ${t.story.url}`,
+    ['story', 'leakage', 'audit', 'forecast', 'trust', 'evaluation', 'consultancy', 'business']);
+}
 
 /* ------- research and the Voice app (spoken summaries, checked) ------- */
 // _data/narration.yml holds the plain-English summaries that are narrated on

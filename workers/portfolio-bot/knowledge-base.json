@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-24T03:05:33.865Z",
+  "built_at": "2026-12-11T02:59:28.371Z",
   "embedding_model": null,
   "chunks": [
     {
@@ -243,6 +243,23 @@
     {
       "id": "proj.0",
       "category": "project",
+      "text": "Project: Leonida Life Category: Web Engineering An unofficial GTA 6 companion app by ELPABLO Studios. A full-window map of Leonida with an in-game phone: find pins, tick off collectibles and keep a playthrough for Jason and Lucia. Tech: JavaScript, Progressive web app, Offline maps Demo: /projects/leonida-life/play.html",
+      "keywords": [
+        "leonida life",
+        "web engineering",
+        "javascript",
+        "progressive web app",
+        "offline maps",
+        "project",
+        "work",
+        "built",
+        "shipped"
+      ],
+      "tokens": 46
+    },
+    {
+      "id": "proj.1",
+      "category": "project",
       "text": "Project: Leakage Intelligence Platform Category: AI + Infrastructure Impact: Weekly forecasting and planning across 1,250+ metered areas Weekly leakage forecasting, risk scoring and planning platform for a UK water utility: a 15-stage pipeline, LightGBM, LSTM and survival models, and a 25-page web application. Tech: Python, LightGBM, PyTorch, Forecasting, Flask",
       "keywords": [
         "leakage intelligence platform",
@@ -260,7 +277,7 @@
       "tokens": 49
     },
     {
-      "id": "proj.1",
+      "id": "proj.2",
       "category": "project",
       "text": "Project: AI-Powered AAC App Category: AI Accessibility Impact: Predictive AI assistive communication for non-verbal users Mobile + caregiver dashboard that combines on-device prediction, scene understanding, and real-time monitoring for non-verbal users. Tech: React Native, Firebase, LLMs, AAC, Healthcare GitHub: https://github.com/mcneillium/ai-powered-aac-app Demo: /demos/aac-app/",
       "keywords": [
@@ -279,7 +296,7 @@
       "tokens": 42
     },
     {
-      "id": "proj.2",
+      "id": "proj.3",
       "category": "project",
       "text": "Project: Aurora Care Management: AI-Enhanced Category: AI + Healthcare Impact: NEWS2 alerts, explainable risk and a plain-English assistant, with 93 tests Django care-management app with live NEWS2 vitals monitoring, an explainable admission-risk model, a question-answering assistant, care-team messaging and analytics. All data synthetic. Tech: Django, scikit-learn, Explainable AI, Healthcare",
       "keywords": [
@@ -297,7 +314,7 @@
       "tokens": 49
     },
     {
-      "id": "proj.3",
+      "id": "proj.4",
       "category": "project",
       "text": "Project: McNeillium_AI: A Checked Video Pipeline Category: AI Engineering Impact: Six fact-checked explainers of my own work, built end to end Claude-scripted, ElevenLabs-narrated explainer videos assembled with Playwright and FFmpeg, with automated audio, transcript and fact checks. Tech: Python, Claude API, ElevenLabs, FFmpeg GitHub: https://github.com/mcneillium/McNeillium_AI",
       "keywords": [
@@ -315,7 +332,7 @@
       "tokens": 45
     },
     {
-      "id": "proj.4",
+      "id": "proj.5",
       "category": "project",
       "text": "Project: Aurora Domiciliary Care: Power BI Analytics Category: Data Analytics Impact: Models visits, workforce and finance using synthetic care data Power BI analytics for a fictional Northern Ireland home-care provider: operations, finance, workforce and compliance on a synthetic 16-table dataset. Tech: Power BI, DAX, Power Query, Synthetic data GitHub: https://github.com/mcneillium/Aurora-Domiciliary-Care",
       "keywords": [
@@ -333,7 +350,7 @@
       "tokens": 50
     },
     {
-      "id": "proj.5",
+      "id": "proj.6",
       "category": "project",
       "text": "Project: CRM Reporting: Industrial Temps Category: Data Analytics Impact: Consolidated 6+ disconnected sources into a single live dashboard Recruitment agency, 2018 to 2019: CRM data from more than six sources brought into one live dashboard, with validation rules, audit queries and staff training. Tech: Data quality, Power Query, Access, Recruitment",
       "keywords": [
@@ -351,7 +368,7 @@
       "tokens": 50
     },
     {
-      "id": "proj.6",
+      "id": "proj.7",
       "category": "project",
       "text": "Project: AI Assistant (fine-tuned GPT-2) Category: AI Engineering Impact: Held-out perplexity 48–66% below untuned GPT-2 on 3 dialogue datasets (2026) GPT-2 fine-tuned for conversation with Hugging Face Transformers, served through one Flask API to web, desktop, Streamlit and React clients. Revisited in 2026: a sampling bug fixed, held-out evaluation, and retraining on three dialogue datasets. Tech: Transformers, Fine-tuning, Evaluation, Flask GitHub: https://github.com/mcneillium/AI_Assistant",
       "keywords": [
@@ -369,7 +386,7 @@
       "tokens": 62
     },
     {
-      "id": "proj.7",
+      "id": "proj.8",
       "category": "project",
       "text": "Project: Custom CRM Category: Web Engineering Impact: Full CRM with a live demo that needs no server Companies, contacts, a deal pipeline, an activity log, tasks and a dashboard. TypeScript on Node.js and PostgreSQL; the demo runs PostgreSQL in your browser. Tech: TypeScript, Node.js, PostgreSQL, React GitHub: https://github.com/mcneillium/custom-crm Demo: /demos/custom-crm/",
       "keywords": [
@@ -561,6 +578,90 @@
         "human-centred"
       ],
       "tokens": 19
+    },
+    {
+      "id": "consulting.offer",
+      "category": "consulting",
+      "text": "Consultancy for businesses (/consulting/): Paul helps small and medium businesses in Northern Ireland and the UK adopt AI and automate data work. Services: automating recurring reports (connecting spreadsheet and system exports, checking for missing or duplicate records, a repeatable pipeline with a list of exceptions); making internal knowledge easier to use (a searchable assistant built on approved documents, tested against real questions including ones the documents cannot answer); and hands-on staff training on the work they actually do (clear instructions, what information can be shared, spotting plausible mistakes). He starts with one task, agrees how to judge a small pilot, and says so if AI is not the answer. No packages or prices are published; enquiries go by email through \"Get in touch\".",
+      "keywords": [
+        "consultancy",
+        "consulting",
+        "consultant",
+        "business",
+        "businesses",
+        "sme",
+        "hire",
+        "services",
+        "help",
+        "adopt",
+        "adoption",
+        "automation",
+        "training",
+        "workshop",
+        "pilot",
+        "price",
+        "cost",
+        "freelance",
+        "client"
+      ],
+      "tokens": 123
+    },
+    {
+      "id": "consulting.cloud",
+      "category": "consulting",
+      "text": "From cloud to AI: before AI, Paul moved small organisations off paper, spreadsheets and on-site servers: email and files into Microsoft 365, servers into the cloud, day-to-day records into cloud apps, with staff trained to use them. What he says carries over to AI: Shadow tools: Customer details get pasted into free chatbots. I find out what's already in use, then agree tools and rules people will actually follow. Moving the mess: Adding AI to a broken process gives you a faster broken process. I fix the process first, and if a database or a simple rule does the job, I'll say so. Quiet costs: AI is billed per seat and per request. I work out what each use will cost to run every month before anything is built. People make it stick: Training and a written process come with the handover, not as an extra. Results then and now: 40% less administrative work after a central database and Power BI dashboards (Care provider, 2016–18); 25%+ better CRM data accuracy after bringing sources together and training staff (Recruitment agency, 2018–19); 1,250+ district metered areas forecast every week by the leakage platform I built (UK water utility, 2025–).",
+      "keywords": [
+        "cloud",
+        "microsoft 365",
+        "office 365",
+        "migration",
+        "digital",
+        "transformation",
+        "transition",
+        "shift",
+        "business",
+        "consultancy",
+        "experience",
+        "history",
+        "before"
+      ],
+      "tokens": 197
+    },
+    {
+      "id": "consulting.differs",
+      "category": "consulting",
+      "text": "Where Paul says AI is different from the cloud shift: It's right most of the time. Cloud storage works or it doesn't. AI gets things right most of the time, so the work is measuring how often, and where it fails. I test on cases it hasn't seen, against a simple baseline, before it goes live. (Example: AI Assistant (fine-tuned GPT-2), /projects/ai-assistant/) It drifts. A file server doesn't get worse as the months pass. A model can, as the world it learned from changes, so the checking carries on after launch. (Example: Leakage Intelligence Platform, /projects/leakage-intelligence-platform/) It changes the work itself. Cloud changed where files lived. AI changes how someone does their job, so I design around the person doing the task and test with them. (Example: AI-Powered AAC App, /projects/ai-aac-app/)",
+      "keywords": [
+        "different",
+        "difference",
+        "risk",
+        "evaluate",
+        "evaluation",
+        "test",
+        "trust",
+        "drift",
+        "accuracy",
+        "business",
+        "consultancy",
+        "approach"
+      ],
+      "tokens": 131
+    },
+    {
+      "id": "consulting.story",
+      "category": "consulting",
+      "text": "The forecasts looked brilliant. That was the problem. The question: Every week, a UK water utility has to decide where its leak-detection crews will do most good, across more than 1,250 metered areas. The build: I built the system that answers it: a weekly 15-stage data pipeline, forecasting and risk models looking 4 to 52 weeks ahead, Met Office weather data, and a 25-page web application for the planners. The catch: Then I audited all 50 model components. Through an indexing error, one forecast target was mostly looking backwards, not forwards. Test data had been reused to tune models. Some scores looked better than the models were. The fix: I rebuilt the testing so every model has to beat the obvious (the same as last week, the same week last year) on weeks it has never seen. The old headline accuracy figures weren't independent, so I stopped quoting them. Plenty of AI looks good in a demo. The value is in knowing when to trust it, and that's where I start. Case study: /projects/leakage-intelligence-platform/",
+      "keywords": [
+        "story",
+        "leakage",
+        "audit",
+        "forecast",
+        "trust",
+        "evaluation",
+        "consultancy",
+        "business"
+      ],
+      "tokens": 174
     },
     {
       "id": "research.overview",
