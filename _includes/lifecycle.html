@@ -1,0 +1,70 @@
+{%- comment -%}
+  Lifecycle dial. Data: _data/lifecycle.yml.
+  Without JS, on narrow or short screens, and under reduced motion this is a
+  plain numbered list. main.js adds .is-wheel when the pinned dial can run:
+  the section then holds still while the dial (half off the right edge)
+  turns one stage per scroll step. Every panel stays in the accessibility
+  tree; focusing a link in a faded panel scrolls its stage into place.
+{%- endcomment -%}
+{%- assign stages = site.data.lifecycle -%}
+{%- assign count = stages | size -%}
+{%- assign step = 360 | divided_by: count -%}
+<section class="section wheel wheel--dial" id="lifecycle" data-wheel style="--count: {{ count }}; --step: {{ step }}deg;">
+  <div class="wheel__scroller">
+    <div class="wheel__stage">
+      <div class="container wheel__layout">
+        <div class="section__head wheel__head reveal">
+          <span class="eyebrow">How I Deliver</span>
+          <h2 class="section-title">From question to <em>working system</em></h2>
+        </div>
+
+        <ol class="wheel__panels" aria-label="Delivery stages">
+          {%- for s in stages %}
+          <li class="wheel__panel" data-wheel-panel style="--i: {{ forloop.index0 }};">
+            <span class="wheel__count" aria-hidden="true"><b>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</b> / {{ count | prepend: '0' | slice: -2, 2 }}</span>
+            <h3 class="wheel__title">{{ s.title }}</h3>
+            <p class="wheel__lead">{{ s.lead }}</p>
+            <ul class="wheel__points">
+              {%- for pt in s.points %}
+              <li>{{ pt }}</li>
+              {%- endfor %}
+            </ul>
+            <a class="wheel__proof" href="{{ s.proof.url | relative_url }}">
+              <span class="wheel__proof-label">Where it shows</span>
+              <strong>{{ s.proof.title }}</strong>
+              <small>{{ s.proof.note }}</small>
+              {% include icon.html name="arrow-up-right" class="icon icon--sm wheel__proof-icon" %}
+            </a>
+          </li>
+          {%- endfor %}
+        </ol>
+      </div>
+
+      <div class="dial" aria-hidden="true">
+        <svg class="dial__face" viewBox="-500 -500 1000 1000" focusable="false">
+          <circle class="dial__ring dial__ring--outer" r="470" />
+          <circle class="dial__progress" r="470" pathLength="100" />
+          <g class="dial__ticks">
+            {%- for t in (0..119) %}
+            {%- assign mod = t | modulo: 10 %}
+            <line x1="0" y1="{% if mod == 0 %}-448{% else %}-456{% endif %}" x2="0" y2="-470" transform="rotate({{ t | times: 3 }})"{% if mod == 0 %} class="is-major"{% endif %} />
+            {%- endfor %}
+          </g>
+          <g class="dial__inner">
+            <circle class="dial__ring" r="300" />
+            <circle class="dial__ring dial__ring--dash" r="250" />
+          </g>
+          <circle class="dial__ring dial__ring--core" r="120" />
+        </svg>
+        <div class="dial__labels">
+          {%- for s in stages %}
+          <button type="button" class="dial__label" tabindex="-1" data-wheel-goto="{{ forloop.index0 }}" style="--i: {{ forloop.index0 }};">
+            <span>{{ s.title }}</span>
+          </button>
+          {%- endfor %}
+        </div>
+        <span class="dial__pointer"></span>
+      </div>
+    </div>
+  </div>
+</section>

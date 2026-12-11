@@ -40,7 +40,8 @@ _data/
   projects.yml          homepage bento grid source of truth
   credentials.yml       certifications + memberships
   testimonials.yml      placeholder until verified
-  principles.yml        How I Work cards
+  principles.yml        How I Work (drum faces + proof links)
+  lifecycle.yml         delivery stages on the lifecycle dial
   skills.yml            tier-based skills (no % bars)
 _includes/
   head.html             SEO, OG, JSON-LD, fonts, favicons
@@ -51,7 +52,10 @@ _includes/
   projects.html         12-col bento, driven by _data/projects.yml
   ai-ml.html            numbered AI/ML showcase
   skills.html           skill tiers
-  principles.html       How I Work
+  lifecycle.html        pinned scroll dial: delivery stages (after expertise)
+  principles.html       pinned 3D scroll drum: How I Work (after about);
+                        both are a plain list on <768px, short screens
+                        and reduced motion; wheel logic in main.js
   about.html            photo + text
   github-activity.html  ghchart.rshah.org embed
   credentials.html      cert/membership badges

@@ -140,6 +140,103 @@
     }
   }
 
+  /* -------- Scroll wheels: lifecycle dial + principles drum ---------- */
+  // Each [data-wheel] section pins while its scroller passes and maps the
+  // scroll position to --f, a fractional stage index that the dial and drum
+  // turn by in CSS. --f eases towards the scroll position so the wheel
+  // carries a little weight. Narrow or short screens and reduced motion
+  // keep the plain list.
+  const wheels = document.querySelectorAll('[data-wheel]');
+  if (wheels.length && !reduced) {
+    const canPin = window.matchMedia('(min-width: 768px) and (min-height: 560px)');
+    const instances = [...wheels].map(section => {
+      const scroller = section.querySelector('.wheel__scroller');
+      const panels = [...section.querySelectorAll('[data-wheel-panel]')];
+      const movers = [...section.querySelectorAll('[data-wheel-goto]')];
+      const notches = [...section.querySelectorAll('.drum__notch')];
+      const last = Math.max(1, panels.length - 1);
+      let target = 0, current = 0, active = -1, raf = 0;
+
+      const setActive = (n) => {
+        active = n;
+        panels.forEach((p, i) => {
+          p.classList.toggle('is-active', i === n);
+          p.classList.toggle('is-before', i < n);
+        });
+        movers.forEach(el => el.classList.toggle('is-active', +el.dataset.wheelGoto === n));
+        notches.forEach((el, i) => el.classList.toggle('is-active', i === n));
+      };
+
+      const render = () => {
+        current += (target - current) * 0.14;
+        if (Math.abs(target - current) < 0.001) current = target;
+        section.style.setProperty('--f', current.toFixed(4));
+        section.style.setProperty('--progress', (current / last).toFixed(4));
+        movers.forEach(el => {
+          const d = Math.abs(+el.dataset.wheelGoto - current);
+          el.style.opacity = Math.max(0.08, 1 - d * 0.42).toFixed(3);
+        });
+        const n = Math.round(current);
+        if (n !== active) setActive(n);
+        raf = current === target ? 0 : requestAnimationFrame(render);
+      };
+
+      const measure = () => {
+        if (!section.classList.contains('is-wheel')) return;
+        const rect = scroller.getBoundingClientRect();
+        const range = rect.height - window.innerHeight;
+        const p = range > 0 ? Math.min(1, Math.max(0, -rect.top / range)) : 0;
+        const next = p * last;
+        if (next === target && current === target) return;
+        target = next;
+        if (!raf) raf = requestAnimationFrame(render);
+      };
+
+      // Jump the wheel straight to the scroll position, skipping the ease.
+      const snap = () => {
+        measure();
+        current = target;
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        render();
+      };
+
+      const goTo = (i, behavior) => {
+        const range = scroller.offsetHeight - window.innerHeight;
+        const top = scroller.getBoundingClientRect().top + window.scrollY + range * (i / last);
+        window.scrollTo({ top: Math.round(top) + 1, behavior });
+        if (behavior === 'instant') snap();
+      };
+      movers.forEach(el => el.addEventListener('click', () => goTo(+el.dataset.wheelGoto, 'smooth')));
+      // Panels stay in the accessibility tree while faded; a keyboard user who
+      // tabs into one is scrolled to its stage so the focused link is visible.
+      panels.forEach((p, i) => p.addEventListener('focusin', () => {
+        if (section.classList.contains('is-wheel') && i !== active) goTo(i, 'instant');
+      }));
+
+      const sync = () => {
+        const on = canPin.matches;
+        section.classList.toggle('is-wheel', on);
+        if (on) snap();
+      };
+      return { measure, sync };
+    });
+
+    let wheelTick = false;
+    const onWheelScroll = () => {
+      if (wheelTick) return;
+      wheelTick = true;
+      requestAnimationFrame(() => {
+        instances.forEach(w => w.measure());
+        wheelTick = false;
+      });
+    };
+    instances.forEach(w => w.sync());
+    window.addEventListener('scroll', onWheelScroll, { passive: true });
+    window.addEventListener('resize', onWheelScroll, { passive: true });
+    canPin.addEventListener('change', () => instances.forEach(w => w.sync()));
+  }
+
   /* -------- Active section in nav ----------------------------------- */
   const sections = document.querySelectorAll('section[id]');
   const navAnchors = document.querySelectorAll('.nav__links a[href^="#"]');

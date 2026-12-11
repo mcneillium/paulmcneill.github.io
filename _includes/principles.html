@@ -1,22 +1,58 @@
-<section class="section principles" id="principles">
-  <div class="container">
-    <div class="section__head reveal">
-      <span class="eyebrow">How I Work</span>
-      <h2 class="section-title">Principles, <em>not posters</em></h2>
-      <p class="section-lead">
-        How I actually approach work — not slogans on a wall. These are the things
-        I push back on when corners get cut.
-      </p>
-    </div>
+{%- comment -%}
+  Principles drum. Data: _data/principles.yml.
+  Without JS, on narrow or short screens, and under reduced motion this is a
+  plain numbered list. With .is-wheel the titles sit on a 3D drum on the
+  left that rolls one principle per scroll step, like a picker wheel, while
+  the body and proof swap on the right. The drum is decorative; the list on
+  the right carries the content for assistive tech.
+{%- endcomment -%}
+{%- assign items = site.data.principles -%}
+{%- assign count = items | size -%}
+<section class="section wheel wheel--drum principles" id="principles" data-wheel style="--count: {{ count }}; --step: 34deg;">
+  <div class="wheel__scroller">
+    <div class="wheel__stage">
+      <div class="drum" aria-hidden="true">
+        <div class="drum__window">
+          <div class="drum__cylinder">
+            {%- for p in items %}
+            <button type="button" class="drum__face" tabindex="-1" data-wheel-goto="{{ forloop.index0 }}" style="--i: {{ forloop.index0 }};">
+              <span class="drum__num">{{ p.num }}</span>
+              <span class="drum__title">{{ p.title }}</span>
+            </button>
+            {%- endfor %}
+          </div>
+        </div>
+        <div class="drum__rail">
+          {%- for p in items %}
+          <span class="drum__notch" style="--i: {{ forloop.index0 }};"></span>
+          {%- endfor %}
+        </div>
+      </div>
 
-    <ol class="principles__list">
-      {% for p in site.data.principles %}
-        <li class="principle reveal" style="--delay: {{ forloop.index0 | times: 80 }}ms">
-          <span class="principle__num">{{ p.num }}</span>
-          <h3 class="principle__title">{{ p.title }}</h3>
-          <p class="principle__body">{{ p.body }}</p>
-        </li>
-      {% endfor %}
-    </ol>
+      <div class="container wheel__layout">
+        <div class="section__head wheel__head reveal">
+          <span class="eyebrow">How I Work</span>
+          <h2 class="section-title">Principles, <em>not posters</em></h2>
+        </div>
+
+        <ol class="wheel__panels" aria-label="Principles">
+          {%- for p in items %}
+          <li class="wheel__panel" data-wheel-panel style="--i: {{ forloop.index0 }};">
+            <span class="wheel__count" aria-hidden="true"><b>{{ p.num }}</b> / {{ count | prepend: '0' | slice: -2, 2 }}</span>
+            <h3 class="wheel__title">{{ p.title }}</h3>
+            <p class="wheel__lead">{{ p.body }}</p>
+            {%- if p.proof %}
+            <a class="wheel__proof" href="{{ p.proof.url | relative_url }}">
+              <span class="wheel__proof-label">Where it shows</span>
+              <strong>{{ p.proof.title }}</strong>
+              <small>{{ p.proof.note }}</small>
+              {% include icon.html name="arrow-up-right" class="icon icon--sm wheel__proof-icon" %}
+            </a>
+            {%- endif %}
+          </li>
+          {%- endfor %}
+        </ol>
+      </div>
+    </div>
   </div>
 </section>

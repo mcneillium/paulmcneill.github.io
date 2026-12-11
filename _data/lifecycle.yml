@@ -1,0 +1,64 @@
+# Delivery lifecycle: the stages on the home page's lifecycle dial
+# (_includes/lifecycle.html). Every point and proof line traces to
+# _data/projects.yml or the linked case study. Keep it to five stages:
+# each one adds most of a screen of scrolling while the dial is pinned.
+
+- key: scope
+  title: "Scope"
+  lead: "Start from the question someone has to answer, then work back to the data."
+  points:
+    - "Operations, workforce, finance and compliance mapped as one picture"
+    - "A 16-table synthetic dataset designed before the first report page"
+    - "Row-level security planned into the model from the start"
+  proof:
+    title: "Aurora Domiciliary Care: Power BI Analytics"
+    note: "Six report pages for a fictional Northern Ireland home-care provider."
+    url: "/projects/aurora-nhs-transformation/"
+
+- key: build
+  title: "Build"
+  lead: "Models wired into the tool people already use, with tests around them."
+  points:
+    - "Live NEWS2 vitals monitoring for every patient"
+    - "An explainable 30-day admission-risk model with a model card"
+    - "A plain-English assistant that answers from the records"
+  proof:
+    title: "Aurora Care Management: AI-Enhanced"
+    note: "A Django app with 93 tests. All data synthetic."
+    url: "/projects/ai-social-healthcare-platform/"
+
+- key: evaluate
+  title: "Evaluate"
+  lead: "Hold data back, compare against a baseline and say what the number doesn't show."
+  points:
+    - "Whole conversations held out from training"
+    - "Perplexity compared with untuned GPT-2 on three dialogue datasets"
+    - "Results reported next to what they can't tell you"
+  proof:
+    title: "AI Assistant (fine-tuned GPT-2)"
+    note: "Held-out perplexity 48–66% below untuned GPT-2."
+    url: "/projects/ai-assistant/"
+
+- key: ship
+  title: "Ship"
+  lead: "Something a reader can open and use, not a screenshot of a notebook."
+  points:
+    - "Companies, contacts, a deal pipeline, tasks and a dashboard"
+    - "TypeScript on Node.js and PostgreSQL"
+    - "A live demo that runs PostgreSQL in your browser, no server needed"
+  proof:
+    title: "Custom CRM"
+    note: "Try the live demo from the case study."
+    url: "/projects/custom-crm/"
+
+- key: revisit
+  title: "Revisit"
+  lead: "Go back to working systems and check they still earn their place."
+  points:
+    - "Weekly forecasting and planning across 1,250+ metered areas"
+    - "Audited how the models had been validated"
+    - "Rebuilt the validation against simple baselines"
+  proof:
+    title: "Leakage Intelligence Platform"
+    note: "A 15-stage pipeline with LightGBM, LSTM and survival models."
+    url: "/projects/leakage-intelligence-platform/"
