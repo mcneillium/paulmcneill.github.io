@@ -28,7 +28,7 @@
   contribution: "Built the data pipeline from DfI Rivers gauges and Met Office and ECMWF rain forecasts, gradient-boosted and LSTM models with upstream gauges, an honest test on forecasts issued the day before, and an installable app."
   evidence: "Live app, case study with held-out results for every river, and an Android closed test on Google Play."
   category: "AI + Environment"
-  impact: "45 to 55% less error than 'no change', 24 hours ahead, on 2024 to 2026 data"
+  impact: "39 to 56% less error than 'no change', 24 hours ahead, on 2024 to 2026 data, across 19 rivers"
   description: "River level outlooks for Northern Ireland rivers, 1 to 24 hours ahead, with a likely range and a plain account of how reliable each river's outlook has been."
   image: "/img/portfolio/riverwatch-ni.png"
   tags: ["Python", "scikit-learn", "PyTorch", "Forecasting", "Progressive web app"]
