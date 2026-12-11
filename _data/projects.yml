@@ -23,6 +23,21 @@
   featured: true
   size: "lg"
 
+- title: "Riverwatch NI"
+  problem: "People living near Northern Ireland's rivers can see the level now, but not where it will be tomorrow."
+  contribution: "Built the data pipeline from DfI Rivers gauges and Met Office and ECMWF rain forecasts, gradient-boosted and LSTM models with upstream gauges, an honest test on forecasts issued the day before, and an installable app."
+  evidence: "Live app, case study with held-out results for every river, and an Android closed test on Google Play."
+  category: "AI + Environment"
+  impact: "45 to 55% less error than 'no change', 24 hours ahead, on 2024 to 2026 data"
+  description: "River level outlooks for Northern Ireland rivers, 1 to 24 hours ahead, with a likely range and a plain account of how reliable each river's outlook has been."
+  image: "/img/portfolio/riverwatch-ni.png"
+  tags: ["Python", "scikit-learn", "PyTorch", "Forecasting", "Progressive web app"]
+  url: "https://mcneillium.github.io/riverwatch-ni/case-study.html"
+  github: "https://github.com/mcneillium/riverwatch-ni"
+  demo: "https://mcneillium.github.io/riverwatch-ni/"
+  featured: true
+  size: "md"
+
 - title: "AI-Powered AAC App"
   problem: "Non-verbal users need accessible ways to communicate, with support for caregivers."
   contribution: "Combined a mobile communication interface, predictive AI and a connected caregiver dashboard."
