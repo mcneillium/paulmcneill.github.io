@@ -1,0 +1,102 @@
+{%- comment -%}
+  From cloud to AI: the pitch to businesses. Data: _data/transition.yml.
+  Sits just before the lifecycle dial, which shows the process, so this
+  section only needs to make the case and hand over to it.
+{%- endcomment -%}
+{%- assign t = site.data.transition -%}
+<section class="section shift" id="ai-transition">
+  <div class="container">
+    <div class="shift__story">
+      <div class="shift__story-head reveal">
+        <span class="eyebrow">For businesses</span>
+        <h2 class="section-title">{{ t.story.hook }}</h2>
+        <p class="shift__moral">{{ t.story.moral }}</p>
+        <a class="shift__read" href="{{ t.story.url | relative_url }}">Read the full case study {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
+      </div>
+      <div class="shift__story-body">
+        <ol class="shift__beats">
+          {%- for b in t.story.beats %}
+          <li class="shift__beat{% if b.twist %} shift__beat--twist{% endif %} reveal" style="--delay: {{ forloop.index0 | times: 120 }}ms">
+            <span class="shift__beat-label">{{ b.label }}</span>
+            <p>{{ b.text }}</p>
+          </li>
+          {%- endfor %}
+        </ol>
+        <div class="shift__skills reveal">
+          <span class="shift__skills-label">What it took</span>
+          <ul class="tag-list">
+            {%- for sk in t.story.skills %}
+            <li class="tag">{{ sk }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="shift__bridge reveal">
+      <h3 class="shift__subhead">I’ve helped teams through a shift like this <em>before.</em></h3>
+      <p class="section-lead">
+        Before AI, I moved small organisations off paper, spreadsheets and on-site
+        servers: email and files into Microsoft 365, servers into the cloud,
+        day-to-day records into cloud apps, and staff trained to use them. The same
+        mistakes are turning up again with AI, along with a few new ones.
+      </p>
+    </div>
+
+    <div class="shift__compare">
+      <div class="shift__legend" aria-hidden="true">
+        <span></span>
+        <span class="shift__era shift__era--then">Then: the cloud shift</span>
+        <span class="shift__era shift__era--now">Now: the AI shift</span>
+      </div>
+      <ol class="shift__rows">
+        {%- for row in t.carries_over %}
+        <li class="shift__row reveal" style="--delay: {{ forloop.index0 | times: 90 }}ms">
+          <h3 class="shift__label">{{ row.label }}</h3>
+          <p class="shift__then"><span class="shift__tag">Then</span>{{ row.then }}</p>
+          <span class="shift__link" aria-hidden="true"></span>
+          <p class="shift__now"><span class="shift__tag">Now</span>{{ row.now }}</p>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+
+    <h3 class="shift__subhead reveal">Where AI is <em>different</em></h3>
+    <div class="shift__differs">
+      {%- for d in t.differs %}
+      <article class="shift-card reveal" style="--delay: {{ forloop.index0 | times: 100 }}ms">
+        <span class="shift-card__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+        <h4 class="shift-card__title">{{ d.title }}</h4>
+        <p class="shift-card__body">{{ d.body }}</p>
+        <a class="wheel__proof" href="{{ d.proof.url | relative_url }}">
+          <span class="wheel__proof-label">Where it shows</span>
+          <strong>{{ d.proof.title }}</strong>
+          <small>{{ d.proof.note }}</small>
+          {% include icon.html name="arrow-up-right" class="icon icon--sm wheel__proof-icon" %}
+        </a>
+      </article>
+      {%- endfor %}
+    </div>
+
+    <div class="shift__close reveal">
+      <ul class="shift__proof" aria-label="Results, then and now">
+        {%- for p in t.proof %}
+        <li>
+          <strong>{{ p.value }}</strong>
+          <span>{{ p.label }}</span>
+          <small>{{ p.where }}</small>
+        </li>
+        {%- endfor %}
+      </ul>
+      <div class="shift__cta">
+        <p>Tell me about a task that takes up too much of your team’s week. If AI isn’t the answer, I’ll tell you that too.</p>
+        <div class="shift__actions">
+          <a class="btn btn-primary" href="mailto:{{ site.email }}?subject=AI%20for%20my%20business">
+            {% include icon.html name="mail" class="icon icon--sm" %} Email me
+          </a>
+          <a class="btn btn-outline" href="{{ '/consulting/' | relative_url }}">How I can help {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

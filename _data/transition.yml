@@ -1,0 +1,73 @@
+# "From cloud to AI" section on the home page (_includes/transition.html),
+# aimed at prospective clients (NI / UK SMEs). Process only: no packages
+# or prices, by Paul's choice (December 2026).
+#
+# Sources: Paul confirmed in December 2026 that his earlier work covered
+# Microsoft 365 moves, servers to cloud, paper/spreadsheet systems to cloud
+# apps, and staff training (no employers or figures given, so none are
+# attached here). Numbers in `proof` come from _data/cv.yml. Positioning
+# draws on a December 2026 review of how AI consultants present themselves:
+# very few state the cloud-to-AI parallel, and fewer say where it breaks.
+
+# The opening story. Every beat traces to the leakage case study
+# (_posts/2025-11-01-leakage-intelligence-platform.md) or _data/cv.yml.
+story:
+  hook: "The forecasts looked brilliant. <em>That was the problem.</em>"
+  beats:
+    - label: "The question"
+      text: "Every week, a UK water utility has to decide where its leak-detection crews will do most good, across more than 1,250 metered areas."
+    - label: "The build"
+      text: "I built the system that answers it: a weekly 15-stage data pipeline, forecasting and risk models looking 4 to 52 weeks ahead, Met Office weather data, and a 25-page web application for the planners."
+    - label: "The catch"
+      text: "Then I audited all 50 model components. Through an indexing error, one forecast target was mostly looking backwards, not forwards. Test data had been reused to tune models. Some scores looked better than the models were."
+      twist: true
+    - label: "The fix"
+      text: "I rebuilt the testing so every model has to beat the obvious (the same as last week, the same week last year) on weeks it has never seen. The old headline accuracy figures weren't independent, so I stopped quoting them."
+  moral: "Plenty of AI looks good in a demo. The value is in knowing when to trust it, and that's where I start."
+  skills: ["Python", "Data pipelines", "LightGBM", "LSTM (PyTorch)", "Survival models", "Model evaluation", "Weather data", "Flask web app", "Regulatory reporting"]
+  url: "/projects/leakage-intelligence-platform/"
+
+carries_over:
+  - label: "Shadow tools"
+    then: "Work files ended up in personal Dropbox accounts before anyone had set a policy."
+    now: "Customer details get pasted into free chatbots. I find out what's already in use, then agree tools and rules people will actually follow."
+  - label: "Moving the mess"
+    then: "Lifting a messy server into the cloud gave you a messy cloud."
+    now: "Adding AI to a broken process gives you a faster broken process. I fix the process first, and if a database or a simple rule does the job, I'll say so."
+  - label: "Quiet costs"
+    then: "Cloud bills crept up one subscription at a time."
+    now: "AI is billed per seat and per request. I work out what each use will cost to run every month before anything is built."
+  - label: "People make it stick"
+    then: "The moves that lasted were the ones where staff were trained in the new way of working."
+    now: "Training and a written process come with the handover, not as an extra."
+
+differs:
+  - title: "It's right most of the time"
+    body: "Cloud storage works or it doesn't. AI gets things right most of the time, so the work is measuring how often, and where it fails. I test on cases it hasn't seen, against a simple baseline, before it goes live."
+    proof:
+      title: "AI Assistant (fine-tuned GPT-2)"
+      note: "Held-out tests against the untuned model as a baseline."
+      url: "/projects/ai-assistant/"
+  - title: "It drifts"
+    body: "A file server doesn't get worse as the months pass. A model can, as the world it learned from changes, so the checking carries on after launch."
+    proof:
+      title: "Leakage Intelligence Platform"
+      note: "Found feature drift and a regional over-prediction bias in a live forecasting system."
+      url: "/projects/leakage-intelligence-platform/"
+  - title: "It changes the work itself"
+    body: "Cloud changed where files lived. AI changes how someone does their job, so I design around the person doing the task and test with them."
+    proof:
+      title: "AI-Powered AAC App"
+      note: "Predictive communication for non-verbal users, with a caregiver dashboard."
+      url: "/projects/ai-aac-app/"
+
+proof:
+  - value: "40%"
+    label: "less administrative work after a central database and Power BI dashboards"
+    where: "Care provider, 2016–18"
+  - value: "25%+"
+    label: "better CRM data accuracy after bringing sources together and training staff"
+    where: "Recruitment agency, 2018–19"
+  - value: "1,250+"
+    label: "district metered areas forecast every week by the leakage platform I built"
+    where: "UK water utility, 2025–"

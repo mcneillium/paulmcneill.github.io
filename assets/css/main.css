@@ -3442,6 +3442,171 @@ input::placeholder { color: var(--text-faint); opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .found-card { transition: none; } }
 
 /* ==========================================================================
+   From cloud to AI (#ai-transition): the pitch to businesses.
+   Then / now rows whose connector draws in as each row is revealed, three
+   "where AI differs" cards, and a proof + contact panel.
+   ========================================================================== */
+/* Opening story: hook on the left (sticky on wide screens), beats on a
+   timeline on the right. The twist beat gets the accent. */
+.shift__story {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  margin-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+.shift__story-head { align-self: start; display: grid; gap: 1rem; }
+@media (min-width: 901px) { .shift__story-head { position: sticky; top: 6rem; } }
+.shift__story-head .section-title em { color: var(--accent); }
+.shift__moral { margin: 0; max-width: 34ch; color: var(--text-dim); font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.5; }
+.shift__read {
+  display: inline-flex; align-items: center; gap: .4rem; width: fit-content;
+  font-size: .92rem; color: var(--text);
+  text-decoration: underline; text-decoration-color: var(--accent-dim); text-underline-offset: 5px;
+}
+.shift__read:hover { text-decoration-color: var(--accent); }
+.shift__beats { list-style: none; margin: 0; padding: 0 0 0 2rem; position: relative; display: grid; gap: 1.75rem; }
+.shift__beats::before {
+  content: ""; position: absolute; left: .4rem; top: .5rem; bottom: .5rem; width: 1px;
+  background: linear-gradient(180deg, var(--border-strong), var(--accent) 60%, var(--border-strong));
+}
+.shift__beat { position: relative; }
+.shift__beat::before {
+  content: ""; position: absolute; left: calc(-2rem + .4rem - 5px); top: .35rem;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--border-strong);
+}
+.shift__beat-label { display: block; margin-bottom: .35rem; font: .72rem var(--font-mono); color: var(--text-dim); }
+.shift__beat p { margin: 0; font-size: 1.02rem; line-height: 1.65; }
+.shift__beat--twist {
+  padding: 1.1rem 1.25rem;
+  margin-left: -1.25rem;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+}
+.shift__beat--twist::before {
+  left: calc(-2rem + .4rem - 5px + 1.25rem - 1px); top: 1.45rem;
+  background: var(--accent); border-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-dim);
+}
+.shift__beat--twist .shift__beat-label { color: var(--accent); }
+.shift__skills { margin-top: 2rem; padding-left: 2rem; display: grid; gap: .6rem; }
+.shift__skills-label { font: .72rem var(--font-mono); color: var(--text-dim); }
+.shift__bridge { margin-bottom: 1.75rem; display: grid; gap: .75rem; max-width: 920px; }
+.shift__bridge .shift__subhead { margin: 0; }
+.shift__bridge .section-lead { margin: 0; }
+@media (max-width: 900px) {
+  .shift__story { grid-template-columns: 1fr; }
+}
+
+.shift__compare { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.shift__legend,
+.shift__row {
+  display: grid;
+  grid-template-columns: minmax(8rem, .65fr) minmax(0, 1fr) 3.5rem minmax(0, 1.25fr);
+  column-gap: 1.25rem;
+}
+.shift__legend { padding: 0 1rem .75rem; }
+.shift__era { font: .72rem var(--font-mono); color: var(--text-dim); }
+.shift__era--now { grid-column: 4; color: var(--accent); }
+.shift__rows { list-style: none; margin: 0; padding: 0; }
+.shift__row {
+  align-items: start;
+  padding: 1.35rem 1rem;
+  border-top: 1px solid var(--border);
+  border-radius: 10px;
+  transition: background-color .3s var(--ease-out);
+}
+.shift__row:last-child { border-bottom: 1px solid var(--border); }
+.shift__row:hover { background: var(--bg-card); }
+.shift__label { margin: 0; font: 500 1.05rem/1.35 var(--font-display); letter-spacing: -.02em; }
+.shift__then, .shift__now { margin: 0; line-height: 1.6; }
+.shift__then { color: var(--text-dim); font-size: .92rem; }
+.shift__now { font-size: 1rem; }
+.shift__tag {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.shift__link {
+  position: relative; align-self: center;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-strong), var(--accent));
+  transform-origin: left center;
+}
+.shift__link::after {
+  content: ""; position: absolute; right: -1px; top: -4px;
+  width: 8px; height: 8px;
+  border-top: 1px solid var(--accent); border-right: 1px solid var(--accent);
+  transform: rotate(45deg);
+}
+.shift__row.reveal-pending .shift__link {
+  transform: scaleX(0);
+  transition: transform .8s var(--ease-out) calc(var(--delay, 0ms) + .35s);
+}
+.shift__row.is-visible .shift__link { transform: scaleX(1); }
+
+.shift__subhead {
+  margin: 0 0 1.25rem;
+  font: 500 clamp(1.5rem, 2.6vw, 2.2rem)/1.1 var(--font-display);
+  letter-spacing: -.04em;
+}
+.shift__subhead em { font-style: normal; color: var(--accent); }
+.shift__differs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.shift-card {
+  display: flex; flex-direction: column; gap: .75rem;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.shift-card__num { font: .72rem var(--font-mono); color: var(--accent); }
+.shift-card__title { margin: 0; font: 500 1.3rem/1.2 var(--font-display); letter-spacing: -.03em; }
+.shift-card__body { margin: 0; color: var(--text-dim); font-size: .95rem; }
+.shift-card .wheel__proof { margin-top: auto; }
+
+.shift__close {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 2rem; align-items: end;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: linear-gradient(135deg, var(--accent-dim), transparent 60%), var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+.shift__proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.shift__proof li { display: grid; gap: .35rem; align-content: start; }
+.shift__proof strong {
+  font: 500 clamp(2rem, 3.5vw, 3rem)/1 var(--font-display);
+  letter-spacing: -.05em; color: var(--accent);
+}
+.shift__proof span { font-size: .85rem; line-height: 1.5; }
+.shift__proof small { font: .68rem var(--font-mono); color: var(--text-dim); }
+.shift__cta p { margin: 0 0 1rem; font-size: 1.1rem; line-height: 1.5; }
+.shift__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+@media (max-width: 900px) {
+  .shift__differs { grid-template-columns: 1fr; }
+  .shift__close { grid-template-columns: 1fr; align-items: start; }
+}
+@media (max-width: 768px) {
+  .shift__legend { display: none; }
+  .shift__row { grid-template-columns: 1fr; row-gap: .6rem; padding-inline: 0; }
+  .shift__row:hover { background: none; }
+  .shift__link { display: none; }
+  .shift__tag {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none;
+    display: block; margin-bottom: .15rem;
+    font: .68rem var(--font-mono); color: var(--text-dim);
+  }
+  .shift__now .shift__tag { color: var(--accent); }
+}
+@media (max-width: 600px) {
+  .shift__proof { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shift__row.reveal-pending .shift__link { transform: none; transition: none; }
+}
+
+/* ==========================================================================
    Scroll wheels: lifecycle dial (#lifecycle) and principles drum (#principles)
    Base: a plain numbered list, which is what visitors get without JS, on
    narrow or short screens and under reduced motion. main.js adds .is-wheel

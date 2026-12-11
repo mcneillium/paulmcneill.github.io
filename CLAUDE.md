@@ -42,6 +42,7 @@ _data/
   testimonials.yml      placeholder until verified
   principles.yml        How I Work (drum faces + proof links)
   lifecycle.yml         delivery stages on the lifecycle dial
+  transition.yml        From cloud to AI pitch (then/now rows, proof)
   skills.yml            tier-based skills (no % bars)
 _includes/
   head.html             SEO, OG, JSON-LD, fonts, favicons
@@ -52,6 +53,8 @@ _includes/
   projects.html         12-col bento, driven by _data/projects.yml
   ai-ml.html            numbered AI/ML showcase
   skills.html           skill tiers
+  transition.html       From cloud to AI: business pitch, hands off to
+                        /consulting/ (just before the lifecycle dial)
   lifecycle.html        pinned scroll dial: delivery stages (after expertise)
   principles.html       pinned 3D scroll drum: How I Work (after about);
                         both are a plain list on <768px, short screens
