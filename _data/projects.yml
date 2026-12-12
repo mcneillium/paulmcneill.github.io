@@ -1,8 +1,8 @@
 - title: "Leonida Life"
   category: "Web Engineering"
-  description: "An unofficial GTA 6 companion app by ELPABLO Studios. A full-window map of Leonida with an in-game phone: find pins, tick off collectibles and keep a playthrough for Jason and Lucia."
+  description: "An unofficial GTA VI companion with two on-device systems I developed. Lens reads mission objectives from a photo, and Intel follows map questions across changes of district and landmark."
   image: "/projects/leonida-life/showcase/discover.webp"
-  tags: ["JavaScript", "Progressive web app", "Offline maps"]
+  tags: ["On-device machine learning", "Computer vision", "Offline maps"]
   url: "/projects/leonida-life/"
   demo: "/projects/leonida-life/play.html"
   featured: true
