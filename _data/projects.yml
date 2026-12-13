@@ -1,6 +1,6 @@
 - title: "Leonida Life"
   category: "Web Engineering"
-  description: "An unofficial GTA VI companion with two on-device systems I developed. Lens reads mission objectives from a photo, and Intel follows map questions across changes of district and landmark."
+  description: "I developed Lens and Intel for this unofficial GTA VI companion. Scan a mission objective, ask which place is nearest a landmark, then follow the answer onto the offline map."
   image: "/projects/leonida-life/showcase/discover.webp"
   tags: ["On-device machine learning", "Computer vision", "Offline maps"]
   url: "/projects/leonida-life/"
