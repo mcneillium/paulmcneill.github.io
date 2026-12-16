@@ -470,11 +470,25 @@ dialog h2 {
     <article class="story">
       <h3>Intel follows the question</h3>
       <p>I trained small classifiers to recognise services, districts and corrections. Ask for the nearest ATM to Schlott Construction, then say which district you mean. Intel resolves the landmark and ranks eligible pins by straight-line distance using the map coordinates.</p>
-      <p>The nearby answer now shows its starting point. Choose Change to try another landmark or an estimated district centre and see how the results move. In a previous test, Intel answered 39 of 47 fresh district and landmark questions correctly, with eight misses. The wider question set scored 67 out of 85.</p>
+      <p>On the same 85-question test, the local prototype moved from 67 correct answers to 75. Intel left ten unanswered and gave no wrong answers on that set. I also tested fresh phrasing separately. It handled 41 of 44 service requests and 23 of 24 location changes. Two of 22 control questions still triggered a wrong answer.</p>
       <a class="text-link" style="min-height:44px" href="https://leonidalife.app/play.html#assistant">Ask Intel</a>
       <p><img loading="lazy" width="270" height="480" style="max-width:100%;height:auto" src="./showcase/intel-example.webp" alt="Intel showing ATM results from the Port Gellhorn landmark on Android"></p>
     </article>
   </div>
+  <article class="story" id="intel-vision" style="display:grid;max-width:70rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2rem;align-items:center;margin-top:3rem">
+    <div class="story">
+    <p class="eyebrow">Case study · Intel Vision</p>
+    <h3>From a map crop to a playable route</h3>
+    <p>“I have 20 minutes. What have I missed around here?” I wanted a player to be able to ask that question without first typing a place name. I built a matcher that searches the offline atlas at different scales. A small logistic model uses the strength of the best match and its lead over competing areas to decide when to offer a starting point.</p>
+    <p>I fitted the model using 240 examples from the north of the map and tested it on 120 from the south. It located 58 of 60 north-up crops within four map units, declined two and rejected all 60 mirrored or rotated controls. These were brightness-adjusted, compressed crops of the app’s atlas. Real TV photos and game radar need separate testing.</p>
+    <p>Once the player confirms a pin, Intel filters out completed stops and story spoilers. A local preference model learns from likes and skips. I then compare every order of up to six stops to minimise straight-line distance. The player can follow the route one stop at a time or turn learning off. Photos stay on the device.</p>
+    <a class="text-link" style="min-height:44px" href="https://leonidalife.app/play.html#app/lens/place">Try Places in Lens</a>
+    </div>
+    <figure style="margin:0;text-align:center">
+      <img src="./showcase/vision-route.png" alt="Intel suggests a four-stop route near Ocean View Hotel with controls to skip a stop or find more like it." width="270" height="540" loading="lazy" style="max-width:100%;height:auto;border-radius:1.2rem">
+      <figcaption>20-minute plan · Android 16 emulator</figcaption>
+    </figure>
+  </article>
 </section>
 <!-- End Leonida Life intelligence showcase -->
       <section id="inside" class="inside" aria-labelledby="inside-title">
