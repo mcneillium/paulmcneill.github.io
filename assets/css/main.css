@@ -758,6 +758,17 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 }
 .proj-show-more:hover { opacity: 0.7; }
 .proj-show-more__count { color: var(--text-faint); }
+.proj-foundations {
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.proj-foundations > span:first-child { margin-right: 0.35rem; }
+.proj-foundations a { color: var(--text); text-underline-offset: 3px; }
+.proj-foundations a:hover { color: var(--accent); }
 .proj-card {
   background: var(--bg-card);
   border: 1px solid var(--border);

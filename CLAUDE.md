@@ -15,6 +15,16 @@ postgraduate admissions tutors, collaborators — into a meaningful next step
 not a CMS, and not a playground for animation libraries. Treat every change
 through that lens: does it make a credible reader more likely to act?
 
+## Homepage scope
+
+Since December 2026 the homepage is a short hub for hiring managers
+(about 9 screens): hero, projects, marquee, expertise, three evidence
+cards, about, timeline, credentials, writing, testimonials, contact.
+Client-facing sections live on `/consulting/`; research detail on
+`/research/`; skills on `/cv/`. Before adding a homepage section, ask
+whether it helps a hiring manager decide, and whether a sub-page already
+covers it. Design: `docs/superpowers/specs/2026-12-11-homepage-hub-design.md`.
+
 ## Audiences (in priority order)
 
 1. **Hiring managers** for AI / ML engineering and full-stack roles.
@@ -51,19 +61,18 @@ _includes/
   marquee.html          icon + text scrolling band
   expertise.html        3 capability cards
   projects.html         12-col bento, driven by _data/projects.yml
-  ai-ml.html            numbered AI/ML showcase
-  skills.html           skill tiers
-  transition.html       From cloud to AI: business pitch, hands off to
-                        /consulting/ (just before the lifecycle dial)
-  lifecycle.html        pinned scroll dial: delivery stages (after expertise)
-  principles.html       pinned 3D scroll drum: How I Work (after about);
+  ai-ml.html            numbered AI/ML showcase (not rendered on home)
+  skills.html           skill tiers (not rendered on home; /cv/ covers it)
+  transition.html       From cloud to AI: business pitch (on /consulting/)
+  lifecycle.html        pinned scroll dial: delivery stages (/consulting/)
+  principles.html       pinned 3D scroll drum: How I Work (/consulting/);
                         both are a plain list on <768px, short screens
                         and reduced motion; wheel logic in main.js
   about.html            photo + text
   github-activity.html  ghchart.rshah.org embed
   credentials.html      cert/membership badges
   writing.html          blog strip (filters posts where type==blog)
-  testimonials.html     social proof (placeholders flagged)
+  testimonials.html     social proof (all five verified, Nov 2026)
   videos.html           YouTube lite-embed strip
   contact.html          social/email pill links
   footer.html
@@ -290,8 +299,6 @@ Highlights:
   (`workers/portfolio-bot/knowledge-base.json`, `npm run build:kb`) is
   bundled into the Cloudflare Worker, so it only goes live after
   `npx wrangler deploy` from `workers/portfolio-bot` (Paul's Cloudflare login).
-- **Three placeholder testimonials** are visible — flagged with the
-  "Placeholder" pill until `verified: true`.
 - **Two blog posts are unpublished** (`published: false`, November 2026)
   until they are rewritten from real project work. The Writing strip on
   the homepage hides itself while no `type: blog` post is published.
