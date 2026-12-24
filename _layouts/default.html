@@ -9,19 +9,46 @@
 
   <main id="main">
     {% include hero.html %}
-    {% include projects.html %}
-    {% include marquee.html %}
-    {% include expertise.html %}
-    {% include evidence.html limit=3 %}
-    {% include about.html %}
-    {% include timeline.html %}
-    {% include credentials.html %}
-    {% include writing.html %}
-    {% include testimonials.html %}
-    {% include contact.html %}
   </main>
 
-  {% include footer.html %}
+  <div id="portfolioIndex">
+    <div class="atlas-bar" hidden>
+      <strong>Portfolio index</strong>
+      <button type="button" class="btn btn-outline">Back to scene &times;</button>
+    </div>
+    <div class="container directory">
+      <details>
+        <summary>Browse projects ({{ site.data.projects.size }})</summary>
+        {% include projects.html %}
+      </details>
+      <details>
+        <summary>Interactive system walkthroughs</summary>
+        {% include workbench.html %}
+      </details>
+      <details>
+        <summary>Expertise &amp; research evidence</summary>
+        {% include expertise.html %}
+        {% include evidence.html limit=3 %}
+      </details>
+      <details>
+        <summary>About Paul</summary>
+        {% include listen.html key="intro" %}
+        {% include about.html %}
+      </details>
+      <details>
+        <summary>Experience &amp; qualifications</summary>
+        {% include timeline.html %}
+        {% include credentials.html %}
+      </details>
+      <details>
+        <summary>What collaborators say</summary>
+        {% include testimonials.html %}
+      </details>
+    </div>
+    {% include writing.html %}
+    {% include contact.html %}
+    {% include footer.html %}
+  </div>
 
   <a href="#page-top" class="back-to-top" aria-label="Back to top">
     {% include icon.html name="chevron-up" class="icon" %}

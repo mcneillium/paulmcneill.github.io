@@ -1,0 +1,45 @@
+    <div class="workbench" id="workbench">
+      <div class="workbench__bar">
+        <p>{% include icon.html name="code" class="icon" %} Inside the system</p>
+        <div class="workbench__switch" hidden role="group" aria-label="Choose a system">
+          {% for system in site.data.workbench %}
+          <button type="button" data-system="{{ system.key }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ system.label }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      {% for system in site.data.workbench %}
+      <div class="workbench__system" data-system-panel="{{ system.key }}"{% unless forloop.first %} hidden{% endunless %}>
+        <div class="workbench__heading">
+          <div><h2>{{ system.title }}</h2><p>{{ system.summary }}</p></div>
+          <button class="workbench__trace" type="button" hidden>{% include icon.html name="play" class="icon icon--sm" %} Trace the flow</button>
+        </div>
+        <div class="workbench__body">
+          <div class="workbench__diagram">
+            <div class="workbench__stages" role="group" aria-label="System stages">
+              {% for stage in system.stages %}
+              <button class="system-node{% if forloop.first %} is-selected{% endif %}" type="button" data-stage="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+                <span class="system-node__icon">{% include icon.html name=stage.icon class="icon icon--lg" %}</span>
+                <strong>{{ stage.title }}</strong><span>{{ stage.subtitle }}</span>
+              </button>
+              {% endfor %}
+            </div>
+            <div class="workbench__detail" aria-live="polite" aria-atomic="true">
+              {% for stage in system.stages %}
+              <div data-stage-detail="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+                <span class="workbench__step">Step {{ forloop.index }} of {{ system.stages.size }}</span>
+                <h3>{{ stage.title }}</h3><p>{{ stage.detail }}</p>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          <a class="workbench__project" href="{{ system.url | relative_url }}">
+            <img src="{{ system.image | relative_url }}" alt="{{ system.alt }}" width="600" height="340" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+            <span><span>{{ system.project }}</span>{% include icon.html name="arrow-up-right" class="icon" %}</span>
+            <small>Explore the case study</small>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+      <div class="workbench__foot"><span>Interactive architecture walkthrough</span><span>Select a stage to inspect it</span></div>
+    </div>
+    <noscript><style>.workbench [data-stage-detail][hidden] { display: block !important; margin-top: 1rem; }</style><p>Explore more systems through the <a href="#projects">project case studies</a>.</p></noscript>

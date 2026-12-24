@@ -17,13 +17,16 @@ through that lens: does it make a credible reader more likely to act?
 
 ## Homepage scope
 
-Since December 2026 the homepage is a short hub for hiring managers
-(about 9 screens): hero, projects, marquee, expertise, three evidence
-cards, about, timeline, credentials, writing, testimonials, contact.
-Client-facing sections live on `/consulting/`; research detail on
-`/research/`; skills on `/cv/`. Before adding a homepage section, ask
-whether it helps a hiring manager decide, and whether a sub-page already
-covers it. Design: `docs/superpowers/specs/2026-12-11-homepage-hub-design.md`.
+Since December 2026 the homepage opens on one interactive coastal scene
+(`hero.html`): projects, research, Lab, contact, experience and about are
+places in it. The detail sits below in the portfolio index, as collapsed
+`<details>` groups in `_layouts/default.html`: projects, system
+walkthroughs, expertise and three evidence cards, about, timeline and
+credentials, testimonials. Client-facing sections live on `/consulting/`;
+research detail on `/research/`; skills on `/cv/`. Before adding a homepage
+section, ask whether it helps a hiring manager decide, and whether a
+sub-page already covers it. How the sections were first split up:
+`docs/superpowers/specs/2026-12-11-homepage-hub-design.md`.
 
 ## Audiences (in priority order)
 
@@ -57,8 +60,9 @@ _data/
 _includes/
   head.html             SEO, OG, JSON-LD, fonts, favicons
   nav.html              fixed nav with availability pill
-  hero.html             full-vh hero
-  marquee.html          icon + text scrolling band
+  hero.html             interactive coastal scene (canvas logic in main.js)
+  workbench.html        system walkthroughs (homepage index)
+  marquee.html          icon + text scrolling band (not rendered on home)
   expertise.html        3 capability cards
   projects.html         12-col bento, driven by _data/projects.yml
   ai-ml.html            numbered AI/ML showcase (not rendered on home)

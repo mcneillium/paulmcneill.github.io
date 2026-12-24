@@ -1,6 +1,8 @@
 # Homepage as a hub — design
 
-Date: 2026-12-11. Status: awaiting Paul's approval.
+Date: 2026-12-11. Status: approved and built. The homepage layout
+was then replaced by the coastal scene (24 December 2026); the moves to
+sub-pages, nav and back links still stand.
 
 ## Intent
 
