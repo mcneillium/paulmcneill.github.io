@@ -1,10 +1,13 @@
-# Agents & skills
+# Portfolio agents and skills
 
-These aren't Claude Code agent files — Claude Code didn't have a project-level
-agent definition format that fit this repo at the time of writing. They're
-documented personas to invoke deliberately when a session has a focused goal,
-either by spawning a subagent (`Agent` tool) or by setting context at the
-start of a session.
+Two project reviewers live in `.codex/agents/`. Each reads the matching skill in `.agents/skills/` and returns recommendations. The reviewers have read-only access. Invoke the skill directly for implementation work.
+
+| Area | Reviewer | Skill | Example request |
+| --- | --- | --- | --- |
+| Design | `island_designer` | [$portfolio-design](../.agents/skills/portfolio-design/SKILL.md) | Review the island controls at phone widths with reduced motion enabled. |
+| Content | `portfolio_editor` | [$portfolio-content](../.agents/skills/portfolio-content/SKILL.md) | Check the leakage summary against the case study and suggest a shorter introduction. |
+
+For a combined review, ask Codex to use both reviewers on the same change and reconcile their recommendations. The additional personas below are briefs for focused reviews.
 
 ## When to use which
 

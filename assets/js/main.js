@@ -415,13 +415,16 @@
 })();
 
 /* A small orthographic scene. World coordinates are east, south, height.
-   Draw only on interaction, with the same projection for HTML links and geometry. */
+   Cache the static islands while water, sails and the lantern move. */
 (() => {
   const atlas = document.querySelector('.atlas');
   if (!atlas) return;
   const canvas = atlas.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  const surface = canvas.getContext('2d');
+  const land = document.createElement('canvas');
+  const terrain = land.getContext('2d');
+  if (!surface || !terrain) return;
+  let ctx = surface;
   const places = [
     ['research', -151, -128, 100, '#9eafff'],
     ['contact', 146, -120, 132, '#ffd28b'],
@@ -531,10 +534,7 @@
     });
     const layer = (scale,z) => rim.map(([u,v]) => [x+(u-x)*scale,y+(v-y)*scale,z]);
     glow([x,y,-26],168,selected===id?color+'77':'#1facce48');
-    for (const size of [1.08,1.14,1.23]) {
-      const wave=layer(size,-30);
-      path([...wave,wave[0]],'#84deff55',1);
-    }
+    place.layer = layer;
     walls(layer(.94,-30),layer(1,-6),['#26365a','#42577c','#2f406b','#526581']);
     walls(layer(1,-6),rim,['#408888','#62b4a7','#42959b']);
     path(rim,'#307b78');
@@ -562,28 +562,11 @@
     place.link.style.left = (u/7.6)+'%';
     place.link.style.top = (v/6)+'%';
   }
-  function draw() {
-    sin=Math.sin(angle);
-    cos=Math.cos(angle);
+  function paintLand() {
+    ctx = terrain;
+    sin = Math.sin(angle);
+    cos = Math.cos(angle);
     ctx.clearRect(0,0,760,600);
-    seed=87421;
-    for(let i=0;i<820;i++) {
-      const x=random()*710-355, y=random()*835-417;
-      const fade=1-(x/355)**2-(y/417)**2;
-      if(fade<=0) continue;
-      ctx.globalAlpha=fade*.66;
-      path([[x,y,-30],[x+random()*14+2,y,-30]],'#81d9ef',1.4);
-    }
-    ctx.globalAlpha=1;
-    // Small sailing boats mark the near shore.
-    for (const [x,y,size] of [[-39,287,1],[43,324,.65],[284,8,.7]]) {
-      const point=(u,v,z)=>[x+u*size,y+v*size,-27+z*size];
-      path([point(-28,0,0),point(27,0,0)],'#9deaff77',2);
-      path([point(-20,0,9),point(20,0,9),point(11,0,1),point(-11,0,1)],'#de8a61');
-      path([point(0,0,9),point(0,0,41)],'#d6eaff',1.4);
-      path([point(-2,0,40),point(-2,0,12),point(-17,0,12)],'#fff2d1');
-      path([point(2,0,35),point(2,0,12),point(15,0,12)],'#abc7ef');
-    }
     for(const [a,b] of [[0,1],[2,3],[0,2],[1,3]]) {
       const start=places[a], end=places[b];
       const at = t => [start.x+(end.x-start.x)*t,start.y+(end.y-start.y)*t,0];
@@ -596,27 +579,133 @@
       }
     }
     [...places].sort((a,b)=>depth(a.x,a.y)-depth(b.x,b.y)).forEach(island);
+    ctx = surface;
+  }
+
+  // A rounded route keeps the hulls outside the four headlands.
+  function route(a) {
+    const u = Math.cos(a), v = Math.sin(a);
+    const r = 321 / Math.pow(u**4 + v**4, .25);
+    return [r*u,r*v];
+  }
+  function sail(a, size, time) {
+    const [x,y] = route(a);
+    const [nx,ny] = route(a+.001);
+    const bearing = Math.atan2(ny-y,nx-x);
+    const dx = Math.cos(bearing), dy = Math.sin(bearing);
+    const bob = 1.7*Math.sin(time*2.4+a*4);
+    const point = (u,v,z) => [x+size*(u*dx-v*dy),y+size*(u*dy+v*dx),-29+size*(z+bob)];
+    for (const side of [-1,1]) {
+      path([point(-14,side*4,0),point(-31,side*10,0),point(-55,side*13,0)],'#b5f5fa70',1.4);
+      path([point(-16,side*6,8),point(21,0,8),point(12,0,1),point(-12,side*4,1)],'#da8466');
+    }
+    path([point(-16,-6,8),point(-16,6,8),point(21,0,8)],'#ffe1b6');
+    path([point(0,0,8),point(0,0,43)],'#d6eaff',1.5);
+    path([point(0,0,42),point(-3,1,12),point(-17,8,12)],'#fff3d7');
+    path([point(2,0,36),point(3,0,12),point(16,-3,12)],'#a6ddff');
+    glow(point(0,0,43),4,'#ffe3a9ee');
+  }
+
+  function beacon(time) {
+    const {x,y} = places.find(p => p.id === 'contact');
+    const source = [x,y,109];
+    const direction = time*tau/11 + 2.84;
+    const reach = a => [x+242*Math.cos(a),y+242*Math.sin(a),77];
+    const light = ctx.createLinearGradient(...project(source),...project(reach(direction)));
+    light.addColorStop(0,'#fffac6ca');
+    light.addColorStop(.36,'#ffe09248');
+    light.addColorStop(1,'#ffde8600');
+    path([source,reach(direction-.16),reach(direction+.16)],light);
+    path([source,reach(direction-.045),reach(direction+.045)],light);
+    glow(source,30+12*Math.sin(direction+angle),'#fff0b899');
+  }
+
+  seed = 87421;
+  const ripples = Array.from({length:820}, () => {
+    const x=random()*730-365, y=random()*844-422;
+    return {x,y,length:random()*14+3,fade:1-(x/365)**2-(y/422)**2};
+  }).filter(r => r.fade>0);
+
+  const fleet = [{offset:1.53,size:1},{offset:3.96,size:.78},{offset:5.69,size:.85}];
+  let time = 0;
+  function draw() {
+    ctx.clearRect(0,0,760,600);
+    for (const r of ripples) {
+      const wave = Math.sin(r.x*.032+r.y*.12-time*1.6);
+      const x = r.x + 5*wave;
+      ctx.globalAlpha = r.fade*(.5+.37*wave);
+      path([[x,r.y,-30],[x+r.length,r.y,-30]],'#86dbfb',1.5);
+    }
+    for (const place of places) {
+      for (let i=0;i<3;i++) {
+        const phase = (time*.25+i/3)%1;
+        const crest = place.layer(1.01+phase*.25,-30);
+        ctx.globalAlpha = .47*Math.sin(Math.PI*phase);
+        path([...crest,crest[0]],'#93eaff',1.5);
+      }
+    }
+    ctx.globalAlpha = 1;
+    fleet.forEach(({offset,size}) => sail(offset+time*tau/86,size,time));
+    ctx.drawImage(land,0,0,760,600);
+    beacon(time);
+  }
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const pause = atlas.querySelector('[data-motion]');
+  const library = document.querySelector('.atlas-library');
+  let paused = motion.matches, visible = true, last = 0;
+
+  function tick(now) {
+    frame = null;
+    if (!visible || document.hidden || (library && library.open)) return;
+    const moving = angle !== turn;
+    if (!moving && paused) return;
+    if (moving || now-last >= 1000/30 - 1) {
+      if (!paused && last) time += Math.min(.1,(now-last)/1000);
+      last = now;
+      if (moving) {
+        angle += (turn-angle)*.24;
+        if (motion.matches || Math.abs(turn-angle)<.002) angle=turn;
+        paintLand();
+      }
+      draw();
+    }
+    if (!paused || angle !== turn) frame = requestAnimationFrame(tick);
+  }
+  function restart() {
+    cancelAnimationFrame(frame);
+    last = 0;
+    pause.textContent = paused ? 'Play' : 'Pause';
+    pause.setAttribute('aria-label',pause.textContent+' island animation');
+    frame = requestAnimationFrame(tick);
+  }
+  pause.onclick = () => { paused = !paused; restart(); };
+  motion.addEventListener('change', () => { paused = motion.matches; restart(); });
+  document.addEventListener('visibilitychange',restart);
+  if (library) library.addEventListener('close',restart);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      restart();
+    }).observe(canvas);
   }
   function resize() {
     const scale = Math.min(2,canvas.clientWidth*devicePixelRatio/760);
-    canvas.width = Math.round(760*scale);
-    canvas.height = Math.round(600*scale);
-    ctx.setTransform(scale,0,0,scale,0,0);
+    canvas.width = land.width = Math.round(760*scale);
+    canvas.height = land.height = Math.round(600*scale);
+    for (const layer of [surface,terrain]) layer.setTransform(canvas.width/760,0,0,canvas.height/600,0,0);
+    paintLand();
     draw();
   }
   resize();
+  restart();
   window.addEventListener('resize',resize);
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   function rotate(next) {
     turn = Math.max(-.32,Math.min(.32,next));
-    cancelAnimationFrame(frame);
-    function tick() {
-      angle += (turn-angle)*.24;
-      if (motion.matches || Math.abs(turn-angle)<.002) angle=turn;
-      else frame=requestAnimationFrame(tick);
+    if (turn === angle) {
+      paintLand();
       draw();
-    }
-    tick();
+    } else if (!frame) frame = requestAnimationFrame(tick);
   }
   const cases = atlas.querySelectorAll('[data-case]');
   let current=0;
