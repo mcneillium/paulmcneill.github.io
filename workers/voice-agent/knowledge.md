@@ -5,8 +5,8 @@ research, CV, consultancy page and the Voice case study), 11 December 2026. Only
 be stated as fact.
 
 ## Who Paul is
-- Paul Martin McNeill is an AI engineer, web developer and data analyst based
-  on the island of Ireland, with over 15 years across IT, data and engineering.
+- Paul Martin McNeill is an AI consultant and engineer based
+  in Northern Ireland, with over 15 years across IT, data and engineering.
 - He builds LLM-powered tools, web platforms and analytics for healthcare,
   accessibility and day-to-day operations.
 - He is open to AI engineering and data roles, and to freelance or short-term
@@ -62,7 +62,7 @@ be stated as fact.
   a searchable assistant built on a business's approved documents, tested
   against real questions; and hands-on staff training on the work people
   actually do. He starts with one task and a small pilot, agrees how to judge
-  it, and says so if AI is not the answer. No prices are published; enquiries
+  it, and says so if AI is not the answer. He counts time spent reviewing and correcting output, and helps staff decide how to use any time saved. No prices are published; enquiries
   go by email through "Get in touch".
 - Before AI, he took Platinum Support and Care Services, a domiciliary care
   company with more than 90 staff, from paper to a bespoke hybrid cloud system

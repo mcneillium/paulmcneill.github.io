@@ -1,0 +1,19 @@
+# Illustrative pilot designs. These are proposals, not results from client projects.
+- team: Reporting
+  task: Weekly management report
+  before: An analyst copies figures between spreadsheets and writes a commentary from scratch.
+  change: I automate the totals and flag missing entries. AI drafts a summary from the checked figures and links each claim to its source.
+  role: The analyst verifies the figures, investigates unusual changes and recommends what to do next.
+  measure: Time to sign-off, corrections and issues investigated.
+- team: Support
+  task: Repeat customer questions
+  before: An adviser searches several policy documents and types out the same guidance for each customer.
+  change: I build an assistant that finds the relevant passage in approved guidance and drafts a reply. If the answer is missing, it flags the question for a colleague.
+  role: The adviser checks the source before sending, handles unusual cases and improves guidance that customers find confusing.
+  measure: Time per resolved enquiry, reopened cases and incorrect advice.
+- team: Operations
+  task: Following up meetings
+  before: A coordinator rereads notes, types up actions and chases people for missing deadlines.
+  change: I set up an AI draft of the actions, owners and dates from approved notes. Missing details stay blank for the team to confirm.
+  role: The coordinator confirms commitments, spots delays and helps colleagues resolve problems before the next meeting.
+  measure: Time spent on minutes, missed actions and overdue commitments.

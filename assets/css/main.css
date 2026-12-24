@@ -4023,3 +4023,39 @@ body:has(.atlas) .chat-fab { bottom: 1rem; }
   .atlas__tools:not([hidden]) { margin-top: .8rem; gap: .25rem; }
   body:has(.atlas) .chat-fab { padding: .8rem; right: .5rem; bottom: .5rem; }
 }
+
+/* Business consultancy */
+.advisory__intro, .advisory__steps { display: grid; gap: clamp(1.5rem, 4vw, 4rem); }
+.advisory__intro { align-items: center; margin-top: 1rem; }
+.advisory .post__title { font-size: clamp(2.3rem,4.4vw,3.9rem); letter-spacing: -.05em; }
+.advisory em { font-family: var(--font-serif); color: var(--accent); font-weight: 400; }
+.advisory p { max-width: 68ch; color: var(--text-dim); line-height: 1.6; margin: .4rem 0 1rem; }
+.advisory .post__subtitle { color: var(--text); font-size: clamp(1.1rem,1.55vw,1.4rem); margin-top: 1.4rem; }
+.advisory__example { padding: clamp(1rem,2.5vw,2rem); background: var(--bg-raised); border: 1px solid var(--border-strong); border-radius: var(--radius); }
+.advisory__example p { font-size: .95rem; }
+.advisory__example p:last-child { margin-bottom: 0; }
+.advisory__example h2 { font: 500 clamp(1.4rem,2vw,1.9rem)/1.15 var(--font-display); letter-spacing: -.035em; margin: 1.3rem 0 .6rem; }
+.advisory__example h3 { font: 600 1rem var(--font-display); margin: 0; }
+.advisory__options { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .85rem; }
+.advisory__options button { padding: .5rem .85rem; font-size: .9rem; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); min-height: 44px; }
+.advisory__options button:hover { border-color: var(--accent); }
+.advisory__options [aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.advisory__section { border-top: 1px solid var(--border-strong); padding-block: clamp(1.7rem,4vw,3rem); }
+.advisory__section h2 { font: 500 clamp(1.75rem,3.4vw,3rem)/1.12 var(--font-display); letter-spacing: -.045em; margin: 0 0 1.25rem; }
+.advisory__steps { margin: 0; padding: 0; list-style-position: inside; }
+.advisory__steps h3 { display: inline; font: 500 1.18rem var(--font-display); }
+.advisory__steps li::marker { color: var(--accent); font-family: var(--font-mono); }
+.advisory__section a:not(.btn) { text-decoration: underline; text-underline-offset: .22em; }
+.advisory__section summary { cursor: pointer; padding: .9rem 0; font-weight: 500; border-top: 1px solid var(--border); }
+.advisory__section summary::marker { color: var(--accent); }
+.advisory .directory { padding-bottom: 3rem; }
+@media (min-width: 900px) {
+  .advisory__intro { grid-template-columns: 1fr 1fr; }
+  .advisory__steps { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .atlas h1 em { display: block; }
+  .atlas h1 { font-size: clamp(3rem,5.45vw,5rem); }
+}
+@media (max-width: 600px) {
+  .advisory__options { gap: .3rem; }
+  .advisory__options button { padding-inline: .4rem; font-size: .8rem; flex: 1; }
+}

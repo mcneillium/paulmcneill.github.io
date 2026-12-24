@@ -1,11 +1,11 @@
 {
-  "built_at": "2026-12-11T03:18:44.759Z",
+  "built_at": "2026-12-24T12:03:22.162Z",
   "embedding_model": null,
   "chunks": [
     {
       "id": "profile.bio",
       "category": "profile",
-      "text": "Paul Martin McNeill: AI engineer, web developer and data analyst based on the island of Ireland, with over 15 years across IT, data and engineering. Builds machine learning forecasting tools, web platforms and analytics for water infrastructure, healthcare, accessibility and day-to-day operations. Studying for an MSc in Artificial Intelligence at Queen’s University Belfast (due 2027); holds a First-Class BSc (Hons) in Computer Science from The Open University and has completed M816 Data Management, a postgraduate Open University module. AI engineer, web developer and data analyst with over 15 years across IT, database systems and applied data work. On a consultancy contract with a UK water utility, builds the platform and machine learning models used to forecast leakage across more than 1,250 district metered areas. Other work includes care analytics and an AI-enhanced care app on synthetic data, AI accessibility tools such as a predictive AAC app for non-verbal users, and two reproducible research studies on public data. Studying for an MSc in Artificial Intelligence at Queen’s University Belfast (due 2027); holds a First-Class BSc (Hons) in Computer Science from The Open University (2025) and has completed the Open University’s postgraduate M816 Data Management module. Works with Python, deep learning and data engineering, including TensorFlow, PyTorch and scikit-learn, and cloud platforms including GCP, AWS and Azure.",
+      "text": "Paul Martin McNeill: AI consultant and engineer based in Northern Ireland, with over 15 years across IT, data and engineering. Helps teams automate routine reporting, use AI for first drafts and check the results. Builds machine learning forecasting tools, web platforms and analytics for water infrastructure, healthcare, accessibility and day-to-day operations. Studying for an MSc in Artificial Intelligence at Queen’s University Belfast (due 2027); holds a First-Class BSc (Hons) in Computer Science from The Open University and has completed M816 Data Management, a postgraduate Open University module. AI consultant and engineer with over 15 years across IT, database systems and applied data work. Works with staff to identify repetitive tasks, test a small change and decide how to use the time saved. On a consultancy contract with a UK water utility, builds the platform and machine learning models used to forecast leakage across more than 1,250 district metered areas. Other work includes care analytics and an AI-enhanced care app on synthetic data, AI accessibility tools such as a predictive AAC app for non-verbal users, and reproducible research studies on public data. Studying for an MSc in Artificial Intelligence at Queen’s University Belfast (due 2027); holds a First-Class BSc (Hons) in Computer Science from The Open University (2025) and has completed the Open University’s postgraduate M816 Data Management module. Works with Python, deep learning and data engineering, including TensorFlow, PyTorch and scikit-learn, and cloud platforms including GCP, AWS and Azure.",
       "keywords": [
         "paul",
         "about",
@@ -14,7 +14,7 @@
         "background",
         "northern ireland"
       ],
-      "tokens": 215
+      "tokens": 239
     },
     {
       "id": "profile.current",
@@ -32,7 +32,7 @@
     {
       "id": "profile.availability",
       "category": "hiring",
-      "text": "Availability: Currently open to AI engineering, ML, and full-stack web opportunities: full-time, contract or freelance.",
+      "text": "Availability: Available for AI consultancy, staff training and engineering roles.",
       "keywords": [
         "hire",
         "available",
@@ -43,7 +43,7 @@
         "contract",
         "looking for work"
       ],
-      "tokens": 15
+      "tokens": 10
     },
     {
       "id": "profile.contact",
@@ -243,12 +243,12 @@
     {
       "id": "proj.0",
       "category": "project",
-      "text": "Project: Leonida Life Category: Web Engineering An unofficial GTA 6 companion app by ELPABLO Studios. A full-window map of Leonida with an in-game phone: find pins, tick off collectibles and keep a playthrough for Jason and Lucia. Tech: JavaScript, Progressive web app, Offline maps Demo: /projects/leonida-life/play.html",
+      "text": "Project: Leonida Life Category: Web Engineering I developed Lens and Intel for this unofficial GTA VI companion. Scan a mission objective, ask which place is nearest a landmark, then follow the answer onto the offline map. Tech: On-device machine learning, Computer vision, Offline maps Demo: /projects/leonida-life/play.html",
       "keywords": [
         "leonida life",
         "web engineering",
-        "javascript",
-        "progressive web app",
+        "on-device machine learning",
+        "computer vision",
         "offline maps",
         "project",
         "work",
@@ -279,6 +279,25 @@
     {
       "id": "proj.2",
       "category": "project",
+      "text": "Project: Riverwatch NI Category: AI + Environment Impact: 39 to 56% less error than 'no change', 24 hours ahead, on 2024 to 2026 data, across 19 rivers River level outlooks for Northern Ireland rivers, 1 to 24 hours ahead, with a likely range and a plain account of how reliable each river's outlook has been. Tech: Python, scikit-learn, PyTorch, Forecasting, Progressive web app GitHub: https://github.com/mcneillium/riverwatch-ni Demo: https://mcneillium.github.io/riverwatch-ni/",
+      "keywords": [
+        "riverwatch ni",
+        "ai + environment",
+        "python",
+        "scikit-learn",
+        "pytorch",
+        "forecasting",
+        "progressive web app",
+        "project",
+        "work",
+        "built",
+        "shipped"
+      ],
+      "tokens": 67
+    },
+    {
+      "id": "proj.3",
+      "category": "project",
       "text": "Project: AI-Powered AAC App Category: AI Accessibility Impact: Predictive AI assistive communication for non-verbal users Mobile + caregiver dashboard that combines on-device prediction, scene understanding, and real-time monitoring for non-verbal users. Tech: React Native, Firebase, LLMs, AAC, Healthcare GitHub: https://github.com/mcneillium/ai-powered-aac-app Demo: /demos/aac-app/",
       "keywords": [
         "ai-powered aac app",
@@ -296,7 +315,7 @@
       "tokens": 42
     },
     {
-      "id": "proj.3",
+      "id": "proj.4",
       "category": "project",
       "text": "Project: Aurora Care Management: AI-Enhanced Category: AI + Healthcare Impact: NEWS2 alerts, explainable risk and a plain-English assistant, with 93 tests Django care-management app with live NEWS2 vitals monitoring, an explainable admission-risk model, a question-answering assistant, care-team messaging and analytics. All data synthetic. Tech: Django, scikit-learn, Explainable AI, Healthcare",
       "keywords": [
@@ -314,7 +333,7 @@
       "tokens": 49
     },
     {
-      "id": "proj.4",
+      "id": "proj.5",
       "category": "project",
       "text": "Project: McNeillium_AI: A Checked Video Pipeline Category: AI Engineering Impact: Six fact-checked explainers of my own work, built end to end Claude-scripted, ElevenLabs-narrated explainer videos assembled with Playwright and FFmpeg, with automated audio, transcript and fact checks. Tech: Python, Claude API, ElevenLabs, FFmpeg GitHub: https://github.com/mcneillium/McNeillium_AI",
       "keywords": [
@@ -332,7 +351,7 @@
       "tokens": 45
     },
     {
-      "id": "proj.5",
+      "id": "proj.6",
       "category": "project",
       "text": "Project: Aurora Domiciliary Care: Power BI Analytics Category: Data Analytics Impact: Models visits, workforce and finance using synthetic care data Power BI analytics for a fictional Northern Ireland home-care provider: operations, finance, workforce and compliance on a synthetic 16-table dataset. Tech: Power BI, DAX, Power Query, Synthetic data GitHub: https://github.com/mcneillium/Aurora-Domiciliary-Care",
       "keywords": [
@@ -350,7 +369,7 @@
       "tokens": 50
     },
     {
-      "id": "proj.6",
+      "id": "proj.7",
       "category": "project",
       "text": "Project: CRM Reporting: Industrial Temps Category: Data Analytics Impact: Consolidated 6+ disconnected sources into a single live dashboard Recruitment agency, 2018 to 2019: CRM data from more than six sources brought into one live dashboard, with validation rules, audit queries and staff training. Tech: Data quality, Power Query, Access, Recruitment",
       "keywords": [
@@ -368,7 +387,7 @@
       "tokens": 50
     },
     {
-      "id": "proj.7",
+      "id": "proj.8",
       "category": "project",
       "text": "Project: AI Assistant (fine-tuned GPT-2) Category: AI Engineering Impact: Held-out perplexity 48–66% below untuned GPT-2 on 3 dialogue datasets (2026) GPT-2 fine-tuned for conversation with Hugging Face Transformers, served through one Flask API to web, desktop, Streamlit and React clients. Revisited in 2026: a sampling bug fixed, held-out evaluation, and retraining on three dialogue datasets. Tech: Transformers, Fine-tuning, Evaluation, Flask GitHub: https://github.com/mcneillium/AI_Assistant",
       "keywords": [
@@ -386,7 +405,7 @@
       "tokens": 62
     },
     {
-      "id": "proj.8",
+      "id": "proj.9",
       "category": "project",
       "text": "Project: Custom CRM Category: Web Engineering Impact: Full CRM with a live demo that needs no server Companies, contacts, a deal pipeline, an activity log, tasks and a dashboard. TypeScript on Node.js and PostgreSQL; the demo runs PostgreSQL in your browser. Tech: TypeScript, Node.js, PostgreSQL, React GitHub: https://github.com/mcneillium/custom-crm Demo: /demos/custom-crm/",
       "keywords": [
@@ -582,7 +601,7 @@
     {
       "id": "consulting.offer",
       "category": "consulting",
-      "text": "Consultancy for businesses (/consulting/): Paul helps small and medium businesses in Northern Ireland and the UK adopt AI and automate data work. Services: automating recurring reports (connecting spreadsheet and system exports, checking for missing or duplicate records, a repeatable pipeline with a list of exceptions); making internal knowledge easier to use (a searchable assistant built on approved documents, tested against real questions including ones the documents cannot answer); and hands-on staff training on the work they actually do (clear instructions, what information can be shared, spotting plausible mistakes). He starts with one task, agrees how to judge a small pilot, and says so if AI is not the answer. No packages or prices are published; enquiries go by email through \"Get in touch\".",
+      "text": "Consultancy for businesses (/consulting/): Paul helps small and medium businesses in Northern Ireland and the UK adopt AI and automate data work. Services: automating recurring reports (connecting spreadsheet and system exports, checking for missing or duplicate records, a repeatable pipeline with a list of exceptions); making internal knowledge easier to use (a searchable assistant built on approved documents, tested against real questions including ones the documents cannot answer); and hands-on staff training on the work they actually do (clear instructions, what information can be shared, spotting plausible mistakes). He starts with one task, agrees how to judge a small pilot and measures review time and mistakes. Staff choose what to do with time saved. He recommends simpler automation where appropriate. No packages or prices are published; enquiries go by email through \"Get in touch\".",
       "keywords": [
         "consultancy",
         "consulting",
@@ -593,6 +612,9 @@
         "hire",
         "services",
         "help",
+        "repetitive",
+        "productivity",
+        "admin",
         "adopt",
         "adoption",
         "automation",
@@ -604,7 +626,7 @@
         "freelance",
         "client"
       ],
-      "tokens": 123
+      "tokens": 134
     },
     {
       "id": "consulting.cloud",

@@ -3,10 +3,10 @@
     <p class="atlas__name">Paul Martin McNeill <span>Northern Ireland</span></p>
     <div aria-live="polite" aria-atomic="true">
       <div data-place="home">
-        <h1>Applied AI<br> &amp; <em>research</em></h1>
-        <p>I build models to forecast water leakage and river levels. My research tests how well those models hold up when conditions change.</p>
+        <h1>AI <em>consultant</em></h1>
+        <p>I automate repetitive reporting and train teams to use AI for routine enquiries, so staff can spend more time solving customers’ problems.</p>
         <div class="atlas__actions">
-          <a class="btn btn-primary" href="#projects" data-visit="projects">Explore projects {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
+          <a class="btn btn-primary" href="{{ '/consulting/' | relative_url }}">How I can help {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
           <a class="btn btn-outline" href="{{ '/cv/' | relative_url }}">View CV</a>
         </div>
       </div>
@@ -39,7 +39,7 @@
       </div>
       <div data-place="contact" hidden>
         <h2>Get in touch</h2>
-        <p>For engineering roles, consultancy or research collaborations, email me or connect on LinkedIn.</p>
+        <p>Which task keeps eating into your week? Tell me who does it and what they could do with the time back.</p>
         <div class="atlas__actions">
           <a class="btn btn-primary" href="mailto:{{ site.email }}">Email Paul ↗</a>
           {% for s in site.social %}{% if s.title == "linkedin" %}<a class="btn btn-outline" href="{{ s.url }}">LinkedIn ↗</a>{% endif %}{% endfor %}
@@ -52,14 +52,14 @@
       </div>
       <div data-place="about" hidden>
         <h2>About Paul</h2>
-        <p>I’m a data solutions and AI consultant studying for an MSc in Artificial Intelligence at Queen’s University Belfast. I hold a first-class degree in Computer Science from The Open University.</p>
+        <p>I’m a data solutions and AI consultant studying for an MSc in Artificial Intelligence at Queen’s University Belfast. I build forecasting tools for a UK water utility and train teams to use new systems.</p>
         <a class="btn btn-primary" href="#about">More about me</a>
       </div>
     </div>
     <nav class="atlas__links" aria-label="Portfolio shortcuts">
       <a href="#portfolioIndex">Full index</a>
       <a href="#timeline" data-visit="timeline">Experience</a>
-      <a href="{{ '/consulting/' | relative_url }}">Consultancy</a>
+      <a href="#projects" data-visit="projects">Projects</a>
     </nav>
   </div>
   <div class="atlas__world">

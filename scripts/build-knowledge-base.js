@@ -181,10 +181,10 @@ push('consulting.offer', 'consulting',
   'against real questions including ones the documents cannot answer); and hands-on staff ' +
   'training on the work they actually do (clear instructions, what information can be ' +
   'shared, spotting plausible mistakes). He starts with one task, agrees how to judge a ' +
-  'small pilot, and says so if AI is not the answer. No packages or prices are published; ' +
+  'small pilot and measures review time and mistakes. Staff choose what to do with time saved. He recommends simpler automation where appropriate. No packages or prices are published; ' +
   'enquiries go by email through "Get in touch".',
   ['consultancy', 'consulting', 'consultant', 'business', 'businesses', 'sme', 'hire',
-    'services', 'help', 'adopt', 'adoption', 'automation', 'training', 'workshop', 'pilot',
+    'services', 'help', 'repetitive', 'productivity', 'admin', 'adopt', 'adoption', 'automation', 'training', 'workshop', 'pilot',
     'price', 'cost', 'freelance', 'client']);
 if (data.transition) {
   const t = data.transition;

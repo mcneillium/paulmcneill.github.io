@@ -3,8 +3,8 @@
 # easier to extend.
 
 bio_short: >-
-  AI engineer, web developer and data analyst based on the island of Ireland,
-  with over 15 years across IT, data and engineering. Builds machine learning
+  AI consultant and engineer based in Northern Ireland,
+  with over 15 years across IT, data and engineering. Helps teams automate routine reporting, use AI for first drafts and check the results. Builds machine learning
   forecasting tools, web platforms and analytics for water infrastructure,
   healthcare, accessibility and day-to-day operations. Studying for an MSc in
   Artificial Intelligence at Queen’s University Belfast (due 2027); holds a
@@ -12,13 +12,13 @@ bio_short: >-
   completed M816 Data Management, a postgraduate Open University module.
 
 bio_long: >-
-  AI engineer, web developer and data analyst with over 15 years across
-  IT, database systems and applied data work. On a consultancy contract
+  AI consultant and engineer with over 15 years across
+  IT, database systems and applied data work. Works with staff to identify repetitive tasks, test a small change and decide how to use the time saved. On a consultancy contract
   with a UK water utility, builds the platform and machine learning models
   used to forecast leakage across more than 1,250 district metered areas.
   Other work includes care analytics and an AI-enhanced care app on synthetic data, AI
   accessibility tools such as a predictive AAC app for non-verbal users,
-  and two reproducible research studies on public data. Studying for an MSc
+  and reproducible research studies on public data. Studying for an MSc
   in Artificial Intelligence at Queen’s University Belfast (due 2027); holds
   a First-Class BSc (Hons) in Computer Science from The Open University (2025) and
   has completed the Open University’s postgraduate M816 Data Management
@@ -56,8 +56,7 @@ contact:
   stackoverflow: "https://stackoverflow.com/users/mcneillium"
 
 availability: >-
-  Currently open to AI engineering, ML, and full-stack web
-  opportunities: full-time, contract or freelance.
+  Available for AI consultancy, staff training and engineering roles.
 
 # What I'm learning right now. Surfaces in the About section.
 # `status` accepts: in progress, experimenting, learning, finished

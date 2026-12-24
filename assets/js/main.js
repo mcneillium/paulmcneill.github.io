@@ -776,3 +776,20 @@
     drag=null;
   });
 })();
+
+/* The three pilot examples remain readable without JavaScript. */
+(() => {
+  const options = document.querySelector('.advisory__options');
+  if (!options) return;
+  const buttons = options.querySelectorAll('button');
+  function choose(active) {
+    buttons.forEach(button => {
+      const selected = button === active;
+      button.setAttribute('aria-pressed', String(selected));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+    });
+  }
+  buttons.forEach(button => button.addEventListener('click', () => choose(button)));
+  choose(buttons[0]);
+  options.hidden = false;
+})();
