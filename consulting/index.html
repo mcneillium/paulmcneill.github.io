@@ -14,9 +14,24 @@ description: "I help teams reduce repetitive admin, automate reports and use AI 
       <div>
         <span class="eyebrow">Paul McNeill · AI consultant · Northern Ireland</span>
         <h1 class="post__title">Less time on admin.<br><em>More time for customers.</em></h1>
-        <p class="post__subtitle">If your team spends Friday compiling reports, what would you like them to do with that time instead?</p>
-        <p>I work with the people doing the job to automate repetitive steps, test where AI helps and train the team to check its work.</p>
+        <p class="post__subtitle">I help teams use AI to draft reports, answer routine questions and follow up meetings.</p>
+        <p>We test one task together. I train your team to check the output and measure how much time they gain for customers.</p>
         <a class="btn btn-primary" href="mailto:{{ site.email }}?subject=AI%20pilot%20for%20my%20team&amp;body=The%20task%20we%20repeat%20is%20%0AHow%20often%20we%20do%20it%3A%20%0AWhat%20we%20would%20like%20more%20time%20for%3A%20">Tell me about a task {% include icon.html name="arrow-up-right" class="icon icon--sm" %}</a>
+        <details class="trial" hidden>
+          <summary>How much time could you free up?</summary>
+          <p>Enter minutes per task, including checks and corrections.</p>
+          <div class="trial__inputs">
+            <label>Tasks per week<input type="number" min="1" max="100000" required value="10"></label>
+            <label>Minutes now<input type="number" min="1" max="10080" required value="30"></label>
+            <label>Minutes in trial<input type="number" min="1" max="10080" required value="24"></label>
+          </div>
+          <div class="trial__chart" aria-label="Weekly totals" role="group">
+            <div>Now <span><i></i></span><b></b></div>
+            <div>Trial <span><i></i></span><b></b></div>
+          </div>
+          <output aria-live="polite"></output>
+          <small>Illustrative estimate only. Excludes setup and training.</small>
+        </details>
       </div>
       <section class="advisory__example" aria-label="Example pilots">
         <span class="eyebrow">Example pilots</span>
@@ -25,16 +40,19 @@ description: "I help teams reduce repetitive admin, automate reports and use AI 
           <button type="button" aria-controls="pilot-{{ forloop.index }}" aria-pressed="{{ forloop.first }}">{{ example.team }}</button>
           {% endfor %}
         </div>
-        <div aria-live="polite" aria-atomic="true">
+        <div>
           {% for example in site.data.consulting %}
           <article id="pilot-{{ forloop.index }}">
             <h2>{{ example.task }}</h2>
+            <p>{{ example.before }}</p>
             {% assign example_key = example.team | downcase %}
             {% include plate.html key=example_key compact=true %}
-            <p>{{ example.before }}</p>
-            <h3>What I’d change</h3><p>{{ example.change }}</p>
-            <h3>Where people make the difference</h3><p>{{ example.role }}</p>
-            <h3>What we’d measure</h3><p>{{ example.measure }}</p>
+            <h3>Time for {{ example.focus }}</h3><p>{{ example.role }}</p>
+            <details>
+              <summary>How I’d test this pilot</summary>
+              <p>{{ example.change }}</p>
+              <h3>What we’d measure</h3><p>{{ example.measure }}</p>
+            </details>
           </article>
           {% endfor %}
         </div>

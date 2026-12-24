@@ -880,3 +880,38 @@
     show(0);
   });
 })();
+
+// Estimate a weekly workload locally. Only compare complete, valid inputs.
+(() => {
+  const trial = document.querySelector('.trial');
+  if (!trial) return;
+  const fields = [...trial.querySelectorAll('input')];
+  const chart = trial.querySelector('.trial__chart');
+  const result = trial.querySelector('output');
+  function duration(minutes) {
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    return [h && h.toLocaleString('en-GB') + 'h', m && m + 'm'].filter(Boolean).join(' ');
+  }
+  function update() {
+    const invalid = fields.find(field => !field.validity.valid);
+    chart.hidden = !!invalid;
+    if (invalid) {
+      result.textContent = invalid.labels[0].textContent + ' must be a whole number from 1 to ' + invalid.max + '.';
+      return;
+    }
+    const [tasks, now, test] = fields.map(field => field.valueAsNumber);
+    const times = [now * tasks, test * tasks];
+    const difference = times[0] - times[1];
+    [...chart.children].forEach((row, i) => {
+      row.querySelector('i').style.width = 100 * times[i] / Math.max(...times) + '%';
+      row.querySelector('b').textContent = duration(times[i]);
+    });
+    result.textContent = difference === 0 ? 'No change in weekly workload' :
+      duration(Math.abs(difference)) + (difference > 0 ? ' less' : ' more') + ' work per week';
+  }
+  trial.addEventListener('input', update);
+  update();
+  trial.open = matchMedia('(min-width: 900px)').matches;
+  trial.hidden = false;
+})();
