@@ -1,6 +1,6 @@
 {% assign plate = site.data.plates[include.key] %}
 {% if plate %}
-<figure class="plate{% if include.compact %} plate--compact{% endif %}">
+<figure data-walkthrough="{% if plate.parallel %}Example{% else %}Step{% endif %}" class="plate{% if include.compact %} plate--compact{% endif %}">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 166" aria-hidden="true" focusable="false">
     <defs>
       <pattern id="dots-{{ include.key }}" width="16" height="16" patternUnits="userSpaceOnUse">
@@ -13,6 +13,12 @@
       <path d="M106 110L218 110 M260 110L369 110" stroke-dasharray="2 6"/>
       {% unless plate.parallel %}<path d="M156 104l7 6-7 6m160-12 7 6-7 6" stroke="#f2dcac"/>{% endunless %}
     </g>
+    {% unless plate.parallel %}
+      <g class="plate__trail" aria-hidden="true">
+        <circle cx="138" cy="110" r="4" fill="#63dfd1"/>
+        <circle cx="298" cy="110" r="4" fill="#b79aff"/>
+      </g>
+    {% endunless %}
     {% for motif in plate.art %}
       <g transform="translate({{ forloop.index0 | times: 160 | plus: 80 }},110)" stroke-linejoin="round" stroke-linecap="round" class="plate__scene plate__scene--{{ forloop.index }}">
         <ellipse cy="22" rx="64" ry="20" fill="#060e20" opacity=".65"/>
@@ -21,15 +27,27 @@
         <path d="M-59 0L0-24 59 0 0 24Z" fill="#233858" stroke="currentColor" stroke-width="1.5"/>
         <path d="M-40 0L0-16 40 0 0 16Z" fill="currentColor" opacity=".13"/>
         <path d="M-43 13l12 5" stroke="currentColor" stroke-width="2"/>
-        <g stroke="#101e37" stroke-width="2.5">
+        <g class="plate__object" data-object="{{ motif }}" stroke="#101e37" stroke-width="2.5">
           {% include motif.html kind=motif %}
         </g>
       </g>
     {% endfor %}
   </svg>
   <figcaption>
-    <span class="plate__labels">{% for label in plate.labels %}<span>{{ label }}</span>{% endfor %}</span>
-    {% unless include.compact %}<span class="plate__caption">{{ plate.caption }}</span>{% endunless %}
+    <span class="plate__labels" role="group" aria-label="{% if plate.parallel %}Compare examples{% else %}Walkthrough steps{% endif %}">
+      {% for label in plate.labels %}<button type="button" disabled>{{ label }}<span class="plate__timer" aria-hidden="true"></span></button>{% endfor %}
+    </span>
+    <span class="plate__caption">{{ plate.caption }}</span>
+    <noscript>{% for step in plate.steps %}<span class="plate__caption">{{ step | escape }}</span>{% endfor %}</noscript>
+    <span class="plate__reader" hidden>
+      <span class="plate__controls">
+        <span class="plate__position"></span>
+        <button type="button" data-play>Play</button>
+      </span>
+      <span class="plate__notes" aria-live="off" aria-atomic="true">
+        {% for step in plate.steps %}<span>{{ step | escape }}</span>{% endfor %}
+      </span>
+    </span>
   </figcaption>
 </figure>
 {% endif %}

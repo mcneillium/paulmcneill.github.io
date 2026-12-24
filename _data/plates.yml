@@ -1,88 +1,172 @@
-# Each plate pairs three accessible labels with a short explanation.
+# Keep labels, illustrations and step text in the same order. Parallel examples have no connecting arrows.
 leakage-intelligence-platform:
+  steps:
+    - Each week the pipeline combines water flows, weather and operational records for each metered area.
+    - Models forecast leakage over the coming weeks. I test them against later readings and simple baselines.
+    - Planners compare areas on the map to decide where to send leak detection crews.
   art: [water, forecast, map]
   labels: [Flow readings, Forecast, Crew planning]
   caption: Weekly flow data helps planners decide where to send leak detection crews.
 ai-aac-app:
+  steps:
+    - Select a tile on the communication board to start a phrase.
+    - The device suggests words based on what you’ve selected. Pick one or keep building the phrase yourself.
+    - Check the whole phrase, then press Speak when you’re ready for the device to read it aloud.
   art: [tiles, chat, audio]
   labels: [Pick a tile, Choose words, Speak]
   caption: The board suggests words as you build a phrase. You decide what it says aloud.
 aurora-nhs-transformation:
+  steps:
+    - Start with fictional care visits. Each record describes part of a home-care service.
+    - The Power BI model links visits to the people, teams and other records in the synthetic dataset.
+    - Compare visits, staffing and costs in the report. The same model supplies all six pages.
   art: [care, database, chart]
   labels: [Care visits, Data model, Power BI]
   caption: Synthetic visit records feed a shared model for comparing care activity across teams.
 ai-social-healthcare-platform:
+  steps:
+    - In this simulation, new vital signs update a patient’s chart and NEWS2 score.
+    - A separate model estimates the risk of hospital admission within 30 days and shows what drove that estimate.
+    - The care team can inspect the readings and discuss the case alongside the alert. All records are synthetic.
   art: [pulse, forecast, care]
   labels: [Vital signs, Risk estimate, Team review]
   caption: In this simulation, a care team can inspect the readings behind a risk estimate.
 ai-assistant:
+  steps:
+    - Split conversations into turns and label each speaker. Hold back complete conversations for testing.
+    - Fine-tune GPT-2 on dialogue, then compare its predictions with the original model on those unseen conversations.
+    - One Flask API serves the web, desktop, Streamlit and React interfaces.
   art: [chat, model, screen]
   labels: [Dialogue, GPT-2, Apps]
   caption: The web, desktop, Streamlit and React apps all call the same model through one API.
 crm-reporting-industrial-temps:
+  steps:
+    - Combine recruitment records from more than six sources into a shared set of reporting tables.
+    - Validation rules and audit queries flag missing fields and inconsistent entries for staff to correct.
+    - Managers can follow candidates from sourcing to placement and see where people drop out.
   art: [files, check, chart]
   labels: [CRM exports, Data checks, Dashboard]
   caption: Checking the records first makes it easier to see where candidates leave the recruitment process.
 custom-crm:
+  steps:
+    - Start with a contact so the sales team knows who is involved in a potential sale.
+    - Move the deal through the pipeline. The system keeps its stage history for reporting.
+    - Link a task to the deal and assign an owner and due date. Overdue work appears in its own view.
   art: [people, board, calendar]
   labels: [Contacts, Deals, Follow-ups]
   caption: A sales team can see who owns a deal and what needs to happen next.
 mcneillium-ai-video-pipeline:
+  steps:
+    - Draft a script and trace its factual claims back to their sources.
+    - Generate the narration, transcribe each clip with Whisper and compare the words with the script.
+    - Assemble the visuals and narration with FFmpeg. Review the frames before packaging the video.
   art: [files, audio, film]
   labels: [Script, Narration, Video]
   caption: Fact checks and transcript comparisons help catch mistakes before publication.
 java-ticket-machine:
+  steps:
+    - Choose a fare. A standard ticket costs £10 and a student ticket costs £5.
+    - Enter a whole number from 1 to 20. For example, three student tickets cost £15.
+    - Confirm the purchase. The machine adds the £15 sale to its running total.
   art: [ticket, coins, check]
   labels: [Ticket type, Price, Purchase]
   caption: The total depends on the fare and the number of tickets requested.
 data-structures-python:
+  steps:
+    - Insert numbers into a binary search tree. An in-order walk visits the values in sorted order.
+    - In a directed graph, breadth-first search visits immediate neighbours before moving one step further out.
+    - A hash function chooses a slot for each key. If two keys share a slot, a chain keeps both entries.
   art: [tree, graph, table]
   labels: [Search tree, Graph, Hash table]
   caption: Three ways to organise data for searching, exploring connections and looking up keys.
   parallel: true
 cloud-data-management:
+  steps:
+    - In SQLite, a unique constraint on the email column rejects a second account with the same address.
+    - Try the same duplicate email in both stores. The app uses the same names and addresses for a fair comparison.
+    - In MongoDB, a unique index on the email field enforces the same rule across documents.
   art: [table, people, files]
   labels: [SQLite rows, Same users, MongoDB docs]
   caption: Storing the same users twice reveals where each database enforces its rules.
   parallel: true
 expense-tracker:
+  steps:
+    - Log a purchase with its date, category, amount and currency. The app saves it in a CSV file.
+    - Convert the amount to pounds using the example exchange rates built into the app. The rates are fixed.
+    - Group the converted amounts by category so every bar uses the same currency.
   art: [receipt, coins, chart]
   labels: [Expenses, Pounds, Categories]
   caption: Fixed example rates convert purchases to pounds before the app plots spending by category.
 research:
+  steps:
+    - Divide the river catchments into groups so the model can be tested away from its training region.
+    - Train on wetter catchments using only information available at forecast time.
+    - Test on drier catchments. In this study, the LSTM transferred less well than gradient boosting.
   art: [water, model, map]
   labels: [River data, Train a model, New regions]
   caption: Can a model trained on wetter rivers still give useful warnings in drier catchments?
 lab:
+  steps:
+    - Pick a word on the Voice board below to start a phrase.
+    - The prediction engine runs in your browser. Choose a suggested word or add another tile.
+    - Press Speak on the board to hear your completed phrase.
   art: [chat, model, audio]
   labels: [Enter a phrase, Predict, Speak]
   caption: Try the communication board to hear how a few selections become a spoken phrase.
 cv:
+  steps:
+    - I moved paper records into a shared database at a home-care provider and trained staff to use it.
+    - At a recruitment agency, I combined CRM data from more than six sources into a single dashboard.
+    - For a UK water utility, I build models that forecast leakage across more than 1,250 metered areas.
   art: [database, chart, forecast]
   labels: [Data systems, Reporting, Applied AI]
   caption: My work spans the systems that collect data, the reports that explain it and the models that forecast what comes next.
 privacy:
+  steps:
+    - Your browser remembers preferences such as your theme and accent colour on this device.
+    - When you submit a chat message, a Cloudflare Worker retrieves relevant portfolio passages to help answer it.
+    - The optional voice assistant connects to ElevenLabs after you choose to load it and accept its notice.
   art: [screen, chat, audio]
   labels: [This device, Text chat, Voice]
   caption: Display settings stay in your browser. Chat uses Cloudflare and the optional voice assistant uses ElevenLabs.
   parallel: true
 colophon:
+  steps:
+    - Project details live in shared data files. Each case study has its own text and links.
+    - Jekyll combines the data with Liquid templates to generate static HTML.
+    - GitHub Pages serves the files. Your browser adds interactions such as the island scene and this walkthrough.
   art: [files, code, screen]
   labels: [Content, Jekyll, Browser]
   caption: Jekyll combines the writing and templates into pages that GitHub Pages serves to your browser.
 lost:
+  steps:
+    - The address you followed doesn’t match a page on the site.
+    - Choose See projects below to open the project directory.
+    - Choose Back to home to return to the islands and explore from there.
   art: [map, beacon, island]
   labels: [Lost link, Find a route, Home]
   caption: Return to the islands to find projects, research and contact details.
 reporting:
+  steps:
+    - Bring this week’s spreadsheet exports together and flag missing records.
+    - Check totals with rules, then let AI draft a summary that links back to the figures.
+    - The analyst checks the draft, investigates unusual changes and recommends an action.
   art: [files, check, chart]
   labels: [Exports, Verify totals, Investigate]
   caption: Staff can spend more time explaining unusual figures.
 support:
+  steps:
+    - Find the passage in an approved policy that addresses the customer’s question.
+    - Draft a reply from that passage. Route unanswered questions to a colleague.
+    - The adviser checks the source, edits the reply and decides whether to send it.
   art: [files, chat, people]
   labels: [Policy, Draft reply, Staff review]
   caption: The adviser checks the answer before sending it.
 operations:
+  steps:
+    - Start with the approved notes from a team meeting.
+    - Extract actions and owners into a draft list. Leave missing information blank.
+    - The coordinator confirms dates with the team and follows up on overdue work.
   art: [chat, board, calendar]
   labels: [Notes, Actions, Deadlines]
   caption: The coordinator confirms who will do what and when.

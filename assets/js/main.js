@@ -797,3 +797,86 @@
   choose(buttons[0]);
   options.hidden = false;
 })();
+
+/* Illustrated walkthroughs. The active label's progress line is the clock. */
+(() => {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('[data-walkthrough]').forEach(figure => {
+    const buttons = [...figure.querySelectorAll('.plate__labels button')];
+    const notes = figure.querySelector('.plate__notes');
+    const scenes = figure.querySelectorAll('.plate__scene');
+    const play = figure.querySelector('[data-play]');
+    const count = figure.querySelector('.plate__position');
+    const caption = figure.querySelector('.plate__caption');
+    if (!buttons.length || notes.children.length !== buttons.length) return;
+
+    let current = 0;
+    let mode = motion.matches ? 'manual' : 'playing';
+    let visible = !('IntersectionObserver' in window);
+
+    function sync() {
+      const running = mode === 'playing' && visible && !document.hidden;
+      figure.classList.toggle('is-frozen', !visible || document.hidden || mode === 'paused');
+      figure.dataset.mode = mode;
+      notes.setAttribute('aria-live', running ? 'off' : 'polite');
+      play.textContent = motion.matches ? (current === buttons.length-1 ? 'Start again' : 'Next') :
+        mode === 'playing' ? 'Pause' : mode === 'ended' ? 'Replay' :
+        mode === 'paused' ? 'Resume' : 'Play';
+    }
+
+    function show(index) {
+      current = index;
+      sync();
+      figure.dataset.stage = String(index + 1);
+      count.textContent = figure.dataset.walkthrough + ' ' + (index+1) + ' of ' + buttons.length;
+      buttons.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === index));
+        scenes[i].classList.toggle('is-current', i === index);
+        notes.children[i].classList.toggle('is-current', i === index);
+      });
+    }
+
+    buttons.forEach((button, i) => {
+      button.disabled = false;
+      button.addEventListener('click', () => {
+        mode = 'manual';
+        show(i);
+      });
+      // Also let a pointer select the drawing above the keyboard-accessible label.
+      scenes[i].addEventListener('click', () => button.click());
+      button.querySelector('.plate__timer').addEventListener('animationend', () => {
+        if (mode !== 'playing' || current !== i) return;
+        if (i+1 < buttons.length) show(i+1);
+        else {
+          mode = 'ended';
+          sync();
+        }
+      });
+    });
+    play.addEventListener('click', () => {
+      if (motion.matches) {
+        show((current+1) % buttons.length);
+      } else if (mode === 'ended') {
+        mode = 'playing';
+        show(0);
+      } else {
+        mode = mode === 'playing' ? 'paused' : 'playing';
+        sync();
+      }
+    });
+    motion.addEventListener('change', () => {
+      mode = 'manual';
+      sync();
+    });
+    document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= .4;
+        sync();
+      }, { threshold: [0,.4] }).observe(figure);
+    }
+    caption.hidden = true;
+    figure.querySelector('.plate__reader').hidden = false;
+    show(0);
+  });
+})();

@@ -424,6 +424,26 @@ dialog h2 {
 .lens-test meter { display:block; width:100%; height:.95rem; margin:.35rem 0 .85rem; background:#384853; border:0; border-radius:.2rem; }
 .lens-test meter::-webkit-meter-bar { background:#384853; border:0; border-radius:.2rem; }
 .lens-test meter::-webkit-meter-optimum-value { background:var(--aqua); }
+.lens-steps { margin-top: 1.2rem; border-top: 1px solid #80ddcc44; }
+.lens-steps summary { padding: .85rem 0; cursor: pointer; color: var(--aqua); }
+.lens-steps ol { margin: 0; padding-left: 1.25rem; line-height: 1.5; }
+.lens-steps li { padding-bottom: .5rem; }
+.lens-steps li::marker { color: var(--aqua); }
+.lens-steps samp { display: block; font: .92rem/1.6 monospace; color: #c4d4da; background: #101a20; padding: .7rem; margin-bottom: 1rem; }
+.lens-steps mark { display: block; background: var(--aqua); color: #101a20; }
+.lens-steps mark::after { content: " \2713"; }
+@media (prefers-reduced-motion: no-preference) {
+  .lens-steps[open] samp { animation: lens-read 1.2s ease both; }
+  .lens-steps[open] mark { animation: lens-pick .55s 1.6s both; }
+  .lens-steps[open] mark::after { animation: lens-verify .4s 3.2s both; }
+  .lens-steps[open] li { animation: lens-focus 1.6s ease; }
+  .lens-steps[open] li:nth-child(2) { animation-delay: 1.6s; }
+  .lens-steps[open] li:last-child { animation-delay: 3.2s; }
+  @keyframes lens-read { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+  @keyframes lens-pick { from { color: #c4d4da; background: transparent; } }
+  @keyframes lens-verify { from { opacity: 0; } }
+  @keyframes lens-focus { 10%,85% { color: var(--aqua); } }
+}
 .lens-test meter::-moz-meter-bar { background:var(--aqua); }
 </style>
     <script defer src="./showcase/showcase.js"></script>
@@ -478,6 +498,15 @@ dialog h2 {
         <meter min="0" max="42" value="9" aria-label="Before the change">9 of 42</meter>
         <div>With the trained selector <strong>27 / 42</strong></div>
         <meter min="0" max="42" value="27" aria-label="With the trained selector">27 of 42</meter>
+        <details class="lens-steps">
+          <summary>How Lens finds the objective</summary>
+          <samp aria-hidden="true">Map<br><mark>Return to the motel</mark>Settings</samp>
+          <ol>
+            <li>Lens reads all the text on screen.</li>
+            <li>The selector picks the likely objective, here &ldquo;Return to the motel&rdquo;.</li>
+            <li>You check the words and correct any mistakes before opening the guide.</li>
+          </ol>
+        </details>
       </figure>
       <a class="text-link" style="min-height:44px" href="https://leonidalife.app/play.html#app/lens/objective">Try Lens</a>
       <p><img loading="lazy" width="270" height="480" style="max-width:100%;height:auto" src="./showcase/lens-example.webp" alt="Lens reading Return to the motel from an illustrated example on Android"></p>
