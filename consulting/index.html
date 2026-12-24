@@ -29,6 +29,8 @@ description: "I help teams reduce repetitive admin, automate reports and use AI 
           {% for example in site.data.consulting %}
           <article id="pilot-{{ forloop.index }}">
             <h2>{{ example.task }}</h2>
+            {% assign example_key = example.team | downcase %}
+            {% include plate.html key=example_key compact=true %}
             <p>{{ example.before }}</p>
             <h3>What I’d change</h3><p>{{ example.change }}</p>
             <h3>Where people make the difference</h3><p>{{ example.role }}</p>

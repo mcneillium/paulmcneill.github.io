@@ -16,14 +16,15 @@ scripts:
       {% include icon.html name="arrow-left" class="icon icon--xs" %}
       Back to home
     </a>
-    <span class="eyebrow">The Lab</span>
-    <h1 class="post__title">Models and agents, <em>live</em> in your browser</h1>
-    <p class="post__subtitle">
-      Working demos, not screenshots. The sentiment model, the word
-      predictor and the agent animation run on your device, and nothing you
-      type into them leaves the browser. The voice assistant is the one
-      exception: it runs on ElevenLabs, as its own notes explain.
-    </p>
+    <div class="reader-intro">
+      <div>
+        <span class="eyebrow">The Lab</span>
+        <h1 class="post__title">Try AI <em>in your browser</em></h1>
+        <p class="post__subtitle">Test a sentence, build a spoken phrase or follow an agent through a task. These demos run locally. The optional voice assistant connects to ElevenLabs when you load it.</p>
+      </div>
+      {% include plate.html key="lab" %}
+    </div>
+    <nav class="reader-links" aria-label="Choose a demo"><a href="#lab">Sentiment</a><a href="#voice">Word prediction</a><a href="#agent">Agent workflow</a><a href="#voice-agent">Voice assistant</a><a href="#lab-videos">Video tours</a></nav>
   </div>
 </header>
 

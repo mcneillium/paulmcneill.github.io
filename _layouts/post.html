@@ -23,10 +23,38 @@
             {% include icon.html name="arrow-left" class="icon icon--xs" %}
             {{ back_label }}
           </a>
-          <span class="eyebrow">{{ eyebrow_label }}</span>
-          <h1 class="post__title">{{ page.title }}</h1>
-          {% if page.subtitle %}<p class="post__subtitle">{{ page.subtitle }}</p>{% endif %}
-
+          {% assign plate_key = page.url | split: "/" | last %}
+          <div class="reader-intro">
+            <div>
+              <span class="eyebrow">{{ eyebrow_label }}</span>
+              <h1 class="post__title">{{ page.title }}</h1>
+              {% if page.subtitle %}<p class="post__subtitle">{{ page.subtitle }}</p>{% endif %}
+              {% if page.github-url or page.demo-url %}
+                <div class="post__cta">
+                  {% if page.github-url %}
+                    <a class="btn btn-primary" href="{{ page.github-url }}" target="_blank" rel="noopener">
+                      {% include icon.html name="github" class="icon icon--sm" %}
+                      View on GitHub
+                    </a>
+                  {% endif %}
+                  {% if page.demo-url %}
+                    <a class="btn btn-outline" href="{{ page.demo-url }}" target="_blank" rel="noopener">
+                      {% include icon.html name="eye" class="icon icon--sm" %}
+                      Live demo
+                    </a>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+            {% include plate.html key=plate_key %}
+          </div>
+          <nav class="reader-links" aria-label="Case study sections">
+            <a href="#story">Read the study</a>
+            {% if plate_key == "ai-aac-app" %}<a href="#try-voice">Try Voice</a><a href="#try-dashboard">Caregiver dashboard</a>{% endif %}
+            {% if page.architecture %}<a href="#architecture">Architecture</a>{% endif %}
+            {% if page.youtube-url %}<a href="#video">Video</a>{% endif %}
+            {% if page.img %}<a href="#preview">Screenshot</a>{% endif %}
+          </nav>
           {%- assign project_summary = site.data.projects | where: "url", page.url | first -%}
           {% if project_summary.problem %}
           <dl class="case-brief">
@@ -37,8 +65,8 @@
           {% endif %}
           <ul class="post__meta">
             {% if page.client %}<li><span>Client</span><strong>{{ page.client }}</strong></li>{% endif %}
-            {% if page.project-date %}<li><span>Date</span><strong>{{ page.project-date }}</strong></li>{% endif %}
-            {% if page.category %}<li><span>Category</span><strong>{{ page.category }}</strong></li>{% endif %}
+            {% if page.project-date %}<li><span>Date</span><strong>{% assign date_parts = page.project-date | split: "-" %}{% if date_parts.size == 3 and page.project-date.size == 10 %}{{ page.project-date | date: "%-d %B %Y" }}{% else %}{{ page.project-date }}{% endif %}</strong></li>{% endif %}
+            {% if page.category %}<li><span>Category</span><strong>{{ project_summary.category | default: page.category | escape }}</strong></li>{% endif %}
           </ul>
 
           {% if page.impact %}
@@ -48,23 +76,7 @@
             </div>
           {% endif %}
 
-          {% if page.github-url or page.youtube-url or page.demo-url %}
-            <div class="post__cta">
-              {% if page.github-url %}
-                <a class="btn btn-primary" href="{{ page.github-url }}" target="_blank" rel="noopener">
-                  {% include icon.html name="github" class="icon icon--sm" %}
-                  View on GitHub
-                </a>
-              {% endif %}
-              {% if page.demo-url %}
-                <a class="btn btn-outline" href="{{ page.demo-url }}" target="_blank" rel="noopener">
-                  {% include icon.html name="eye" class="icon icon--sm" %}
-                  Live demo
-                </a>
-              {% endif %}
-              {% if page.youtube-url %}<a class="btn btn-outline" href="#video">{% include icon.html name="play" class="icon icon--sm" %} Watch demo</a>{% endif %}
-            </div>
-
+          {% if page.github-url or page.demo-url %}
             {% if page.github-url contains "github.com/" %}
               {%- assign gh_parts = page.github-url | split: "github.com/" | last | split: "/" -%}
               {%- assign gh_user = gh_parts[0] -%}
@@ -84,7 +96,7 @@
       {% if page.img %}
         {% assign hero_path = "/img/portfolio/" | append: page.img %}
         <div class="container">
-          <div class="post__cover">
+          <div class="post__cover" id="preview">
             {% include picture.html src=hero_path alt=page.alt loading="eager" fetchpriority="high" %}
           </div>
         </div>
@@ -92,7 +104,7 @@
 
       {% if page.architecture %}
         <div class="container">
-          <div class="post__arch reveal">
+          <div class="post__arch reveal" id="architecture">
             <span class="eyebrow">Architecture</span>
             <h2 class="section-title" style="font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-top: 0.5rem; margin-bottom: 1.5rem;">How it <em>fits together</em></h2>
             {% include architecture/{{ page.architecture }}.html %}
@@ -118,7 +130,7 @@
       {% endif %}
 
       <div class="container post__body">
-        <div class="post-content">
+        <div class="post-content" id="story" tabindex="-1">
           {{ content }}
         </div>
       </div>

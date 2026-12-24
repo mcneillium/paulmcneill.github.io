@@ -155,7 +155,11 @@
     }
 
     if (handled || openDirectory(target)) return;
-    const top = target.getBoundingClientRect().top + window.scrollY - 60;
+    if (link.closest('.reader-links')) {
+      if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+      target.focus({preventScroll: true});
+    }
+    const top = target.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight + 8 : 0);
     window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
   });
 

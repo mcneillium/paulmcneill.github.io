@@ -1,0 +1,143 @@
+{% case include.kind %}
+{% when 'water' %}
+  <path d="M-53-19L-20-64 1-39 14-56 51-16Z" fill="#7089bb"/>
+  <path d="M-20-64L-7-49-15-50-23-45-30-51Z" fill="#effaff"/>
+  <path d="M-52-18Q-32-34-12-22T29-24L50-15 9 6-33-2Z" fill="#53ba98"/>
+  <path d="M-27-21Q15-26-1-16T21 2" stroke="currentColor" stroke-width="10" fill="none"/>
+  <path d="M27-16v-46" stroke="#ffe0ac" stroke-width="6"/>
+  <path d="M25-54h5m-5 9h5m-5 9h5" stroke-width="2"/>
+  <path d="M-43-71q-2-12 10-12 9-17 24-2 14 1 11 14Z" fill="#dcecff"/>
+  <path d="M-38-65l-4 7m31-7-4 7m-13-7-2 3" stroke="currentColor"/>
+{% when 'map' %}
+  <path d="M-49-53L-17-65 15-53 48-65V-9L15 4-17-9-49 4Z" fill="#b0e3d0"/>
+  <path d="M-17-65L15-53V4L-17-9Z" fill="#69aaa5"/>
+  <path d="M-47-32L-16-45 14-21 46-33" fill="none" stroke="#fbf0cc" stroke-width="6"/>
+  <path d="M-38-12Q-22-41-7-23T21-32" fill="none" stroke="#263d6b" stroke-dasharray="3 5"/>
+  <path d="M22-31Q-16-70 9-84C36-100 60-75 22-31Z" fill="currentColor"/>
+  <circle cx="22" cy="-67" r="8" fill="#172847"/>
+{% when 'chart','forecast','pulse','screen','code' %}
+  <path d="M-6-22V-5L-23 0H23L7-5V-22" fill="#819bcd"/>
+  <rect x="-48" y="-78" width="96" height="64" rx="8" fill="#869ec8"/>
+  <rect x="-48" y="-82" width="96" height="63" rx="7" fill="#213153" stroke="currentColor"/>
+  <path d="M-40-70H40" stroke="#4c678b"/>
+  <path d="M-39-76h1m6 0h1m6 0h1" stroke="#ffdc9a" stroke-width="3"/>
+  {% case include.kind %}
+  {% when 'chart' %}
+    <path d="M-35-29v-15h11v15m8 0v-29h11v29m8 0v-21h11v21m8 0v-34h11v34" fill="currentColor" stroke="none"/>
+    <path d="M-39-28H38" stroke="#bcd4ee"/>
+  {% when 'forecast' %}
+    <path d="M-38-56H38M-38-39H38M4-65V-26" stroke="#7183a7" stroke-width="1" stroke-dasharray="3 4"/>
+    <path d="M4-44L37-66V-34Z" fill="currentColor" opacity=".4" stroke="none"/>
+    <path d="M-37-35l10-10 10 4 10-15 11 12" fill="none" stroke="#ffda92" stroke-width="4"/>
+    <path d="M4-44L36-55" stroke="currentColor" stroke-dasharray="4 4"/>
+  {% when 'pulse' %}
+    <path d="M-39-41H-22l7-14 8 26L3-63 12-41H37" fill="none" stroke="currentColor" stroke-width="4"/>
+  {% when 'code' %}
+    <path d="M-14-57l-13 11 13 11M15-57l13 11-13 11M6-60L-5-32" fill="none" stroke="currentColor" stroke-width="5"/>
+  {% else %}
+    <rect x="-37" y="-62" width="28" height="32" rx="3" fill="currentColor"/>
+    <path d="M1-58H34M1-48H23M1-36H30" stroke="#dceafa" stroke-width="4"/>
+  {% endcase %}
+{% when 'model' %}
+  <path d="M-42-58L0-83 42-58V-16L0 6-42-16Z" fill="#6572ad"/>
+  <path d="M0-34L42-58V-16L0 6Z" fill="#374775"/>
+  <path d="M-42-58L0-83 42-58 0-34Z" fill="currentColor"/>
+  <path d="M-19-58L0-69 19-58 0-47Z" fill="#354873"/>
+  <path d="M-31-39l20 11m-20 0 20 11m22-11 19-10m-19 21 19-10" stroke="currentColor" stroke-width="4"/>
+  <circle cy="-58" r="4" fill="#ffdba3" stroke="none"/>
+{% when 'database' %}
+  {% for y in (0..2) %}
+    <g transform="translate(0,{{ y | times: -22 }})">
+      <path d="M-36-32V-10C-36 10 36 10 36-10V-32Z" fill="#5472a7"/>
+      <ellipse cy="-32" rx="36" ry="14" fill="currentColor"/>
+      <path d="M-26-13l6 2" stroke="#ffe3af" stroke-width="4"/>
+    </g>
+  {% endfor %}
+{% when 'files','receipt','check','calendar' %}
+  <g transform="rotate(-7)">
+    {% if include.kind == 'files' %}<rect x="-21" y="-79" width="60" height="74" rx="5" fill="#7295ce" transform="rotate(17)"/>{% endif %}
+    <rect x="-35" y="-82" width="63" height="80" rx="5" fill="#ebf2ff"/>
+    <path d="M-34-60V-76Q-34-81-29-81H22Q27-81 27-76V-60Z" fill="currentColor"/>
+    {% if include.kind == 'calendar' %}
+      <path d="M-21-88v14M13-88v14" stroke-width="5"/>
+      <path d="M-23-47h40m-40 15h40m-40 15h40" stroke-width="7" stroke-dasharray="1 12" stroke="#546a97"/>
+    {% else %}
+      <path d="M-23-70h16m-16 24h38m-38 12h30m-30 12h17" stroke="#415889" stroke-width="4"/>
+    {% endif %}
+  </g>
+  {% if include.kind == 'check' or include.kind == 'calendar' %}
+    <circle cx="25" cy="-16" r="22" fill="currentColor"/>
+    <path d="M15-16l7 7 14-16" fill="none" stroke-width="5"/>
+  {% elsif include.kind == 'receipt' %}
+    <circle cx="24" cy="-16" r="22" fill="#ffd58f"/>
+    <path d="M14-12h20" stroke-width="5"/>
+  {% endif %}
+{% when 'table','tiles','board' %}
+  <rect x="-45" y="-79" width="90" height="79" rx="9" fill="#364c78" stroke="currentColor"/>
+  <path d="M-33-68h20" stroke="#fff1c5" stroke-width="4"/>
+  {% for i in (0..2) %}
+    <g transform="translate({{ i | times: 26 | minus: 36 }},-58)">
+      {% if include.kind == 'board' %}
+        <rect width="20" height="24" rx="3" fill="currentColor"/>
+        {% unless i == 2 %}<rect y="27" width="20" height="16" rx="3" fill="#ecf5ff"/>{% endunless %}
+      {% elsif include.kind == 'table' %}
+        <path d="M0 0h21v47H0Z" fill="#dce7f7"/>
+        <path d="M0 12H21M0 24H21M0 36H21" stroke="#6379a2"/>
+        <path d="M0 0h21v12H0Z" fill="currentColor"/>
+      {% else %}
+        <rect width="21" height="21" rx="4" fill="currentColor"/>
+        <rect y="25" width="21" height="21" rx="4" fill="#ffe1a0"/>
+      {% endif %}
+    </g>
+  {% endfor %}
+  {% if include.kind == 'tiles' %}<path d="M4-31L41-9 25-6 33 9 24 13 16-3 6 8Z" fill="#f3f6fc"/>{% endif %}
+{% when 'chat' %}
+  <path d="M-36-81H17Q28-81 28-69V-48Q28-38 17-38H-15L-34-22V-38Q-46-38-46-49V-69Q-46-81-36-81Z" fill="#e2edff"/>
+  <path d="M-33-67H11M-33-56H-8" stroke="#607ba6" stroke-width="4"/>
+  <path d="M-7-48H38Q48-48 48-37V-20Q48-11 37-11V3L19-11H-7Q-17-11-17-21V-37Q-17-48-7-48Z" fill="currentColor"/>
+  <path d="M1-29h1m12 0h1m12 0h1" stroke-width="6"/>
+{% when 'audio' %}
+  <path d="M-47-55H-30L-5-75V-6L-30-26H-47Z" fill="currentColor"/>
+  <path d="M-30-55V-26" stroke-width="3"/>
+  <path d="M7-53Q19-41 7-29M18-64Q41-41 18-18M29-75Q63-41 29-7" fill="none" stroke="currentColor" stroke-width="5"/>
+{% when 'care' %}
+  <path d="M-35-51L0-81 35-51V0H-35Z" fill="#e4ecff"/>
+  <path d="M-46-48L0-89 46-48 37-40 0-72-37-40Z" fill="currentColor"/>
+  <path d="M0-47V-16M-15-32H15" stroke="#297e80" stroke-width="11"/>
+{% when 'people' %}
+  {% for i in (0..2) %}
+    <g transform="translate({% cycle '-26,-12','26,-12','0,0' %})">
+      <path d="M-21 0V-11Q-21-34 0-34T21-11V0Z" fill="{% if forloop.last %}currentColor{% else %}#768ec0{% endif %}"/>
+      <circle cy="-48" r="15" fill="#ffdab1"/>
+    </g>
+  {% endfor %}
+{% when 'tree','graph' %}
+  <path d="M0-77L-27-42-45-8M-27-42L-12-8M0-77L27-42 45-8M27-42L12-8" stroke="#bdd6fb" stroke-width="3" fill="none"/>
+  {% if include.kind == 'graph' %}<path d="M-45-8L12-8-27-42H27L-12-8H45L0-77" fill="none" stroke="currentColor"/>{% endif %}
+  {% for point in (0..6) %}<circle transform="translate({% cycle '0,-77','-27,-42','27,-42','-45,-8','-12,-8','12,-8','45,-8' %})" r="10" fill="{% if forloop.first %}#ffda8c{% else %}currentColor{% endif %}"/>{% endfor %}
+{% when 'ticket' %}
+  <g transform="rotate(-18 0 -40)">
+    <path d="M-46-68H46V-48a8 8 0 0 0 0 16V-12H-46V-32a8 8 0 0 0 0-16Z" fill="currentColor"/>
+    <path d="M20-68V-12" stroke-dasharray="3 5"/>
+    <path d="M-32-51H7M-32-40H0M-32-29H-10" stroke-width="4"/>
+  </g>
+{% when 'coins' %}
+  {% for i in (0..4) %}<ellipse cx="-12" cy="{{ i | times: -9 | minus: 10 }}" rx="31" ry="12" fill="#ffcd80"/>{% endfor %}
+  <circle cx="20" cy="-24" r="25" fill="currentColor"/>
+  <path d="M27-34Q15-42 15-31V-17L11-12H30M10-24H23" stroke-width="4" fill="none"/>
+{% when 'film' %}
+  <rect x="-42" y="-60" width="84" height="57" rx="5" fill="#465988"/>
+  <path d="M-42-61L38-87 42-74-38-48Z" fill="currentColor"/>
+  <path d="M-27-64l12 9m8-15 12 9m8-15 12 9" stroke-width="6"/>
+  <path d="M-9-44L15-30-9-15Z" fill="#ffdc9b"/>
+{% when 'beacon' %}
+  <path d="M-18 0L-11-61H11L18 0Z" fill="#ecf5ff"/>
+  <path d="M-15-23L14-36M-12-44L11-55" stroke="#ed7463" stroke-width="9"/>
+  <path d="M-49-85L0-73-49-60Z" fill="#ffd289" opacity=".6" stroke="none"/>
+  <rect x="-12" y="-79" width="24" height="18" fill="#ffe39c"/>
+  <path d="M-18-79L0-94 18-79ZM-17-60H17" fill="#ff896c"/>
+{% when 'island' %}
+  <path d="M-52-6L-22-59 0-38 14-80 55-6Z" fill="#6296af"/>
+  <path d="M2-55L14-80 30-51 17-58 12-51Z" fill="#edf5ff"/>
+  <path d="M-55-6Q-26-36 0-13Q32-30 55-6Q8 16-55-6" fill="currentColor"/>
+{% endcase %}

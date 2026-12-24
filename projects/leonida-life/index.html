@@ -349,6 +349,7 @@ footer {
 }
 footer > div {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 footer strong {
@@ -417,6 +418,13 @@ dialog h2 {
     font-size: 1rem;
   }
 }
+.lens-test { margin: 1.5rem 0; padding: 1.25rem; background: #19262a; border: 1px solid #80ddcc44; border-radius: 1rem; color: #faf8ef; }
+.lens-test figcaption { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+.lens-test div { display:flex; justify-content:space-between; gap:1rem; font-size:.95rem; }
+.lens-test meter { display:block; width:100%; height:.95rem; margin:.35rem 0 .85rem; background:#384853; border:0; border-radius:.2rem; }
+.lens-test meter::-webkit-meter-bar { background:#384853; border:0; border-radius:.2rem; }
+.lens-test meter::-webkit-meter-optimum-value { background:var(--aqua); }
+.lens-test meter::-moz-meter-bar { background:var(--aqua); }
 </style>
     <script defer src="./showcase/showcase.js"></script>
   </head>
@@ -464,6 +472,13 @@ dialog h2 {
     <article class="story">
       <h3>Lens reads the screen</h3>
       <p>I trained a line selector to pick an English mission objective out of the text returned by optical character recognition. On 42 held-out guide images, exact readings improved from 9 to 27. You can correct the words before opening a guide. A separate visual model compares scenes with known guide photos.</p>
+      <figure class="lens-test">
+        <figcaption>Exact readings on 42 held-out guide images</figcaption>
+        <div>Before the change <strong>9 / 42</strong></div>
+        <meter min="0" max="42" value="9" aria-label="Before the change">9 of 42</meter>
+        <div>With the trained selector <strong>27 / 42</strong></div>
+        <meter min="0" max="42" value="27" aria-label="With the trained selector">27 of 42</meter>
+      </figure>
       <a class="text-link" style="min-height:44px" href="https://leonidalife.app/play.html#app/lens/objective">Try Lens</a>
       <p><img loading="lazy" width="270" height="480" style="max-width:100%;height:auto" src="./showcase/lens-example.webp" alt="Lens reading Return to the motel from an illustrated example on Android"></p>
     </article>

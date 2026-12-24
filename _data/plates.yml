@@ -1,0 +1,88 @@
+# Each plate pairs three accessible labels with a short explanation.
+leakage-intelligence-platform:
+  art: [water, forecast, map]
+  labels: [Flow readings, Forecast, Crew planning]
+  caption: Weekly flow data helps planners decide where to send leak detection crews.
+ai-aac-app:
+  art: [tiles, chat, audio]
+  labels: [Pick a tile, Choose words, Speak]
+  caption: The board suggests words as you build a phrase. You decide what it says aloud.
+aurora-nhs-transformation:
+  art: [care, database, chart]
+  labels: [Care visits, Data model, Power BI]
+  caption: Synthetic visit records feed a shared model for comparing care activity across teams.
+ai-social-healthcare-platform:
+  art: [pulse, forecast, care]
+  labels: [Vital signs, Risk estimate, Team review]
+  caption: In this simulation, a care team can inspect the readings behind a risk estimate.
+ai-assistant:
+  art: [chat, model, screen]
+  labels: [Dialogue, GPT-2, Apps]
+  caption: The web, desktop, Streamlit and React apps all call the same model through one API.
+crm-reporting-industrial-temps:
+  art: [files, check, chart]
+  labels: [CRM exports, Data checks, Dashboard]
+  caption: Checking the records first makes it easier to see where candidates leave the recruitment process.
+custom-crm:
+  art: [people, board, calendar]
+  labels: [Contacts, Deals, Follow-ups]
+  caption: A sales team can see who owns a deal and what needs to happen next.
+mcneillium-ai-video-pipeline:
+  art: [files, audio, film]
+  labels: [Script, Narration, Video]
+  caption: Fact checks and transcript comparisons help catch mistakes before publication.
+java-ticket-machine:
+  art: [ticket, coins, check]
+  labels: [Ticket type, Price, Purchase]
+  caption: The total depends on the fare and the number of tickets requested.
+data-structures-python:
+  art: [tree, graph, table]
+  labels: [Search tree, Graph, Hash table]
+  caption: Three ways to organise data for searching, exploring connections and looking up keys.
+  parallel: true
+cloud-data-management:
+  art: [table, people, files]
+  labels: [SQLite rows, Same users, MongoDB docs]
+  caption: Storing the same users twice reveals where each database enforces its rules.
+  parallel: true
+expense-tracker:
+  art: [receipt, coins, chart]
+  labels: [Expenses, Pounds, Categories]
+  caption: Fixed example rates convert purchases to pounds before the app plots spending by category.
+research:
+  art: [water, model, map]
+  labels: [River data, Train a model, New regions]
+  caption: Can a model trained on wetter rivers still give useful warnings in drier catchments?
+lab:
+  art: [chat, model, audio]
+  labels: [Enter a phrase, Predict, Speak]
+  caption: Try the communication board to hear how a few selections become a spoken phrase.
+cv:
+  art: [database, chart, forecast]
+  labels: [Data systems, Reporting, Applied AI]
+  caption: My work spans the systems that collect data, the reports that explain it and the models that forecast what comes next.
+privacy:
+  art: [screen, chat, audio]
+  labels: [This device, Text chat, Voice]
+  caption: Display settings stay in your browser. Chat uses Cloudflare and the optional voice assistant uses ElevenLabs.
+  parallel: true
+colophon:
+  art: [files, code, screen]
+  labels: [Content, Jekyll, Browser]
+  caption: Jekyll combines the writing and templates into pages that GitHub Pages serves to your browser.
+lost:
+  art: [map, beacon, island]
+  labels: [Lost link, Find a route, Home]
+  caption: Return to the islands to find projects, research and contact details.
+reporting:
+  art: [files, check, chart]
+  labels: [Exports, Verify totals, Investigate]
+  caption: Staff can spend more time explaining unusual figures.
+support:
+  art: [files, chat, people]
+  labels: [Policy, Draft reply, Staff review]
+  caption: The adviser checks the answer before sending it.
+operations:
+  art: [chat, board, calendar]
+  labels: [Notes, Actions, Deadlines]
+  caption: The coordinator confirms who will do what and when.

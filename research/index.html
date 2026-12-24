@@ -14,10 +14,19 @@ description: "Four studies on public data: river early warning, cancer drug resp
       {% include icon.html name="arrow-left" class="icon icon--xs" %}
       Back to home
     </a>
+    <div class="reader-intro">
+      <div>
     <span class="eyebrow">Research</span>
     <h1 class="post__title">Reproducible studies on <em>public data</em></h1>
     <p class="post__subtitle">Four studies asking where machine learning results hold up when measurements are missing, labels are noisy or conditions change.</p>
-    <p class="post__subtitle">My work in water leakage got me interested in a question that runs through these studies. When a model gives me a result, what would convince me I could rely on it somewhere else? I’ve tested that by moving river forecasts to catchments the model hasn’t seen, checking what drug-response models learn beyond one gene, and measuring what happens when the labels used for training contain mistakes.</p>
+      </div>
+      {% include plate.html key="research" %}
+    </div>
+    <nav class="reader-links" aria-label="Jump to a study"><a href="#river-early-warning">River warnings</a><a href="#drug-response-results">Drug response</a><a href="#flood-label-errors">Flood maps</a><a href="#leak-repair-labels">Leak repairs</a></nav>
+    <details class="study-updates">
+      <summary>Why I test models in new settings</summary>
+      <p class="post__subtitle">My work in water leakage got me interested in a question that runs through these studies. When a model gives me a result, what would convince me I could rely on it somewhere else? I’ve tested that by moving river forecasts to catchments the model hasn’t seen, checking what drug-response models learn beyond one gene, and measuring what happens when the labels used for training contain mistakes.</p>
+    </details>
     {% include research-overview.html %}
     <details class="study-updates">
       <summary>Study status and reproduction checks · 24 November 2026</summary>
