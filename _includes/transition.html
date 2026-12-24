@@ -97,7 +97,9 @@
           <a class="btn btn-primary" href="mailto:{{ site.email }}?subject=AI%20for%20my%20business">
             {% include icon.html name="mail" class="icon icon--sm" %} Email me
           </a>
+          {%- unless page.url == "/consulting/" %}
           <a class="btn btn-outline" href="{{ '/consulting/' | relative_url }}">How I can help {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
+          {%- endunless %}
         </div>
       </div>
     </div>

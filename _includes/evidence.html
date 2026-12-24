@@ -11,7 +11,8 @@
     </div>
 
     <ul class="evidence__grid">
-      {%- for e in site.data.evidence %}
+      {%- assign ev_limit = include.limit | default: site.data.evidence.size %}
+      {%- for e in site.data.evidence limit: ev_limit %}
       <li class="evidence-card reveal" style="--delay: {{ forloop.index0 | times: 80 }}ms">
         <h3 class="evidence-card__question">{{ e.question }}</h3>
         <p class="evidence-card__figure">{{ e.figure }} <span>{{ e.unit }}</span></p>
@@ -26,7 +27,7 @@
 
     <div class="reveal" style="margin-top: 2.25rem;">
       <a href="{{ '/research/' | relative_url }}" class="btn btn-outline">
-        Read the studies
+        {% if ev_limit < site.data.evidence.size %}All {{ site.data.evidence.size }} questions, with methods{% else %}Read the studies{% endif %}
         {% include icon.html name="arrow-up-right" class="icon icon--sm" %}
       </a>
     </div>

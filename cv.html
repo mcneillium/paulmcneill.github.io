@@ -9,6 +9,10 @@ scripts:
 {% assign cv = site.data.cv %}
 {% assign c = site.data.profile.contact %}
 <article class="cv container" aria-labelledby="cv-name">
+  <a href="{{ '/' | relative_url }}" class="post__back" aria-label="Back to home">
+    {% include icon.html name="arrow-left" class="icon icon--xs" %}
+    Back to home
+  </a>
   <header class="cv__head">
     <div>
       <h1 id="cv-name" class="cv__name">Paul Martin McNeill</h1>

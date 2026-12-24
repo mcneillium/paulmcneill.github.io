@@ -1,77 +1,79 @@
-<section class="hero" id="top">
-  <div class="container">
-    <div class="hero__intro">
-      <div>
-        <p class="hero__signature">Paul Martin McNeill <span> / {{ site.data.profile.location }}</span></p>
-        <h1 class="hero__title">Applied AI<br>&amp; research</h1>
-      </div>
-      <div class="hero__aside">
-        <p class="hero__role">Data Solutions &amp; AI Consultant · MSc Artificial Intelligence, Queen’s University Belfast</p>
-        <p class="hero__desc">Building a weekly leakage forecasting system led me to ask how well a model holds up when conditions change or its training labels contain mistakes. I study that question on public datasets. Through my consultancy, I also build reporting pipelines and help teams use AI in their everyday work.</p>
-        <nav class="hero__ctas" aria-label="Explore the portfolio">
-          <a href="{{ '/research/' | relative_url }}" class="btn btn-primary">Research {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
-          <a href="{{ '/consulting/' | relative_url }}" class="btn btn-outline">Consultancy {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
-          <a href="#projects" class="btn btn-outline">Projects {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
-          <a href="{{ '/cv/' | relative_url }}" class="btn btn-outline">CV {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
-        </nav>
-        {% include listen.html key="intro" class="listen--hero" %}
-      </div>
-    </div>
-
-    <ul class="hero__credentials" aria-label="Background at a glance">
-      <li><strong>{{ site.data.profile.years_experience }}+ years</strong><span>across IT, data and engineering</span></li>
-      <li><strong>MSc Artificial Intelligence</strong><span>Queen’s University Belfast, due 2027</span></li>
-      <li><strong>First-Class BSc (Hons)</strong><span>Computer Science, The Open University</span></li>
-    </ul>
-    <aside class="exp-card" aria-labelledby="featured-study">
-      <h2 class="exp-card__title" id="featured-study">Do flood models learn the mistakes in their training maps?</h2>
-      <p class="exp-card__desc">I compared three models against hand-labelled satellite images. On 90 held-out test images from the training floods, the model trained from scratch repeated 75% of the pixels wrongly labelled as water, averaged across three runs. The two pretrained models repeated 90% and 96%. On a separate flood in Bolivia, their order changed.</p>
-      <a href="{{ '/research/' | relative_url }}#flood-label-errors">Read the flood study, methods and limitations</a>
-    </aside>
-    <div class="workbench" id="workbench">
-      <div class="workbench__bar">
-        <p>{% include icon.html name="code" class="icon" %} Inside the system</p>
-        <div class="workbench__switch" hidden role="group" aria-label="Choose a system">
-          {% for system in site.data.workbench %}
-          <button type="button" data-system="{{ system.key }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ system.label }}</button>
-          {% endfor %}
+<section class="atlas container" id="top" aria-label="Interactive portfolio">
+  <div class="atlas__copy">
+    <p class="atlas__name">Paul Martin McNeill <span> / Northern Ireland</span></p>
+    <div aria-live="polite" aria-atomic="true">
+      <div data-place="home">
+        <h1>Applied AI<br> &amp; <em>research</em></h1>
+        <p>I build forecasting tools for water networks and study how AI models perform when conditions change.</p>
+        <div class="atlas__actions">
+          <a class="btn btn-primary" href="#projects" data-visit="projects">Explore projects {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
+          <a class="btn btn-outline" href="{{ '/cv/' | relative_url }}">View CV</a>
         </div>
       </div>
-      {% for system in site.data.workbench %}
-      <div class="workbench__system" data-system-panel="{{ system.key }}"{% unless forloop.first %} hidden{% endunless %}>
-        <div class="workbench__heading">
-          <div><h2>{{ system.title }}</h2><p>{{ system.summary }}</p></div>
-          <button class="workbench__trace" type="button" hidden>{% include icon.html name="play" class="icon icon--sm" %} Trace the flow</button>
-        </div>
-        <div class="workbench__body">
-          <div class="workbench__diagram">
-            <div class="workbench__stages" role="group" aria-label="System stages">
-              {% for stage in system.stages %}
-              <button class="system-node{% if forloop.first %} is-selected{% endif %}" type="button" data-stage="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
-                <span class="system-node__icon">{% include icon.html name=stage.icon class="icon icon--lg" %}</span>
-                <strong>{{ stage.title }}</strong><span>{{ stage.subtitle }}</span>
-              </button>
-              {% endfor %}
-            </div>
-            <div class="workbench__detail" aria-live="polite" aria-atomic="true">
-              {% for stage in system.stages %}
-              <div data-stage-detail="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
-                <span class="workbench__step">Step {{ forloop.index }} of {{ system.stages.size }}</span>
-                <h3>{{ stage.title }}</h3><p>{{ stage.detail }}</p>
-              </div>
-              {% endfor %}
-            </div>
+      <div data-place="projects" hidden>
+        {% assign lead = site.data.projects | where: "url", "/projects/leakage-intelligence-platform/" %}
+        {% assign others = site.data.projects | where_exp: "item", "item.url != '/projects/leakage-intelligence-platform/'" %}
+        {% assign cases = lead | concat: others %}
+        {% for p in cases %}
+        <div data-case{% unless forloop.first %} hidden{% endunless %}>
+          <small>{{ forloop.index }} / {{ site.data.projects.size }} · {{ p.category }}</small>
+          <h2>{{ p.title | escape }}</h2>
+          <p>{{ p.description | escape }}</p>
+          <div class="atlas__actions">
+            <a class="btn btn-primary" href="{{ p.url | relative_url }}">Case study {% include icon.html name="arrow-up-right" class="icon icon--sm" %}</a>
+            <button type="button" data-step="-1" aria-label="Previous project">←</button>
+            <button type="button" data-step="1" aria-label="Next project">→</button>
           </div>
-          <a class="workbench__project" href="{{ system.url | relative_url }}">
-            <img src="{{ system.image | relative_url }}" alt="{{ system.alt }}" width="600" height="340" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
-            <span><span>{{ system.project }}</span>{% include icon.html name="arrow-up-right" class="icon" %}</span>
-            <small>Explore the case study</small>
-          </a>
+        </div>
+        {% endfor %}
+      </div>
+      <div data-place="research" hidden>
+        <h2>Research</h2>
+        <p>How far ahead can we warn of a flood? My river study tests early warnings across 671 British catchments.</p>
+        <a class="btn btn-primary" href="{{ '/research/' | relative_url }}">Explore the studies ↗</a>
+      </div>
+      <div data-place="lab" hidden>
+        <h2>Live lab</h2>
+        <p>Try predictive communication, test sentiment analysis in your browser or talk to my voice assistant.</p>
+        <a class="btn btn-primary" href="{{ '/lab/' | relative_url }}">Try the demos ↗</a>
+      </div>
+      <div data-place="contact" hidden>
+        <h2>Get in touch</h2>
+        <p>For engineering roles, consultancy or research collaborations, email me or connect on LinkedIn.</p>
+        <div class="atlas__actions">
+          <a class="btn btn-primary" href="mailto:{{ site.email }}">Email Paul ↗</a>
+          {% for s in site.social %}{% if s.title == "linkedin" %}<a class="btn btn-outline" href="{{ s.url }}">LinkedIn ↗</a>{% endif %}{% endfor %}
         </div>
       </div>
-      {% endfor %}
-      <div class="workbench__foot"><span>Interactive architecture walkthrough</span><span>Select a stage to inspect it</span></div>
+      <div data-place="timeline" hidden>
+        <h2>Experience</h2>
+        <p>{{ site.data.experience.roles.first.role }} · {{ site.data.experience.roles.first.org }}. I build tools for planning leakage work across more than 1,250 district metered areas.</p>
+        <a class="btn btn-primary" href="#timeline">Full timeline</a>
+      </div>
+      <div data-place="about" hidden>
+        <h2>About Paul</h2>
+        <p>I’m a data solutions and AI consultant studying for an MSc in Artificial Intelligence at Queen’s University Belfast. I hold a first-class degree in Computer Science from The Open University.</p>
+        <a class="btn btn-primary" href="#about">More about me</a>
+      </div>
     </div>
-    <noscript><style>.workbench [data-stage-detail][hidden] { display: block !important; margin-top: 1rem; }</style><p>Explore more systems through the <a href="#projects">project case studies</a>.</p></noscript>
+    <nav class="atlas__links" aria-label="Portfolio shortcuts">
+      <a href="#portfolioIndex">Full index</a>
+      <a href="#timeline" data-visit="timeline">Experience</a>
+      <a href="{{ '/consulting/' | relative_url }}">Consultancy</a>
+    </nav>
+  </div>
+  <div class="atlas__world">
+    <div class="atlas__map">
+      <canvas aria-hidden="true"></canvas>
+      <a data-visit="research" href="{{ '/research/' | relative_url }}">Research</a>
+      <a data-visit="contact" href="#contact">Contact</a>
+      <a data-visit="projects" href="#projects">Projects</a>
+      <a data-visit="lab" href="{{ '/lab/' | relative_url }}">Lab</a>
+    </div>
+    <div class="atlas__tools" hidden>
+      <button type="button" data-turn="-1" aria-label="Rotate left">↶</button>
+      <button type="button" data-visit="home">Overview</button>
+      <button type="button" data-turn="1" aria-label="Rotate right">↷</button>
+    </div>
   </div>
 </section>

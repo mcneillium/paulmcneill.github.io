@@ -81,5 +81,12 @@
       View all projects <span class="proj-show-more__count">({{ hidden_count }} more)</span>
     </button>
     {% endif %}
+
+    <p class="proj-foundations reveal">
+      <span>Early projects, revisited with tests in 2026:</span>
+      {%- for f in site.data.foundations %}
+      <a href="{{ f.url | relative_url }}">{{ f.title }}</a>{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}
+      {%- endfor %}
+    </p>
   </div>
 </section>
