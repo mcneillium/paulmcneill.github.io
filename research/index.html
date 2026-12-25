@@ -18,11 +18,16 @@ description: "Four studies on public data: river early warning, cancer drug resp
       <div>
     <span class="eyebrow">Research</span>
     <h1 class="post__title">Reproducible studies on <em>public data</em></h1>
-    <p class="post__subtitle">Four studies asking where machine learning results hold up when measurements are missing, labels are noisy or conditions change.</p>
+    <p class="post__subtitle">I test what happens when a model meets a new river, a new flood or a misleading label. Choose a question to see the data, the tests and what I could conclude.</p>
       </div>
       {% include plate.html key="research" %}
     </div>
-    <nav class="reader-links" aria-label="Jump to a study"><a href="#river-early-warning">River warnings</a><a href="#drug-response-results">Drug response</a><a href="#flood-label-errors">Flood maps</a><a href="#leak-repair-labels">Leak repairs</a></nav>
+    <nav class="paths study-paths" aria-label="Choose a research question">
+      <a href="#river-early-warning"><span><strong>River warnings ↘</strong>Can a forecast work on a river the model has never seen?</span></a>
+      <a href="#drug-response-results"><span><strong>Drug response ↘</strong>What do groups of cell lines tell us beyond one gene?</span></a>
+      <a href="#flood-label-errors"><span><strong>Flood maps ↘</strong>Do models repeat mistakes in the training maps?</span></a>
+      <a href="#leak-repair-labels"><span><strong>Leak repairs ↘</strong>Does a drop in night flow reliably identify a repair?</span></a>
+    </nav>
     <details class="study-updates">
       <summary>Why I test models in new settings</summary>
       <p class="post__subtitle">My work in water leakage got me interested in a question that runs through these studies. When a model gives me a result, what would convince me I could rely on it somewhere else? I’ve tested that by moving river forecasts to catchments the model hasn’t seen, checking what drug-response models learn beyond one gene, and measuring what happens when the labels used for training contain mistakes.</p>

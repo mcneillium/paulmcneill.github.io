@@ -3,6 +3,7 @@
   <label class="sr-only" for="navigatorSearch">Search projects and pages</label>
   <input id="navigatorSearch" type="search" placeholder="Find a project, page or tool…" autocomplete="off">
   <div class="navigator__results" id="navigatorResults">
+    <a href="{{ '/apps/' | relative_url }}" data-nav-item data-search="apps live applications browser demos riverwatch voice leonida crm"><span>Apps</span><small>Try my software</small></a>
     {% for project in site.data.projects %}
     <a href="{{ project.url | relative_url }}" data-nav-item data-search="{{ project.title | escape }} {{ project.category | escape }} {{ project.tags | join: ' ' | escape }}"><span>{{ project.title }}</span><small>{{ project.category }}</small></a>
     {% endfor %}

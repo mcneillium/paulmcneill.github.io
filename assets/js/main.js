@@ -144,7 +144,7 @@
     if (!link) return;
     const href = link.getAttribute('href');
     if (!href || href === '#') return;
-    const target = document.querySelector(href);
+    const target = document.getElementById(href.slice(1));
     if (!target) return;
     const handled = e.defaultPrevented;
     e.preventDefault();
@@ -155,7 +155,7 @@
     }
 
     if (handled || openDirectory(target)) return;
-    if (link.closest('.reader-links')) {
+    if (link.closest('.reader-links,.study-paths')) {
       if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
       target.focus({preventScroll: true});
     }
@@ -330,8 +330,9 @@
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
       iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
-      btn.replaceWith(iframe);
-    }, { once: true });
+      btn.hidden = true;
+      btn.after(iframe);
+    });
   });
 
   /* -------- Lightbox for project galleries -------------------------- */
@@ -914,4 +915,208 @@
   update();
   trial.open = matchMedia('(min-width: 900px)').matches;
   trial.hidden = false;
+})();
+
+/* Keep the article in document order for printing, embedded demos and old links. */
+(() => {
+  const post = document.querySelector('[data-guide]');
+  if (!post) return;
+  const bar = post.querySelector('.chapters');
+  const picker = bar.querySelector('select');
+  const all = bar.querySelector('[data-all]');
+  const story = post.querySelector('#story');
+  const chapters = [];
+  const add = (id, title, node) => {
+    const chapter = {id, title, nodes: [node]};
+    chapters.push(chapter);
+    return chapter;
+  };
+  let current;
+  for (const node of story.children) {
+    if (node.matches('script, style')) continue;
+    if (node.matches('h2[id], h3[id]')) {
+      const id = (node.querySelector('[id]') || node).id;
+      current = add(id, node.textContent.replace(/^[^a-zA-Z0-9]+/, ''), node);
+    } else if (node.matches('.voice-play')) {
+      current = add('voice-play-title', 'Try word prediction', node);
+    } else if (current) {
+      current.nodes.push(node);
+    }
+  }
+  if (!chapters.length) return;
+  for (const [selector, title] of [
+    ['.post__arch', 'System diagram'], ['#video', 'Video demo'],
+    ['#preview', 'Screenshot'], ['#project-gallery', 'Image gallery'],
+    ['#project-details', 'Project details']
+  ]) {
+    const node = post.querySelector(selector);
+    if (node) add(node.id, title, selector === '#project-details' ? node : node.closest('.container'));
+  }
+  chapters.forEach(({title}, i) => picker.add(new Option(
+    (i+1) + ' / ' + chapters.length + '   ' + title, i)));
+  const jump = post.querySelector('.jump-chapter');
+  chapters.forEach(({title}, i) => jump.add(new Option(title, i)));
+  jump.hidden = false;
+  jump.onchange = () => {
+    if (!jump.value) return;
+    returnLink = jump;
+    navigate(Number(jump.value));
+    jump.selectedIndex = 0;
+  };
+  const pages = post.querySelector('.gallery-pages');
+  if (pages) {
+    const items = [...post.querySelectorAll('.post__gallery .gallery-item')];
+    const size = 6;
+    const count = Math.ceil(items.length / size);
+    let page = 0;
+    function displayImages(index) {
+      page = (index + count) % count;
+      const start = page * size;
+      const end = Math.min(start + size, items.length);
+      items.forEach((item, i) => item.classList.toggle('gallery-off', i < start || i >= end));
+      pages.querySelector('span').textContent = (start + 1) + '–' + end + ' of ' + items.length;
+    }
+    pages.firstElementChild.onclick = () => displayImages(page - 1);
+    pages.lastElementChild.onclick = () => displayImages(page + 1);
+    displayImages(0);
+  }
+  const cover = post.querySelector('.post__hero');
+  const intro = cover.querySelectorAll('.post__back,.reader-intro,.paths,.paths__links');
+  let active = -1;
+  let full = false;
+  let returnLink;
+
+  function show(index, focus) {
+    active = index;
+    const home = index === -1;
+    post.dataset.view = home ? 'home' : full ? 'all' : 'chapter';
+    bar.hidden = home;
+    if (pages) pages.hidden = full;
+    picker.selectedIndex = index;
+    all.setAttribute('aria-pressed', String(full));
+    all.textContent = full ? 'One chapter' : 'Read all';
+    intro.forEach(node => node.classList.toggle('chapter-off', !home && !full));
+    chapters.forEach(({nodes}, i) => nodes.forEach(node => {
+      const hide = !full && index !== i;
+      if (hide && !node.classList.contains('chapter-off')) {
+        node.querySelectorAll('audio, video').forEach(media => media.pause());
+        node.querySelectorAll('.post__video iframe').forEach(frame => {
+          frame.previousElementSibling.hidden = false;
+          frame.remove();
+        });
+      }
+      node.classList.toggle('chapter-off', hide);
+    }));
+    cover.classList.toggle('chapter-off', !home && !full && chapters[index].id !== 'project-details');
+    story.parentElement.classList.toggle('chapter-off', !full &&
+      (home || !story.contains(chapters[index].nodes[0])));
+    if (focus) {
+      window.scrollTo({top: 0, behavior: 'instant'});
+      if (home) {
+        const link = returnLink || jump;
+        link.focus({preventScroll:true});
+        if (link.getBoundingClientRect().bottom > innerHeight) link.scrollIntoView({block: 'center'});
+      }
+      else if (!bar.contains(document.activeElement)) picker.focus({preventScroll:true});
+    }
+  }
+  function find(target) {
+    if (target === story) return 0;
+    return chapters.findIndex(c => c.nodes.some(node => node.contains(target)));
+  }
+  function navigate(index) {
+    const hash = index < 0 ? '' : '#' + chapters[index].id;
+    if (location.hash !== hash) history.pushState(null, '', location.pathname + location.search + hash);
+    full = false;
+    show(index, true);
+  }
+  function restore() {
+    const target = document.getElementById(location.hash.slice(1));
+    const index = target ? find(target) : -1;
+    full = false;
+    show(index, false);
+    if (index >= 0) requestAnimationFrame(() => {
+      const anchor = target.closest('.aurora-tabcontent');
+      if (anchor) target.scrollIntoView({block: 'start'});
+      else window.scrollTo({top: 0, behavior: 'instant'});
+    });
+  }
+  picker.onchange = () => navigate(picker.selectedIndex);
+  bar.querySelectorAll('[data-move]').forEach(button => {
+    button.onclick = () => navigate((active + Number(button.dataset.move) + chapters.length) % chapters.length);
+  });
+  all.onclick = () => {
+    full = !full;
+    show(active, true);
+  };
+  post.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented || !link.hash) return;
+    const index = find(document.getElementById(link.hash.slice(1)));
+    if (!full && index === active && index >= 0 && !link.closest('.paths')) return;
+    if (index < 0 && !link.closest('.chapters')) return;
+    event.preventDefault();
+    if (link.closest('.paths,.paths__links')) returnLink = link;
+    navigate(index);
+  });
+  window.addEventListener('hashchange', restore);
+  restore();
+})();
+
+// Keep each Lab demo mounted so switching back preserves the visitor's input.
+(() => {
+  const menu = document.querySelector('.demo-choices');
+  if (!menu) return;
+  const links = [...menu.querySelectorAll('a')];
+  const demos = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (demos.some(panel => !panel)) return;
+  function choose(index, move) {
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+      const inactive = index !== i;
+      demos[i].classList.toggle('demo-off', inactive);
+      if (inactive) demos[i].querySelectorAll('video, audio').forEach(player => player.pause());
+    });
+    if (move) menu.scrollIntoView({block: 'start', behavior: 'instant'});
+  }
+  links.forEach((link, i) => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+    choose(i, true);
+  }));
+  function restore() {
+    const target = document.getElementById(location.hash.slice(1));
+    const index = demos.findIndex(panel => panel.contains(target));
+    choose(Math.max(0, index), false);
+    if (index >= 0) requestAnimationFrame(() => menu.scrollIntoView({block: 'start', behavior: 'instant'}));
+  }
+  window.addEventListener('hashchange', restore);
+  restore();
+})();
+
+// Preview one app at a time. Section links work as ordinary anchors without JS.
+(() => {
+  const shelf = document.querySelector('.app-shelf');
+  if (!shelf) return;
+  const links = [...shelf.querySelectorAll('nav a')];
+  const screens = links.map(link => document.getElementById(link.hash.slice(1)));
+  function display() {
+    const selected = links.find(link => link.hash === location.hash) || links[0];
+    links.forEach((link, i) => {
+      screens[i].hidden = link !== selected;
+      if (link === selected) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  links.forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.replaceState(null, '', link.hash);
+    display();
+  }));
+  shelf.classList.add('is-ready');
+  window.addEventListener('hashchange', display);
+  display();
 })();

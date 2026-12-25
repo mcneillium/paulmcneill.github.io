@@ -1,0 +1,43 @@
+- name: Riverwatch NI
+  key: riverwatch
+  project: Riverwatch NI
+  icon: forecast
+  kind: Live app
+  task: River forecasts
+  try: Pick a river in Northern Ireland. Compare the latest level with tomorrow’s forecast and check the range around it.
+  note: Check official flood warnings before making safety decisions.
+  alt: Riverwatch NI forecast and river levels
+- name: Voice
+  key: voice
+  project: AI-Powered AAC App
+  icon: chat
+  kind: Browser demo
+  task: Assisted communication
+  try: Choose a word on the board, add a suggestion and press Speak to hear the phrase.
+  note: The companion dashboard uses separate sample data.
+  image: /img/portfolio/aac-ai/voice-board-adult.png
+  companion: /img/portfolio/aac-ai/voice-board-child.png
+  companion_alt: Alternative Voice board for children
+  alt: Communication board with selectable words
+- name: Custom CRM
+  key: crm
+  project: Custom CRM
+  icon: board
+  kind: Browser demo
+  task: Sales pipeline
+  try: Sign in as a sample user. Move a deal to the next stage and check how the pipeline value changes.
+  note: The demo uses fictional data. Reset it in Settings.
+  image: /img/portfolio/custom-crm/02-pipeline.png
+  alt: Sales opportunities arranged by stage on the pipeline board
+- name: Leonida Life
+  key: leonida
+  project: Leonida Life
+  icon: map
+  kind: Live beta
+  task: Map companion
+  try: Ask Intel for the nearest ATM to Schlott Construction. Follow the answer to a pin on the map.
+  note: An unofficial GTA VI fan companion.
+  image: /projects/leonida-life/showcase/intel-example.webp
+  companion: /projects/leonida-life/showcase/lens-example.webp
+  companion_alt: Lens reading an objective from a screen
+  alt: Intel showing nearby ATMs on the map

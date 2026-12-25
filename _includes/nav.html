@@ -74,6 +74,7 @@
 
     <ul class="nav__links" id="navLinks">
       <li><a href="{{ navroot }}#projects">Projects</a></li>
+      <li><a href="{{ '/apps/' | relative_url }}"{% if page.url == "/apps/" %} aria-current="page"{% endif %}>Apps</a></li>
       <li><a href="{{ navroot }}#about">About</a></li>
       <li><a href="{{ navroot }}#timeline">Experience</a></li>
       <li><a href="{{ '/research/' | relative_url }}"{% if page.url == "/research/" %} aria-current="page"{% endif %}>Research</a></li>

@@ -9,9 +9,9 @@
 <section class="voice-play" aria-labelledby="voice-play-title" data-voice-play
   data-phrase-audio="{{ site.data.voice_phrase_audio | jsonify | escape }}">
   <{{ vp_h }} id="voice-play-title">Try the word prediction</{{ vp_h }}>
-  <p>This is Voice's core board and its word-prediction engine: the same code
-  the app ships, running in this page with no server and no AI service. Tap
-  words and watch the suggestions change. Each one says why it was offered.</p>
+  <p>Pick a word, then choose a suggestion to finish your phrase. This board uses the same prediction engine as Voice and runs in your browser.</p>
+  <details class="board-help">
+    <summary>How to teach the board new phrases and change the voice</summary>
   <p>To see it learn, switch on <strong>Learn from my messages</strong>, build
   a message such as <em>I want</em> + <em>Grandma</em> (type the name), press
   <strong>Speak</strong> two or three times, then clear and start again. Your
@@ -21,9 +21,10 @@
   <p>Switch on <strong>Natural voice</strong> to hear common phrases, such as
   <em>I want to go home</em>, in a recorded voice made with ElevenLabs. Other
   messages use your browser&rsquo;s own voice.</p>
+  </details>
   <div class="voice-play__app" data-voice-app>
     <p class="voice-play__fallback">The interactive board needs JavaScript.
-    The full app demo below shows the same board.</p>
+    You can also <a href="{{ '/projects/ai-aac-app/' | relative_url }}#screens--media">view the app screenshots</a>.</p>
   </div>
   <p class="voice-play__source">How it works: a trigram model with absolute
   discounting, built from 666 sentences written for Voice (about 34&nbsp;KB),

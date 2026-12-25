@@ -1,0 +1,73 @@
+# Each destination is an existing heading or media anchor in the case study.
+leakage-intelligence-platform:
+  lead: I built a weekly forecasting tool to help a water utility choose where to send leak detection crews. Then I found a flaw in how we tested the forecasts.
+  paths:
+    - [architecture, database, Follow the data, From meter readings to a weekly plan]
+    - [how-i-check-it, check-circle, Inspect the audit, Why I stopped quoting the original scores]
+    - [what-it-fed-into, map-pin, See the decisions, How the team used the forecasts]
+ai-aac-app:
+  lead: I built Voice so people who use a communication board can pick words, build a phrase and hear it spoken. Word suggestions run on the device.
+  paths:
+    - [voice-play-title, volume-2, Try the board, Build a phrase with word suggestions]
+    - [try-dashboard, eye, Open the dashboard, Explore a caregiver view with sample data]
+    - [outcomes, check-circle, See the pilot, What seven participants helped us learn]
+ai-assistant:
+  lead: I trained GPT-2 on conversations and built an API to serve it. When I ran the project again, I checked what the training actually improved.
+  paths:
+    - [what-i-built, cpu, Explore the model, From dialogue data to a shared API]
+    - [revisited-november-2026, check-circle, Compare the results, What changed when I ran it again]
+    - [video, play, Watch the demo, See the assistant in use]
+ai-social-healthcare-platform:
+  lead: I built a prototype that helps a home-care coordinator review changes in vital signs. I used synthetic records to test the alerts and risk model.
+  paths:
+    - [what-it-does, eye, Follow a care visit, How the coordinator reviews alerts]
+    - [results-on-synthetic-data, check-circle, Inspect the results, What synthetic records can tell us]
+    - [how-it-is-built-and-checked, code, Explore the build, How I tested the application]
+aurora-nhs-transformation:
+  lead: I created a fictional home-care provider and built six Power BI pages so managers could compare visits, staffing and costs using synthetic data.
+  paths:
+    - [dashboards, eye, Explore the reports, See the Power BI dashboards]
+    - [architecture, database, Trace the data, How the reporting model fits together]
+    - [governance, check-circle, Review safeguards, How access and data checks work]
+cloud-data-management:
+  lead: My app said a duplicate email had been saved even when SQLite rejected it. I changed the app and MongoDB so both databases enforce the same rule.
+  paths:
+    - [what-i-found-when-i-came-back-to-it, database, Trace a duplicate, Why the two databases disagreed]
+    - [what-changed, code, Inspect the fix, One rule for both stores]
+    - [video, play, Watch the demo, Explore the desktop app]
+crm-reporting-industrial-temps:
+  lead: I brought more than six recruitment data sources into one live dashboard so managers could see where candidates dropped out of the hiring process.
+  paths:
+    - [architecture, database, Trace the data, From CRM records to one dashboard]
+    - [what-the-reports-tracked, eye, Explore the reports, What managers could monitor]
+    - [results, check-circle, See the results, How the reporting changed]
+custom-crm:
+  lead: I built a sales pipeline that runs in your browser. The demo and the PostgreSQL server share the same rules for managing deals and follow-ups.
+  paths:
+    - [what-it-does, briefcase, Follow a deal, From first contact to follow-up]
+    - [how-it-is-built, code, Explore the build, One core for two ways to run it]
+    - [testing, check-circle, Review the tests, What the 31 automated tests cover]
+data-structures-python:
+  lead: I built a visual guide to trees, graphs and hash tables in Python. Testing it exposed a graph search that crashed and a hash table that lost entries.
+  paths:
+    - [what-i-found-when-i-came-back-to-it, cpu, Find the bugs, Where a graph search failed]
+    - [what-changed, code, Inspect the fixes, How I kept colliding keys]
+    - [video, play, Watch the demo, See the data structures in action]
+expense-tracker:
+  lead: My spending chart treated dollars and pounds as the same currency. I rebuilt the calculation so the chart and total use one conversion rule.
+  paths:
+    - [what-i-found-when-i-came-back-to-it, eye, Trace the error, Why the totals disagreed]
+    - [what-changed, code, Inspect the fix, How the app handles four currencies]
+    - [video, play, Watch the demo, See the expense tracker in use]
+java-ticket-machine:
+  lead: My ticket machine charged the same for three tickets as for one. I fixed the pricing logic, added input checks and wrote 13 tests.
+  paths:
+    - [what-it-shows, cpu, Explore the design, How the ticket types share behaviour]
+    - [what-changed, code, Check the price, Where quantity enters the calculation]
+    - [video, play, Watch the demo, See the JavaFX interface]
+mcneillium-ai-video-pipeline:
+  lead: I built a pipeline that turns project notes into narrated videos. Before publishing, I trace claims back to the source and check what the voice actually said.
+  paths:
+    - [architecture, cpu, Follow production, From source notes to finished video]
+    - [the-explainer-series, play, Explore the series, Six explainers about my work]
+    - [what-went-wrong-and-what-changed, check-circle, Check the narration, What I caught before publishing]

@@ -445,6 +445,16 @@ dialog h2 {
   @keyframes lens-focus { 10%,85% { color: var(--aqua); } }
 }
 .lens-test meter::-moz-meter-bar { background:var(--aqua); }
+.model-picker { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1.2rem; }
+.model-picker[hidden], .model-example[hidden] { display: none; }
+.model-picker a { padding: .7rem 1rem; min-height: 44px; border-radius: 2rem; border: 1px solid currentColor; }
+.model-picker [aria-current] { background: var(--aqua); color: #101a20; }
+.model-example { display: grid; max-width: 70rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap: 1.5rem; align-items: center; margin-block: 1.5rem; }
+.model-example > p { text-align: center; }
+.model-example img { margin-inline: auto; }
+@media (max-width: 600px) {
+  .model-picker a { font-size: .83rem; padding: .7rem .55rem; }
+}
 </style>
     <script defer src="./showcase/showcase.js"></script>
   </head>
@@ -487,9 +497,14 @@ dialog h2 {
 <section class="inside" id="intelligence" aria-labelledby="intelligence-title">
   <p class="eyebrow">Machine learning · Paul McNeill</p>
   <h2 id="intelligence-title">How Lens and Intel work</h2>
-  <p>I built two on-device systems for this unofficial GTA VI companion. Lens starts with what you can see on screen. Intel starts with a question and keeps track of what you mean as you narrow the search.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2rem">
-    <article class="story">
+  <p>I built three ways to search on the device. Start with text on screen, a question or a cropped map.</p>
+  <nav class="model-picker" aria-label="Explore the on-device models" hidden>
+    <a href="#lens-reading">Read text</a>
+    <a href="#intel-search">Ask Intel</a>
+    <a href="#intel-vision">Plan a route</a>
+  </nav>
+  <article class="story model-example" id="lens-reading">
+    <div class="story">
       <h3>Lens reads the screen</h3>
       <p>I trained a line selector to pick an English mission objective out of the text returned by optical character recognition. On 42 held-out guide images, exact readings improved from 9 to 27. You can correct the words before opening a guide. A separate visual model compares scenes with known guide photos.</p>
       <figure class="lens-test">
@@ -509,17 +524,19 @@ dialog h2 {
         </details>
       </figure>
       <a class="text-link" style="min-height:44px" href="https://leonidalife.app/play.html#app/lens/objective">Try Lens</a>
+    </div>
       <p><img loading="lazy" width="270" height="480" style="max-width:100%;height:auto" src="./showcase/lens-example.webp" alt="Lens reading Return to the motel from an illustrated example on Android"></p>
     </article>
-    <article class="story">
+  <article class="story model-example" id="intel-search">
+    <div class="story">
       <h3>Intel follows the question</h3>
       <p>I trained small classifiers to recognise services, districts and corrections. Ask for the nearest ATM to Schlott Construction, then say which district you mean. Intel resolves the landmark and ranks eligible pins by straight-line distance using the map coordinates.</p>
       <p>On the same 85-question test, the local prototype moved from 67 correct answers to 75. Intel left ten unanswered and gave no wrong answers on that set. I also tested fresh phrasing separately. It handled 41 of 44 service requests and 23 of 24 location changes. Two of 22 control questions still triggered a wrong answer.</p>
       <a class="text-link" style="min-height:44px" href="https://leonidalife.app/play.html#assistant">Ask Intel</a>
+    </div>
       <p><img loading="lazy" width="270" height="480" style="max-width:100%;height:auto" src="./showcase/intel-example.webp" alt="Intel showing ATM results from the Port Gellhorn landmark on Android"></p>
     </article>
-  </div>
-  <article class="story" id="intel-vision" style="display:grid;max-width:70rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2rem;align-items:center;margin-top:3rem">
+  <article class="story model-example" id="intel-vision">
     <div class="story">
     <p class="eyebrow">Case study · Intel Vision</p>
     <h3>From a map crop to a playable route</h3>

@@ -20,13 +20,20 @@ scripts:
       <div>
         <span class="eyebrow">The Lab</span>
         <h1 class="post__title">Try AI <em>in your browser</em></h1>
-        <p class="post__subtitle">Test a sentence, build a spoken phrase or follow an agent through a task. These demos run locally. The optional voice assistant connects to ElevenLabs when you load it.</p>
+        <p class="post__subtitle">Change a single word and see whether a model changes its mind. Or build a phrase on the Voice board and watch the next suggestions change. Only the optional voice assistant connects to ElevenLabs when you load it.</p>
       </div>
       {% include plate.html key="lab" %}
     </div>
-    <nav class="reader-links" aria-label="Choose a demo"><a href="#lab">Sentiment</a><a href="#voice">Word prediction</a><a href="#agent">Agent workflow</a><a href="#voice-agent">Voice assistant</a><a href="#lab-videos">Video tours</a></nav>
   </div>
 </header>
+
+<nav class="demo-choices container" aria-label="Choose a demo">
+  <a href="#lab">{% include icon.html name="quote" %}Sentiment</a>
+  <a href="#voice">{% include icon.html name="volume-2" %}Word prediction</a>
+  <a href="#agent">{% include icon.html name="cpu" %}Agent workflow</a>
+  <a href="#voice-agent">{% include icon.html name="mic" %}Voice assistant</a>
+  <a href="#lab-videos">{% include icon.html name="play" %}Video tours</a>
+</nav>
 
 {% include ml-demo.html %}
 

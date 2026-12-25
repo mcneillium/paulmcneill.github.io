@@ -1,0 +1,47 @@
+---
+layout: page
+title: "Apps"
+description: "Try Paul McNeill’s river forecasts, communication board, sales CRM and map companion. Open each app or explore how it was built."
+permalink: /apps/
+---
+<section class="app-shelf container" aria-labelledby="apps-title">
+  <div class="app-shelf__intro">
+    <h1 id="apps-title">Apps <em>to try</em></h1>
+    <nav aria-label="Choose an app">
+      {% for app in site.data.apps %}
+      <a href="#{{ app.key }}">
+        <svg viewBox="-64 -104 128 120" aria-hidden="true" stroke="#101e37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">{% include motif.html kind=app.icon %}</svg>
+        <span>{{ app.name }}<small>{{ app.task }}</small></span>
+        {% include icon.html name="arrow-right" class="icon icon--sm" %}
+      </a>
+      {% endfor %}
+    </nav>
+    <a class="app-shelf__lab" href="{{ '/lab/' | relative_url }}">Try individual AI demos in the Lab ↗</a>
+  </div>
+  <div class="app-shelf__screens">
+    {% for app in site.data.apps %}
+    {% assign project = site.data.projects | where: 'title', app.project | first %}
+    {% assign preview = app.image | default: project.image %}
+    <article id="{{ app.key }}" aria-labelledby="title-{{ app.key }}">
+      <div class="app-shelf__screen">
+        {% if forloop.first %}
+          {% include picture.html src=preview alt=app.alt loading="eager" fetchpriority="high" %}
+        {% else %}
+          {% include picture.html src=preview alt=app.alt %}
+        {% endif %}
+        {% if app.companion %}{% include picture.html src=app.companion alt=app.companion_alt %}{% endif %}
+      </div>
+      <div class="app-shelf__info">
+        <div class="app-shelf__heading"><h2 id="title-{{ app.key }}">{{ app.name }}</h2><small>{{ app.kind }}</small></div>
+        <p>{{ app.try }}</p>
+        <div class="app-shelf__actions">
+          <a class="btn btn-primary" data-no-prerender href="{{ project.demo | relative_url }}">Open {{ app.name }} {% include icon.html name="arrow-up-right" class="icon icon--sm" %}</a>
+          <a class="btn btn-outline" href="{{ project.url | relative_url }}">Case study</a>
+          {% if project.github %}<a href="{{ project.github }}">{% include icon.html name="github" %} Source</a>{% endif %}
+        </div>
+        <small>{{ app.note }}{% if app.key == 'voice' %} <a href="{{ '/demos/aac-dashboard/' | relative_url }}#/admin" data-no-prerender>Open dashboard ↗</a>{% endif %}</small>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

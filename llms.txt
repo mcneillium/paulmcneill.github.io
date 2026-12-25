@@ -13,6 +13,10 @@ permalink: /llms.txt
 
 This file is a plain-text map of {{ site.url }} for AI assistants. Every description below comes from the site's own pages.
 
+## Apps
+
+- [Apps]({{ '/apps/' | absolute_url }}) — {{ site.data.apps | map: 'name' | join: ', ' }}.
+
 ## Projects
 
 {% for p in site.data.projects -%}

@@ -107,7 +107,7 @@ research:
   caption: Can a model trained on wetter rivers still give useful warnings in drier catchments?
 lab:
   steps:
-    - Pick a word on the Voice board below to start a phrase.
+    - Choose Word prediction below and pick a word on the Voice board.
     - The prediction engine runs in your browser. Choose a suggested word or add another tile.
     - Press Speak on the board to hear your completed phrase.
   art: [chat, model, audio]

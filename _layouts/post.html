@@ -7,7 +7,23 @@
   {% include nav.html %}
 
   <main id="main">
-    <article class="post">
+    {% assign plate_key = page.url | split: "/" | last %}
+    {% assign guide = site.data.project_paths[plate_key] %}
+    <article class="post"{% if guide %} data-guide{% endif %}>
+      {% if guide %}
+      <div class="chapters container" hidden>
+        <div class="chapters__head">
+          <a href="#main" class="post__back">{% include icon.html name="arrow-left" class="icon icon--xs" %} Project home</a>
+          <strong>{{ page.title | escape }}</strong>
+        </div>
+        <nav aria-label="Case study chapters">
+          <button type="button" aria-label="Previous chapter" data-move="-1">←</button>
+          <select aria-label="Choose a chapter"></select>
+          <button type="button" aria-label="Next chapter" data-move="1">→</button>
+          <button type="button" data-all aria-pressed="false">Read all</button>
+        </nav>
+      </div>
+      {% endif %}
       <header class="post__hero">
         <div class="container">
           {%- if page.type == "blog" -%}
@@ -23,12 +39,12 @@
             {% include icon.html name="arrow-left" class="icon icon--xs" %}
             {{ back_label }}
           </a>
-          {% assign plate_key = page.url | split: "/" | last %}
+          {% if guide %}<select class="jump-chapter" aria-label="Jump to a chapter" hidden><option value="">Chapters</option></select>{% endif %}
           <div class="reader-intro">
             <div>
               <span class="eyebrow">{{ eyebrow_label }}</span>
               <h1 class="post__title">{{ page.title }}</h1>
-              {% if page.subtitle %}<p class="post__subtitle">{{ page.subtitle }}</p>{% endif %}
+              {% if page.subtitle %}<p class="post__subtitle">{{ guide.lead | default: page.subtitle | escape }}</p>{% endif %}
               {% if page.github-url or page.demo-url %}
                 <div class="post__cta">
                   {% if page.github-url %}
@@ -48,6 +64,21 @@
             </div>
             {% include plate.html key=plate_key %}
           </div>
+          {% if guide %}
+          <nav class="paths" aria-label="Explore this project">
+            {% for path in guide.paths %}{% assign path_icon = path[1] %}
+            <a href="#{{ path[0] }}">
+              {% include icon.html name=path_icon class="icon" %}
+              <span><strong>{{ path[2] | escape }}</strong>{{ path[3] | escape }}</span>
+              {% include icon.html name="arrow-right" class="icon icon--sm" %}
+            </a>
+            {% endfor %}
+          </nav>
+          <div class="paths__links">
+            <a href="#story">Start reading {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
+            <a href="mailto:{{ site.email }}?subject={{ page.title | prepend: 'Enquiry about ' | uri_escape }}">Discuss this project ↗</a>
+          </div>
+          {% else %}
           <nav class="reader-links" aria-label="Case study sections">
             <a href="#story">Read the study</a>
             {% if plate_key == "ai-aac-app" %}<a href="#try-voice">Try Voice</a><a href="#try-dashboard">Caregiver dashboard</a>{% endif %}
@@ -55,6 +86,8 @@
             {% if page.youtube-url %}<a href="#video">Video</a>{% endif %}
             {% if page.img %}<a href="#preview">Screenshot</a>{% endif %}
           </nav>
+          {% endif %}
+          <div id="project-details">
           {%- assign project_summary = site.data.projects | where: "url", page.url | first -%}
           {% if project_summary.problem %}
           <dl class="case-brief">
@@ -90,6 +123,7 @@
               {% endif %}
             {% endif %}
           {% endif %}
+          </div>
         </div>
       </header>
 
@@ -151,13 +185,20 @@
         {%- endfor -%}
         {%- if gallery_files.size > 0 -%}
           <div class="container">
-            <div class="post__gallery-head">
+            <div class="post__gallery-head" id="project-gallery">
               <span class="eyebrow">Gallery</span>
               <h2 class="section-title" style="font-size: clamp(1.8rem, 3vw, 2.6rem); margin-top: 0.5rem;">A look <em>inside</em></h2>
             </div>
+            {% if gallery_files.size > 6 and guide %}
+            <div class="gallery-pages" hidden>
+              <button type="button" aria-label="Previous images">←</button>
+              <span aria-live="polite"></span>
+              <button type="button" aria-label="Next images">→</button>
+            </div>
+            {% endif %}
             <div class="post__gallery">
               {%- for src in gallery_files -%}
-                <button class="gallery-item" data-src="{{ src | relative_url }}" aria-label="Open image">
+                <button class="gallery-item" data-src="{{ src | relative_url }}" aria-label="Open image {{ forloop.index }} of {{ gallery_files.size }}">
                   {% include picture.html src=src alt=page.title loading="lazy" thumb=true %}
                 </button>
               {%- endfor -%}

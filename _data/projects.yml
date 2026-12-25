@@ -4,7 +4,7 @@
   image: "/projects/leonida-life/showcase/discover.webp"
   tags: ["On-device machine learning", "Computer vision", "Offline maps"]
   url: "/projects/leonida-life/"
-  demo: "/projects/leonida-life/play.html"
+  demo: "https://leonidalife.app/play.html"
   featured: true
   size: "md"
 
