@@ -1,0 +1,30 @@
+{% if page.img %}
+  {% assign sample = '/img/portfolio/' | append: page.img %}
+  {% assign sample_target = 'preview' %}
+  {% assign sample_type = 'Screenshot' %}
+{% else %}
+  {% assign source_project = site.data.projects | where: 'url', page.url | first %}
+  {% assign sample = source_project.image %}
+  {% assign sample_target = 'architecture' %}
+  {% assign sample_type = 'Diagram' %}
+{% endif %}
+<div class="case-preview">
+  <div class="case-preview__choices" role="group" aria-label="Project views" hidden>
+    <button type="button" aria-controls="case-flow" aria-pressed="true">Walkthrough</button>
+    <button type="button" aria-controls="case-image" aria-pressed="false">{{ sample_type }}</button>
+    <button type="button" aria-controls="case-choice" aria-pressed="false">Key decision</button>
+  </div>
+  <div class="case-preview__panels">
+    <div id="case-flow">{% include plate.html key=plate_key %}</div>
+    <a class="case-preview__image" id="case-image" href="#{{ sample_target }}" hidden>
+      {% include picture.html src=sample alt=page.alt %}
+      <span>Open {{ sample_type | downcase }} {% include icon.html name="arrow-up-right" class="icon icon--sm" %}</span>
+    </a>
+    <section class="case-preview__decision" id="case-choice">
+      {% include icon.html name="code" class="icon" %}
+      <h2>{{ guide.decision.title | escape }}</h2>
+      <p>{{ guide.decision.reason | escape }}</p>
+      <a href="#{{ guide.decision.target }}">{{ guide.decision.label | escape }} {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
+    </section>
+  </div>
+</div>

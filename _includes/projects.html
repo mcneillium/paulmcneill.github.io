@@ -60,12 +60,12 @@
                 {% for t in p.tags limit: 4 %}<li class="tag">{{ t }}</li>{% endfor %}
               </ul>
               <div class="proj-card__cta-row">
+                {% if p.demo %}
+                <a href="{{ p.demo | replace: 'youtube.com/embed/', 'youtube.com/watch?v=' }}" class="project-action project-action--launch" data-no-prerender target="_blank" rel="noopener">{% if p.demo contains "youtube" %}Watch demo{% else %}Open app{% endif %}<span class="sr-only"> for {{ p.title }}</span> {% include icon.html name="play" class="icon icon--sm" %}</a>
+                {% endif %}
                 <a href="{{ p.url | relative_url }}" class="project-action">Case study<span class="sr-only"> for {{ p.title }}</span> {% include icon.html name="arrow-up-right" class="icon icon--sm" %}</a>
                 {% if p.github %}
                 <a href="{{ p.github }}" class="project-action" target="_blank" rel="noopener">Source<span class="sr-only"> for {{ p.title }}</span> {% include icon.html name="github" class="icon icon--sm" %}</a>
-                {% endif %}
-                {% if p.demo %}
-                <a href="{{ p.demo | replace: 'youtube.com/embed/', 'youtube.com/watch?v=' }}" class="project-action" target="_blank" rel="noopener">{% if p.demo contains "youtube" %}Watch demo{% else %}Live demo{% endif %}<span class="sr-only"> for {{ p.title }}</span> {% include icon.html name="play" class="icon icon--sm" %}</a>
                 {% endif %}
               </div>
             </div>

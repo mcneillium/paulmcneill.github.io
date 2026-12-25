@@ -1056,7 +1056,7 @@
     if (!full && index === active && index >= 0 && !link.closest('.paths')) return;
     if (index < 0 && !link.closest('.chapters')) return;
     event.preventDefault();
-    if (link.closest('.paths,.paths__links')) returnLink = link;
+    if (link.closest('.paths,.paths__links,.case-preview')) returnLink = link;
     navigate(index);
   });
   window.addEventListener('hashchange', restore);
@@ -1119,4 +1119,23 @@
   shelf.classList.add('is-ready');
   window.addEventListener('hashchange', display);
   display();
+})();
+
+// Keep the walkthrough at the same point while readers inspect another view.
+(() => {
+  const views = document.querySelector('.case-preview__choices');
+  if (!views) return;
+  const buttons = [...views.querySelectorAll('button')];
+  const panels = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  function select(index) {
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index));
+      panels[i].inert = i !== index;
+      panels[i].classList.toggle('is-away', i !== index);
+    });
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
+  select(0);
+  panels.forEach(panel => panel.hidden = false);
+  views.hidden = false;
 })();

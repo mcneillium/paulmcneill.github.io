@@ -4,9 +4,9 @@ title: "AI-Powered AAC App"
 subtitle: "Assistive communication with predictive AI & caregiver insights"
 modal-id: project-aac-ai
 thumbnail: aac-ai-dashboard.png
-img: aac-ai-dashboard.png
+img: aac-ai/voice-board-adult.png
 gallery_dir: aac-ai
-alt: "AAC AI dashboard screenshot"
+alt: "Voice communication board with word tiles and a strip for building a spoken phrase"
 project-date: 2024-09-01
 category: projects
 permalink: /projects/ai-aac-app/

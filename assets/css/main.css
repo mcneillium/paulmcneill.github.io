@@ -4411,3 +4411,46 @@ body:has(.atlas) .chat-fab { bottom: 1rem; }
 
 .board-help { margin-block: .75rem 1.25rem; }
 .board-help summary { color: var(--accent); cursor: pointer; min-height: 44px; font-size: .95rem; }
+
+/* Hold the space for all project views so the chapter links stay still. */
+.case-preview__choices { display: flex; gap: .3rem; margin-bottom: .55rem; }
+.case-preview__choices button { flex: 1; min-height: 44px; padding: .3rem; font: 500 .94rem var(--font-body); color: var(--text-dim); border-radius: var(--radius-pill); border: 1px solid transparent; }
+.case-preview__choices button:hover { border-color: var(--border-strong); }
+.case-preview__choices [aria-pressed="true"] { color: var(--accent); background: var(--accent-dim); border-color: var(--accent); }
+.case-preview__image, .case-preview__decision { border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--bg-raised); }
+.case-preview__image { display: grid; position: relative; grid-template-rows: 1fr auto; overflow: hidden; }
+.case-preview__image picture { position: relative; min-height: 10rem; }
+.case-preview__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.case-preview__image span, .case-preview__decision a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--accent); font-size: .94rem; }
+.case-preview__image span { justify-content: center; }
+.case-preview__decision { display: flex; flex-direction: column; align-items: start; justify-content: center; padding: clamp(1rem,2.2vw,2rem); }
+.case-preview__decision > svg { width: 1.65rem; height: 1.65rem; color: var(--accent); }
+.case-preview__decision h2 { margin: .65rem 0; font: 500 clamp(1.35rem,2vw,2rem)/1.14 var(--font-display); letter-spacing: -.035em; }
+.case-preview__decision p { margin: 0 0 .5rem; line-height: 1.55; color: var(--text-dim); }
+.case-preview__decision a:hover, .case-preview__image:hover span { text-decoration: underline; }
+.project-action--launch { color: var(--accent); font-weight: 600; }
+@media screen {
+  .case-preview__choices:not([hidden]) + .case-preview__panels { display: grid; }
+  .case-preview__panels > * { grid-area: 1 / 1; min-width: 0; }
+  .case-preview__panels .is-away, .case-preview__panels .is-away * { visibility: hidden; animation-play-state: paused !important; }
+  #case-flow .plate { height: 100%; }
+}
+@media (max-width: 600px) {
+  .case-preview__choices button { font-size: .8rem; padding: .15rem; }
+  .case-preview__decision p { font-size: .9rem; }
+  .case-preview__decision > svg { display: none; }
+  .case-preview__decision h2 { margin-top: 0; }
+}
+@media print {
+  .case-preview__choices, .case-preview__image { display: none; }
+}
+
+.atlas__actions:has([data-no-prerender]) .btn { padding-inline: 1rem; min-height: 44px; }
+@media (max-width: 1150px) {
+  .atlas__actions:has([data-no-prerender]) { gap: .4rem; }
+  .atlas__actions:has([data-no-prerender]) .btn { padding-inline: .5rem; font-size: .8rem; }
+}
+@media (max-width: 360px) {
+  .atlas__actions:has([data-no-prerender]) { gap: .25rem; }
+  .atlas__actions:has([data-no-prerender]) .btn { padding-inline: .42rem; font-size: .77rem; }
+}

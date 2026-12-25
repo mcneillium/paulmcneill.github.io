@@ -1,72 +1,132 @@
 # Each destination is an existing heading or media anchor in the case study.
 leakage-intelligence-platform:
   lead: I built a weekly forecasting tool to help a water utility choose where to send leak detection crews. Then I found a flaw in how we tested the forecasts.
+  decision:
+    title: Test each forecast as if it were live
+    reason: I replayed past weeks using only information available at the time. A model has to beat simple alternatives, such as using last week’s reading, before I trust its forecast.
+    target: how-i-check-it
+    label: Read the audit
   paths:
     - [architecture, database, Follow the data, From meter readings to a weekly plan]
     - [how-i-check-it, check-circle, Inspect the audit, Why I stopped quoting the original scores]
     - [what-it-fed-into, map-pin, See the decisions, How the team used the forecasts]
 ai-aac-app:
   lead: I built Voice so people who use a communication board can pick words, build a phrase and hear it spoken. Word suggestions run on the device.
+  decision:
+    title: Keep word prediction on the device
+    reason: A person building a sentence needs suggestions even when the connection drops. I run the prediction model locally and make personal learning optional.
+    target: architecture
+    label: See what runs locally
   paths:
     - [voice-play-title, volume-2, Try the board, Build a phrase with word suggestions]
     - [try-dashboard, eye, Open the dashboard, Explore a caregiver view with sample data]
     - [outcomes, check-circle, See the pilot, What seven participants helped us learn]
 ai-assistant:
   lead: I trained GPT-2 on conversations and built an API to serve it. When I ran the project again, I checked what the training actually improved.
+  decision:
+    title: Compare like with like
+    reason: One combined score can hide a weak result on a particular kind of conversation. I compared the models on held-out dialogue from each source separately.
+    target: revisited-november-2026
+    label: Compare the test results
   paths:
     - [what-i-built, cpu, Explore the model, From dialogue data to a shared API]
     - [revisited-november-2026, check-circle, Compare the results, What changed when I ran it again]
     - [video, play, Watch the demo, See the assistant in use]
 ai-social-healthcare-platform:
   lead: I built a prototype that helps a home-care coordinator review changes in vital signs. I used synthetic records to test the alerts and risk model.
+  decision:
+    title: Make each answer traceable
+    reason: A coordinator needs to check the records behind an answer. I use local rules to interpret common questions, then look up the matching rows in the synthetic data.
+    target: what-it-does
+    label: Explore the assistant
   paths:
     - [what-it-does, eye, Follow a care visit, How the coordinator reviews alerts]
     - [results-on-synthetic-data, check-circle, Inspect the results, What synthetic records can tell us]
     - [how-it-is-built-and-checked, code, Explore the build, How I tested the application]
 aurora-nhs-transformation:
   lead: I created a fictional home-care provider and built six Power BI pages so managers could compare visits, staffing and costs using synthetic data.
+  decision:
+    title: Limit access by role
+    reason: A locality manager needs a wider view than an individual carer. I used row-level security so each sees the relevant visits in the same Power BI report.
+    target: governance
+    label: Check the access rules
   paths:
     - [dashboards, eye, Explore the reports, See the Power BI dashboards]
     - [architecture, database, Trace the data, How the reporting model fits together]
     - [governance, check-circle, Review safeguards, How access and data checks work]
 cloud-data-management:
   lead: My app said a duplicate email had been saved even when SQLite rejected it. I changed the app and MongoDB so both databases enforce the same rule.
+  decision:
+    title: Enforce uniqueness in both databases
+    reason: SQLite already rejected duplicate emails. I added a unique index in MongoDB and made the app check the write result before telling someone their record was saved.
+    target: what-changed
+    label: See how I fixed it
   paths:
     - [what-i-found-when-i-came-back-to-it, database, Trace a duplicate, Why the two databases disagreed]
     - [what-changed, code, Inspect the fix, One rule for both stores]
     - [video, play, Watch the demo, Explore the desktop app]
 crm-reporting-industrial-temps:
   lead: I brought more than six recruitment data sources into one live dashboard so managers could see where candidates dropped out of the hiring process.
+  decision:
+    title: Catch mistakes at entry
+    reason: A missing placement detail can distort a monthly report. I added required fields and validation, then used audit queries to find gaps across the source records.
+    target: what-i-did
+    label: See the reporting process
   paths:
     - [architecture, database, Trace the data, From CRM records to one dashboard]
     - [what-the-reports-tracked, eye, Explore the reports, What managers could monitor]
     - [results, check-circle, See the results, How the reporting changed]
 custom-crm:
   lead: I built a sales pipeline that runs in your browser. The demo and the PostgreSQL server share the same rules for managing deals and follow-ups.
+  decision:
+    title: Share the rules across both versions
+    reason: Maintaining two sets of sales rules would let the demo drift from the server. I put the queries and validation in one TypeScript package and run it in the browser with PGlite.
+    target: how-it-is-built
+    label: Explore the shared code
   paths:
     - [what-it-does, briefcase, Follow a deal, From first contact to follow-up]
     - [how-it-is-built, code, Explore the build, One core for two ways to run it]
     - [testing, check-circle, Review the tests, What the 31 automated tests cover]
 data-structures-python:
   lead: I built a visual guide to trees, graphs and hash tables in Python. Testing it exposed a graph search that crashed and a hash table that lost entries.
+  decision:
+    title: Track visited nodes in a set
+    reason: The original search used a list sized from the starting nodes. An edge could lead beyond its end. A set lets the search record each node as it finds it.
+    target: what-changed
+    label: See the search fix
   paths:
     - [what-i-found-when-i-came-back-to-it, cpu, Find the bugs, Where a graph search failed]
     - [what-changed, code, Inspect the fixes, How I kept colliding keys]
     - [video, play, Watch the demo, See the data structures in action]
 expense-tracker:
   lead: My spending chart treated dollars and pounds as the same currency. I rebuilt the calculation so the chart and total use one conversion rule.
+  decision:
+    title: Convert once, then add
+    reason: The chart and total disagreed because they handled currencies differently. I gave both the same tested conversion function so every amount is in pounds before addition.
+    target: what-changed
+    label: Inspect the calculation
   paths:
     - [what-i-found-when-i-came-back-to-it, eye, Trace the error, Why the totals disagreed]
     - [what-changed, code, Inspect the fix, How the app handles four currencies]
     - [video, play, Watch the demo, See the expense tracker in use]
 java-ticket-machine:
   lead: My ticket machine charged the same for three tickets as for one. I fixed the pricing logic, added input checks and wrote 13 tests.
+  decision:
+    title: Give both ticket types one pricing rule
+    reason: The quantity belonged to each ticket type but never reached the calculation. I moved it into the shared Ticket class so both types multiply quantity by price.
+    target: what-changed
+    label: Review the pricing fix
   paths:
     - [what-it-shows, cpu, Explore the design, How the ticket types share behaviour]
     - [what-changed, code, Check the price, Where quantity enters the calculation]
     - [video, play, Watch the demo, See the JavaFX interface]
 mcneillium-ai-video-pipeline:
   lead: I built a pipeline that turns project notes into narrated videos. Before publishing, I trace claims back to the source and check what the voice actually said.
+  decision:
+    title: Check the recording against the script
+    reason: A checked script can still be read incorrectly. I transcribe each recording with Whisper and compare the words with the script before preparing the video for release.
+    target: the-explainer-series
+    label: Read the publishing checks
   paths:
     - [architecture, cpu, Follow production, From source notes to finished video]
     - [the-explainer-series, play, Explore the series, Six explainers about my work]

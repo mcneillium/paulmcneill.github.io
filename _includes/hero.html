@@ -25,7 +25,12 @@
           <h2>{{ p.title | escape }}</h2>
           <p>{{ p.description | escape }}</p>
           <div class="atlas__actions">
-            <a class="btn btn-primary" href="{{ p.url | relative_url }}">Case study {% include icon.html name="arrow-up-right" class="icon icon--sm" %}</a>
+            {% if p.demo %}
+              <a class="btn btn-primary" href="{{ p.demo | relative_url }}" data-no-prerender>Open app</a>
+              <a class="btn btn-outline" href="{{ p.url | relative_url }}">Case study</a>
+            {% else %}
+              <a class="btn btn-primary" href="{{ p.url | relative_url }}">Case study {% include icon.html name="arrow-up-right" class="icon icon--sm" %}</a>
+            {% endif %}
             <button type="button" data-step="-1" aria-label="Previous project">←</button>
             <button type="button" data-step="1" aria-label="Next project">→</button>
           </div>

@@ -540,7 +540,7 @@ dialog h2 {
     <div class="story">
     <p class="eyebrow">Case study · Intel Vision</p>
     <h3>From a map crop to a playable route</h3>
-    <p>“I have 20 minutes. What have I missed around here?” I wanted a player to be able to ask that question without first typing a place name. I built a matcher that searches the offline atlas at different scales. A small logistic model uses the strength of the best match and its lead over competing areas to decide when to offer a starting point.</p>
+    <p>“I have 20 minutes. What have I missed around here?” I wanted a player to be able to ask that question without first typing a place name. I built a matcher that searches the offline atlas at different scales. Two places can look almost identical on a small crop. I used a logistic model to check both the strongest match and its lead over the next candidate. That lets Intel decline an uncertain match before suggesting a route.</p>
     <p>I fitted the model using 240 examples from the north of the map and tested it on 120 from the south. It located 58 of 60 north-up crops within four map units, declined two and rejected all 60 mirrored or rotated controls. These were brightness-adjusted, compressed crops of the app’s atlas. Real TV photos and game radar need separate testing.</p>
     <p>Once the player confirms a pin, Intel filters out completed stops and story spoilers. A local preference model learns from likes and skips. I then compare every order of up to six stops to minimise straight-line distance. The player can follow the route one stop at a time or turn learning off. Photos stay on the device.</p>
     <a class="text-link" style="min-height:44px" href="https://leonidalife.app/play.html#app/lens/place">Try Places in Lens</a>

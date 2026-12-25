@@ -47,22 +47,26 @@
               {% if page.subtitle %}<p class="post__subtitle">{{ guide.lead | default: page.subtitle | escape }}</p>{% endif %}
               {% if page.github-url or page.demo-url %}
                 <div class="post__cta">
-                  {% if page.github-url %}
-                    <a class="btn btn-primary" href="{{ page.github-url }}" target="_blank" rel="noopener">
-                      {% include icon.html name="github" class="icon icon--sm" %}
-                      View on GitHub
+                  {% if page.demo-url %}
+                    <a class="btn btn-primary" href="{{ page.demo-url | relative_url }}" data-no-prerender>
+                      {% include icon.html name="play" class="icon icon--sm" %}
+                      {% if plate_key == 'ai-aac-app' %}Try Voice{% elsif plate_key == 'custom-crm' %}Try the CRM{% else %}Try the app{% endif %}
                     </a>
                   {% endif %}
-                  {% if page.demo-url %}
-                    <a class="btn btn-outline" href="{{ page.demo-url }}" target="_blank" rel="noopener">
-                      {% include icon.html name="eye" class="icon icon--sm" %}
-                      Live demo
+                  {% if page.github-url %}
+                    <a class="btn btn-{% if page.demo-url %}outline{% else %}primary{% endif %}" href="{{ page.github-url }}" target="_blank" rel="noopener">
+                      {% include icon.html name="github" class="icon icon--sm" %}
+                      View code
                     </a>
                   {% endif %}
                 </div>
               {% endif %}
             </div>
-            {% include plate.html key=plate_key %}
+            {% if guide.decision %}
+              {% include project-preview.html %}
+            {% else %}
+              {% include plate.html key=plate_key %}
+            {% endif %}
           </div>
           {% if guide %}
           <nav class="paths" aria-label="Explore this project">
