@@ -4225,12 +4225,33 @@ body:has(.atlas) .chat-fab { bottom: 1rem; }
 }
 
 /* Keep the compact island view clear on phones and short displays. */
-.atlas__feature { display: none; }
-@media (min-width: 900px) and (min-height: 760px) {
-  .atlas__feature { display: flex; gap: .8rem; align-items: center; width: fit-content; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-strong); font-size: .95rem; }
-  .atlas__feature svg:first-child { flex: none; width: 3rem; color: var(--plate-mint); }
-  .atlas__feature small { display: block; margin-bottom: .2rem; }
-  .atlas__feature:hover span { text-decoration: underline; text-underline-offset: .25em; }
+.atlas__routes { margin-top: 1.35rem; font-size: clamp(.85rem, 1.08vw, .97rem); }
+.atlas__routes div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1em;
+  border-top: 1px solid var(--border-strong);
+}
+.atlas__routes strong { margin-right: auto; font-weight: 600; }
+.atlas__routes a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  text-decoration-color: var(--border-strong);
+}
+.atlas__routes a:hover { text-decoration-color: currentColor; }
+.atlas__copy:has([data-place="home"]:not([hidden])) .atlas__links a:is([href="#projects"],[href$="/apps/"]) { display: none; }
+@media (max-width: 1050px), (max-height: 760px) {
+  .atlas__routes { margin-top: .85rem; font-size: .82rem; }
+  .atlas__routes div { column-gap: .7em; }
+  .atlas__routes a { min-height: 38px; }
+}
+@media (max-width: 360px) {
+  .atlas__routes { font-size: .77rem; }
 }
 .advisory__intro > * { min-width: 0; }
 .advisory__example details { border-top: 1px solid var(--border-strong); }

@@ -4,16 +4,30 @@
     <div aria-live="polite" aria-atomic="true">
       <div data-place="home">
         <h1>AI <em>consultant</em></h1>
-        <p>I help teams automate reports and draft replies with AI. I train staff to check the results and handle the cases that need their judgement.</p>
-        <div class="atlas__actions">
-          <a class="btn btn-primary" href="{{ '/consulting/' | relative_url }}">Explore AI pilots {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
-          <a class="btn btn-outline" href="{{ '/cv/' | relative_url }}">View CV</a>
-        </div>
-        <a class="atlas__feature" href="{{ '/projects/leakage-intelligence-platform/' | relative_url }}">
-          <svg viewBox="-64 -104 128 120" aria-hidden="true" stroke="#101e37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">{% include motif.html kind="map" %}</svg>
-          <span><small>Featured project</small>Forecasting water leakage across 1,250+ areas</span>
-          {% include icon.html name="arrow-up-right" class="icon icon--sm" %}
-        </a>
+        <p>AI can draft a weekly report from checked figures or suggest a reply from your policies. I help teams test how much time they save after reviewing each draft.</p>
+        <a class="btn btn-primary" href="{{ '/consulting/' | relative_url }}">Explore AI for business {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
+        <nav class="atlas__routes" aria-label="Find work by interest">
+          <div>
+            <strong>Hiring</strong>
+            <a href="{{ '/cv/' | relative_url }}">CV</a>
+            <a href="#projects">Projects</a>
+          </div>
+          <div>
+            <strong>Academia</strong>
+            <a href="{{ '/research/' | relative_url }}">Research</a>
+            <a href="{{ '/research/' | relative_url }}#research-method">Methods</a>
+          </div>
+          <div>
+            <strong>Public sector</strong>
+            <a href="{{ '/research/' | relative_url }}#river-early-warning">Flood study</a>
+            <a href="{{ '/projects/leakage-intelligence-platform/' | relative_url }}">Leakage project</a>
+          </div>
+          <div>
+            <strong>Just curious</strong>
+            <a href="{{ '/lab/' | relative_url }}">Live demos</a>
+            <a href="{{ '/apps/' | relative_url }}">Try apps</a>
+          </div>
+        </nav>
       </div>
       <div data-place="projects" hidden>
         {% assign lead = site.data.projects | where: "url", "/projects/leakage-intelligence-platform/" %}
