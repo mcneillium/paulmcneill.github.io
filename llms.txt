@@ -39,7 +39,9 @@ This file is a plain-text map of {{ site.url }} for AI assistants. Every descrip
 - [Research write-ups]({{ '/research/' | absolute_url }})
 - [Lab: live demos]({{ '/lab/' | absolute_url }})
 - [Consultancy: helping businesses adopt AI]({{ '/consulting/' | absolute_url }})
-- [CV]({{ '/cv/' | absolute_url }})
+- [Public services]({{ '/public-services/' | absolute_url }}) — infrastructure, public-data research and accessibility.
+- [Academic CV]({{ '/cv/academic/' | absolute_url }}) — research interests, studies and reports.
+- [Professional CV]({{ '/cv/' | absolute_url }})
 - [Contact]({{ '/#contact' | absolute_url }})
 {% for s in site.social -%}
 {%- if s.title == "github" -%}

@@ -1,22 +1,22 @@
 <section class="section" id="projects">
   <div class="container">
     <div class="section__head reveal">
-      <h2 class="section-title">A few things I’ve built.</h2>
-      <p class="section-lead">Water networks, care systems, communication tools and the data behind them.</p>
+      <h2 class="section-title">Selected work</h2>
+      <p class="section-lead">Explore client work, working applications and experiments. <a href="#timeline">View my experience</a>.</p>
     </div>
 
     {%- assign projects = site.data.projects -%}
     {%- comment -%} Build the list of unique categories for filter chips. {%- endcomment -%}
     {%- assign cats_seen = "" | split: "" -%}
     {%- for p in projects -%}
-      {%- unless cats_seen contains p.category -%}
-        {%- assign cats_seen = cats_seen | push: p.category -%}
+      {%- unless cats_seen contains p.group -%}
+        {%- assign cats_seen = cats_seen | push: p.group -%}
       {%- endunless -%}
     {%- endfor -%}
 
     <label class="project-search" hidden>Find something specific<input id="projectSearch" type="search" placeholder="Try Python, healthcare or Power BI…" autocomplete="off"></label>
     <p class="project-results sr-only" aria-live="polite" id="projectResults"></p>
-    <div class="proj-filter reveal" hidden role="group" aria-label="Filter projects by category">
+    <div class="proj-filter reveal" hidden role="group" aria-label="Filter projects by type">
       <button type="button" class="proj-filter__btn is-active" aria-controls="projectsGrid" aria-pressed="true" data-filter="all">All</button>
       {% for c in cats_seen %}
         <button type="button" class="proj-filter__btn" aria-controls="projectsGrid" aria-pressed="false" data-filter="{{ c | downcase | replace: ' ', '-' | replace: '+', 'plus' }}">{{ c }}</button>
@@ -28,9 +28,9 @@
         {% if p.size == "lg" %}{% assign size_class = "proj-card--lg" %}
         {% elsif p.size == "md" %}{% assign size_class = "proj-card--md" %}
         {% else %}{% assign size_class = "" %}{% endif %}
-        {%- assign cat_slug = p.category | downcase | replace: ' ', '-' | replace: '+', 'plus' -%}
+        {%- assign cat_slug = p.group | downcase | replace: ' ', '-' | replace: '+', 'plus' -%}
 
-        <article class="proj-card {{ size_class }} reveal" style="--delay: {{ forloop.index0 | times: 80 }}ms" aria-labelledby="project-title-{{ forloop.index }}" data-category="{{ cat_slug }}" data-search="{{ p.title | append: ' ' | append: p.description | escape }} {{ p.tags | join: ' ' | escape }}">
+        <article class="proj-card {{ size_class }} reveal" style="--delay: {{ forloop.index0 | times: 80 }}ms" aria-labelledby="project-title-{{ forloop.index }}" data-category="{{ cat_slug }}" data-search="{{ p.category | escape }} {{ p.heading | escape }} {{ p.title | append: ' ' | append: p.description | escape }} {{ p.tags | join: ' ' | escape }}">
           <a href="{{ p.url | relative_url }}" class="proj-card__media" tabindex="-1" aria-hidden="true">
             {% if p.image %}
               {% include picture.html src=p.image alt=p.title loading="lazy" sizes="(max-width: 900px) 100vw, 50vw" %}
@@ -45,12 +45,13 @@
             {% endif %}
           </a>
           <div class="proj-card__body">
-            <span class="proj-card__cat">{{ p.category | default: "Project" }}</span>
-            <h3 class="proj-card__title" id="project-title-{{ forloop.index }}"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+            <span class="proj-card__cat">{{ p.group }} · {{ p.category }}</span>
+            <h3 class="proj-card__title" id="project-title-{{ forloop.index }}"><a href="{{ p.url | relative_url }}">{{ p.heading | default: p.title | escape }}</a></h3>
             {% if p.problem and p.contribution %}
             <dl class="project-summary">
               <div><dt>The problem</dt><dd>{{ p.problem }}</dd></div>
               <div><dt>My contribution</dt><dd>{{ p.contribution }}</dd></div>
+              <div><dt>Evidence and limits</dt><dd>{{ p.evidence | escape }}</dd></div>
             </dl>
             {% else %}
             <p class="proj-card__desc">{{ p.description | truncate: 180 }}</p>

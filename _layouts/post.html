@@ -7,6 +7,7 @@
   {% include nav.html %}
 
   <main id="main">
+    {%- assign project_summary = site.data.projects | where: "url", page.url | first -%}
     {% assign plate_key = page.url | split: "/" | last %}
     {% assign guide = site.data.project_paths[plate_key] %}
     <article class="post"{% if guide %} data-guide{% endif %}>
@@ -43,7 +44,7 @@
           <div class="reader-intro">
             <div>
               <span class="eyebrow">{{ eyebrow_label }}</span>
-              <h1 class="post__title">{{ page.title }}</h1>
+              <h1 class="post__title">{{ project_summary.heading | default: page.title | escape }}</h1>
               {% if page.subtitle %}<p class="post__subtitle">{{ guide.lead | default: page.subtitle | escape }}</p>{% endif %}
               {% if page.github-url or page.demo-url %}
                 <div class="post__cta">
@@ -92,7 +93,6 @@
           </nav>
           {% endif %}
           <div id="project-details">
-          {%- assign project_summary = site.data.projects | where: "url", page.url | first -%}
           {% if project_summary.problem %}
           <dl class="case-brief">
             <div><dt>The problem</dt><dd>{{ project_summary.problem }}</dd></div>

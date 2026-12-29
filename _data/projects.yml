@@ -1,14 +1,6 @@
-- title: "Leonida Life"
-  category: "Web Engineering"
-  description: "I developed Lens and Intel for this unofficial GTA VI companion. Scan a mission objective, ask which place is nearest a landmark, then follow the answer onto the offline map."
-  image: "/projects/leonida-life/showcase/discover.webp"
-  tags: ["On-device machine learning", "Computer vision", "Offline maps"]
-  url: "/projects/leonida-life/"
-  demo: "https://leonidalife.app/play.html"
-  featured: true
-  size: "md"
-
 - title: "Leakage Intelligence Platform"
+  group: Professional systems
+  heading: "Forecasting water leakage for a UK utility"
   problem: "A water utility needs to know each week where leakage is rising and where detection crews will do most good."
   contribution: "Built the weekly pipeline, forecasting and risk models and web application, then audited the models' validation and rebuilt it against simple baselines."
   evidence: "Case study describing the system, the audit and my role. The utility's data and results are not published."
@@ -23,7 +15,25 @@
   featured: true
   size: "lg"
 
+- title: "CRM Reporting: Industrial Temps"
+  group: Professional systems
+  heading: "Recruitment reporting at Industrial Temps"
+  problem: "Inconsistent CRM data and manual exports make recruitment reporting harder."
+  contribution: "As CRM Systems Coordinator, built validation rules, audit queries and reporting tables, and trained staff to keep the data clean."
+  evidence: "The reporting diagram shows how records were checked. The agency’s underlying data is private."
+  category: "Data Analytics"
+  impact: "Consolidated 6+ disconnected sources into a single live dashboard" # Confirmed by Paul, 2026-11-04
+  description: "Recruitment agency, 2018 to 2019: CRM data from more than six sources brought into one live dashboard, with validation rules, audit queries and staff training."
+  image: "/img/portfolio/crm-reporting-diagram.png"
+  tags: ["Data quality", "Power Query", "Access", "Recruitment"]
+  url: "/projects/crm-reporting-industrial-temps/"
+  github: null
+  demo: null
+  featured: true
+  size: "md"
+
 - title: "Riverwatch NI"
+  group: Applied AI and software
   problem: "People living near Northern Ireland's rivers can see the level now, but not where it will be tomorrow."
   contribution: "Built the data pipeline from DfI Rivers gauges and Met Office and ECMWF rain forecasts, gradient-boosted and LSTM models with upstream gauges, an honest test on forecasts issued the day before, and an installable app."
   evidence: "Live app, case study with held-out results for every river, and an Android closed test on Google Play."
@@ -39,9 +49,11 @@
   size: "md"
 
 - title: "AI-Powered AAC App"
+  group: Applied AI and software
+  heading: "Voice — helping people communicate"
   problem: "Non-verbal users need accessible ways to communicate, with support for caregivers."
   contribution: "Combined a mobile communication interface, predictive AI and a connected caregiver dashboard."
-  evidence: "A live web demo of the current app, screenshots and implementation details in the case study."
+  evidence: "Try the communication board and companion dashboard. The dashboard uses sample records."
   category: "AI Accessibility"
   impact: "Predictive AI assistive communication for non-verbal users" # Confirmed by Paul, 2026-11-04
   description: "Mobile + caregiver dashboard that combines on-device prediction, scene understanding, and real-time monitoring for non-verbal users."
@@ -54,9 +66,11 @@
   size: "md"
 
 - title: "Aurora Care Management: AI-Enhanced"
+  group: Applied AI and software
+  heading: "Aurora — AI-assisted care management"
   problem: "A home-care coordinator needs to notice who is getting worse before it becomes an emergency."
-  contribution: "Built live NEWS2 monitoring, an explainable 30-day admission-risk model with a model card, and a plain-English assistant that answers from the records."
-  evidence: "Case study with screenshots and held-out model results. Code private for now; access on request."
+  contribution: "Using synthetic records, I built NEWS2 monitoring, an explainable 30-day admission-risk model with a model card, and a plain-English assistant that answers from the records."
+  evidence: "The screenshots and model tests use synthetic records. Clinical performance has not been established."
   category: "AI + Healthcare"
   impact: "NEWS2 alerts, explainable risk and a plain-English assistant, with 93 tests"
   description: "Django care-management app with live NEWS2 vitals monitoring, an explainable admission-risk model, a question-answering assistant, care-team messaging and analytics. All data synthetic."
@@ -68,22 +82,9 @@
   featured: true
   size: "lg"
 
-- title: "McNeillium_AI: A Checked Video Pipeline"
-  problem: "Automated video makes it easy to publish claims nobody has checked."
-  contribution: "Built a Python pipeline from script to captioned video, with speech-to-text and source checks before anything ships."
-  evidence: "Public repository and case study. The six explainers are built but not yet published."
-  category: "AI Engineering"
-  impact: "Six fact-checked explainers of my own work, built end to end"
-  description: "Claude-scripted, ElevenLabs-narrated explainer videos assembled with Playwright and FFmpeg, with automated audio, transcript and fact checks."
-  image: "/img/portfolio/video-pipeline.png"
-  tags: ["Python", "Claude API", "ElevenLabs", "FFmpeg"]
-  url: "/projects/mcneillium-ai-video-pipeline/"
-  github: "https://github.com/mcneillium/McNeillium_AI"
-  demo: null
-  featured: false
-  size: "md"
-
 - title: "Aurora Domiciliary Care: Power BI Analytics"
+  group: Applied AI and software
+  heading: "Understanding care quality with Power BI"
   problem: "Care operations, workforce, finance and compliance need a connected view."
   contribution: "Designed a 16-table synthetic dataset, Power Query transformations, DAX measures and six Power BI pages with row-level security."
   evidence: "Synthetic-data demonstration with dashboard screenshots, a data model and source repository."
@@ -98,34 +99,11 @@
   featured: true
   size: "lg"
 
-- title: "CRM Reporting: Industrial Temps"
-  problem: "Inconsistent CRM data and manual exports make recruitment reporting harder."
-  contribution: "As CRM Systems Coordinator, built validation rules, audit queries and reporting tables, and trained staff to keep the data clean."
-  evidence: "Case study with a diagram of the reporting flow; data accuracy up by over 25%."
-  category: "Data Analytics"
-  impact: "Consolidated 6+ disconnected sources into a single live dashboard" # Confirmed by Paul, 2026-11-04
-  description: "Recruitment agency, 2018 to 2019: CRM data from more than six sources brought into one live dashboard, with validation rules, audit queries and staff training."
-  image: "/img/portfolio/crm-reporting-diagram.png"
-  tags: ["Data quality", "Power Query", "Access", "Recruitment"]
-  url: "/projects/crm-reporting-industrial-temps/"
-  github: null
-  demo: null
-  featured: true
-  size: "md"
-
-- title: "AI Assistant (fine-tuned GPT-2)"
-  category: "AI Engineering"
-  impact: "Held-out perplexity 48–66% below untuned GPT-2 on 3 dialogue datasets (2026)"
-  description: "GPT-2 fine-tuned for conversation with Hugging Face Transformers, served through one Flask API to web, desktop, Streamlit and React clients. Revisited in 2026: a sampling bug fixed, held-out evaluation, and retraining on three dialogue datasets."
-  image: "/img/portfolio/ai-assistant/training-run.png"
-  tags: ["Transformers", "Fine-tuning", "Evaluation", "Flask"]
-  url: "/projects/ai-assistant/"
-  github: "https://github.com/mcneillium/AI_Assistant"
-  demo: null
-  featured: false
-  size: "md"
-
 - title: "Custom CRM"
+  problem: "A small sales team needs to follow deals, contacts and tasks in one place."
+  contribution: "I built a TypeScript application with a shared core for the server and browser versions."
+  evidence: "Try the browser demo using fictional records. It runs locally and does not demonstrate a live team deployment."
+  group: Applied AI and software
   category: "Web Engineering"
   impact: "Full CRM with a live demo that needs no server"
   description: "Companies, contacts, a deal pipeline, an activity log, tasks and a dashboard. TypeScript on Node.js and PostgreSQL; the demo runs PostgreSQL in your browser."
@@ -134,5 +112,53 @@
   url: "/projects/custom-crm/"
   github: "https://github.com/mcneillium/custom-crm"
   demo: "/demos/custom-crm/"
+  featured: false
+  size: "md"
+
+- title: "Leonida Life"
+  problem: "Players need to find an objective or a nearby location without knowing the exact place name."
+  contribution: "I built Lens to read objectives and Intel to match locations on the offline map."
+  evidence: "The unofficial beta and case study show how to correct a scan and how the map handles ambiguous matches."
+  group: Independent experiments
+  category: "Web Engineering"
+  description: "I developed Lens and Intel for this unofficial GTA VI companion. Scan a mission objective, ask which place is nearest a landmark, then follow the answer onto the offline map."
+  image: "/projects/leonida-life/showcase/discover.webp"
+  tags: ["On-device machine learning", "Computer vision", "Offline maps"]
+  url: "/projects/leonida-life/"
+  demo: "https://leonidalife.app/play.html"
+  featured: true
+  size: "md"
+
+- title: "McNeillium_AI: A Checked Video Pipeline"
+  group: Independent experiments
+  heading: "Automating video production with AI"
+  problem: "Automated video makes it easy to publish claims nobody has checked."
+  contribution: "Built a Python pipeline from script to captioned video, with speech-to-text and source checks before anything ships."
+  evidence: "Inspect the code and the checks on sources and transcripts. A person still needs to judge whether a source supports a claim."
+  category: "AI Engineering"
+  impact: "Six fact-checked explainers of my own work, built end to end"
+  description: "Claude-scripted, ElevenLabs-narrated explainer videos assembled with Playwright and FFmpeg, with automated audio, transcript and fact checks."
+  image: "/img/portfolio/video-pipeline.png"
+  tags: ["Python", "Claude API", "ElevenLabs", "FFmpeg"]
+  url: "/projects/mcneillium-ai-video-pipeline/"
+  github: "https://github.com/mcneillium/McNeillium_AI"
+  demo: null
+  featured: false
+  size: "md"
+
+- title: "AI Assistant (fine-tuned GPT-2)"
+  problem: "Does training a language model on conversations improve its predictions on new dialogue?"
+  contribution: "I fixed a sampling error and compared fine-tuned GPT-2 with the original model across three datasets."
+  evidence: "The code and held-out results measure prediction of dialogue text. They do not establish that replies are factually correct."
+  group: Independent experiments
+  heading: "Building and evaluating a conversational AI"
+  category: "AI Engineering"
+  impact: "Held-out perplexity 48–66% below untuned GPT-2 on 3 dialogue datasets (2026)"
+  description: "GPT-2 fine-tuned for conversation with Hugging Face Transformers, served through one Flask API to web, desktop, Streamlit and React clients. Revisited in 2026: a sampling bug fixed, held-out evaluation, and retraining on three dialogue datasets."
+  image: "/img/portfolio/ai-assistant/training-run.png"
+  tags: ["Transformers", "Fine-tuning", "Evaluation", "Flask"]
+  url: "/projects/ai-assistant/"
+  github: "https://github.com/mcneillium/AI_Assistant"
+  demo: null
   featured: false
   size: "md"

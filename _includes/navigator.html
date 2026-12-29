@@ -3,14 +3,16 @@
   <label class="sr-only" for="navigatorSearch">Search projects and pages</label>
   <input id="navigatorSearch" type="search" placeholder="Find a project, page or tool…" autocomplete="off">
   <div class="navigator__results" id="navigatorResults">
-    <a href="{{ '/apps/' | relative_url }}" data-nav-item data-search="apps live applications browser demos riverwatch voice leonida crm"><span>Apps</span><small>Try my software</small></a>
+    <a href="{{ '/apps/' | relative_url }}" data-nav-item data-search="apps live applications browser demos riverwatch voice leonida crm"><span>Explore &amp; try</span><small>Try my software</small></a>
+    <a href="/public-services/" data-nav-item data-search="public sector government infrastructure water accessibility"><span>Public services</span><small>Projects and studies</small></a>
+    <a href="/cv/academic/" data-nav-item data-search="academic cv postgraduate phd"><span>Academic CV</span><small>Education and research</small></a>
     {% for project in site.data.projects %}
-    <a href="{{ project.url | relative_url }}" data-nav-item data-search="{{ project.title | escape }} {{ project.category | escape }} {{ project.tags | join: ' ' | escape }}"><span>{{ project.title }}</span><small>{{ project.category }}</small></a>
+    <a href="{{ project.url | relative_url }}" data-nav-item data-search="{{ project.heading | escape }} {{ project.title | escape }} {{ project.category | escape }} {{ project.tags | join: ' ' | escape }}"><span>{{ project.heading | default: project.title | escape }}</span><small>{{ project.category }}</small></a>
     {% endfor %}
     <a href="{{ '/lab/' | relative_url }}" data-nav-item data-search="lab demos machine learning"><span>Interactive lab</span><small>Live demos</small></a>
     <a href="{{ '/research/' | relative_url }}" data-nav-item data-search="research studies machine learning reproducible river flood drug response satellite labels segmentation leak repairs night flow water"><span>Research</span><small>Reproducible studies</small></a>
     <a href="{{ '/consulting/' | relative_url }}" data-nav-item data-search="consultancy consulting business reports workplace ai training hire"><span>Consultancy</span><small>Data solutions &amp; workplace AI</small></a>
-    <a href="{{ '/cv/' | relative_url }}" data-nav-item data-search="cv resume experience employment history education"><span>CV</span><small>Experience &amp; education</small></a>
+    <a href="{{ '/cv/' | relative_url }}" data-nav-item data-search="cv resume experience employment history education"><span>Professional CV</span><small>Experience &amp; education</small></a>
     <a href="/#about" data-nav-item data-search="about paul career"><span>About Paul</span><small>Background</small></a>
     <a href="/#contact" data-nav-item data-search="contact email hire work"><span>Get in touch</span><small>Contact</small></a>
     {% if page.url == "/" %}

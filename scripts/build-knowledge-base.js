@@ -98,6 +98,10 @@ push('profile.contact', 'contact',
   ['contact', 'email', 'reach', 'message', 'connect', 'linkedin', 'github']
 );
 
+push('profile.routes', 'profile',
+  'Paul is an AI engineer and consultant. See /cv/ for engineering experience, /cv/academic/ for the academic CV, /research/ for independent studies, /public-services/ for infrastructure and accessibility, /apps/ for applications and /lab/ for demos.',
+  ['academic', 'cv', 'public sector', 'government', 'research', 'demos', 'apps']);
+
 /* ------- experience ------ */
 (data.experience.roles || []).forEach((r, i) => {
   const text = `Role: ${r.role} at ${r.org}` +
@@ -126,6 +130,7 @@ push('profile.contact', 'contact',
 /* ------- projects -------- */
 (data.projects || []).forEach((p, i) => {
   const text = `Project: ${p.title}\nCategory: ${p.category}\n` +
+    (p.evidence ? `Evidence: ${p.evidence}\n` : '') +
     (p.impact ? `Impact: ${p.impact}\n` : '') +
     `${p.description}\n` +
     (p.tags ? `Tech: ${p.tags.join(', ')}\n` : '') +
@@ -172,6 +177,12 @@ push('certs', 'credentials',
 // section (_data/transition.yml). Keep the services text in step with
 // consulting/index.html.
 const strip = (h) => String(h || '').replace(/<[^>]+>/g, '');
+for (const example of loadYaml(path.join(ROOT, '_data/consulting.yml'))) {
+  push('pilot.' + example.team.toLowerCase(), 'consulting',
+    'Proposed pilot at /consulting/ (not a client outcome). ' + example.task + '. ' +
+    example.before + ' ' + example.change + ' ' + example.role + ' Measures include ' + example.measure,
+    [example.team, example.task, 'pilot', 'consulting']);
+}
 push('consulting.offer', 'consulting',
   'Consultancy for businesses (/consulting/): Paul helps small and medium businesses in ' +
   'Northern Ireland and the UK adopt AI and automate data work. Services: automating ' +

@@ -1,11 +1,11 @@
 {
-  "built_at": "2026-12-24T12:03:22.162Z",
+  "built_at": "2026-12-29T02:36:13.745Z",
   "embedding_model": null,
   "chunks": [
     {
       "id": "profile.bio",
       "category": "profile",
-      "text": "Paul Martin McNeill: AI consultant and engineer based in Northern Ireland, with over 15 years across IT, data and engineering. Helps teams automate routine reporting, use AI for first drafts and check the results. Builds machine learning forecasting tools, web platforms and analytics for water infrastructure, healthcare, accessibility and day-to-day operations. Studying for an MSc in Artificial Intelligence at Queen’s University Belfast (due 2027); holds a First-Class BSc (Hons) in Computer Science from The Open University and has completed M816 Data Management, a postgraduate Open University module. AI consultant and engineer with over 15 years across IT, database systems and applied data work. Works with staff to identify repetitive tasks, test a small change and decide how to use the time saved. On a consultancy contract with a UK water utility, builds the platform and machine learning models used to forecast leakage across more than 1,250 district metered areas. Other work includes care analytics and an AI-enhanced care app on synthetic data, AI accessibility tools such as a predictive AAC app for non-verbal users, and reproducible research studies on public data. Studying for an MSc in Artificial Intelligence at Queen’s University Belfast (due 2027); holds a First-Class BSc (Hons) in Computer Science from The Open University (2025) and has completed the Open University’s postgraduate M816 Data Management module. Works with Python, deep learning and data engineering, including TensorFlow, PyTorch and scikit-learn, and cloud platforms including GCP, AWS and Azure.",
+      "text": "Paul Martin McNeill: AI engineer and consultant based in Northern Ireland, with over 15 years across IT, data and engineering. Builds and evaluates forecasting systems and helps teams automate routine work. Builds machine learning forecasting tools, web platforms and analytics for water infrastructure, healthcare, accessibility and day-to-day operations. Studying for an MSc in Artificial Intelligence at Queen’s University Belfast (due 2027); holds a First-Class BSc (Hons) in Computer Science from The Open University and has completed M816 Data Management, a postgraduate Open University module. AI engineer and consultant with over 15 years across IT, database systems and applied data work. Works with staff to identify repetitive tasks, test a small change and decide how to use the time saved. On a consultancy contract with a UK water utility, builds the platform and machine learning models used to forecast leakage across more than 1,250 district metered areas. Other work includes care analytics and an AI-enhanced care app on synthetic data, AI accessibility tools such as a predictive AAC app for non-verbal users, and reproducible research studies on public data. Studying for an MSc in Artificial Intelligence at Queen’s University Belfast (due 2027); holds a First-Class BSc (Hons) in Computer Science from The Open University (2025) and has completed the Open University’s postgraduate M816 Data Management module. Works with Python, deep learning and data engineering, including TensorFlow, PyTorch and scikit-learn, and cloud platforms including GCP, AWS and Azure.",
       "keywords": [
         "paul",
         "about",
@@ -14,7 +14,7 @@
         "background",
         "northern ireland"
       ],
-      "tokens": 239
+      "tokens": 236
     },
     {
       "id": "profile.current",
@@ -59,6 +59,21 @@
         "github"
       ],
       "tokens": 14
+    },
+    {
+      "id": "profile.routes",
+      "category": "profile",
+      "text": "Paul is an AI engineer and consultant. See /cv/ for engineering experience, /cv/academic/ for the academic CV, /research/ for independent studies, /public-services/ for infrastructure and accessibility, /apps/ for applications and /lab/ for demos.",
+      "keywords": [
+        "academic",
+        "cv",
+        "public sector",
+        "government",
+        "research",
+        "demos",
+        "apps"
+      ],
+      "tokens": 33
     },
     {
       "id": "exp.0",
@@ -243,24 +258,7 @@
     {
       "id": "proj.0",
       "category": "project",
-      "text": "Project: Leonida Life Category: Web Engineering I developed Lens and Intel for this unofficial GTA VI companion. Scan a mission objective, ask which place is nearest a landmark, then follow the answer onto the offline map. Tech: On-device machine learning, Computer vision, Offline maps Demo: /projects/leonida-life/play.html",
-      "keywords": [
-        "leonida life",
-        "web engineering",
-        "on-device machine learning",
-        "computer vision",
-        "offline maps",
-        "project",
-        "work",
-        "built",
-        "shipped"
-      ],
-      "tokens": 46
-    },
-    {
-      "id": "proj.1",
-      "category": "project",
-      "text": "Project: Leakage Intelligence Platform Category: AI + Infrastructure Impact: Weekly forecasting and planning across 1,250+ metered areas Weekly leakage forecasting, risk scoring and planning platform for a UK water utility: a 15-stage pipeline, LightGBM, LSTM and survival models, and a 25-page web application. Tech: Python, LightGBM, PyTorch, Forecasting, Flask",
+      "text": "Project: Leakage Intelligence Platform Category: AI + Infrastructure Evidence: Case study describing the system, the audit and my role. The utility's data and results are not published. Impact: Weekly forecasting and planning across 1,250+ metered areas Weekly leakage forecasting, risk scoring and planning platform for a UK water utility: a 15-stage pipeline, LightGBM, LSTM and survival models, and a 25-page web application. Tech: Python, LightGBM, PyTorch, Forecasting, Flask",
       "keywords": [
         "leakage intelligence platform",
         "ai + infrastructure",
@@ -274,12 +272,30 @@
         "built",
         "shipped"
       ],
-      "tokens": 49
+      "tokens": 68
+    },
+    {
+      "id": "proj.1",
+      "category": "project",
+      "text": "Project: CRM Reporting: Industrial Temps Category: Data Analytics Evidence: The reporting diagram shows how records were checked. The agency’s underlying data is private. Impact: Consolidated 6+ disconnected sources into a single live dashboard Recruitment agency, 2018 to 2019: CRM data from more than six sources brought into one live dashboard, with validation rules, audit queries and staff training. Tech: Data quality, Power Query, Access, Recruitment",
+      "keywords": [
+        "crm reporting: industrial temps",
+        "data analytics",
+        "data quality",
+        "power query",
+        "access",
+        "recruitment",
+        "project",
+        "work",
+        "built",
+        "shipped"
+      ],
+      "tokens": 65
     },
     {
       "id": "proj.2",
       "category": "project",
-      "text": "Project: Riverwatch NI Category: AI + Environment Impact: 39 to 56% less error than 'no change', 24 hours ahead, on 2024 to 2026 data, across 19 rivers River level outlooks for Northern Ireland rivers, 1 to 24 hours ahead, with a likely range and a plain account of how reliable each river's outlook has been. Tech: Python, scikit-learn, PyTorch, Forecasting, Progressive web app GitHub: https://github.com/mcneillium/riverwatch-ni Demo: https://mcneillium.github.io/riverwatch-ni/",
+      "text": "Project: Riverwatch NI Category: AI + Environment Evidence: Live app, case study with held-out results for every river, and an Android closed test on Google Play. Impact: 39 to 56% less error than 'no change', 24 hours ahead, on 2024 to 2026 data, across 19 rivers River level outlooks for Northern Ireland rivers, 1 to 24 hours ahead, with a likely range and a plain account of how reliable each river's outlook has been. Tech: Python, scikit-learn, PyTorch, Forecasting, Progressive web app GitHub: https://github.com/mcneillium/riverwatch-ni Demo: https://mcneillium.github.io/riverwatch-ni/",
       "keywords": [
         "riverwatch ni",
         "ai + environment",
@@ -293,12 +309,12 @@
         "built",
         "shipped"
       ],
-      "tokens": 67
+      "tokens": 86
     },
     {
       "id": "proj.3",
       "category": "project",
-      "text": "Project: AI-Powered AAC App Category: AI Accessibility Impact: Predictive AI assistive communication for non-verbal users Mobile + caregiver dashboard that combines on-device prediction, scene understanding, and real-time monitoring for non-verbal users. Tech: React Native, Firebase, LLMs, AAC, Healthcare GitHub: https://github.com/mcneillium/ai-powered-aac-app Demo: /demos/aac-app/",
+      "text": "Project: AI-Powered AAC App Category: AI Accessibility Evidence: Try the communication board and companion dashboard. The dashboard uses sample records. Impact: Predictive AI assistive communication for non-verbal users Mobile + caregiver dashboard that combines on-device prediction, scene understanding, and real-time monitoring for non-verbal users. Tech: React Native, Firebase, LLMs, AAC, Healthcare GitHub: https://github.com/mcneillium/ai-powered-aac-app Demo: /demos/aac-app/",
       "keywords": [
         "ai-powered aac app",
         "ai accessibility",
@@ -312,12 +328,12 @@
         "built",
         "shipped"
       ],
-      "tokens": 42
+      "tokens": 55
     },
     {
       "id": "proj.4",
       "category": "project",
-      "text": "Project: Aurora Care Management: AI-Enhanced Category: AI + Healthcare Impact: NEWS2 alerts, explainable risk and a plain-English assistant, with 93 tests Django care-management app with live NEWS2 vitals monitoring, an explainable admission-risk model, a question-answering assistant, care-team messaging and analytics. All data synthetic. Tech: Django, scikit-learn, Explainable AI, Healthcare",
+      "text": "Project: Aurora Care Management: AI-Enhanced Category: AI + Healthcare Evidence: The screenshots and model tests use synthetic records. Clinical performance has not been established. Impact: NEWS2 alerts, explainable risk and a plain-English assistant, with 93 tests Django care-management app with live NEWS2 vitals monitoring, an explainable admission-risk model, a question-answering assistant, care-team messaging and analytics. All data synthetic. Tech: Django, scikit-learn, Explainable AI, Healthcare",
       "keywords": [
         "aurora care management: ai-enhanced",
         "ai + healthcare",
@@ -330,30 +346,12 @@
         "built",
         "shipped"
       ],
-      "tokens": 49
+      "tokens": 64
     },
     {
       "id": "proj.5",
       "category": "project",
-      "text": "Project: McNeillium_AI: A Checked Video Pipeline Category: AI Engineering Impact: Six fact-checked explainers of my own work, built end to end Claude-scripted, ElevenLabs-narrated explainer videos assembled with Playwright and FFmpeg, with automated audio, transcript and fact checks. Tech: Python, Claude API, ElevenLabs, FFmpeg GitHub: https://github.com/mcneillium/McNeillium_AI",
-      "keywords": [
-        "mcneillium_ai: a checked video pipeline",
-        "ai engineering",
-        "python",
-        "claude api",
-        "elevenlabs",
-        "ffmpeg",
-        "project",
-        "work",
-        "built",
-        "shipped"
-      ],
-      "tokens": 45
-    },
-    {
-      "id": "proj.6",
-      "category": "project",
-      "text": "Project: Aurora Domiciliary Care: Power BI Analytics Category: Data Analytics Impact: Models visits, workforce and finance using synthetic care data Power BI analytics for a fictional Northern Ireland home-care provider: operations, finance, workforce and compliance on a synthetic 16-table dataset. Tech: Power BI, DAX, Power Query, Synthetic data GitHub: https://github.com/mcneillium/Aurora-Domiciliary-Care",
+      "text": "Project: Aurora Domiciliary Care: Power BI Analytics Category: Data Analytics Evidence: Synthetic-data demonstration with dashboard screenshots, a data model and source repository. Impact: Models visits, workforce and finance using synthetic care data Power BI analytics for a fictional Northern Ireland home-care provider: operations, finance, workforce and compliance on a synthetic 16-table dataset. Tech: Power BI, DAX, Power Query, Synthetic data GitHub: https://github.com/mcneillium/Aurora-Domiciliary-Care",
       "keywords": [
         "aurora domiciliary care: power bi analytics",
         "data analytics",
@@ -366,48 +364,12 @@
         "built",
         "shipped"
       ],
-      "tokens": 50
-    },
-    {
-      "id": "proj.7",
-      "category": "project",
-      "text": "Project: CRM Reporting: Industrial Temps Category: Data Analytics Impact: Consolidated 6+ disconnected sources into a single live dashboard Recruitment agency, 2018 to 2019: CRM data from more than six sources brought into one live dashboard, with validation rules, audit queries and staff training. Tech: Data quality, Power Query, Access, Recruitment",
-      "keywords": [
-        "crm reporting: industrial temps",
-        "data analytics",
-        "data quality",
-        "power query",
-        "access",
-        "recruitment",
-        "project",
-        "work",
-        "built",
-        "shipped"
-      ],
-      "tokens": 50
-    },
-    {
-      "id": "proj.8",
-      "category": "project",
-      "text": "Project: AI Assistant (fine-tuned GPT-2) Category: AI Engineering Impact: Held-out perplexity 48–66% below untuned GPT-2 on 3 dialogue datasets (2026) GPT-2 fine-tuned for conversation with Hugging Face Transformers, served through one Flask API to web, desktop, Streamlit and React clients. Revisited in 2026: a sampling bug fixed, held-out evaluation, and retraining on three dialogue datasets. Tech: Transformers, Fine-tuning, Evaluation, Flask GitHub: https://github.com/mcneillium/AI_Assistant",
-      "keywords": [
-        "ai assistant (fine-tuned gpt-2)",
-        "ai engineering",
-        "transformers",
-        "fine-tuning",
-        "evaluation",
-        "flask",
-        "project",
-        "work",
-        "built",
-        "shipped"
-      ],
       "tokens": 62
     },
     {
-      "id": "proj.9",
+      "id": "proj.6",
       "category": "project",
-      "text": "Project: Custom CRM Category: Web Engineering Impact: Full CRM with a live demo that needs no server Companies, contacts, a deal pipeline, an activity log, tasks and a dashboard. TypeScript on Node.js and PostgreSQL; the demo runs PostgreSQL in your browser. Tech: TypeScript, Node.js, PostgreSQL, React GitHub: https://github.com/mcneillium/custom-crm Demo: /demos/custom-crm/",
+      "text": "Project: Custom CRM Category: Web Engineering Evidence: Try the browser demo using fictional records. It runs locally and does not demonstrate a live team deployment. Impact: Full CRM with a live demo that needs no server Companies, contacts, a deal pipeline, an activity log, tasks and a dashboard. TypeScript on Node.js and PostgreSQL; the demo runs PostgreSQL in your browser. Tech: TypeScript, Node.js, PostgreSQL, React GitHub: https://github.com/mcneillium/custom-crm Demo: /demos/custom-crm/",
       "keywords": [
         "custom crm",
         "web engineering",
@@ -420,7 +382,60 @@
         "built",
         "shipped"
       ],
-      "tokens": 50
+      "tokens": 69
+    },
+    {
+      "id": "proj.7",
+      "category": "project",
+      "text": "Project: Leonida Life Category: Web Engineering Evidence: The unofficial beta and case study show how to correct a scan and how the map handles ambiguous matches. I developed Lens and Intel for this unofficial GTA VI companion. Scan a mission objective, ask which place is nearest a landmark, then follow the answer onto the offline map. Tech: On-device machine learning, Computer vision, Offline maps Demo: https://leonidalife.app/play.html",
+      "keywords": [
+        "leonida life",
+        "web engineering",
+        "on-device machine learning",
+        "computer vision",
+        "offline maps",
+        "project",
+        "work",
+        "built",
+        "shipped"
+      ],
+      "tokens": 66
+    },
+    {
+      "id": "proj.8",
+      "category": "project",
+      "text": "Project: McNeillium_AI: A Checked Video Pipeline Category: AI Engineering Evidence: Inspect the code and the checks on sources and transcripts. A person still needs to judge whether a source supports a claim. Impact: Six fact-checked explainers of my own work, built end to end Claude-scripted, ElevenLabs-narrated explainer videos assembled with Playwright and FFmpeg, with automated audio, transcript and fact checks. Tech: Python, Claude API, ElevenLabs, FFmpeg GitHub: https://github.com/mcneillium/McNeillium_AI",
+      "keywords": [
+        "mcneillium_ai: a checked video pipeline",
+        "ai engineering",
+        "python",
+        "claude api",
+        "elevenlabs",
+        "ffmpeg",
+        "project",
+        "work",
+        "built",
+        "shipped"
+      ],
+      "tokens": 68
+    },
+    {
+      "id": "proj.9",
+      "category": "project",
+      "text": "Project: AI Assistant (fine-tuned GPT-2) Category: AI Engineering Evidence: The code and held-out results measure prediction of dialogue text. They do not establish that replies are factually correct. Impact: Held-out perplexity 48–66% below untuned GPT-2 on 3 dialogue datasets (2026) GPT-2 fine-tuned for conversation with Hugging Face Transformers, served through one Flask API to web, desktop, Streamlit and React clients. Revisited in 2026: a sampling bug fixed, held-out evaluation, and retraining on three dialogue datasets. Tech: Transformers, Fine-tuning, Evaluation, Flask GitHub: https://github.com/mcneillium/AI_Assistant",
+      "keywords": [
+        "ai assistant (fine-tuned gpt-2)",
+        "ai engineering",
+        "transformers",
+        "fine-tuning",
+        "evaluation",
+        "flask",
+        "project",
+        "work",
+        "built",
+        "shipped"
+      ],
+      "tokens": 82
     },
     {
       "id": "found.0",
@@ -597,6 +612,90 @@
         "human-centred"
       ],
       "tokens": 19
+    },
+    {
+      "id": "pilot.reporting",
+      "category": "consulting",
+      "text": "Proposed pilot at /consulting/ (not a client outcome). Weekly management report. An analyst copies figures between spreadsheets and writes a commentary from scratch. I automate the totals and flag missing entries. AI drafts a summary from the checked figures and links each claim to its source. The analyst checks the figures, finds out why a cost rose and recommends what to do next. Measures include Time to sign-off, corrections and issues investigated.",
+      "keywords": [
+        "reporting",
+        "weekly management report",
+        "pilot",
+        "consulting"
+      ],
+      "tokens": 72
+    },
+    {
+      "id": "pilot.support",
+      "category": "consulting",
+      "text": "Proposed pilot at /consulting/ (not a client outcome). Repeat customer questions. An adviser searches several policy documents and types out the same guidance for each customer. I build an assistant that finds the relevant passage in approved guidance and drafts a reply. If the answer is missing, it flags the question for a colleague. The adviser checks each reply, handles exceptions and rewrites guidance that customers find confusing. Measures include Time per resolved enquiry, reopened cases and incorrect advice.",
+      "keywords": [
+        "support",
+        "repeat customer questions",
+        "pilot",
+        "consulting"
+      ],
+      "tokens": 79
+    },
+    {
+      "id": "pilot.operations",
+      "category": "consulting",
+      "text": "Proposed pilot at /consulting/ (not a client outcome). Following up meetings. A coordinator rereads notes, types up actions and chases people for missing deadlines. I set up an AI draft of the actions, owners and dates from approved notes. Missing details stay blank for the team to confirm. The coordinator confirms deadlines and helps colleagues resolve delays before the next meeting. Measures include Time spent on minutes, missed actions and overdue commitments.",
+      "keywords": [
+        "operations",
+        "following up meetings",
+        "pilot",
+        "consulting"
+      ],
+      "tokens": 72
+    },
+    {
+      "id": "pilot.planning",
+      "category": "consulting",
+      "text": "Proposed pilot at /consulting/ (not a client outcome). Predicting busy weeks. A manager sets rotas using last week’s orders, even when demand changes with the season. I compare a demand forecast with the current rule using past weeks the model has never seen. I show a range so the manager can see how uncertain the estimate is. The manager checks planned promotions and local events before deciding how many people to schedule. Measures include Forecast errors, overtime and shifts with too few staff.",
+      "keywords": [
+        "planning",
+        "predicting busy weeks",
+        "pilot",
+        "consulting"
+      ],
+      "tokens": 83
+    },
+    {
+      "id": "pilot.search",
+      "category": "consulting",
+      "text": "Proposed pilot at /consulting/ (not a client outcome). Finding the right policy. Staff search folders for the latest guidance and sometimes find conflicting versions. I test a search assistant on approved documents, with source links and access limited to the material each person can already read. Staff check the original passage and refer conflicting guidance to its owner. Measures include Search time, correct sources and questions the assistant should leave unanswered.",
+      "keywords": [
+        "search",
+        "finding the right policy",
+        "pilot",
+        "consulting"
+      ],
+      "tokens": 71
+    },
+    {
+      "id": "pilot.monitoring",
+      "category": "consulting",
+      "text": "Proposed pilot at /consulting/ (not a client outcome). Spotting unusual orders. A team checks every order by hand for unexpected quantities or prices. I compare simple limits with a model that flags departures from normal order patterns. Staff review flags before acting. Reviewers investigate unusual orders and record which alerts were useful. Measures include Missed issues, false alarms and time spent reviewing orders.",
+      "keywords": [
+        "monitoring",
+        "spotting unusual orders",
+        "pilot",
+        "consulting"
+      ],
+      "tokens": 63
+    },
+    {
+      "id": "pilot.training",
+      "category": "consulting",
+      "text": "Proposed pilot at /consulting/ (not a client outcome). Using AI at work. Colleagues use different tools and are unsure what information they can share or how to check a draft. I run a practical session using approved examples, including a plausible wrong answer. We write a short guide to checking sources and escalating doubts. Staff practise spotting errors and decide which tasks to keep manual. Measures include Errors caught, quality of finished work and where staff still need help.",
+      "keywords": [
+        "training",
+        "using ai at work",
+        "pilot",
+        "consulting"
+      ],
+      "tokens": 79
     },
     {
       "id": "consulting.offer",

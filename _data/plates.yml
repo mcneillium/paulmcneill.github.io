@@ -170,3 +170,23 @@ operations:
   art: [chat, board, calendar]
   labels: [Notes, Actions, Deadlines]
   caption: The coordinator confirms who will do what and when.
+planning:
+  steps: [Gather past orders, Compare forecasts with a simple rule, Decide staffing levels]
+  art: [database, forecast, people]
+  labels: [Orders, Forecast, Rota]
+  caption: A manager decides how much cover to arrange.
+search:
+  steps: [Select approved guidance, Find a relevant passage, Check the original before replying]
+  art: [files, chat, check]
+  labels: [Policies, Question, Source]
+  caption: Staff can trace each answer to the policy it came from.
+monitoring:
+  steps: [Collect order details, Highlight unexpected changes, Review flags before acting]
+  art: [database, chart, check]
+  labels: [Orders, Changes, Review]
+  caption: Reviewers decide which orders need investigation.
+training:
+  steps: [Agree a task, Practise checking a draft, Record the checks in a guide]
+  art: [people, chat, files]
+  labels: [Team, Practice, Guide]
+  caption: Staff can repeat the checks on their own work.

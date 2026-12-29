@@ -16,8 +16,9 @@ const out = (...p) => path.join(ROOT, ...p);
 const ensureDir = (p) => fs.mkdirSync(path.dirname(p), { recursive: true });
 
 (async () => {
+  const socialOnly = process.argv.includes("--social-only");
   // ----- Noise texture (200x200) ----------------------------------
-  {
+  if (!socialOnly) {
     const size = 200;
     const buf = Buffer.alloc(size * size * 4);
     for (let i = 0; i < size * size; i++) {
@@ -40,7 +41,7 @@ const ensureDir = (p) => fs.mkdirSync(path.dirname(p), { recursive: true });
   }
 
   // ----- Dot grid SVG ---------------------------------------------
-  {
+  if (!socialOnly) {
     const dotSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
   <circle cx="1" cy="1" r="1" fill="rgba(255,255,255,0.06)"/>
 </svg>`;
@@ -54,29 +55,29 @@ const ensureDir = (p) => fs.mkdirSync(path.dirname(p), { recursive: true });
   const ogSvg = (label) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <radialGradient id="g1" cx="80%" cy="20%" r="60%">
-      <stop offset="0%" stop-color="#f97316" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ad91ff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ad91ff" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="g2" cx="10%" cy="90%" r="55%">
-      <stop offset="0%" stop-color="#785aff" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#785aff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#4bcbb3" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#4bcbb3" stop-opacity="0"/>
     </radialGradient>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
       <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
     </pattern>
   </defs>
-  <rect width="1200" height="630" fill="#0a0a0b"/>
+  <rect width="1200" height="630" fill="#101b2c"/>
   <rect width="1200" height="630" fill="url(#grid)"/>
   <rect width="1200" height="630" fill="url(#g1)"/>
   <rect width="1200" height="630" fill="url(#g2)"/>
   <g font-family="'Instrument Serif', 'Times New Roman', serif" fill="#ededee">
-    <text x="80" y="180" font-size="36" fill="#f97316" font-family="'JetBrains Mono', monospace" letter-spacing="3">${label}</text>
-    <text x="80" y="320" font-size="120" letter-spacing="-3">Paul Martin McNeill</text>
-    <text x="80" y="400" font-size="48" fill="#a8a8ad">AI Engineer · Web Developer · Data Analyst</text>
+    <text x="80" y="180" font-size="36" fill="#ad91ff" font-family="'JetBrains Mono', monospace" letter-spacing="3">${label}</text>
+    <text x="80" y="320" font-size="108" letter-spacing="-3">Paul Martin McNeill</text>
+    <text x="80" y="400" font-size="48" fill="#bdc9de">AI Engineer &amp; Consultant · Northern Ireland</text>
   </g>
   <g transform="translate(80,500)">
-    <rect x="0" y="0" width="60" height="2" fill="#f97316"/>
-    <text x="80" y="6" font-family="'JetBrains Mono', monospace" font-size="20" fill="#a8a8ad" letter-spacing="2">paulmartinmcneill.com</text>
+    <rect x="0" y="0" width="60" height="2" fill="#ad91ff"/>
+    <text x="80" y="6" font-family="'JetBrains Mono', monospace" font-size="20" fill="#bdc9de" letter-spacing="2">paulmartinmcneill.com</text>
   </g>
 </svg>`;
 
@@ -92,7 +93,7 @@ const ensureDir = (p) => fs.mkdirSync(path.dirname(p), { recursive: true });
   }
 
   // ----- Favicon set from existing img/favicon.svg -----------------
-  {
+  if (!socialOnly) {
     const src = out('img/favicon.svg');
     if (fs.existsSync(src)) {
       const sizes = [

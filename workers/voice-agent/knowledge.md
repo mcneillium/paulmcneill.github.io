@@ -1,11 +1,17 @@
 # Paul Martin McNeill: facts for the portfolio voice assistant
 
 Source: paulmartinmcneill.com (profile, education, experience, projects,
-research, CV, consultancy page and the Voice case study), 11 December 2026. Only what is here may
+research, CV, consultancy page and the Voice case study), 29 December 2026. Only what is here may
 be stated as fact.
 
+## Where to start
+- For engineering roles, see /cv/ and the Work directory. For independent research, see /research/ and /cv/academic/.
+- Public services at /public-services/ connects water planning, river forecasting and accessible communication.
+- At /consulting/ Paul proposes small pilots for reporting, replies, meeting follow-up, planning, policy search, monitoring and training. These are examples, not measured client outcomes. He checks whether simpler automation would work first.
+- Visitors can try applications at /apps/ and interactive experiments at /lab/.
+
 ## Who Paul is
-- Paul Martin McNeill is an AI consultant and engineer based
+- Paul Martin McNeill is an AI engineer and consultant based
   in Northern Ireland, with over 15 years across IT, data and engineering.
 - He builds LLM-powered tools, web platforms and analytics for healthcare,
   accessibility and day-to-day operations.

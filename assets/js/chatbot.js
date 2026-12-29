@@ -93,8 +93,8 @@
     if (body.dataset.booted) return;
     body.dataset.booted = '1';
     const greeting =
-      "Hello, I’m Paul’s AI portfolio assistant. Ask about his projects, healthcare work, " +
-      "tech stack, or how to get in touch.";
+      "Hello, I’m Paul’s AI portfolio assistant. Ask about his engineering work, business pilots, " +
+      "research or how to get in touch.";
     appendMsg(greeting, 'bot');
     showSuggestions(true);
   }
@@ -117,6 +117,15 @@
       return "Hmm, I can't read the page data on this device. Best to email me directly: paulmcneill1989@hotmail.co.uk.";
     }
 
+    if (/(public service|public sector|government)/.test(q)) {
+      return "Explore water network planning, river forecasts and accessible communication at /public-services/.";
+    }
+    if (/(research|academic|phd)/.test(q)) {
+      return "I study when models can be trusted with incomplete data or in new conditions. See /research/ for the studies and /cv/academic/ for my academic CV.";
+    }
+    if (/(business|consulting|consultancy|pilot)/.test(q)) {
+      return "I can help test a reporting, forecasting or support task against your current process, including time to check the results. See the examples at /consulting/.";
+    }
     if (/(stack|tech|skill|tools|languages)/.test(q)) {
       const tiers = (data.skills?.tiers || []).map(t =>
         `${t.label}: ${(t.items || []).map(i => i.name).join(', ')}`).join('\n\n');
@@ -157,11 +166,11 @@
     }
     if (/(current|now|right now|this week|this month|today)/.test(q)) {
       return data.profile?.current ||
-        "Working on Aurora’s NHSCT-aligned analytics and exploring multi-agent systems, Kubernetes for ML, and vector databases.";
+        "I build leakage forecasts for a UK water utility and study AI at Queen’s University Belfast.";
     }
     if (/(about|who|what do you do|introduce)/.test(q)) {
       return data.profile?.bio_short ||
-        "AI engineer, web developer, and data analyst from Northern Ireland with 15+ years across IT, data, and engineering.";
+        "AI engineer and consultant from Northern Ireland with 15+ years across IT, data, and engineering.";
     }
     return "I'm not sure I've got that on the site. Best to email me directly: paulmcneill1989@hotmail.co.uk.";
   }

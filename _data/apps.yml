@@ -3,7 +3,7 @@
   project: Riverwatch NI
   icon: forecast
   kind: Live app
-  task: River forecasts
+  task: How might my local river change tomorrow?
   try: Pick a river in Northern Ireland. Compare the latest level with tomorrow’s forecast and check the range around it.
   note: Check official flood warnings before making safety decisions.
   alt: Riverwatch NI forecast and river levels
@@ -12,7 +12,7 @@
   project: AI-Powered AAC App
   icon: chat
   kind: Browser demo
-  task: Assisted communication
+  task: How can word suggestions help someone speak?
   try: Choose a word on the board, add a suggestion and press Speak to hear the phrase.
   note: The companion dashboard uses separate sample data.
   image: /img/portfolio/aac-ai/voice-board-adult.png
@@ -24,7 +24,7 @@
   project: Custom CRM
   icon: board
   kind: Browser demo
-  task: Sales pipeline
+  task: What happens when a sales deal moves forward?
   try: Sign in as a sample user. Move a deal to the next stage and check how the pipeline value changes.
   note: The demo uses fictional data. Reset it in Settings.
   image: /img/portfolio/custom-crm/02-pipeline.png
@@ -34,7 +34,7 @@
   project: Leonida Life
   icon: map
   kind: Live beta
-  task: Map companion
+  task: Can a phone read a mission from a screen?
   try: Ask Intel for the nearest ATM to Schlott Construction. Follow the answer to a pin on the map.
   note: An unofficial GTA VI fan companion.
   image: /projects/leonida-life/showcase/intel-example.webp

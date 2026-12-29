@@ -3,9 +3,12 @@
     <p class="atlas__name">Paul Martin McNeill <span>Northern Ireland</span></p>
     <div aria-live="polite" aria-atomic="true">
       <div data-place="home">
-        <h1>AI <em>consultant</em></h1>
-        <p>AI can draft a weekly report from checked figures or suggest a reply from your policies. I help teams test how much time they save after reviewing each draft.</p>
-        <a class="btn btn-primary" href="{{ '/consulting/' | relative_url }}">Explore AI for business {% include icon.html name="arrow-right" class="icon icon--sm" %}</a>
+        <h1>AI engineer <em>&amp; consultant</em></h1>
+        <p>I help teams automate reports and plan ahead. I built a <a href="/projects/leakage-intelligence-platform/">forecasting platform</a> for a UK water utility covering more than 1,250 areas. My research asks when we can trust a prediction.</p>
+        <div class="atlas__actions">
+          <a class="btn btn-primary" href="#projects">Explore my work</a>
+          <a class="btn btn-outline" href="{{ '/consulting/' | relative_url }}">AI for business</a>
+        </div>
         <nav class="atlas__routes" aria-label="Find work by interest">
           <div>
             <strong>Hiring</strong>
@@ -14,29 +17,26 @@
           </div>
           <div>
             <strong>Academia</strong>
-            <a href="{{ '/research/' | relative_url }}">Research</a>
-            <a href="{{ '/research/' | relative_url }}#research-method">Methods</a>
+            <a href="{{ '/research/' | relative_url }}">Studies</a>
+            <a href="{{ '/cv/academic/' | relative_url }}">Academic CV</a>
           </div>
           <div>
             <strong>Public sector</strong>
-            <a href="{{ '/research/' | relative_url }}#river-early-warning">Flood study</a>
-            <a href="{{ '/projects/leakage-intelligence-platform/' | relative_url }}">Leakage project</a>
+            <a href="{{ '/public-services/' | relative_url }}">Services</a>
+            <a href="{{ '/research/' | relative_url }}#river-early-warning">River forecasting</a>
           </div>
           <div>
             <strong>Just curious</strong>
             <a href="{{ '/lab/' | relative_url }}">Live demos</a>
-            <a href="{{ '/apps/' | relative_url }}">Try apps</a>
+            <a href="{{ '/apps/' | relative_url }}">Apps</a>
           </div>
         </nav>
       </div>
       <div data-place="projects" hidden>
-        {% assign lead = site.data.projects | where: "url", "/projects/leakage-intelligence-platform/" %}
-        {% assign others = site.data.projects | where_exp: "item", "item.url != '/projects/leakage-intelligence-platform/'" %}
-        {% assign cases = lead | concat: others %}
-        {% for p in cases %}
+        {% for p in site.data.projects %}
         <div data-case{% unless forloop.first %} hidden{% endunless %}>
           <small>{{ forloop.index }} / {{ site.data.projects.size }} · {{ p.category }}</small>
-          <h2>{{ p.title | escape }}</h2>
+          <h2>{{ p.heading | default: p.title | escape }}</h2>
           <p>{{ p.description | escape }}</p>
           <div class="atlas__actions">
             {% if p.demo %}
@@ -63,7 +63,7 @@
       </div>
       <div data-place="contact" hidden>
         <h2>Get in touch</h2>
-        <p>Which task keeps eating into your week? Tell me who does it and what they could do with the time back.</p>
+        <p>Tell me about an engineering role, a research question or a task your team would like to improve.</p>
         <div class="atlas__actions">
           <a class="btn btn-primary" href="mailto:{{ site.email }}">Email Paul ↗</a>
           {% for s in site.social %}{% if s.title == "linkedin" %}<a class="btn btn-outline" href="{{ s.url }}">LinkedIn ↗</a>{% endif %}{% endfor %}
@@ -76,12 +76,12 @@
       </div>
       <div data-place="about" hidden>
         <h2>About Paul</h2>
-        <p>I’m a data solutions and AI consultant studying for an MSc in Artificial Intelligence at Queen’s University Belfast. I build forecasting tools for a UK water utility and train teams to use new systems.</p>
+        <p>I’m an AI engineer and consultant studying for an MSc in Artificial Intelligence at Queen’s University Belfast. I build forecasting tools for a UK water utility and train teams to use new systems.</p>
         <a class="btn btn-primary" href="#about">More about me</a>
       </div>
     </div>
     <nav class="atlas__links" aria-label="Portfolio shortcuts">
-      <a href="#portfolioIndex">Full index</a>
+      <a href="#portfolioIndex">Browse everything</a>
       <a href="{{ '/apps/' | relative_url }}">Apps</a>
       <a href="#timeline" data-visit="timeline">Experience</a>
       <a href="#projects" data-visit="projects">Projects</a>

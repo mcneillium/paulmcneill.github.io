@@ -20,3 +20,31 @@
   change: I set up an AI draft of the actions, owners and dates from approved notes. Missing details stay blank for the team to confirm.
   role: The coordinator confirms deadlines and helps colleagues resolve delays before the next meeting.
   measure: Time spent on minutes, missed actions and overdue commitments.
+- team: Planning
+  focus: organising cover
+  task: Predicting busy weeks
+  before: A manager sets rotas using last week’s orders, even when demand changes with the season.
+  change: I compare a demand forecast with the current rule using past weeks the model has never seen. I show a range so the manager can see how uncertain the estimate is.
+  role: The manager checks planned promotions and local events before deciding how many people to schedule.
+  measure: Forecast errors, overtime and shifts with too few staff.
+- team: Search
+  focus: resolving enquiries
+  task: Finding the right policy
+  before: Staff search folders for the latest guidance and sometimes find conflicting versions.
+  change: I test a search assistant on approved documents, with source links and access limited to the material each person can already read.
+  role: Staff check the original passage and refer conflicting guidance to its owner.
+  measure: Search time, correct sources and questions the assistant should leave unanswered.
+- team: Monitoring
+  focus: investigating exceptions
+  task: Spotting unusual orders
+  before: A team checks every order by hand for unexpected quantities or prices.
+  change: I compare simple limits with a model that flags departures from normal order patterns. Staff review flags before acting.
+  role: Reviewers investigate unusual orders and record which alerts were useful.
+  measure: Missed issues, false alarms and time spent reviewing orders.
+- team: Training
+  focus: guided practice
+  task: Using AI at work
+  before: Colleagues use different tools and are unsure what information they can share or how to check a draft.
+  change: I run a practical session using approved examples, including a plausible wrong answer. We write a short guide to checking sources and escalating doubts.
+  role: Staff practise spotting errors and decide which tasks to keep manual.
+  measure: Errors caught, quality of finished work and where staff still need help.

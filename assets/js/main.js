@@ -47,6 +47,27 @@
     });
   });
 
+  const preferences = document.querySelector('.nav .preferences');
+  if (preferences) {
+    const summary = preferences.querySelector('summary');
+    preferences.addEventListener('focusin', event => {
+      preferences.querySelectorAll('.is-open').forEach(picker => {
+        if (!picker.contains(event.target)) picker.querySelector('[aria-expanded="true"]').click();
+      });
+    });
+    const dismiss = event => {
+      if (!preferences.contains(event.target)) preferences.open = false;
+    };
+    document.addEventListener('click', dismiss);
+    document.addEventListener('focusin', dismiss);
+    preferences.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !preferences.open) return;
+      if (preferences.querySelector('.is-open')) return;
+      preferences.open = false;
+      summary.focus();
+    });
+  }
+
   /* -------- Mobile menu --------------------------------------------- */
   let menuOpenedByToggle = false; // distinguishes "close to restore focus" vs "close on link click"
   let lastFocused = null;
@@ -747,6 +768,7 @@
   });
   document.querySelectorAll('.nav a[href^="#"]').forEach(link=>{
     const id=link.hash.slice(1);
+    if (id === 'projects') return; // Work opens the searchable directory.
     const destination=id==='page-top'?'home':id;
     if(!atlas.querySelector('[data-place="'+destination+'"]')) return;
     link.addEventListener('click',event=>{
@@ -754,8 +776,9 @@
       visit(destination);
     });
   });
-  let drag;
+  let drag, tapped = false;
   canvas.addEventListener('pointerdown',event=>{
+    tapped=false;
     drag={x:event.clientX,start:angle,moved:false};
     canvas.setPointerCapture(event.pointerId);
   });
@@ -766,23 +789,26 @@
     if(drag.moved) rotate(drag.start+delta/canvas.clientWidth);
   });
   canvas.addEventListener('pointercancel',()=>{drag=null;});
-  canvas.addEventListener('pointerup',event=>{
-    if(!drag) return;
-    if(!drag.moved) {
-      const box=canvas.getBoundingClientRect();
-      const u=(event.clientX-box.left)*760/box.width;
-      const v=(event.clientY-box.top)*600/box.height;
-      const hit=places.find(({x,y})=>{
-        const [cx,cy]=project([x,y,22]);
-        return ((u-cx)/118)**2+((v-cy)/96)**2<1;
-      });
-      if(hit) visit(hit.id);
-    }
+  canvas.addEventListener('pointerup',()=>{
+    tapped=drag && !drag.moved;
     drag=null;
+  });
+  // Changing panels on pointerup can shift a map label under a pending touch click.
+  canvas.addEventListener('click',event=>{
+    if(!tapped) return;
+    tapped=false;
+    const box=canvas.getBoundingClientRect();
+    const u=(event.clientX-box.left)*760/box.width;
+    const v=(event.clientY-box.top)*600/box.height;
+    const hit=places.find(({x,y})=>{
+      const [cx,cy]=project([x,y,22]);
+      return ((u-cx)/118)**2+((v-cy)/96)**2<1;
+    });
+    if(hit) visit(hit.id);
   });
 })();
 
-/* The three pilot examples remain readable without JavaScript. */
+/* The pilot examples remain readable without JavaScript. */
 (() => {
   const options = document.querySelector('.advisory__options');
   if (!options) return;

@@ -5,17 +5,21 @@
 #  - contact is email and links only: no phone, no home town, no referees.
 # Keep facts in step with the Word CV and the rest of the site.
 
-headline: "AI consultant and digital solutions developer · MSc Artificial Intelligence student, Queen's University Belfast"
+headline: "AI engineer and consultant · Forecasting, software engineering and business systems"
+academic_headline: "MSc Artificial Intelligence student, Queen’s University Belfast · Applied machine learning"
 location: "Northern Ireland"
 
 profile: >-
-  I help teams automate repetitive reporting, train staff and use machine learning to plan work. I am an AI consultant, developer and MSc Artificial Intelligence student. On a consultancy
-  contract with a UK water utility, I build and maintain the platform and
-  models that forecast leakage across more than 1,250 district metered areas,
-  using flow, weather and operational data that are noisy, irregular and
-  incomplete, and producing results that must be explainable to a regulator.
-  I hold a First-Class BSc (Hons) in Computer Science and am seeking a PhD in machine
-  learning for imperfect, multisource real-world data.
+  I build forecasting tools, web applications and reporting systems. For a UK water utility,
+  I developed the platform used to plan leakage work across more than 1,250 metered areas.
+  I audited the models, found errors in the way forecasts were tested and rebuilt the evaluation
+  to compare predictions with simple alternatives. I also train staff to use the systems I build.
+
+academic_profile: >-
+  I am studying for an MSc in Artificial Intelligence at Queen’s University Belfast and seeking
+  a PhD in machine learning for imperfect, multisource data. My work forecasting leakage
+  for a UK water utility led me to investigate how well models transfer to new locations
+  and how errors in training data affect predictions.
 
 interests: >-
   Machine learning with incomplete, heterogeneous and multisource data;
@@ -86,7 +90,7 @@ research:
     text: "Reproducible study on CAMELS-GB: forecasting river flow and flood and low-flow warnings 1 to 7 days ahead without future weather. An LSTM trained on wetter catchments transferred to drier ones much worse than gradient boosting; calibrated forecast ranges under-covered in winter; a general time-series foundation model (Chronos-2) used without training stayed well below trained models."
   - title: "Drug response beyond a single marker"
     when: "2026"
-    url: "/research/#drug-response"
+    url: "/research/#drug-response-results"
     code: "https://github.com/mcneillium/drug-response-beyond-marker"
     text: "Reproducible study on GDSC (924 cancer cell lines): how much wider gene data adds to PTEN status, a measured feature-selection leak, and the stability of clusters and explanations."
   - title: "Flood mapping from labels that are partly wrong"

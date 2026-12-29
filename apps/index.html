@@ -1,12 +1,13 @@
 ---
 layout: page
-title: "Apps"
+title: "Explore and try apps and AI demos"
 description: "Try Paul McNeill’s river forecasts, communication board, sales CRM and map companion. Open each app or explore how it was built."
 permalink: /apps/
 ---
 <section class="app-shelf container" aria-labelledby="apps-title">
   <div class="app-shelf__intro">
-    <h1 id="apps-title">Apps <em>to try</em></h1>
+    <h1 id="apps-title">See AI <em>in action</em></h1>
+    <p>Choose an app or try a short experiment in the Lab. No technical background needed.</p>
     <nav aria-label="Choose an app">
       {% for app in site.data.apps %}
       <a href="#{{ app.key }}">
@@ -16,7 +17,11 @@ permalink: /apps/
       </a>
       {% endfor %}
     </nav>
-    <a class="app-shelf__lab" href="{{ '/lab/' | relative_url }}">Try individual AI demos in the Lab ↗</a>
+    <a class="app-shelf__lab" href="{{ '/lab/' | relative_url }}">Explore the Lab ↗</a>
+    <div class="lab-questions">
+      <a href="/lab/#lab">Can one word change a model’s verdict?</a>
+      <a href="/lab/#voice-agent">How does a voice assistant answer questions?</a>
+    </div>
   </div>
   <div class="app-shelf__screens">
     {% for app in site.data.apps %}

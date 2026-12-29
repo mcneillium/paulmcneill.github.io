@@ -17,68 +17,71 @@
     {% endif %}
 
     <button type="button" class="nav-search" data-open-navigator hidden aria-haspopup="dialog" aria-controls="quickNavigator">Find <kbd>⌘ K</kbd></button>
-    <div class="accent-picker" id="accentPicker">
-      <button class="accent-picker__btn" id="accentToggle" type="button"
-              aria-haspopup="true" aria-expanded="false" aria-controls="accentPanel"
-              aria-label="Change accent colour">
-        {% include icon.html name="palette" class="icon" %}
-      </button>
-      <div class="accent-picker__panel" id="accentPanel" role="dialog" aria-label="Accent colour">
-        <span class="accent-picker__label">Accent</span>
-        <div class="accent-picker__swatches" role="radiogroup" aria-label="Accent colour">
-          <!-- Populated by accent.js — keeps the preset table in one place -->
+    <details class="preferences">
+      <summary>Settings</summary>
+      <div class="preferences__tools" role="group" aria-label="Display and voice settings">
+        <div class="accent-picker" id="accentPicker">
+          <button class="accent-picker__btn" id="accentToggle" type="button"
+                  aria-haspopup="true" aria-expanded="false" aria-controls="accentPanel"
+                  aria-label="Change accent colour">
+            {% include icon.html name="palette" class="icon" %}
+          </button>
+          <div class="accent-picker__panel" id="accentPanel" role="dialog" aria-label="Accent colour">
+            <span class="accent-picker__label">Accent</span>
+            <div class="accent-picker__swatches" role="radiogroup" aria-label="Accent colour">
+              <!-- Populated by accent.js — keeps the preset table in one place -->
+            </div>
+          </div>
         </div>
+
+        <div class="font-picker" id="fontPicker">
+          <button class="font-picker__btn" id="fontToggle" type="button"
+                  aria-haspopup="true" aria-expanded="false" aria-controls="fontPanel"
+                  aria-label="Change typography">Aa</button>
+          <div class="font-picker__panel" id="fontPanel" role="dialog" aria-label="Font theme">
+            <span class="font-picker__label">Typography</span>
+            <ul class="font-picker__list" role="radiogroup" aria-label="Font theme">
+              <!-- Populated by fonts.js — keeps the preset table in one place -->
+            </ul>
+          </div>
+        </div>
+
+        <div class="font-picker voice-picker" id="voicePicker" hidden>
+          <button class="font-picker__btn" id="voiceToggle" type="button"
+                  aria-haspopup="true" aria-expanded="false" aria-controls="voicePanel"
+                  aria-label="Change speaking voice">
+            {% include icon.html name="volume-2" class="icon" %}
+          </button>
+          <div class="font-picker__panel voice-picker__panel" id="voicePanel" role="dialog" aria-label="Speaking voice">
+            <label class="font-picker__label" for="voiceSelect">Voice</label>
+            <select class="voice-picker__select" id="voiceSelect"></select>
+            <label class="font-picker__label voice-picker__speed-label" for="voiceRate">
+              Speed <output id="voiceRateOut" for="voiceRate">1.0&times;</output>
+            </label>
+            <input class="voice-picker__speed" id="voiceRate" type="range" min="0.6" max="1.6" step="0.1" value="1">
+            <button type="button" class="voice-picker__preview" id="voicePreview">Hear it</button>
+            <p class="voice-picker__note">Used for spoken replies from the assistant and on
+            the Voice board. Voices come from your browser, so the list depends on your
+            device. Recorded clips keep their own voice.</p>
+          </div>
+        </div>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light/dark theme">
+          <span class="theme-toggle__icon theme-toggle__icon--sun">{% include icon.html name="sun" class="icon" %}</span>
+          <span class="theme-toggle__icon theme-toggle__icon--moon">{% include icon.html name="moon" class="icon" %}</span>
+        </button>
       </div>
-    </div>
-
-    <div class="font-picker" id="fontPicker">
-      <button class="font-picker__btn" id="fontToggle" type="button"
-              aria-haspopup="true" aria-expanded="false" aria-controls="fontPanel"
-              aria-label="Change typography">Aa</button>
-      <div class="font-picker__panel" id="fontPanel" role="dialog" aria-label="Font theme">
-        <span class="font-picker__label">Typography</span>
-        <ul class="font-picker__list" role="radiogroup" aria-label="Font theme">
-          <!-- Populated by fonts.js — keeps the preset table in one place -->
-        </ul>
-      </div>
-    </div>
-
-    <div class="font-picker voice-picker" id="voicePicker" hidden>
-      <button class="font-picker__btn" id="voiceToggle" type="button"
-              aria-haspopup="true" aria-expanded="false" aria-controls="voicePanel"
-              aria-label="Change speaking voice">
-        {% include icon.html name="volume-2" class="icon" %}
-      </button>
-      <div class="font-picker__panel voice-picker__panel" id="voicePanel" role="dialog" aria-label="Speaking voice">
-        <label class="font-picker__label" for="voiceSelect">Voice</label>
-        <select class="voice-picker__select" id="voiceSelect"></select>
-        <label class="font-picker__label voice-picker__speed-label" for="voiceRate">
-          Speed <output id="voiceRateOut" for="voiceRate">1.0&times;</output>
-        </label>
-        <input class="voice-picker__speed" id="voiceRate" type="range" min="0.6" max="1.6" step="0.1" value="1">
-        <button type="button" class="voice-picker__preview" id="voicePreview">Hear it</button>
-        <p class="voice-picker__note">Used for spoken replies from the assistant and on
-        the Voice board. Voices come from your browser, so the list depends on your
-        device. Recorded clips keep their own voice.</p>
-      </div>
-    </div>
-
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light/dark theme">
-      <span class="theme-toggle__icon theme-toggle__icon--sun">{% include icon.html name="sun" class="icon" %}</span>
-      <span class="theme-toggle__icon theme-toggle__icon--moon">{% include icon.html name="moon" class="icon" %}</span>
-    </button>
-
+    </details>
     <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
       <span></span>
     </button>
 
     <ul class="nav__links" id="navLinks">
-      <li><a href="{{ navroot }}#projects">Projects</a></li>
-      <li><a href="{{ '/apps/' | relative_url }}"{% if page.url == "/apps/" %} aria-current="page"{% endif %}>Apps</a></li>
-      <li><a href="{{ navroot }}#about">About</a></li>
-      <li><a href="{{ navroot }}#timeline">Experience</a></li>
+      <li><a href="{{ navroot }}#projects">Work</a></li>
+      <li><a href="{{ '/consulting/' | relative_url }}"{% if page.url == "/consulting/" %} aria-current="page"{% endif %}>AI for business</a></li>
       <li><a href="{{ '/research/' | relative_url }}"{% if page.url == "/research/" %} aria-current="page"{% endif %}>Research</a></li>
-      <li><a href="{{ '/lab/' | relative_url }}"{% if page.url == "/lab/" %} aria-current="page"{% endif %}>Lab</a></li>
+      <li><a href="{{ '/apps/' | relative_url }}"{% if page.url == "/apps/" %} aria-current="page"{% endif %}>Explore &amp; try</a></li>
+      <li><a href="{{ navroot }}#about">About</a></li>
       <li><a href="{{ '/cv/' | relative_url }}"{% if page.url == "/cv/" %} aria-current="page"{% endif %}>CV</a></li>
       <li><a href="{{ navroot }}#contact" class="cta">Get in touch</a></li>
     </ul>
