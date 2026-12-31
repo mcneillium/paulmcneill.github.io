@@ -16,16 +16,17 @@ profile: >-
   to compare predictions with simple alternatives. I also train staff to use the systems I build.
 
 academic_profile: >-
-  I am studying for an MSc in Artificial Intelligence at Queen’s University Belfast and seeking
-  a PhD in machine learning for imperfect, multisource data. My work forecasting leakage
-  for a UK water utility led me to investigate how well models transfer to new locations
-  and how errors in training data affect predictions.
+  I build leakage forecasts for a UK water utility while studying for an MSc in
+  Artificial Intelligence at Queen’s University Belfast. My research asks how well
+  a model works in places it has never seen. In my river study, I tested this by
+  leaving whole regions out of training and checking how often observed flows
+  fell within the predicted range.
 
 interests: >-
-  Machine learning with incomplete, heterogeneous and multisource data;
-  environmental and infrastructure time series; forecasting under seasonal and
-  regional distribution shift; uncertainty estimation; explainable models that
-  support real decisions.
+  I want to investigate how to combine monitoring records, satellite imagery and
+  borehole logs for groundwater management. I’m particularly interested in when
+  a fast surrogate model and a groundwater simulator agree on which pumping
+  scenarios would take water levels below a critical threshold.
 
 education:
   - title: "MSc Artificial Intelligence"
@@ -34,7 +35,7 @@ education:
     points:
       - "Modules: Foundations of AI; Machine Learning; Knowledge Engineering; Computer Vision; Natural Language Processing; Artificial Intelligence for Health."
       - "Themed Research Project."
-  - title: "BSc (Hons) Computer Science, First Class"
+  - title: "BSc (Hons) Computing and IT, First Class"
     org: "The Open University"
     when: "2025"
     points:
@@ -83,16 +84,11 @@ experience:
 earlier: "Earlier roles (2013 – 2014): e-commerce, multimedia and IT design assistant positions."
 
 research:
-  - title: "River early warning across 671 British catchments"
+  - title: "River forecasts in unfamiliar catchments"
     when: "2026"
     url: "/research/#river-early-warning"
     code: "https://github.com/mcneillium/river-early-warning"
-    text: "Reproducible study on CAMELS-GB: forecasting river flow and flood and low-flow warnings 1 to 7 days ahead without future weather. An LSTM trained on wetter catchments transferred to drier ones much worse than gradient boosting; calibrated forecast ranges under-covered in winter; a general time-series foundation model (Chronos-2) used without training stayed well below trained models."
-  - title: "Drug response beyond a single marker"
-    when: "2026"
-    url: "/research/#drug-response-results"
-    code: "https://github.com/mcneillium/drug-response-beyond-marker"
-    text: "Reproducible study on GDSC (924 cancer cell lines): how much wider gene data adds to PTEN status, a measured feature-selection leak, and the stability of clusters and explanations."
+    text: "Of 671 CAMELS-GB catchments, 659 had enough data for analysis. Calibrated one-day forecast intervals designed to capture 90% of observations covered 90.2% in familiar catchments and 87.1% in regions excluded from training."
   - title: "Flood mapping from labels that are partly wrong"
     when: "2026"
     url: "/research/#flood-label-errors"
@@ -101,6 +97,11 @@ research:
     when: "2026, a first look"
     url: "/research/#leak-repair-labels"
     text: "First look on the public L-Town benchmark (simulated town, 2018 and 2019): when a rule infers leak repairs from a drop in night flow, how many real repairs does it find? With thresholds set on 2018, a 3-night rule found 3 of 7 repairs in 2019 and a 7-night rule 6 of 7, with no false flag. Predictions were recorded before the test year was opened."
+  - title: "Drug response beyond a single marker"
+    when: "2026"
+    url: "/research/#drug-response-results"
+    code: "https://github.com/mcneillium/drug-response-beyond-marker"
+    text: "Reproducible study on GDSC (924 cancer cell lines): how much wider gene data adds to PTEN status, a measured feature-selection leak, and the stability of clusters and explanations."
 research_note: "Protocol fixed before any model was fitted, baselines first, fingerprinted splits, a log of every decision and correction. Built making use of AI tools under research rules I set; re-run on my own hardware. Not yet peer reviewed."
 
 reports:

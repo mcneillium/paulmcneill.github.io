@@ -5,7 +5,7 @@
     {
       "id": "profile.bio",
       "category": "profile",
-      "text": "Paul Martin McNeill: AI engineer and consultant based in Northern Ireland, with over 15 years across IT, data and engineering. Builds and evaluates forecasting systems and helps teams automate routine work. Builds machine learning forecasting tools, web platforms and analytics for water infrastructure, healthcare, accessibility and day-to-day operations. Studying for an MSc in Artificial Intelligence at Queen’s University Belfast (due 2027); holds a First-Class BSc (Hons) in Computer Science from The Open University and has completed M816 Data Management, a postgraduate Open University module. AI engineer and consultant with over 15 years across IT, database systems and applied data work. Works with staff to identify repetitive tasks, test a small change and decide how to use the time saved. On a consultancy contract with a UK water utility, builds the platform and machine learning models used to forecast leakage across more than 1,250 district metered areas. Other work includes care analytics and an AI-enhanced care app on synthetic data, AI accessibility tools such as a predictive AAC app for non-verbal users, and reproducible research studies on public data. Studying for an MSc in Artificial Intelligence at Queen’s University Belfast (due 2027); holds a First-Class BSc (Hons) in Computer Science from The Open University (2025) and has completed the Open University’s postgraduate M816 Data Management module. Works with Python, deep learning and data engineering, including TensorFlow, PyTorch and scikit-learn, and cloud platforms including GCP, AWS and Azure.",
+      "text": "Paul Martin McNeill: AI engineer and consultant based in Northern Ireland, with over 15 years across IT, data and engineering. Builds and evaluates forecasting systems and helps teams automate routine work. Builds machine learning forecasting tools, web platforms and analytics for water infrastructure, healthcare, accessibility and day-to-day operations. Studying for an MSc in Artificial Intelligence at Queen’s University Belfast (due 2027); holds a First-Class BSc (Hons) Computing and IT from The Open University and has completed M816 Data Management, a postgraduate Open University module. AI engineer and consultant with over 15 years across IT, database systems and applied data work. Works with staff to identify repetitive tasks, test a small change and decide how to use the time saved. On a consultancy contract with a UK water utility, builds the platform and machine learning models used to forecast leakage across more than 1,250 district metered areas. Other work includes care analytics and an AI-enhanced care app on synthetic data, AI accessibility tools such as a predictive AAC app for non-verbal users, and reproducible research studies on public data. Studying for an MSc in Artificial Intelligence at Queen’s University Belfast (due 2027); holds a First-Class BSc (Hons) Computing and IT from The Open University (2025) and has completed the Open University’s postgraduate M816 Data Management module. Works with Python, deep learning and data engineering, including TensorFlow, PyTorch and scikit-learn, and cloud platforms including GCP, AWS and Azure.",
       "keywords": [
         "paul",
         "about",
@@ -19,7 +19,7 @@
     {
       "id": "profile.current",
       "category": "current",
-      "text": "What I'm currently working on: Building leakage forecasting and planning tools for a UK water utility, studying for an MSc in Artificial Intelligence at Queen’s, and running reproducible research on forecasting under changed conditions (river early warning across 671 British catchments). Applying for PhD study in machine learning for imperfect, real-world data.",
+      "text": "What I'm currently working on: Building leakage forecasting and planning tools for a UK water utility, studying for an MSc in Artificial Intelligence at Queen’s, and running reproducible research on forecasting under changed conditions (river early warning across 659 British catchments). Applying for PhD study in machine learning for imperfect, real-world data.",
       "keywords": [
         "current",
         "now",
@@ -193,7 +193,7 @@
     {
       "id": "edu.1",
       "category": "education",
-      "text": "BSc (Hons) Computer Science, First-Class Honours, The Open University (2025). Focus: Artificial Intelligence, Data Analytics, Cloud Computing, Software Engineering.",
+      "text": "BSc (Hons) Computing and IT, First-Class Honours, The Open University (2025). Focus: Artificial Intelligence, Data Analytics, Cloud Computing, Software Engineering.",
       "keywords": [
         "education",
         "study",
@@ -207,7 +207,7 @@
         "msc",
         "masters",
         "m816",
-        "bsc (hons) computer science, first-class honours",
+        "bsc (hons) computing and it, first-class honours",
         "the open university"
       ],
       "tokens": 19
@@ -787,7 +787,7 @@
     {
       "id": "research.overview",
       "category": "research",
-      "text": "The Research page has four studies. In the order they were started: river early warning across 671 British catchments; drug response beyond a single marker; flood mapping from labels that are partly wrong; and leak repairs inferred from a drop in flow. The leak repair study is the newest: a first look, run on 23 November 2026. The flood mapping study started on 17 November 2026 and its one-time held-out evaluation was run on 23 November 2026. The code of the river and drug studies is public. None of the four has been peer reviewed. All four are at /research/.",
+      "text": "The Research page has four studies. In the order they were started: river early warning across 659 British catchments; drug response beyond a single marker; flood mapping from labels that are partly wrong; and leak repairs inferred from a drop in flow. The leak repair study is the newest: a first look, run on 23 November 2026. The flood mapping study started on 17 November 2026 and its one-time held-out evaluation was run on 23 November 2026. The code of the river and drug studies is public. None of the four has been peer reviewed. All four are at /research/.",
       "keywords": [
         "research",
         "study",
@@ -817,7 +817,7 @@
     {
       "id": "research.river",
       "category": "research",
-      "text": "Research study: River early warning across 671 British catchments. The question: how far ahead can river flow, and flood or low-flow warnings, be forecast without knowing future weather, and does that skill carry over to places the model was not trained on? The models learned from daily data starting in 1970 and were tested on 2012 to 2022. Four findings. Most of the skill beyond a day depends on knowing the weather: at seven days, a model without future weather scores 0.24 on the standard measure, against 0.72 with it. A whole unseen region costs little, but a different climate costs much more. A neural network did no better than gradient boosting. And at seven days, most high-flow warnings are false alarms. The study has not been peer reviewed, so treat these results as provisional. Full write-up: /research/#river-early-warning. Code: github.com/mcneillium/river-early-warning.",
+      "text": "Research study: River early warning across 659 British catchments. The question: how far ahead can river flow, and flood or low-flow warnings, be forecast without knowing future weather, and does that skill carry over to places the model was not trained on? The models learned from daily data starting in 1970 and were tested on 2012 to 2022. Four findings. Most of the skill beyond a day depends on knowing the weather: at seven days, a model without future weather scores 0.24 on the standard measure, against 0.72 with it. A whole unseen region costs little, but a different climate costs much more. A neural network did no better than gradient boosting. And at seven days, most high-flow warnings are false alarms. The study has not been peer reviewed, so treat these results as provisional. Full write-up: /research/#river-early-warning. Code: github.com/mcneillium/river-early-warning.",
       "keywords": [
         "research",
         "study",

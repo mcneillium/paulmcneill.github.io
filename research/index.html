@@ -18,16 +18,16 @@ description: "Four studies on public data: river early warning, cancer drug resp
       <div>
     <span class="eyebrow">Research</span>
     <h1 class="post__title">When can we <em>trust a prediction?</em></h1>
-    <p class="post__subtitle">I test what happens when a model encounters a river it has never seen, a gap in the data or a misleading label. These four independent studies use public data and have not yet been peer reviewed.</p>
+    <p class="post__subtitle">I build <a href="/projects/leakage-intelligence-platform/">leakage forecasts for a UK water utility</a>. In my independent research, I test whether forecasts hold up in unfamiliar places and how errors in the records affect the results. These four studies use public data and have not yet been peer reviewed.</p>
     <nav class="cv-switch" aria-label="Research links"><a href="#research-method">Methods</a><a href="/cv/academic/">Academic CV</a><a href="mailto:{{ site.email }}?subject=Research%20collaboration">Collaborate</a></nav>
       </div>
       {% include plate.html key="research" %}
     </div>
     <nav class="paths study-paths" aria-label="Choose a research question">
       <a href="#river-early-warning"><span><strong>River warnings ↘</strong>Can a forecast work on a river the model has never seen?</span></a>
-      <a href="#drug-response-results"><span><strong>Drug response ↘</strong>What do groups of cell lines tell us beyond one gene?</span></a>
       <a href="#flood-label-errors"><span><strong>Flood maps ↘</strong>Do models repeat mistakes in the training maps?</span></a>
       <a href="#leak-repair-labels"><span><strong>Leak repairs ↘</strong>Does a drop in night flow reliably identify a repair?</span></a>
+      <a href="#drug-response-results"><span><strong>Drug response ↘</strong>What do groups of cell lines tell us beyond one gene?</span></a>
     </nav>
     <details class="study-updates">
       <summary>Why I test models in new settings</summary>
@@ -74,7 +74,8 @@ description: "Four studies on public data: river early warning, cancer drug resp
       {% include explainers.html slugs="02-river,03-drug,04-method" inline=true heading="The short versions" level="h2" card_level="h3" %}
 
       <article class="research__study" id="river-early-warning">
-        <h2>River early warning across 671 British catchments</h2>
+        <h2>River forecasts in unfamiliar catchments</h2>
+        <p>In catchments the model had seen, its one-day forecast range captured 90.2% of observed flows, close to the intended 90%. When I held out whole regions, coverage fell to 87.1%. In 14% of those catchments, the range missed more than one in five observations. <a href="https://github.com/mcneillium/river-early-warning/blob/main/results/table_interval_coverage.md">See the calibration results</a>.</p>
         {% include listen.html key="river" %}
         <ul class="research__chips" aria-label="Topics">
           <li>CAMELS-GB v2</li>

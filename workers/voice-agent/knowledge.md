@@ -32,7 +32,7 @@ be stated as fact.
 ## Education
 - MSc Artificial Intelligence, Queen's University Belfast: in progress, due to
   finish in September 2027. He has not yet graduated from it.
-- BSc (Hons) Computer Science, First-Class Honours, The Open University, 2025. Focus:
+- BSc (Hons) Computing and IT, First-Class Honours, The Open University, 2025. Focus:
   artificial intelligence, data analytics, cloud computing, software engineering.
 - M816 Data Management, a postgraduate Open University module (completed):
   data governance, modelling and database optimisation.
@@ -147,7 +147,7 @@ be stated as fact.
   The expense tracker holds money as exact decimals.
 
 ## Research (four studies on public data, one of them a first look; none peer reviewed)
-- River early warning across 671 British catchments (CAMELS-GB): how far ahead
+- River early warning across 659 British catchments (CAMELS-GB): how far ahead
   river flow and flood or low-flow warnings can be forecast without future
   weather. Findings: most skill beyond a day depends on knowing the weather (at
   7 days, 0.24 without future weather against 0.72 with it, median NSE); a whole

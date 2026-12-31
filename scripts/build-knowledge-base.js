@@ -232,7 +232,7 @@ const narration = loadYaml(path.join(ROOT, '_data/narration.yml')) || {};
 // before the studies so that it wins a tie with them.
 push('research.overview', 'research',
   'The Research page has four studies. In the order they were started: river early warning ' +
-  'across 671 British catchments; drug response beyond a single marker; flood mapping from ' +
+  'across 659 British catchments; drug response beyond a single marker; flood mapping from ' +
   'labels that are partly wrong; and leak repairs inferred from a drop in flow. The leak ' +
   'repair study is the newest: a first look, run on 23 November 2026. The flood mapping ' +
   'study started on 17 November 2026 and its one-time held-out evaluation was run on ' +
