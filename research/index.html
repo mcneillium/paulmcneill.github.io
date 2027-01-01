@@ -189,7 +189,7 @@ description: "Four studies on public data: river early warning, cancer drug resp
             <span data-technical>After conformalized quantile regression on 2009 to 2012, the 90% interval covers 0.90 to 0.91 of days on seen catchments at every lead. On held-out regions the median catchment is at 0.89 to 0.90, but 14 to 18% of catchments fall under 0.80. Repeated with three model seeds, every one of these findings held. By season of the target date, conformal coverage on seen catchments is 0.884 to 0.892 in December to February, against 0.905 to 0.917 in the other seasons; on unseen regions 22 to 26% of catchments fall under 0.80 in winter, against 9 to 22% otherwise. The calibration was not changed; this is a breakdown of the same ranges.</span>
           </li>
           <li>
-            <span data-plain><strong>A general-purpose forecasting model, used without training, is a strong baseline but no substitute.</strong> Chronos-2 beat "same as today" at every lead but stayed well below the trained models, and giving it past weather made no difference. In two catchments checked, the river and the LSTM rose after the wettest days while Chronos-2 forecast a fall.</span>
+            <span data-plain><strong>A general-purpose forecasting model, used without training, is a strong baseline but no substitute.</strong> Chronos-2 beat "same as today" at every lead but stayed well below the trained models, and adding weather history barely changed the median one-day score in this test. In two catchments checked, the river and the LSTM rose after the wettest days while Chronos-2 forecast a fall.</span>
             <span data-technical>Chronos-2 (amazon/chronos-2), 365 days of history, no training or tuning on these rivers. Median paired NSE difference against the seen LSTM, per catchment on identical days and averaged over the LSTM's three seeds: -0.129, -0.073 and -0.083 at 1, 3 and 7 days (Chronos-2 better in 15%, 7% and 5% of catchments); against persistence +0.062, +0.234 and +0.374. With past rain, temperature and evaporation as inputs: -0.0004, -0.00003 and -0.0008 against flow only. Four of seven predictions recorded before the run were met; the 1-day gap was much larger than predicted. The rain-response check covers two catchments, so it is an illustration, not a finding.</span>
           </li>
         </ul>
@@ -219,7 +219,8 @@ description: "Four studies on public data: river early warning, cancer drug resp
           <li>One foundation model was tested, given raw flow and a 365-day history.</li>
           <li>Still to do: gaps in the inputs, and explanations.</li>
         </ul>
-        <p class="research__links">Code, protocols and decision log: <a href="https://github.com/mcneillium/river-early-warning" rel="noopener">github.com/mcneillium/river-early-warning</a></p>
+        <p class="research__links">Of the 671 catchments in CAMELS-GB, 659 had enough data for analysis. See the <a href="https://github.com/mcneillium/river-early-warning/blob/main/results/table_interval_coverage.md" rel="noopener">prediction interval results</a> and the separate Chronos-2 experiment, including <a href="https://github.com/mcneillium/river-early-warning/blob/main/docs/protocol_week5.md" rel="noopener">what I predicted before the run</a> and <a href="https://github.com/mcneillium/river-early-warning/blob/main/results/exp7/results.md" rel="noopener">what happened</a>.</p>
+        <p class="research__links"><a href="https://github.com/mcneillium/river-early-warning" rel="noopener">Code, protocols and decision log on GitHub</a></p>
       </article>
 
       <article class="research__study" id="drug-response-results">
