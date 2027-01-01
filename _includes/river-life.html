@@ -1,0 +1,33 @@
+<svg class="river-life" viewBox="0 0 460 310" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="flank" x1="0" y1="0" x2=".12" y2="1">
+      <stop stop-color="#12606b"/><stop offset=".28" stop-color="#419990"/><stop offset=".52" stop-color="#a3d8c3"/><stop offset=".68" stop-color="#ecc498"/><stop offset=".92" stop-color="#fff2d1"/><stop offset="1" stop-color="#85beba"/>
+    </linearGradient>
+    <linearGradient id="current"><stop stop-color="#31bfca" stop-opacity="0"/><stop offset=".4" stop-color="#38bbcf"/><stop offset=".72" stop-color="#50b6c9"/><stop offset="1" stop-color="#219fad" stop-opacity="0"/></linearGradient>
+    <pattern id="scales" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M1 0Q7 4 1 8" fill="none" stroke="#155869" stroke-width=".8"/></pattern>
+    <g id="trout">
+      <path d="M154 110L177 78Q187 76 207 114M273 133Q285 106 292 113L290 136M215 178Q223 199 243 202L236 172M270 167L292 180L285 159" fill="#bd7752" stroke="#b48c6a" stroke-width="2"/>
+      <path d="M317 135Q345 128 376 110Q383 128 372 148Q372 162 380 186Q355 183 318 155Z" fill="#bb8863"/>
+      <path d="M330 144L370 121M331 148L368 139M332 150L370 169M332 147L362 149" stroke="#744c43" opacity=".7"/>
+      <path id="fish-body" d="M48 146Q65 127 106 119Q169 91 252 120Q308 137 336 135L337 158Q309 154 255 172Q170 205 91 168Q56 160 48 146Z" fill="url(#flank)"/>
+      <path d="M48 146Q65 127 106 119Q169 91 252 120Q308 137 336 135L337 158Q309 154 255 172Q170 205 91 168Q56 160 48 146Z" fill="url(#scales)" opacity=".16"/>
+      <path d="M115 122Q135 139 110 168M51 148Q73 155 93 148M127 156Q219 145 321 148" fill="none" stroke="#356d70" stroke-width="1.6"/>
+      <path d="M129 155Q144 183 168 180Q160 160 129 155Z" fill="#bc805b"/>
+      <circle cx="85" cy="140" r="7" fill="#f5ce7a"/><circle cx="85" cy="140" r="4.7" fill="#0b2d3c"/><circle cx="83" cy="138" r="1.6" fill="white"/>
+      <g fill="#184957">
+        <circle cx="110" cy="133" r="2.3"/><circle cx="137" cy="124" r="3"/><circle cx="158" cy="119" r="2.5"/><circle cx="179" cy="117" r="2.2"/><circle cx="200" cy="123" r="3"/><circle cx="222" cy="121" r="2"/><circle cx="248" cy="130" r="2.8"/><circle cx="283" cy="136" r="2.3"/><circle cx="172" cy="134" r="2.8"/><circle cx="227" cy="139" r="2.4"/>
+      </g>
+      <g fill="#cc6345" stroke="#e8e1bd" stroke-width="1.4">
+        <circle cx="147" cy="141" r="4"/><circle cx="192" cy="151" r="4"/><circle cx="209" cy="136" r="3"/><circle cx="255" cy="148" r="3.5"/><circle cx="175" cy="164" r="3"/>
+      </g>
+    </g>
+  </defs>
+  <g fill="none" stroke="url(#current)" stroke-width="1.35">
+    {% for i in (0..10) %}
+    <path transform="translate(0 {{ i | times: 6 }})" d="M0 51Q87 88 160 39T314 31T460 52" opacity=".52"/>
+    <path transform="translate(0 {{ i | times: 7 }})" d="M0 197Q97 169 187 218T360 210T460 209" opacity=".46"/>
+    {% endfor %}
+  </g>
+  <use href="#trout" transform="rotate(-9 216 150) translate(14 1)"/>
+  <g fill="none" stroke="#47bdca" stroke-width="1.5"><circle cx="49" cy="130" r="5"/><circle cx="64" cy="114" r="2.8"/><circle cx="415" cy="172" r="6"/><circle cx="405" cy="188" r="3"/></g>
+</svg>

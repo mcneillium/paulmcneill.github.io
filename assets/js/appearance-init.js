@@ -14,8 +14,8 @@
           blue:    { dark:'#60a5fa', light:'#2563eb' },
           orange:  { dark:'#f97316', light:'#c2410c' }
         };
-        var key = localStorage.getItem('accent-key') || 'purple';
-        if (!ACCENTS[key]) key = 'purple';
+        var key = localStorage.getItem('accent-key') || 'cyan';
+        if (!ACCENTS[key]) key = 'cyan';
         var hex = ACCENTS[key][isLight ? 'light' : 'dark'];
 
         // Compute --accent-dim (rgba 28%) and --accent-glow (rgba 35%)

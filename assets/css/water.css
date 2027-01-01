@@ -1,0 +1,38 @@
+.tidal{max-width:1150px;padding-top:clamp(7rem,12vw,10rem);padding-bottom:5rem}
+.tidal .t-intro{padding:0 0 clamp(2.4rem,6vw,5rem);position:relative}
+.tidal h1,.tidal h2,.tidal h3{font-family:var(--font-display);line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+.tidal h1{font-size:clamp(3rem,7vw,6.6rem);margin:1rem 0}
+.tidal h1 em{font:italic 1.15em/1 var(--font-serif);color:var(--accent)}
+.tidal h2{font-size:clamp(2.2rem,3.6vw,3.3rem);margin:.85rem 0 1.5rem}
+.tidal h3{font-size:clamp(1.35rem,2.3vw,1.9rem);margin:1.15rem 0}
+.tidal p{font-size:1.075rem;color:var(--text-dim);line-height:1.65;margin:0 0 1.2rem}
+.tidal .t-intro p{max-width:65ch;font-size:clamp(1.12rem,1.65vw,1.35rem)}
+.tidal a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
+.tidal a:hover{text-decoration-thickness:2px}
+.tidal nav{display:flex;flex-wrap:wrap;gap:.8rem 1.45rem;padding-top:.5rem}
+.tidal section{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:clamp(2rem,6vw,6rem);padding:clamp(3rem,6vw,5.5rem) 0;border-top:1px solid var(--border-strong);scroll-margin-top:65px}
+.tidal figure{margin:0;padding:clamp(1.2rem,2.7vw,2.3rem);background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:1.45rem;min-width:0}
+.tidal figcaption,.tidal .ends{font:500 .78rem/1.5 var(--font-mono);color:var(--text-dim)}
+.tidal figure p{font-size:.98rem;margin:1rem 0}
+.tidal strong{color:var(--text)}
+.t-dots{display:flex;gap:3%;margin:1.5rem 0 .75rem}
+.t-dots i{width:9%;aspect-ratio:1;border-radius:55% 50% 50% 8%;transform:rotate(135deg);border:1.6px solid var(--text-faint)}
+.t-dots .caught{background:var(--accent);border-color:var(--accent)}
+.tidal input{display:block;width:100%;margin:.1rem 0;height:36px;cursor:pointer;accent-color:var(--accent)}
+.tidal input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tidal .stat,.tidal .ends{display:flex;justify-content:space-between;align-items:baseline;gap:.35rem;flex-wrap:wrap}
+.tidal .stat{font-size:.98rem;margin:.9rem 0 .4rem}
+.tidal b,.tidal output,.tidal #difference{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.tidal .rail{background:var(--bg-card-hover);border-radius:9px;overflow:hidden}
+.tidal .rail i{display:block;height:14px;background:var(--accent)}
+.tidal #held-bar{background:#e09f5a}
+.tidal .aquifer svg{display:block;width:100%;margin:1.15rem 0;border-radius:1rem}
+.tidal small{color:var(--text-dim);line-height:1.6}
+@media(max-width:800px){.tidal section{grid-template-columns:minmax(0,1fr);gap:1.5rem}.tidal h2{margin-bottom:.9rem}.tidal p{font-size:1rem}.tidal nav a{padding:.4rem 0}.tidal .stat{font-size:.91rem}}
+@media print{.tidal section{break-inside:avoid}.tidal input,.tidal nav{display:none}}
+
+.tidal .t-intro{display:grid;grid-template-columns:1.26fr 1fr;gap:2.2rem;align-items:center}
+.tidal .t-intro h1{font-size:clamp(3.2rem,6vw,5.2rem)}
+.tidal .river-life{width:100%;display:block}
+.tidal section{scroll-margin-top:88px}
+@media(max-width:850px){.tidal .t-intro{grid-template-columns:1fr;gap:1.3rem}.tidal .river-life{max-width:380px;margin:auto}}

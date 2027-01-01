@@ -1,0 +1,109 @@
+---
+layout: page
+title: Water research and forecasting
+permalink: /water/
+description: "Paul McNeill on leakage, river forecasts across 659 catchments and the groundwater questions he wants to investigate."
+scripts:
+  - /assets/js/water.js
+---
+<div class="tidal container">
+  <header class="t-intro">
+    <div>
+    <span class="eyebrow">Paul McNeill &nbsp; / &nbsp; Northern Ireland</span>
+    <h1>Following the <em>water</em></h1>
+    <p>I live by the sea and love biology. At work I look for changes in night flow that might signal a leak. Away from the network, I’m interested in how rivers respond to dry weather and what that means for the life they support.</p>
+    <nav aria-label="Water topics"><a href="#network">Leakage</a><a href="#rivers">Rivers</a><a href="#wells">Groundwater</a><a href="#habitat">Habitat</a></nav>
+    </div>
+    {% include river-life.html %}
+  </header>
+  <noscript>The figures show the starting values. Enable JavaScript to adjust the two examples.</noscript>
+  <section id="network">
+    <div>
+      <span class="eyebrow">01 &nbsp; / &nbsp; Utility work</span>
+      <h2>Did the repair work?</h2>
+      <p>I designed a weekly leakage platform covering more than 1,250 district metered areas for a UK water utility. A drop in night flow after a repair looks encouraging. But what if demand fell across the network that week?</p>
+      <p>I compare the local change with the wider trend and with similar areas where no repair was recorded. I also check whether the answer changes when I extend the follow-up period.</p>
+      <a href="/projects/leakage-intelligence-platform/">Read my forecasting audit ↗</a>
+    </div>
+    <figure>
+      <figcaption>Separate study · Simulated L-Town network</figcaption>
+      <h3>Seven recorded repairs</h3>
+      <div class="t-dots" aria-hidden="true">{% for i in (1..7) %}<i{% if i <= 3 %} class="caught"{% endif %}></i>{% endfor %}</div>
+      <p><strong>3 found · 4 missed</strong> with the three-night rule.</p>
+      <div class="t-dots" aria-hidden="true">{% for i in (1..7) %}<i{% if i <= 6 %} class="caught"{% endif %}></i>{% endfor %}</div>
+      <p><strong>6 found · 1 missed</strong> with the seven-night rule.</p>
+      <p>Every alert matched a repair. Counting false alarms alone would have hidden the misses. Seven events are too few to pick a rule for a real network.</p>
+      <a href="/research/#leak-repair-labels">See the test and predictions ↗</a>
+    </figure>
+  </section>
+  <section id="rivers">
+    <div>
+      <span class="eyebrow">02 &nbsp; / &nbsp; Independent research</span>
+      <h2>Where does a forecast fail?</h2>
+      <p>I tested one-day prediction intervals designed to contain nine out of ten observed river flows. Across 659 British catchments, overall coverage fell from 90.2% to 87.1% when I held entire regions out of training and calibration.</p>
+      <p>That small-looking drop hides a bigger local problem. At the 80% cut-off, the number of poorly covered sites rose from five to 93. Holding out a region also reduces the training data. I would test those effects separately with equally sized random holdouts.</p>
+      <a href="/research/#river-early-warning">Explore the river study ↗</a>
+    </div>
+    <figure>
+      <figcaption>CAMELS-GB · Original quantile model run</figcaption>
+      <h3><label for="coverage">Count sites below <output id="limit" for="coverage">80%</output> coverage</label></h3>
+      <input id="coverage" disabled type="range" min="60" max="100" value="80">
+      <div class="ends"><span>60%</span><span>100%</span></div>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="stat">Familiar sites <b><span id="familiar">5</span> / 659</b></div>
+        <div class="rail"><i id="familiar-bar" style="width:0.759%"></i></div>
+        <div class="stat">Regions held out <b><span id="held">93</span> / 659</b></div>
+        <div class="rail"><i id="held-bar" style="width:14.112%"></i></div>
+      </div>
+      <p>Move the cut-off to see how many gauges fall below it. Each gauge counts once. The model’s target stays at 90%.</p>
+      <a href="https://github.com/mcneillium/river-early-warning/blob/main/results/per_catchment_quantile.csv">Check the gauge records ↗</a>
+    </figure>
+  </section>
+  <section id="wells">
+    <div>
+      <span class="eyebrow">03 &nbsp; / &nbsp; Research interest</span>
+      <h2>Which well has the higher water level?</h2>
+      <p>While checking historical bursts, I found that the nearest mapped pipe could have been installed after the burst. That made me curious about another matching problem. When can two nearby wells tell us something about the same aquifer?</p>
+      <p>First, put both readings on a common elevation reference. Subtract the measured depth to water from the elevation of the measuring point. A deeper reading can still give a higher hydraulic head.</p>
+      <p>I would then check the screened intervals and geology against borehole logs. I’d compare an AI assistant with simple matching rules on logs checked by a hydrogeologist. If both can refer the same number of cases for review, which accepts fewer wrong matches? Would those mistakes change the advice on pumping?</p>
+    </div>
+    <figure class="aquifer">
+      <figcaption>Illustrative cross-section · Invented readings</figcaption>
+      <svg viewBox="0 0 480 292" role="img" aria-label="Coastal hillside with two wells. The measuring points are 15 and 12 metres above a shared datum. The cyan columns show water in each well.">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#123456"/><stop offset="1" stop-color="#78b7bf"/></linearGradient>
+          <pattern id="rock" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M1 13l8-3m5-7 5-2" stroke="#a8d7cf" opacity=".29" stroke-width="2"/></pattern>
+          <g id="pine"><path d="M0 0v-19" stroke="#193d42" stroke-width="3"/><path d="M0-40l-10 23h5l-8 10h26L5-17h5Z" fill="#144b4c"/></g>
+        </defs>
+        <rect width="480" height="292" fill="url(#sky)"/>
+        <circle cx="392" cy="68" r="27" fill="#ffe2a2"/>
+        <path d="M0 93L54 52 110 85 180 54 275 136 339 110 440 188 0 230Z" fill="#477b83"/>
+        <path d="M0 89Q123 99 205 121T329 188L409 259H0Z" fill="#90bb86"/>
+        <path d="M0 105Q128 112 205 136T339 211L428 274H0Z" fill="#ac8564"/>
+        <path d="M0 137Q125 148 208 158T345 227L422 292H0Z" fill="#35686a"/>
+        <path d="M0 206Q146 150 333 241L430 292H0Z" fill="#21465b"/>
+        <path d="M0 206Q146 150 333 241L430 292H0Z" fill="url(#rock)"/>
+        <path d="M367 246H480V292H392Z" fill="#15889d"/>
+        <path d="M367 246H480M401 255h33m10 10h20m-63 8h19" stroke="#94f2f5" stroke-width="2"/>
+        <use href="#pine" x="24" y="91"/><use href="#pine" x="49" y="92"/><use href="#pine" x="179" y="116"/><use href="#pine" x="308" y="176"/>
+        <path d="M116 96V255M256 126V255" stroke="#cce4dc" stroke-width="16"/>
+        <path d="M116 96V255M256 126V255" stroke="#0f253d" stroke-width="11"/>
+        <g stroke="#4ef6ed" stroke-width="9"><line id="level-a" x1="116" x2="116" y1="176" y2="255"/><path d="M256 186V255"/></g>
+        <path d="M0 246h375" stroke="#fff" stroke-dasharray="6 5"/>
+        <g font-size="16" font-weight="bold" fill="#fff" text-anchor="middle"><rect x="69" y="55" width="94" height="30" rx="8" fill="#102339"/><text x="116" y="76">A · 15 m</text><rect x="209" y="85" width="94" height="30" rx="8" fill="#102339"/><text x="256" y="106">B · 12 m</text><text x="63" y="273">Datum 0 m</text></g>
+      </svg>
+      <label for="depth" class="stat">Depth at A <output id="reading" for="depth">8.0 m</output></label>
+      <input id="depth" type="range" min="4" max="12" step=".5" value="8" disabled>
+      <div class="stat">Head at A <b id="head">15 − 8.0 = 7.0 m</b></div>
+      <div class="stat">Head at B <b>12 − 6 = 6.0 m</b></div>
+      <p id="difference" role="status">Head at A is 1.0 m higher.</p>
+      <small>These readings alone cannot establish whether the wells are hydraulically connected.</small>
+    </figure>
+  </section>
+  <section id="habitat">
+    <div><span class="eyebrow">04 &nbsp; / &nbsp; Biology</span><h2>What happens in the river?</h2></div>
+    <div><p>Suppose a model predicts a week of low flows. Which stretches of river might become too shallow for fish to move between pools? I’d want to compare the forecast with channel surveys, water temperatures and field observations before drawing conclusions about habitat.</p>
+    <p>That’s the question I keep coming back to when I look at a forecast. What would we need to measure next?</p>
+    <nav aria-label="More from Paul"><a href="/research/#flood-label-errors">Flood mapping ↗</a><a href="/cv/academic/">Academic CV ↗</a></nav></div>
+  </section>
+</div>
