@@ -2,7 +2,7 @@
 layout: page
 title: Water research and forecasting
 permalink: /water/
-description: "Paul McNeill on leakage, river forecasts across 659 catchments and the groundwater questions he wants to investigate."
+description: "Explore leakage detection, river forecasts across 659 catchments and an interactive guide to comparing water levels."
 scripts:
   - /assets/js/water.js
 ---
@@ -11,7 +11,7 @@ scripts:
     <div>
     <span class="eyebrow">Paul McNeill &nbsp; / &nbsp; Northern Ireland</span>
     <h1>Following the <em>water</em></h1>
-    <p>I live by the sea and love biology. At work I look for changes in night flow that might signal a leak. Away from the network, I’m interested in how rivers respond to dry weather and what that means for the life they support.</p>
+    <p>Most weeks I look at night-time flow readings to work out where water might be leaking. Here are a few examples of how I check what those numbers mean, from a repaired pipe to a river running low.</p>
     <nav aria-label="Water topics"><a href="#network">Leakage</a><a href="#rivers">Rivers</a><a href="#wells">Groundwater</a><a href="#habitat">Habitat</a></nav>
     </div>
     {% include river-life.html %}
@@ -41,7 +41,7 @@ scripts:
       <span class="eyebrow">02 &nbsp; / &nbsp; Independent research</span>
       <h2>Where does a forecast fail?</h2>
       <p>I tested one-day prediction intervals designed to contain nine out of ten observed river flows. Across 659 British catchments, overall coverage fell from 90.2% to 87.1% when I held entire regions out of training and calibration.</p>
-      <p>That small-looking drop hides a bigger local problem. At the 80% cut-off, the number of poorly covered sites rose from five to 93. Holding out a region also reduces the training data. I would test those effects separately with equally sized random holdouts.</p>
+      <p>That small-looking drop hides a bigger local problem. At the 80% cut-off, the number of poorly covered sites rose from five to 93. Holding out a region also leaves less data to learn from, so geography may explain only part of the difference.</p>
       <a href="/research/#river-early-warning">Explore the river study ↗</a>
     </div>
     <figure>
@@ -61,11 +61,11 @@ scripts:
   </section>
   <section id="wells">
     <div>
-      <span class="eyebrow">03 &nbsp; / &nbsp; Research interest</span>
+      <span class="eyebrow">03 &nbsp; / &nbsp; Interactive example</span>
       <h2>Which well has the higher water level?</h2>
-      <p>While checking historical bursts, I found that the nearest mapped pipe could have been installed after the burst. That made me curious about another matching problem. When can two nearby wells tell us something about the same aquifer?</p>
+      <p>Imagine two wells on a hillside. You lower a tape into each one until it touches water. The tape goes further down well A. Does that mean its water level is lower?</p>
       <p>First, put both readings on a common elevation reference. Subtract the measured depth to water from the elevation of the measuring point. A deeper reading can still give a higher hydraulic head.</p>
-      <p>I would then check the screened intervals and geology against borehole logs. I’d compare an AI assistant with simple matching rules on logs checked by a hydrogeologist. If both can refer the same number of cases for review, which accepts fewer wrong matches? Would those mistakes change the advice on pumping?</p>
+      <p>Try changing the depth at A until the two water levels line up. Even then, the wells could be drawing water from different layers of rock.</p>
     </div>
     <figure class="aquifer">
       <figcaption>Illustrative cross-section · Invented readings</figcaption>
@@ -102,8 +102,7 @@ scripts:
   </section>
   <section id="habitat">
     <div><span class="eyebrow">04 &nbsp; / &nbsp; Biology</span><h2>What happens in the river?</h2></div>
-    <div><p>Suppose a model predicts a week of low flows. Which stretches of river might become too shallow for fish to move between pools? I’d want to compare the forecast with channel surveys, water temperatures and field observations before drawing conclusions about habitat.</p>
-    <p>That’s the question I keep coming back to when I look at a forecast. What would we need to measure next?</p>
+    <div><p>One thing I love about biology is how much the details of a place matter. A river gauge can tell me the flow is low. It takes a closer look at the channel to see whether fish can still move between pools.</p>
     <nav aria-label="More from Paul"><a href="/research/#flood-label-errors">Flood mapping ↗</a><a href="/cv/academic/">Academic CV ↗</a></nav></div>
   </section>
 </div>
